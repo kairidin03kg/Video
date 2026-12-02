@@ -100,3 +100,18 @@ very saturated, high contrast, big expressive faces, 16:9, leave empty space at 
 - Свечение силы: наложение «glow» или PNG золотого кольца.
 - Голос: ElevenLabs или свой, музыка — лёгкий фоновый луп, без пауз тишины.
 - Громкость −14 LUFS (в CapCut: нормализация громкости).
+
+## 6. Точный стиль (по кадру конкурента) — использовать вместо раздела 1
+
+```
+2.5D cartoon animation still, soft 3D toon render that looks hand-drawn.
+Characters: perfectly round glossy jet-black sphere head with a bright white specular highlight at the top right
+and a thin warm reddish-brown rim light along the edge; huge white oval eyes with small black pupils and a tiny
+white catchlight, thin white curved eyebrows floating above the eyes, tiny white squiggly line mouth, no nose, no ears.
+Simple tube body: plain hoodie with white drawstrings and a kangaroo pocket, long cylindrical arms ending in small
+black ball hands, dark navy pants, chunky white sneakers. Smooth soft shading, no outlines on the body.
+Background: muted pastel school interior, beige upper wall, mint-green lower wall, thin yellow stripe, light grey floor,
+slightly hazy and desaturated, soft diffused daylight, gentle soft shadows, subtle film-like vignette,
+background slightly blurred, characters crisp. Eye-level medium shot, cinematic 16:9, no text, no watermark.
+```
+Совет: меняйте цвет худи героя и детали (кепка, наушники), чтобы персонаж был свой, а не копия.
