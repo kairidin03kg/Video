@@ -98,44 +98,6 @@ def img_mat(name, path, strength=1.6):
     return m
 
 
-def soil_mat():
-    m = bpy.data.materials.new("Soil")
-    m.use_nodes = True
-    nt = m.node_tree
-    b = nt.nodes.get("Principled BSDF")
-    b.inputs["Roughness"].default_value = 0.95
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 2.4
-    noise.inputs["Detail"].default_value = 6
-    vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = 3.0
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.10, 0.038, 0.012, 1)
-    ramp.color_ramp.elements[1].color = (0.30, 0.12, 0.04, 1)
-    ramp.color_ramp.elements[0].position = 0.3
-    ramp.color_ramp.elements[1].position = 0.7
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.blend_type = "MULTIPLY"
-    mix.inputs[0].default_value = 0.55
-    mathn = nt.nodes.new("ShaderNodeMath")
-    mathn.operation = "GREATER_THAN"
-    mathn.inputs[1].default_value = 0.08
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.35
-    nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
-    nt.links.new(coord.outputs["Object"], vor.inputs["Vector"])
-    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], mix.inputs[6])
-    nt.links.new(vor.outputs["Distance"], mathn.inputs[0])
-    nt.links.new(mathn.outputs[0], mix.inputs[7])
-    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
-    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
-    return m
-
-
 # ------------------------------------------------------------------ primitives
 def _finish(o, m, parent, bevel):
     if m:
@@ -319,6 +281,132 @@ def follow(o, target, offset):
     c.use_offset = True
 
 
+def cone(name, loc, r1, r2, depth, m=None, parent=None, rot=(0, 0, 0), verts=20, sy=1.0):
+    bpy.ops.mesh.primitive_cone_add(radius1=r1, radius2=r2, depth=depth, location=loc, rotation=rot, vertices=verts)
+    o = bpy.context.object
+    o.name = name
+    if sy != 1.0:
+        o.scale = (1, sy, 1)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.ops.object.shade_smooth()
+    _finish(o, m, parent, 0)
+    mod = o.modifiers.new("bev", "BEVEL")
+    mod.width = min(r1, r2) * 0.35
+    mod.segments = 3
+    mod.limit_method = "ANGLE"
+    return o
+
+
+def soil_mat():
+    """Swirly, saturated orange-brown 'marbled' soil like the reference shorts."""
+    m = bpy.data.materials.new("Soil")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.85
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    mapn = nt.nodes.new("ShaderNodeMapping")
+    mapn.inputs["Scale"].default_value = (0.55, 0.55, 0.55)
+    wave = nt.nodes.new("ShaderNodeTexNoise")
+    wave.inputs["Scale"].default_value = 1.6
+    wave.inputs["Detail"].default_value = 9.0
+    wave.inputs["Roughness"].default_value = 0.62
+    wave.inputs["Distortion"].default_value = 3.5
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 0.9
+    noise.inputs["Detail"].default_value = 3.0
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    stops = [(0.0, (0.06, 0.016, 0.004)), (0.33, (0.20, 0.06, 0.012)), (0.45, (0.33, 0.10, 0.02)),
+             (0.5, (0.50, 0.18, 0.045)), (0.55, (0.30, 0.09, 0.018)), (0.7, (0.19, 0.055, 0.012)),
+             (1.0, (0.10, 0.03, 0.007))]
+    cr.elements[0].position, cr.elements[0].color = stops[0][0], (*stops[0][1], 1)
+    cr.elements[1].position, cr.elements[1].color = stops[-1][0], (*stops[-1][1], 1)
+    for pos, col in stops[1:-1]:
+        e = cr.elements.new(pos)
+        e.color = (*col, 1)
+    dark = nt.nodes.new("ShaderNodeValToRGB")
+    dark.color_ramp.elements[0].position = 0.35
+    dark.color_ramp.elements[0].color = (0.55, 0.55, 0.55, 1)
+    dark.color_ramp.elements[1].position = 0.65
+    dark.color_ramp.elements[1].color = (1, 1, 1, 1)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs[0].default_value = 1.0
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.45
+    bump.inputs["Distance"].default_value = 0.05
+    L = nt.links.new
+    L(coord.outputs["Object"], mapn.inputs["Vector"])
+    L(mapn.outputs["Vector"], wave.inputs["Vector"])
+    L(mapn.outputs["Vector"], noise.inputs["Vector"])
+    L(wave.outputs["Fac"], ramp.inputs["Fac"])
+    L(noise.outputs["Fac"], dark.inputs["Fac"])
+    L(ramp.outputs["Color"], mix.inputs[6])
+    L(dark.outputs["Color"], mix.inputs[7])
+    L(mix.outputs[2], b.inputs["Base Color"])
+    L(wave.outputs["Fac"], bump.inputs["Height"])
+    L(bump.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def planks_mat(name, c1, c2, scale=6.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.55
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    wave = nt.nodes.new("ShaderNodeTexWave")
+    wave.bands_direction = "Y"
+    wave.inputs["Scale"].default_value = scale
+    wave.inputs["Distortion"].default_value = 1.5
+    wave.inputs["Detail"].default_value = 4
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (*c1, 1)
+    ramp.color_ramp.elements[1].color = (*c2, 1)
+    nt.links.new(coord.outputs["Object"], wave.inputs["Vector"])
+    nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def grass_patch(name, x0, x1, y0, y1, z, n, seed=1):
+    """Scatter low-poly grass blades (one mesh)."""
+    import random
+    rnd = random.Random(seed)
+    verts, faces = [], []
+    for i in range(n):
+        x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        h = rnd.uniform(0.18, 0.34)
+        a = rnd.uniform(0, math.pi)
+        w = 0.025
+        lean = rnd.uniform(-0.07, 0.07)
+        dx, dy = w * math.cos(a), w * math.sin(a)
+        b0 = len(verts)
+        verts += [(x - dx, y - dy, z), (x + dx, y + dy, z), (x + lean, y + lean * 0.5, z + h)]
+        faces.append((b0, b0 + 1, b0 + 2))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    o = bpy.data.objects.new(name, me)
+    scn.collection.objects.link(o)
+    me.materials.append(mat("blade", (0.22, 0.6, 0.12), 0.7))
+    return o
+
+
+def lowpoly_tree(name, x, y, s=1.0, pine=False):
+    cyl(name + "_trunk", (x, y, -0.15 + 1.0 * s), 0.16 * s, 2.0 * s, M["trunk"], verts=8)
+    if pine:
+        for i in range(4):
+            cone(f"{name}_cone{i}", (x, y, -0.15 + (1.6 + 0.75 * i) * s), (1.2 - 0.22 * i) * s, 0.05, 1.0 * s,
+                 mat("pine", (0.08, 0.35, 0.15), 0.8), verts=10)
+    else:
+        lm = mat("leaves2", (0.20, 0.55, 0.12), 0.8)
+        for i, (dx, dz, r) in enumerate([(0, 2.6, 1.1), (0.7, 2.2, 0.85), (-0.7, 2.3, 0.85), (0.2, 3.2, 0.8)]):
+            ico(f"{name}_leaf{i}", (x + dx * s, y, -0.15 + dz * s), r * s, lm, sub=1)
+
+
 # =================================================================== MATERIALS
 M = dict(
     skin=mat("skin", (1.0, 0.72, 0.55), 0.55),
@@ -336,11 +424,17 @@ M = dict(
     dark=mat("dark", (0.05, 0.05, 0.06), 0.4),
     wood=mat("wood", (0.55, 0.33, 0.16), 0.6),
     wood_dark=mat("wood_dark", (0.33, 0.18, 0.08), 0.6),
-    concrete=mat("concrete", (0.70, 0.70, 0.68), 0.85),
-    slab=mat("slab", (0.82, 0.78, 0.70), 0.85),
+    concrete=mat("concrete", (0.55, 0.54, 0.52), 0.85),
+    slab=mat("slab", (0.62, 0.60, 0.56), 0.85),
     wall_bed=mat("wall_bed", (0.30, 0.55, 0.85), 0.8),
-    wall_hall=mat("wall_hall", (0.60, 0.80, 0.68), 0.8),
-    wall_ext=mat("wall_ext", (0.92, 0.90, 0.85), 0.8),
+    wall_hall=mat("wall_hall", (0.78, 0.74, 0.55), 0.8),
+    wall_ext=mat("wall_ext", (0.88, 0.86, 0.74), 0.8),
+    siding=mat("siding", (0.42, 0.56, 0.72), 0.7),
+    ceil=mat("ceil", (0.30, 0.42, 0.28), 0.8),
+    teal=mat("teal", (0.03, 0.22, 0.24), 0.5),
+    fridge=mat("fridge", (0.78, 0.80, 0.82), 0.35),
+    rim=mat("rim", (0.72, 0.72, 0.70), 0.7),
+    bolt=mat("bolt", (0.25, 0.25, 0.27), 0.4, metal=0.6),
     roof=mat("roof", (0.45, 0.20, 0.18), 0.7),
     grass=mat("grass", (0.25, 0.62, 0.18), 0.8),
     blanket=mat("blanket", (0.85, 0.25, 0.25), 0.8),
@@ -354,7 +448,7 @@ M = dict(
     led_green=mat("led_green", (0.1, 1.0, 0.2), 0.3, emit=8.0),
     gray=mat("gray", (0.45, 0.45, 0.48), 0.5),
     navy=mat("navy", (0.06, 0.07, 0.14), 0.6),
-    purple_led=mat("purple_led", (0.75, 0.25, 1.0), 0.3, emit=10.0),
+    purple_led=mat("purple_led", (0.75, 0.25, 1.0), 0.3, emit=4.0),
     beam=mat("beam", (0.3, 0.85, 1.0), 0.2, emit=12.0, alpha=0.75),
     lamp=mat("lamp", (1.0, 0.95, 0.8), 0.3, emit=6.0),
     leaves=mat("leaves", (0.20, 0.55, 0.15), 0.8),
@@ -367,6 +461,7 @@ M = dict(
     zzz=mat("zzz", (0.55, 0.80, 1.0), 0.4, emit=2.0),
 )
 SOIL = soil_mat()
+M["wood"] = planks_mat("wood_planks", (0.42, 0.22, 0.09), (0.60, 0.36, 0.17), 5.0)
 M["game"] = img_mat("game", os.path.join(TEX, "game.png"), 2.2)
 M["lag"] = img_mat("lag", os.path.join(TEX, "lag.png"), 2.2)
 M["phone_scr"] = img_mat("phone_scr", os.path.join(TEX, "phone.png"), 2.0)
@@ -431,18 +526,11 @@ for nm, z0, z1, m in (("floor_wood", -0.08, 0.0, M["wood"]), ("floor_slab", SLAB
     mod.operation = "DIFFERENCE"
     mod.object = shaft_cut
 # outer walls, ceiling, back walls, roof
-box_span("wall_L", -4.9, -4.6, 0, DEPTH, SLAB_B, 2.9, M["wall_ext"])
-box_span("wall_R", 7.6, 7.9, 0, DEPTH, SLAB_B, 2.9, M["wall_ext"])
-box_span("ceiling", -4.9, 7.9, 0, DEPTH, 2.9, 3.15, M["slab"])
+box_span("wall_L", -4.9, -4.6, 0, DEPTH, SLAB_B, 2.9, M["siding"])
+box_span("wall_R", 7.6, 7.9, 0, DEPTH, SLAB_B, 2.9, M["siding"])
+box_span("ceiling", -4.9, 7.9, 0, DEPTH, 2.9, 3.15, M["ceil"])
 box_span("back_bed", -4.6, 1.4, DEPTH - 0.1, DEPTH, 0, 2.9, M["wall_bed"])
 box_span("back_hall", 1.6, 7.6, DEPTH - 0.1, DEPTH, 0, 2.9, M["wall_hall"])
-me = bpy.data.meshes.new("roof")
-me.from_pydata([(-5.4, -0.2, 3.15), (8.4, -0.2, 3.15), (1.5, -0.2, 5.6),
-                (-5.4, DEPTH + 0.2, 3.15), (8.4, DEPTH + 0.2, 3.15), (1.5, DEPTH + 0.2, 5.6)], [],
-               [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])
-roof = bpy.data.objects.new("roof", me)
-scn.collection.objects.link(roof)
-me.materials.append(M["roof"])
 # interior wall between bedroom and hallway with a door opening (y 0.8..2.0)
 DOOR_X = 1.5
 box_span("iw_front", 1.4, 1.6, 0, 0.8, 0, 2.9, M["wall_ext"])
@@ -462,13 +550,30 @@ def door(t_open, t_close=None):
         key(door_hinge, "rotation_euler", t_close + 0.45, (0, 0, 0), "BEZIER")
 
 
-# outside: grass, trees
+# outside: grass, trees, fence, background
 box_span("grass_L", -16, -4.9, 0, 4.0, SLAB_B, -0.15, M["grass"])
 box_span("grass_R", 7.9, 18, 0, 4.0, SLAB_B, -0.15, M["grass"])
-for i, (x, s) in enumerate([(-7.0, 1.0), (-10.5, 1.3), (10.5, 1.2), (13.5, 0.9)]):
-    cyl(f"trunk{i}", (x, 2.0, -0.15 + 0.9 * s), 0.18 * s, 1.8 * s, M["trunk"])
-    ico(f"leaf{i}", (x, 2.0, -0.15 + 2.3 * s), 1.2 * s, M["leaves"], sub=1)
-    ico(f"leafb{i}", (x + 0.6 * s, 2.3, -0.15 + 1.9 * s), 0.8 * s, M["leaves"], sub=1)
+box_span("grass_back", -20, 22, 4.0, 40, SLAB_B, -0.15, M["grass"])
+grass_patch("blades_L", -16, -4.95, 0.05, 3.9, -0.15, 1800, 1)
+grass_patch("blades_R", 7.95, 18, 0.05, 3.9, -0.15, 1800, 2)
+for i, (x, y, sc, pine) in enumerate([(-7.0, 2.2, 1.0, False), (-10.5, 2.8, 1.3, True), (10.0, 2.2, 1.1, False),
+                                     (13.0, 2.8, 1.2, True), (-15, 3, 1.2, False), (17, 3, 1.1, False)]):
+    lowpoly_tree(f"tree{i}", x, y, sc, pine)
+for i, x in enumerate(range(-16, 22, 2)):
+    lowpoly_tree(f"btree{i}", x + 0.6 * (i % 2), 8.0 + 1.8 * (i % 3), 1.7 + 0.35 * ((i * 7) % 3), pine=(i % 4 == 1))
+for i, x in enumerate(range(-15, 22, 4)):
+    lowpoly_tree(f"btree2_{i}", x, 15.0 + 2 * (i % 2), 2.4, pine=(i % 3 == 0))
+for i, x in enumerate([v * 0.5 for v in range(-30, 40)]):
+    box_span(f"fence{i}", x, x + 0.46, 6.0, 6.08, -0.15, 1.6, M["wood"])
+box_span("fence_rail", -15, 20, 5.95, 6.0, 1.1, 1.2, M["wood_dark"])
+# soil specks (small embedded stones)
+import random as _rnd
+_r = _rnd.Random(11)
+for i in range(70):
+    x, z = _r.uniform(-14, 16), _r.uniform(-14, -0.6)
+    if -4.8 < x < 0.8 and z > -6.9:
+        continue
+    sphere(f"stone{i}", (x, -0.01, z), _r.uniform(0.03, 0.06), M["bolt"], scale=(1, 0.4, 1), seg=8)
 
 # bedroom furniture
 bx0, bx1 = -4.5, -2.4
@@ -498,13 +603,30 @@ box_span("hatch", 0.0, SHAFT[1] - SHAFT[0] + 2 * LIN, -1.1, 1.3, -0.07, 0.0, M["
 key(hatch_hinge, "rotation_euler", ps(0, 0.55), (0, 0, 0))
 key(hatch_hinge, "rotation_euler", ps(0, 0.85), (0, R(-115), 0))
 
-# hallway furniture: router table, plant, frame, lamp
+# kitchen: teal cabinets, counter, fridge, window, pendant lamp
 RX = 5.4
-box_span("table_top", RX - 0.6, RX + 0.6, 2.4, 3.3, 0.72, 0.8, M["wood"], bevel=0.02)
-for dx in (-0.5, 0.5):
-    box_span(f"table_leg{dx}", RX + dx - 0.04, RX + dx + 0.04, 2.5, 2.58, 0, 0.72, M["wood_dark"])
-    box_span(f"table_legb{dx}", RX + dx - 0.04, RX + dx + 0.04, 3.12, 3.2, 0, 0.72, M["wood_dark"])
-router_root = empty("router_root", (RX, 2.75, 0.8))
+box_span("cab_low", 3.4, 6.8, 2.75, DEPTH - 0.1, 0, 0.88, M["teal"], bevel=0.02)
+box_span("counter", 3.35, 6.85, 2.7, DEPTH - 0.1, 0.88, 0.96, M["white"], bevel=0.01)
+for i, x in enumerate((3.4, 4.25, 5.1, 5.95)):
+    box_span(f"cab_door{i}", x + 0.05, x + 0.8, 2.73, 2.75, 0.06, 0.82, mat("teal2", (0.04, 0.27, 0.29), 0.5))
+box_span("cab_up_L", 3.4, 4.3, 3.05, DEPTH - 0.1, 1.75, 2.6, M["teal"], bevel=0.02)
+box_span("cab_up_R", 6.1, 6.8, 3.05, DEPTH - 0.1, 1.75, 2.6, M["teal"], bevel=0.02)
+plane_xz("kitchen_window", 4.5, 5.9, 1.3, 2.4, DEPTH - 0.11, M["window"])
+box_span("kw_frame_v", 5.17, 5.23, DEPTH - 0.13, DEPTH - 0.1, 1.3, 2.4, M["white"])
+box_span("kw_frame_h", 4.5, 5.9, DEPTH - 0.13, DEPTH - 0.1, 1.82, 1.88, M["white"])
+box_span("backsplash", 3.4, 6.8, DEPTH - 0.12, DEPTH - 0.1, 0.96, 1.3, M["white"])
+box_span("fridge", 6.85, 7.55, 2.5, DEPTH - 0.1, 0, 2.15, M["fridge"], bevel=0.04)
+box_span("fridge_handle", 6.88, 6.92, 2.45, 2.5, 1.1, 1.6, M["gray"])
+for i, (dx, c) in enumerate([(0, (0.9, 0.2, 0.1)), (0.12, (1.0, 0.7, 0.1)), (0.06, (0.3, 0.7, 0.1))]):
+    sphere(f"fruit{i}", (3.9 + dx, 3.05, 1.02 + 0.03 * (i == 2)), 0.06, mat(f"fruit{i}", c, 0.5), seg=12)
+cyl("fruit_bowl", (3.96, 3.05, 0.98), 0.17, 0.05, M["white"])
+cyl("pend_cord", (4.6, 2.0, 2.6), 0.01, 0.6, M["black"], verts=6)
+cone("pend_shade", (4.6, 2.0, 2.2), 0.3, 0.04, 0.25, M["white"], verts=24)
+bpy.ops.object.light_add(type="POINT", location=(4.6, 1.6, 2.0))
+bpy.context.object.data.energy = 130
+bpy.context.object.data.color = (1.0, 0.9, 0.75)
+bpy.context.object.data.shadow_soft_size = 0.5
+router_root = empty("router_root", (RX, 3.0, 0.96))
 box("router", (0, 0, 0.06), (0.55, 0.32, 0.12), M["router"], router_root, bevel=0.03)
 for dx in (-0.2, 0.2):
     cyl(f"antenna{dx}", (dx, 0.12, 0.32), 0.02, 0.45, M["router"], router_root,
@@ -515,16 +637,8 @@ for i in range(4):
     p = (-0.15 + i * 0.1, -0.165, 0.07)
     router_leds.append(sphere(f"led{i}", p, 0.022, M["led_green"], router_root, seg=10))
     router_leds_off.append(sphere(f"ledoff{i}", p, 0.021, M["dark"], router_root, seg=10))
-box_span("plant_pot", 7.0, 7.4, 2.6, 3.0, 0, 0.45, M["pot"], bevel=0.03)
-for i in range(5):
-    ico(f"plant{i}", (7.2 + 0.12 * math.cos(i * 1.3), 2.8, 0.7 + 0.18 * i), 0.25 - 0.03 * i, M["plant"])
-box_span("frame", 2.4, 3.4, DEPTH - 0.13, DEPTH - 0.1, 1.3, 2.1, M["wood_dark"])
-plane_xz("frame_pic", 2.5, 3.3, 1.4, 2.0, DEPTH - 0.14, M["window"])
-cyl("ceil_lamp_hall", (4.5, 2.0, 2.85), 0.25, 0.08, M["lamp"])
-bpy.ops.object.light_add(type="POINT", location=(4.5, 1.6, 2.5))
-bpy.context.object.data.energy = 160
-bpy.context.object.data.color = (1.0, 0.92, 0.8)
-bpy.context.object.data.shadow_soft_size = 0.6
+box_span("frame", 2.2, 3.0, DEPTH - 0.13, DEPTH - 0.1, 1.3, 2.1, M["wood_dark"])
+plane_xz("frame_pic", 2.28, 2.92, 1.4, 2.0, DEPTH - 0.14, M["window"])
 
 # ----------------------------------------------------------- secret room (A->B)
 x0, x1, z0, z1 = ROOM_IN
@@ -537,6 +651,34 @@ rl.append(box_span("lin_L", x0 - LIN, x0, 0, 3.0, z0, z1, M["concrete"], room_ro
 rl.append(box_span("lin_R", x1, x1 + LIN, 0, 3.0, z0, z1, M["concrete"], room_root))
 for o in rl:
     o.modifiers.new("bev", "BEVEL").width = 0.03
+RIMW = 0.3
+rim = box_span("rim", x0 - RIMW, x1 + RIMW, -0.04, 0.1, z0 - RIMW, z1 + RIMW, M["rim"], room_root, bevel=0.3)
+rim.modifiers["bev"].segments = 5
+rim_in = box_span("rim_in", x0, x1, -0.3, 0.4, z0, z1, None, room_root, bevel=0.12)
+rim_sh = box_span("rim_sh", SHAFT[0] - LIN, SHAFT[1] + LIN, -0.3, 0.4, z1 - 0.2, z1 + 1.0, None, room_root)
+for c in (rim_in, rim_sh):
+    c.hide_render = True
+    c.display_type = "WIRE"
+    bm_ = rim.modifiers.new("cut_" + c.name, "BOOLEAN")
+    bm_.operation = "DIFFERENCE"
+    bm_.object = c
+rl.append(rim)
+nb = 0
+for xb in [x0 - 0.15 + 0.4 * i for i in range(int((x1 - x0 + 0.3) / 0.4) + 1)]:
+    for zb in (z0 - 0.15, z1 + 0.15):
+        if zb > z1 and SHAFT[0] - LIN - 0.1 < xb < SHAFT[1] + LIN + 0.1:
+            continue
+        rl.append(sphere(f"bolt{nb}", (xb, -0.06, zb), 0.035, M["bolt"], room_root, scale=(1, 0.5, 1), seg=10))
+        nb += 1
+for zb in [z0 + 0.15 + 0.4 * i for i in range(int((z1 - z0) / 0.4) + 1)]:
+    for xb in (x0 - 0.15, x1 + 0.15):
+        rl.append(sphere(f"bolt{nb}", (xb, -0.06, zb), 0.035, M["bolt"], room_root, scale=(1, 0.5, 1), seg=10))
+        nb += 1
+for i, xp in enumerate((-2.0, -0.7)):
+    rl.append(box_span(f"pillar{i}", xp - 0.05, xp + 0.05, 2.8, 2.9, z0, z1, mat("pillar", (0.4, 0.42, 0.46), 0.5),
+                       room_root))
+for i, xl in enumerate((-3.6, -0.2)):
+    rl.append(sphere(f"wlamp{i}", (xl, 2.75, z1 - 0.15), 0.07, M["lamp"], room_root, seg=12))
 # furniture & gaming setup
 DESK = (-4.15, -3.25)
 furn = []
@@ -571,7 +713,7 @@ furn.append(cyl("room_lamp", (-1.9, 1.6, z1 - 0.03), 0.18, 0.05, room_lamp_m, ro
 bpy.ops.object.light_add(type="POINT", location=(-2.0, 1.2, z1 - 0.35))
 room_light = bpy.context.object
 room_light.parent = room_root
-room_light.data.energy = 90
+room_light.data.energy = 55
 room_light.data.color = (1.0, 0.92, 0.8)
 room_light.data.shadow_soft_size = 0.5
 bpy.ops.object.light_add(type="POINT", location=(-3.3, 1.2, z0 + 1.3))
@@ -597,7 +739,7 @@ key(screen_light.data, "energy", ps(2, 0.05), 0, "CONSTANT")
 key(screen_light.data, "energy", ps(2, 0.1), 40, "CONSTANT")
 key(screen_light.data, "energy", pe(24, -1.25), 40, "CONSTANT")
 key(screen_light.data, "energy", pe(24, -1.2), 0, "CONSTANT")
-key(room_light.data, "energy", pe(24, -1.25), 90, "CONSTANT")
+key(room_light.data, "energy", pe(24, -1.25), 55, "CONSTANT")
 key(room_light.data, "energy", pe(24, -1.2), 25, "CONSTANT")
 key(room_lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"], "default_value",
     pe(24, -1.25), 5.0, "CONSTANT")
@@ -622,60 +764,106 @@ for xx in (SHAFT[0] + 0.02, SHAFT[1] - 0.02):
     popup(rail, t_d1 - 0.1, None)
 
 # ======================================================================= CHARS
+def limb(name, top_r, bot_r, length, m, parent, sy=1.0):
+    """Tapered limb hanging down from parent's origin, with a rounded joint ball on top."""
+    cone(name, (0, 0, -length / 2), bot_r, top_r, length, m, parent, sy=sy)
+    sphere(name + "_j", (0, 0, 0), top_r * 0.98, m, parent, scale=(1, sy, 1), seg=16)
+
+
 def make_char(name, kind, loc):
-    k = 1.0 if kind == "kid" else 1.15
+    kid_ = kind == "kid"
+    k = 1.0 if kid_ else 1.17
     C = {"name": name, "k": k}
     root = empty(name, loc)
-    hips = empty(name + "_hips", (0, 0, 0.62 * k), root)
+    HIP = 0.78 * k
+    hips = empty(name + "_hips", (0, 0, HIP), root)
     C["root"], C["hips"] = root, hips
-    top_m = M["shirt"] if kind == "kid" else M["cardigan"]
-    box(name + "_torso", (0, 0, 0.28 * k), (0.42 * k, 0.26 * k, 0.58 * k), top_m, hips, bevel=0.07 * k)
-    if kind == "mom":
-        box(name + "_top", (0, -0.135 * k, 0.32 * k), (0.15 * k, 0.02, 0.48 * k), M["top"], hips)
+    top_m = M["shirt"] if kid_ else M["cardigan"]
+    leg_m = M["shorts"] if kid_ else M["jeans"]
+    # pelvis + torso (tapered, slightly flattened)
+    sphere(name + "_pelvis", (0, 0, 0.0), 0.15 * k, leg_m, hips, scale=(1.05, 0.78, 0.75))
+    cone(name + "_torso", (0, 0, 0.21 * k), 0.145 * k, 0.185 * k, 0.40 * k, top_m, hips, verts=24, sy=0.72)
+    sphere(name + "_chest", (0, 0, 0.38 * k), 0.185 * k, top_m, hips, scale=(1.0, 0.72, 0.42))
+    if kid_:
+        torus(name + "_collar", (0, 0, 0.455 * k), 0.06 * k, 0.014, M["white"], hips)
+        torus(name + "_hem", (0, 0, 0.035 * k), 0.15 * k, 0.012, M["white"], hips)
+        mm = name + "_hem"
+        bpy.data.objects[mm].scale = (1, 0.74, 1)
     else:
-        box(name + "_stripe", (0, -0.0, 0.45 * k), (0.43 * k, 0.27 * k, 0.04), M["white"], hips, bevel=0.012)
-    neck = empty(name + "_neck", (0, 0, 0.58 * k), hips)
-    C["neck"] = neck
-    hk = 0.22 * k
-    sphere(name + "_head", (0, 0, hk), hk, M["skin"], neck)
-    hm = M["hair_kid"] if kind == "kid" else M["hair_mom"]
-    sphere(name + "_haircap", (0, 0.035 * k, hk + 0.05 * k), hk * 1.04, hm, neck, scale=(1.05, 1.02, 0.85))
-    sphere(name + "_hairback", (0, 0.07 * k, hk - 0.02), hk * 0.98, hm, neck, scale=(1.02, 0.9, 0.9))
-    if kind == "kid":
-        for i, (dx, dz) in enumerate([(-0.12, 0.17), (-0.03, 0.2), (0.07, 0.19), (0.14, 0.13), (-0.16, 0.08)]):
-            ico(f"{name}_tuft{i}", (dx * k, -0.12 * k, hk + dz * k), 0.085 * k, hm, neck)
-    else:
-        sphere(name + "_bun", (0, 0.13 * k, hk + 0.2 * k), 0.11 * k, hm, neck)
+        box(name + "_top", (0, -0.125 * k, 0.24 * k), (0.11 * k, 0.03, 0.42 * k), M["top"], hips, bevel=0.01)
         for sx in (-1, 1):
-            torus(f"{name}_glass{sx}", (sx * 0.08 * k, -hk * 0.93, hk * 0.98), 0.055 * k, 0.012, M["black"], neck,
-                  rot=(R(90), 0, 0))
-        box(name + "_bridge", (0, -hk * 0.95, hk * 1.0), (0.06 * k, 0.012, 0.012), M["black"], neck)
-    eyes = []
+            box(f"{name}_lapel{sx}", (sx * 0.07 * k, -0.13 * k, 0.25 * k), (0.025, 0.03, 0.44 * k), M["white"], hips)
+    cyl(name + "_neckm", (0, 0, 0.47 * k), 0.05 * k, 0.1 * k, M["skin"], hips, verts=12)
+    # head
+    neck = empty(name + "_neck", (0, 0, 0.5 * k), hips)
+    C["neck"] = neck
+    hr = 0.135 * k
+    hz = 0.15 * k
+    sphere(name + "_head", (0, 0, hz), hr, M["skin"], neck, scale=(0.9, 0.95, 1.1))
+    sphere(name + "_nose", (0, -hr * 0.92, hz - 0.01 * k), 0.022 * k, M["skin"], neck, seg=12)
     for sx in (-1, 1):
-        eyes.append(sphere(f"{name}_eye{sx}", (sx * 0.075 * k, -hk * 0.86, hk * 0.98), 0.032 * k, M["black"], neck,
-                           scale=(1, 0.6, 1.25), seg=12))
-    sphere(name + "_mouth", (0, -hk * 0.9, hk * 0.62), 0.05 * k, M["black"], neck, scale=(1.0, 0.35, 0.35), seg=12)
+        sphere(f"{name}_ear{sx}", (sx * hr * 0.88, 0.0, hz), 0.03 * k, M["skin"], neck, scale=(0.5, 1, 1.3), seg=12)
+        sphere(f"{name}_eye{sx}", (sx * 0.045 * k, -hr * 0.85, hz + 0.02 * k), 0.017 * k, M["black"], neck,
+               scale=(0.9, 0.5, 1.3), seg=12)
+        box(f"{name}_brow{sx}", (sx * 0.048 * k, -hr * 0.86, hz + 0.065 * k), (0.045 * k, 0.012, 0.012),
+            M["hair_kid"] if kid_ else M["hair_mom"], neck, rot=(0, R(-8 * sx), 0))
+    sphere(name + "_mouth", (0, -hr * 0.86, hz - 0.06 * k), 0.022 * k, mat("lips", (0.55, 0.2, 0.18), 0.5), neck,
+           scale=(1.2, 0.4, 0.35), seg=12)
+    hm = M["hair_kid"] if kid_ else M["hair_mom"]
+    if kid_:
+        sphere(name + "_haircap", (0, 0.02, hz + 0.03), hr * 1.02, hm, neck, scale=(0.93, 0.98, 1.0))
+        import random
+        rnd = random.Random(3)
+        for i in range(34):
+            th = rnd.uniform(0, 2 * math.pi)
+            ph = rnd.uniform(0.0, 1.25)
+            if math.sin(th) < -0.55 and ph > 0.75:   # keep the face clear
+                continue
+            px = hr * 0.95 * math.sin(ph) * math.cos(th)
+            py = hr * 0.95 * math.sin(ph) * math.sin(th) + 0.02
+            pz = hz + 0.03 + hr * 1.05 * math.cos(ph)
+            ico(f"{name}_curl{i}", (px, py, pz), rnd.uniform(0.035, 0.05) * k, hm, neck, sub=2)
+    else:
+        sphere(name + "_haircap", (0, 0.015, hz + 0.025), hr * 1.03, hm, neck, scale=(0.94, 0.99, 1.04))
+        sphere(name + "_hairback", (0, 0.05, hz - 0.03), hr * 0.98, hm, neck, scale=(0.92, 0.9, 1.0))
+        sphere(name + "_bun", (0, 0.06, hz + hr * 1.12), 0.065 * k, hm, neck)
+        for sx in (-1, 1):
+            torus(f"{name}_glass{sx}", (sx * 0.047 * k, -hr * 0.97, hz + 0.02 * k), 0.032 * k, 0.006, M["black"],
+                  neck, rot=(R(90), 0, 0))
+            box(f"{name}_temple{sx}", (sx * 0.1 * k, -0.05, hz + 0.025 * k), (0.008, 0.16, 0.008), M["black"], neck)
+        box(name + "_bridge", (0, -hr * 0.99, hz + 0.025 * k), (0.03 * k, 0.008, 0.008), M["black"], neck)
+    # arms
     for side, sx in (("l", 1), ("r", -1)):
-        sh = empty(f"{name}_sh_{side}", (sx * 0.27 * k, 0, 0.5 * k), hips)
-        if kind == "kid":
-            box(f"{name}_sleeve_{side}", (0, 0, -0.08 * k), (0.14 * k, 0.14 * k, 0.17 * k), M["shirt"], sh, 0.03)
-            box(f"{name}_uarm_{side}", (0, 0, -0.19 * k), (0.1 * k, 0.1 * k, 0.16 * k), M["skin"], sh, 0.03)
+        sh = empty(f"{name}_sh_{side}", (sx * 0.2 * k, 0, 0.39 * k), hips)
+        if kid_:
+            cone(f"{name}_sleeve_{side}", (0, 0, -0.07 * k), 0.07 * k, 0.078 * k, 0.15 * k, M["shirt"], sh)
+            sphere(f"{name}_shball_{side}", (0, 0, 0), 0.078 * k, M["shirt"], sh, seg=16)
+            torus(f"{name}_cuff_{side}", (0, 0, -0.145 * k), 0.066 * k, 0.012, M["white"], sh)
+            limb(f"{name}_uarm_{side}", 0.05 * k, 0.043 * k, 0.26 * k, M["skin"], sh)
         else:
-            box(f"{name}_uarm_{side}", (0, 0, -0.13 * k), (0.13 * k, 0.13 * k, 0.28 * k), M["cardigan"], sh, 0.03)
-        el = empty(f"{name}_el_{side}", (0, 0, -0.27 * k), sh)
-        fm = M["skin"] if kind == "kid" else M["cardigan"]
-        box(f"{name}_farm_{side}", (0, 0, -0.11 * k), (0.095 * k, 0.095 * k, 0.24 * k), fm, el, 0.03)
-        sphere(f"{name}_hand_{side}", (0, 0, -0.26 * k), 0.065 * k, M["skin"], el, seg=12)
-        hp = empty(f"{name}_hp_{side}", (sx * 0.11 * k, 0, 0.02 * k), hips)
-        lm = M["shorts"] if kind == "kid" else M["jeans"]
-        box(f"{name}_thigh_{side}", (0, 0, -0.15 * k), (0.17 * k, 0.19 * k, 0.32 * k), lm, hp, 0.03)
-        kn = empty(f"{name}_kn_{side}", (0, 0, -0.31 * k), hp)
-        sm = M["skin"] if kind == "kid" else M["jeans"]
-        box(f"{name}_shin_{side}", (0, 0, -0.13 * k), (0.12 * k, 0.13 * k, 0.28 * k), sm, kn, 0.03)
-        box(f"{name}_shoe_{side}", (0, -0.04 * k, -0.29 * k), (0.15 * k, 0.26 * k, 0.1 * k),
-            M["shoes"] if kind == "kid" else M["dark"], kn, 0.035)
+            limb(f"{name}_uarm_{side}", 0.068 * k, 0.055 * k, 0.26 * k, M["cardigan"], sh)
+        el = empty(f"{name}_el_{side}", (0, 0, -0.26 * k), sh)
+        limb(f"{name}_farm_{side}", (0.043 if kid_ else 0.055) * k, (0.035 if kid_ else 0.045) * k, 0.23 * k,
+             M["skin"] if kid_ else M["cardigan"], el)
+        sphere(f"{name}_hand_{side}", (0, -0.005, -0.27 * k), 0.042 * k, M["skin"], el, scale=(0.75, 0.6, 1.2), seg=14)
+        # legs
+        hp = empty(f"{name}_hp_{side}", (sx * 0.085 * k, 0, 0), hips)
+        if kid_:
+            cone(f"{name}_shortleg_{side}", (0, 0, -0.11 * k), 0.085 * k, 0.095 * k, 0.24 * k, M["shorts"], hp)
+            limb(f"{name}_thigh_{side}", 0.07 * k, 0.058 * k, 0.38 * k, M["skin"], hp)
+        else:
+            limb(f"{name}_thigh_{side}", 0.085 * k, 0.062 * k, 0.38 * k, M["jeans"], hp)
+        kn = empty(f"{name}_kn_{side}", (0, 0, -0.38 * k), hp)
+        limb(f"{name}_shin_{side}", (0.056 if kid_ else 0.06) * k, (0.04 if kid_ else 0.05) * k, 0.35 * k,
+             M["skin"] if kid_ else M["jeans"], kn)
+        if kid_:
+            cyl(f"{name}_sock_{side}", (0, 0, -0.335 * k), 0.043 * k, 0.05 * k, M["white"], kn, verts=12)
+        box(f"{name}_shoe_{side}", (0, -0.045 * k, -0.37 * k), (0.1 * k, 0.22 * k, 0.075 * k),
+            M["shoes"] if kid_ else M["dark"], kn, bevel=0.03)
+        box(f"{name}_sole_{side}", (0, -0.045 * k, -0.403 * k), (0.104 * k, 0.225 * k, 0.022 * k),
+            M["white"] if kid_ else mat("sole_red", (0.8, 0.1, 0.1), 0.5), kn, bevel=0.008)
         C["sh_" + side], C["el_" + side], C["hp_" + side], C["kn_" + side] = sh, el, hp, kn
-    C["head_z"] = 0.62 * k + 0.58 * k + 2 * hk
+    C["head_z"] = HIP + 0.5 * k + hz + hr * 1.1
     return C
 
 
@@ -691,6 +879,7 @@ def pose(C, t, interp="BEZIER", lean=0, head=0, **ang):
 
 
 SIT = dict(hpl=-85, hpr=-85, knl=88, knr=88)
+SIT_DZ = 0.2
 GAME = dict(SIT, shl=-60, shr=-60, ell=-45, elr=-45)
 FACES = {"cam": 0, "+x": 90, "-x": -90, "back": 180}
 
@@ -824,7 +1013,7 @@ pose(kid, ps(0, 2.05), hpl=-20, hpr=-20, knl=35, knr=35)
 walk(kid, ps(0, 2.15), ps(1, 0.2), CH_X, end_face="-x")
 # sit
 place(kid, ps(1, 0.3), z=ROOM_IN[2])
-place(kid, ps(1, 0.55), y=1.6, z=ROOM_IN[2] - 0.08)
+place(kid, ps(1, 0.55), y=1.6, z=ROOM_IN[2] - SIT_DZ)
 pose(kid, ps(1, 0.55), **GAME)
 pose(kid, ps(1, 1.2), **GAME)
 
@@ -901,8 +1090,8 @@ door(ps(8, 0.0))
 walk(mom, ps(8, 0.1), pe(8, 0.2), 0.1, end_face="cam")
 
 # ---- phrase 9-10: room goes deeper, 10 FT arrow
-place(kid, t_d0, z=ROOM_IN[2] - 0.08)
-place(kid, t_d1, z=ROOM_IN[2] - 0.08 - DROP)
+place(kid, t_d0, z=ROOM_IN[2] - SIT_DZ)
+place(kid, t_d1, z=ROOM_IN[2] - SIT_DZ - DROP)
 arrow = empty("ft_arrow", (0.85, -0.3, ROOM_IN[3]))
 shaft_bar = box("ft_bar", (0, 0, -DROP / 2), (0.07, 0.04, DROP), M["yellow"], arrow)
 box("ft_cap", (0, 0, 0), (0.4, 0.04, 0.07), M["yellow"], arrow)
@@ -938,7 +1127,7 @@ pose(kid, ps(13, 0.4), **GAME)
 
 # ---- phrases 13-14: cable from router to room
 CY = 1.15
-cable_pts = [(RX - 0.2, 2.75, 0.85), (RX - 0.3, 2.6, 0.03), (RX - 0.5, CY, 0.03),
+cable_pts = [(RX - 0.2, 3.0, 1.0), (RX - 0.3, 2.68, 0.03), (RX - 0.5, CY, 0.03),
              (SHAFT[1] - 0.05, CY, 0.03), (SHAFT[1] - 0.1, CY, SLAB_B - 0.05),
              (SHAFT[1] - 0.1, CY, DEEP + 0.03), (DESK[0] + 0.5, CY + 0.5, DEEP + 0.03),
              (DESK[0] + 0.3, 2.55, DEEP + 0.35)]
@@ -973,7 +1162,7 @@ key(mom["neck"], "rotation_euler", pe(16, 0.3), (0, 0, 0))
 # ---- phrases 17-18: hide cable inside walls -> dashed hidden line
 key(cable.data, "bevel_factor_start", ps(17, 0.3), 0.0, "BEZIER")
 key(cable.data, "bevel_factor_start", ps(17, 1.5), 0.46, "BEZIER")
-hid_pts = [(RX - 0.2, DEPTH - 0.13, 0.85), (RX - 0.2, DEPTH - 0.13, 0.0), (RX - 0.2, -0.02, -0.2),
+hid_pts = [(RX - 0.2, DEPTH - 0.13, 1.0), (RX - 0.2, DEPTH - 0.13, 0.0), (RX - 0.2, -0.02, -0.2),
            (SHAFT[1] + 0.07, -0.02, -0.2), (SHAFT[1] + 0.07, -0.02, SLAB_B - 0.3)]
 dash_m = M["cable_hidden"]
 segs = []
@@ -1006,7 +1195,7 @@ phone.rotation_euler = (R(90), 0, 0)
 popup(phone, ps(19, 0.4), ps(20, 0.3), 1.0)
 pose(mom, ps(19, 0.55), shr=-80, elr=-60, head=15)
 pose(mom, pe(19, 0.0), shr=-80, elr=-60, head=15)
-wifi_weak = wifi_icon("wifi_weak", (RX, -0.2, 1.75), mat("orange", (1, 0.5, 0.05), 0.4, emit=2.0), 1, 0.6)
+wifi_weak = wifi_icon("wifi_weak", (RX, -0.2, 1.9), mat("orange", (1, 0.5, 0.05), 0.4, emit=2.0), 1, 0.6)
 popup(wifi_weak, ps(19, 0.6), ps(20, 0.4), 0.6)
 bubble("mom_hm", mom, "!", ps(19, 1.3), ps(20, 0.4), dz=0.35)
 
@@ -1017,7 +1206,7 @@ door(ps(20, 0.85))
 walk(mom, ps(20, 1.25), pe(20, 0.15), 0.3, end_face="cam")
 pose(mom, pe(20, 0.3), lean=8, head=10)
 # kid stands up beside the chair (off-camera) for later
-place(kid, ps(20, 0.0), y=1.6, z=DEEP - 0.08)
+place(kid, ps(20, 0.0), y=1.6, z=DEEP - SIT_DZ)
 pose(kid, ps(20, 0.0), **GAME)
 pose(kid, ps(20, 0.4))
 place(kid, ps(20, 0.4), x=CH_X + 0.9, y=1.4, z=DEEP)
@@ -1045,7 +1234,7 @@ key(door_hinge, "rotation_euler", ps(23, 1.3), (0, 0, 0))
 # ---- phrase 23: finally sit down to play
 walk(kid, ps(23, 0.1), ps(23, 0.6), CH_X, z=DEEP, end_face="-x")
 place(kid, ps(23, 0.7), y=1.4, z=DEEP)
-place(kid, ps(23, 0.95), y=1.6, z=DEEP - 0.08)
+place(kid, ps(23, 0.95), y=1.6, z=DEEP - SIT_DZ)
 pose(kid, ps(23, 0.95), **GAME)
 pose(kid, pe(24, -1.3), **GAME)
 bubble("emo_kid_play", kid, "smug", ps(23, 0.9), pe(23, 0.1), dz=0.3)
@@ -1055,13 +1244,13 @@ bubble("emo_kid_black", kid, "shock", ps(24, 0.5), END_T + 1, dz=0.3)
 pose(kid, ps(24, 0.5), **dict(SIT, shl=-150, shr=-150, ell=-60, elr=-60), head=-10)
 
 # ---- phrase 25-26: mom unplugged the router
-plug = empty("plug", (RX - 0.32, 2.75, 0.86))
+plug = empty("plug", (RX - 0.36, 3.0, 1.02))
 box("plug_body", (0, 0, 0), (0.2, 0.14, 0.14), M["white"], plug, bevel=0.02)
 for dz in (-0.03, 0.03):
     box(f"plug_pin{dz}", (0.13, 0, dz), (0.08, 0.02, 0.02), M["yellow_dark"], plug)
 cb = poly_curve("plug_cable", [(-0.1, 0, 0), (-0.3, 0, -0.1), (-0.4, 0, -0.5)], M["cable"], 0.035, plug)
 show(plug, ps(13, 0.2))
-key(plug, "location", ps(24, 0.3), (RX - 0.32, 2.75, 0.86))
+key(plug, "location", ps(24, 0.3), (RX - 0.36, 3.0, 1.02))
 key(plug, "location", ps(24, 0.8), (4.75 + 0.33, 0.75, 1.45))
 pose(mom, ps(24, 0.3))
 pose(mom, ps(24, 0.8), shl=-105, ell=-15, shlz=10)
@@ -1094,7 +1283,7 @@ SHOTS = [
     (ps(8, 0.5), 1.8, 0.6, 5.6), (pe(8), 0.4, 0.6, 5.8),
     (ps(9, 0.4), -1.2, -2.6, 10.6), (pe(10), -1.0, -2.9, 11.2),
     (ps(11, 0.4), -2.3, D + 1.2, 5.2), (pe(12), -2.1, D + 1.25, 4.6),
-    (ps(13, 0.45), 0.7, -2.4, 14.6), (pe(14), 0.7, -2.5, 15.2),
+    (ps(13, 0.45), 0.8, -1.7, 12.6), (pe(14), 0.8, -1.8, 13.2),
     (ps(15, 0.4), 4.6, 0.7, 5.4), (pe(15), 4.2, 0.7, 5.6), (pe(16), 1.0, 0.6, 5.8),
     (ps(17, 0.4), 1.8, -1.3, 11.0), (pe(18), 1.7, -1.1, 11.6),
     (ps(19, 0.35), 4.5, 0.8, 5.4), (pe(19), 4.4, 0.8, 5.1),
@@ -1102,7 +1291,7 @@ SHOTS = [
     (ps(21, 0.35), -2.0, 0.4, 7.9), (pe(22), -2.0, 0.4, 7.5),
     (ps(23, 0.35), -2.2, D + 1.25, 5.0), (pe(24), -2.4, D + 1.3, 4.3),
     (ps(25, 0.4), 4.75, 0.85, 4.8), (pe(25), 4.65, 0.85, 4.4),
-    (ps(26, 0.35), 0.8, -2.3, 14.2), (END_T, 0.7, -2.4, 15.2),
+    (ps(26, 0.35), 1.0, -1.6, 12.4), (END_T, 1.0, -1.7, 13.2),
 ]
 for t, x, z, dist in SHOTS:
     key(cam, "location", t, (x, -dist, z + dist * 0.035))
