@@ -3,3 +3,4 @@ render/
 build/
 audio/*.wav
 *.blend1
+preview_*.mp4
