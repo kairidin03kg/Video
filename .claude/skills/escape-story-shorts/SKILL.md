@@ -97,7 +97,8 @@ PUNCH:  Turns out <антагонист> <неожиданный умный хо
    ```bash
    ffmpeg -i video.mp4 -i voice.mp3 -vf "ass=captions.ass" -map 0:v -map 1:a -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -shortest out.mp4
    ```
-7. Разбор нового референса (если пользователь прислал другое видео):
+7. **Готовое видео целиком в контейнере (Blender + озвучка)** — см. `references/blender-pipeline.md` и рабочий пример в `production/` (скопируй папку, поменяй `script.json` и биты в `build_scene.py`).
+8. Разбор нового референса (если пользователь прислал другое видео):
    ```bash
    bash .claude/skills/escape-story-shorts/scripts/analyze_reference.sh input.mp4 out_dir
    ```

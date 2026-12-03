@@ -1,0 +1,5 @@
+voice_model/
+render/
+build/
+audio/*.wav
+*.blend1
