@@ -366,6 +366,7 @@ class Stick:
     mustache: bool = False
     shorts: Optional[tuple] = None
     medal: bool = False
+    tie: Optional[tuple] = None
 
     def joints(self, p, y_hip=None, airborne=0.0):
         L = {k: v * self.scale for k, v in LIMB.items()}
@@ -423,6 +424,14 @@ class Stick:
             c.line([(lerp(J["hip"][0], J["neck"][0], 0.06), lerp(J["hip"][1], J["neck"][1], 0.06)),
                     (lerp(J["hip"][0], J["kn2"][0], 0.5), lerp(J["hip"][1], J["kn2"][1], 0.5))],
                    lighten(self.shorts, 0.15), wfill + 10 * s)
+        if self.tie:
+            nx, ny = J["neck"]
+            hx_, hy_ = J["hip"]
+            ux, uy = (hx_ - nx), (hy_ - ny)
+            p1 = (nx + ux * 0.08, ny + uy * 0.08)
+            p2 = (nx + ux * 0.55, ny + uy * 0.55)
+            c.line([p1, p2], self.tie, 10 * s)
+            c.poly([(p2[0] - 9 * s, p2[1] - 6 * s), (p2[0] + 9 * s, p2[1] - 6 * s), (p2[0], p2[1] + 14 * s)], self.tie)
         hx, hy = J["head"]
         hr = LIMB["head"] * s
         c.circle(hx, hy, hr + wline, self.line)
