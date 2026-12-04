@@ -429,7 +429,8 @@ def render_frame(args):
 SR = 48000
 
 
-def synth_audio(sc, total, path):
+def synth_audio(sc, total, path, sfx_only=False):
+    """sfx_only=True: no drone/heartbeat bed (used when a music track is given)."""
     n = int(total * SR)
     tt = np.arange(n) / SR
     rng = np.random.default_rng(1)
@@ -439,6 +440,8 @@ def synth_audio(sc, total, path):
     out += 0.11 * lfo * (np.sin(2 * np.pi * 55 * tt) + 0.6 * np.sin(2 * np.pi * 82.4 * tt + 0.3) + 0.3 * np.sin(2 * np.pi * 110.3 * tt))
     pad = np.sin(2 * np.pi * 220 * tt) * 0.02 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * tt))
     out += pad
+    if sfx_only:
+        out[:] = 0
 
     def add(sig, at):
         i = int(at * SR)
@@ -482,7 +485,7 @@ def synth_audio(sc, total, path):
             add(0.06 * nz, a)
         beat = 60 / s.get("bpm", 70)
         x = a
-        while x < b - 0.3:
+        while x < b - 0.3 and not sfx_only:
             add(heartbeat(), x)
             x += beat
         for ln in s["lanes"]:
@@ -511,6 +514,25 @@ def synth_audio(sc, total, path):
         w.writeframes(pcm.tobytes())
 
 
+def build_soundtrack(sc, total, out_wav, music=None, music_start=0.0, music_vol=1.0, sfx_vol=0.45):
+    """Synth SFX; if a music file (audio or video) is given, mix it underneath.
+    Music is trimmed to the video length, faded out over the last 1.5 s, and the
+    mix is loudness-normalised to -14 LUFS (YouTube reference level)."""
+    if not music:
+        synth_audio(sc, total, out_wav)
+        return
+    sfx = out_wav + ".sfx.wav"
+    synth_audio(sc, total, sfx, sfx_only=True)
+    fo = max(0.0, total - 1.5)
+    flt = (f"[0:a]atrim=start={music_start}:duration={total},asetpts=PTS-STARTPTS,aresample={SR},"
+           f"afade=t=out:st={fo}:d=1.5,volume={music_vol}[m];"
+           f"[1:a]volume={sfx_vol}[s];[m][s]amix=inputs=2:normalize=0:duration=first,"
+           f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[o]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", music, "-i", sfx, "-filter_complex", flt,
+                    "-map", "[o]", "-ac", "2", "-t", str(total), out_wav], check=True)
+    os.remove(sfx)
+
+
 # --------------------------------------------------------------------- main
 
 def main():
@@ -519,6 +541,11 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--preview", type=float, nargs="*", help="only write PNG stills at these seconds")
+    ap.add_argument("--music", help="music file (mp3/wav/m4a or a video whose audio to use)")
+    ap.add_argument("--music-start", type=float, default=0.0, help="start offset inside the music, seconds")
+    ap.add_argument("--music-vol", type=float, default=1.0)
+    ap.add_argument("--sfx-vol", type=float, default=0.45, help="level of ticks/booms over the music (0 = music only)")
+    ap.add_argument("--audio-only", metavar="VIDEO", help="don't re-render: put the new soundtrack on this rendered video")
     a = ap.parse_args()
     sc = json.load(open(a.scenario))
     segs, total = build_timeline(sc)
@@ -529,7 +556,13 @@ def main():
         return
     nframes = int(total * FPS)
     wav = a.out + ".wav"
-    synth_audio(sc, total, wav)
+    build_soundtrack(sc, total, wav, a.music, a.music_start, a.music_vol, a.sfx_vol)
+    if a.audio_only:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a.audio_only, "-i", wav, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out], check=True)
+        os.remove(wav)
+        print(a.out)
+        return
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high",

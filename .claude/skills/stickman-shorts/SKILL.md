@@ -15,6 +15,17 @@ python3 .claude/skills/stickman-shorts/scripts/render.py scenario.json output/vi
 # quick stills to check layout (seconds), ~1 s each
 python3 .claude/skills/stickman-shorts/scripts/render.py scenario.json /tmp/prev --preview 2 10 30
 ```
+Music (recommended): pass any mp3/wav/m4a, or a video whose audio track you want.
+The track is trimmed to the video length, faded out over the last 1.5 s, SFX
+(booms, typing, rep ticks) are mixed on top, loudness normalised to -14 LUFS.
+```bash
+# render with music
+python3 .../render.py scenario.json output/video.mp4 --music music/track.m4a [--music-start 3.5] [--sfx-vol 0.45]
+# only swap the soundtrack of an already rendered video (seconds, no re-render)
+python3 .../render.py scenario.json output/new.mp4 --music music/track.m4a --audio-only output/video.mp4
+```
+Default track: `music/track_from_drive.m4a` (supplied by the user). Use `--sfx-vol 0` for music only.
+
 A 47 s video renders in ~4 min on 4 cores. Always check previews before a full render.
 
 Example scenario: `examples/pushups_365.json` (push-ups, Day 1/30/100/365).
