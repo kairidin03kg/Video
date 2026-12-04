@@ -133,6 +133,53 @@ def pose_lie():
     }
 
 
+def pose_punch(local, rate, t_abs):
+    """Boxer stance facing right, alternating jab/cross. Impact at 35% of a cycle."""
+    p = local * rate
+    k = int(p)
+    f = p - k
+    if f < 0.35:
+        ext = ease(f / 0.35)
+    elif f < 0.8:
+        ext = 1 - ease((f - 0.35) / 0.45)
+    else:
+        ext = 0.0
+    bob = math.sin(t_abs * 5) * 3
+    lean = 12 * ext
+    pose = {
+        "head": (14 + lean, -230 + bob), "neck": (4 + lean, -198 + bob), "hip": (-8, -110),
+        "knL": (-34, -56), "ftL": (-52, 0), "knR": (26, -58), "ftR": (40, 0),
+        "elL": (-12 + lean, -150 + bob), "hdL": (22 + lean, -192 + bob),
+        "elR": (30 + lean, -152 + bob), "hdR": (40 + lean, -196 + bob),
+    }
+    el, hd = ("elR", "hdR") if k % 2 == 0 else ("elL", "hdL")
+    pose[el] = (lerp(pose[el][0], 72, ext), lerp(pose[el][1], -194, ext))
+    pose[hd] = (lerp(pose[hd][0], 126, ext), lerp(pose[hd][1], -192, ext))
+    return pose
+
+
+PUNCH_HIT = 0.35
+
+
+def lane_hits(lane, t_max=1e9):
+    """Times (scene-local) at which this lane's punches land."""
+    hits, acts = [], lane["actions"]
+    for i, a in enumerate(acts):
+        if a["do"] != "punch":
+            continue
+        end = acts[i + 1]["t"] if i + 1 < len(acts) else 1e9
+        end = min(end, t_max)
+        r = a.get("rate", 1.0)
+        k = 0
+        while True:
+            h = a["t"] + (k + PUNCH_HIT) / r
+            if h >= end:
+                break
+            hits.append(h)
+            k += 1
+    return hits
+
+
 H_TOP, H_LOW = 138.0, 40.0
 
 
@@ -153,6 +200,8 @@ def action_pose(a, local, t_abs):
     if kind == "hold":  # struggling at mid-height, trembling
         h = 78 + math.sin(local * 38) * 3 + math.sin(local * 17) * 2 - min(local, 1.5) * 10
         return pose_pushup(h)
+    if kind == "punch":
+        return pose_punch(local, a.get("rate", 1.0), t_abs)
     if kind == "lie":
         return pose_lie()
     if kind == "stand":
@@ -180,10 +229,11 @@ def lane_state(lane, t):
         pose = lerp_pose(prev_pose, pose, ease(local / blend))
     reps = 0
     for i, b in enumerate(acts):
-        if b["do"] != "pushup" or t < b["t"]:
+        if b["do"] not in ("pushup", "punch") or t < b["t"]:
             continue
         b_end = acts[i + 1]["t"] if i + 1 < len(acts) else 1e9
-        reps += int((min(t, b_end) - b["t"]) * b.get("rate", 1.0))
+        off = (1 - PUNCH_HIT) if b["do"] == "punch" else 0.0  # count punches on impact
+        reps += int((min(t, b_end) - b["t"]) * b.get("rate", 1.0) + off)
     return pose, reps, a["do"] == "sit_phone"
 
 
@@ -288,6 +338,94 @@ def draw_figure(d, pose, ox, oy, arm_color, width=13, alpha=255):
     d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=body)
 
 
+BAG_DX, BAG_W, CHAIN, BAG_LEN = 175, 72, 70, 160
+
+
+def bag_theta(hits, t, power):
+    th = 0.0
+    for h in hits:
+        dt = t - h
+        if 0 <= dt < 3:
+            th += power * math.exp(-2.2 * dt) * math.sin(8 * dt)
+    return max(-0.35, min(0.35, th))
+
+
+def rot(cx, cy, x, y, th):
+    c, s_ = math.cos(th), math.sin(th)
+    return (cx + x * c - y * s_, cy + x * s_ + y * c)
+
+
+def draw_bag(fd, ln, fig_x, top, lt, hits):
+    """Hanging heavy bag. Optional ln['bag_break'] = time the bag tears and drops."""
+    px, py = fig_x + BAG_DX, top + 28
+    floor = top + FLOOR_OFF
+    power = ln.get("bag_power", 0.05)
+    tb = ln.get("bag_break")
+    red = ln.get("arms") == "red"
+    fill = (70, 22, 26, 255) if red else (48, 48, 54, 255)
+    edge = (235, 235, 235, 255)
+    S = SS
+    if tb is None or lt < tb:
+        th = bag_theta(hits, lt, power)
+        ax, ay = rot(px, py, 0, CHAIN, -th)
+        corners = [rot(px, py, x, y, -th) for x, y in ((-BAG_W / 2, CHAIN), (BAG_W / 2, CHAIN), (BAG_W / 2, CHAIN + BAG_LEN), (-BAG_W / 2, CHAIN + BAG_LEN))]
+        bands = [[rot(px, py, x, y, -th) for x in (-BAG_W / 2, BAG_W / 2)] for y in (CHAIN + 28, CHAIN + BAG_LEN - 28)]
+    else:
+        dt = lt - tb
+        th0 = bag_theta(hits, tb, power)
+        k = min(1.0, (dt / 0.5) ** 2)
+        c0 = rot(px, py, 0, CHAIN + BAG_LEN / 2, -th0)
+        c1 = (px + 95, floor - BAG_W / 2 - 2)
+        cx, cy = lerp(c0[0], c1[0], k), lerp(c0[1], c1[1], k)
+        th = lerp(th0, -1.5, ease(dt / 0.6))
+        corners = [rot(cx, cy, x, y, -th) for x, y in ((-BAG_W / 2, -BAG_LEN / 2), (BAG_W / 2, -BAG_LEN / 2), (BAG_W / 2, BAG_LEN / 2), (-BAG_W / 2, BAG_LEN / 2))]
+        bands = [[rot(cx, cy, x, y, -th) for x in (-BAG_W / 2, BAG_W / 2)] for y in (-BAG_LEN / 2 + 28, BAG_LEN / 2 - 28)]
+        sw = math.sin(dt * 7) * math.exp(-dt * 1.5) * 0.5  # broken chain swinging
+        ax, ay = rot(px, py, 0, CHAIN * 0.6, sw)
+    fd.line([(px * S, py * S), (ax * S, ay * S)], fill=(170, 170, 175, 255), width=4 * S)
+    fd.polygon([(x * S, y * S) for x, y in corners], fill=fill, outline=edge, width=4 * S)
+    for b in bands:
+        fd.line([(b[0][0] * S, b[0][1] * S), (b[1][0] * S, b[1][1] * S)], fill=(200, 200, 200, 255), width=3 * S)
+
+
+def draw_impacts(fd, ln, fig_x, top, lt, hits):
+    S = SS
+    cx, cy = fig_x + 140, top + FLOOR_OFF - 7 - 192
+    red = ln.get("arms") == "red"
+    col = (255, 90, 80) if red else (255, 240, 210)
+    for h in hits[-3:]:
+        dt = lt - h
+        if 0 <= dt < 0.14:
+            k = dt / 0.14
+            for j in range(9):
+                ang = math.pi * (0.55 + 0.9 * j / 8)
+                r0, r1 = 14 + 30 * k, 30 + 46 * k
+                fd.line([((cx + math.cos(ang) * r0) * S, (cy + math.sin(ang) * r0) * S),
+                         ((cx + math.cos(ang) * r1) * S, (cy + math.sin(ang) * r1) * S)],
+                        fill=col + (int(255 * (1 - k)),), width=4 * S)
+    tb = ln.get("bag_break")
+    if tb is not None and 0 <= lt - tb < 3.0:  # sand burst + pile
+        dt = lt - tb
+        rng = random.Random(5)
+        for _ in range(90):
+            vx, vy = rng.uniform(-60, 320), rng.uniform(-420, 40)
+            delay = rng.uniform(0, 0.6)
+            tt = dt - delay
+            if tt < 0:
+                continue
+            x = cx + 40 + vx * tt
+            y = cy + vy * tt + 0.5 * 1800 * tt * tt
+            fl = top + FLOOR_OFF - 4
+            if y > fl:
+                y = fl
+            r = rng.uniform(2, 4.5)
+            fd.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(214, 170, 110, 255))
+    if tb is not None and lt >= tb:
+        g = min(1.0, (lt - tb) / 1.2)
+        bx, fl = fig_x + BAG_DX + 70, top + FLOOR_OFF
+        fd.ellipse([(bx - 120 * g) * S, (fl - 16 * g) * S, (bx + 150 * g) * S, (fl + 6) * S], fill=(190, 150, 95, 255))
+
+
 # ----------------------------------------------------------------- timeline
 
 def build_timeline(sc):
@@ -341,21 +479,40 @@ def render_frame(args):
     red_layer = Image.new("RGBA", (W // 4, H // 4), (0, 0, 0, 0))
     rd = ImageDraw.Draw(red_layer)
     states = []
+    fig_x = s.get("fig_x", FIG_X)
+    shake = 0.0
     for i, ln in enumerate(lanes):
         pose, reps, phone = lane_state(ln, lt)
         states.append((reps, phone))
         oy = lane_top(i) + FLOOR_OFF - 7
         arm = RED if ln.get("arms") == "red" else WHITE
         width = 13 + ln.get("bulk", 0)
-        draw_figure(fd, pose, FIG_X, oy, arm, width=width, alpha=int(255 * ln.get("opacity", 1.0)))
+        hits = lane_hits(ln, lt + 1e-6)
+        if s.get("prop") == "bag":
+            draw_bag(fd, ln, fig_x, lane_top(i), lt, hits)
+            if hits and lt - hits[-1] < 0.07:
+                shake = max(shake, ln.get("shake", 0))
+            tb = ln.get("bag_break")
+            if tb is not None and 0 <= lt - tb < 0.45:
+                shake = max(shake, 16 * (1 - (lt - tb) / 0.45))
+        FIG_DRAW_X = fig_x
+        draw_figure(fd, pose, FIG_DRAW_X, oy, arm, width=width, alpha=int(255 * ln.get("opacity", 1.0)))
+        if ln.get("gloves") and not phone:
+            for hk in ("hdL", "hdR"):
+                gx, gy = (fig_x + pose[hk][0]) * SS, (oy + pose[hk][1]) * SS
+                r = (11 + 0.5 * ln.get("bulk", 0)) * SS
+                fd.ellipse([gx - r, gy - r, gx + r, gy + r], fill=arm + (255,))
+        if s.get("prop") == "bag":
+            draw_impacts(fd, ln, fig_x, lane_top(i), lt, hits)
+        FIG_X_L = fig_x
         g = ln.get("glow", 0)
         if g > 0:
-            pts = [((FIG_X + pose[k][0]) / 4, (oy + pose[k][1]) / 4) for k in ("neck", "elL", "hdL", "elR", "hdR")]
+            pts = [((fig_x + pose[k][0]) / 4, (oy + pose[k][1]) / 4) for k in ("neck", "elL", "hdL", "elR", "hdR")]
             pulse = 0.75 + 0.25 * math.sin(t * 6)
             rd.line(pts[:3], fill=(255, 30, 40, int(200 * g * pulse)), width=9)
             rd.line([pts[0], pts[3], pts[4]], fill=(255, 30, 40, int(200 * g * pulse)), width=9)
         if phone:
-            px, py = FIG_X + pose["hdL"][0] + 6, oy + pose["hdL"][1] - 4
+            px, py = fig_x + pose["hdL"][0] + 6, oy + pose["hdL"][1] - 4
             fd.rounded_rectangle([(px - 9) * SS, (py - 15) * SS, (px + 9) * SS, (py + 15) * SS], radius=4 * SS, fill=(200, 225, 255, 255))
             rd.ellipse([(px - 40) / 4, (py - 40) / 4, (px + 40) / 4, (py + 40) / 4], fill=(120, 170, 255, 120))
     fig = fig.resize((W, H), Image.LANCZOS)
@@ -394,7 +551,10 @@ def render_frame(args):
             if 0 <= ct < dur:
                 chars = int(ct * 28)
                 a = int(255 * (1 - ease((ct - dur + 0.35) / 0.35)))
-                draw_rich(d, (CAP_X, top + 140), c["text"], 44, max_chars=chars, alpha=a)
+                draw_rich(d, (s.get("caption_x", CAP_X), top + s.get("caption_y", 140)), c["text"], 44, max_chars=chars, alpha=a)
+        tb = ln.get("bag_break")
+        if tb is not None and 0 <= lt - tb < 0.3:  # white impact flash on the lane
+            d.rectangle([28, top, W - 28, top + LANE_H], fill=(255, 255, 255, int(150 * (1 - (lt - tb) / 0.3))))
 
     # header
     if in_outro:
@@ -411,10 +571,14 @@ def render_frame(args):
             draw_rich(d, (W / 2, y + 130), outro["sub"], 48, alpha=int(255 * ease((lt - outro["t"] - 0.6) / 0.5)), weight="Regular")
 
     # camera: slow push-in per scene
-    z = 1.0 + 0.035 * (lt / s["duration"])
+    z = 1.0 + 0.035 * (lt / s["duration"]) + (0.012 if shake else 0)
+    sx = sy = 0.0
+    if shake:
+        rs = random.Random(fi)
+        sx, sy = rs.uniform(-shake, shake), rs.uniform(-shake, shake)
     if z > 1.001:
         cw, ch = W / z, H / z
-        im = im.crop(((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2)).resize((W, H), Image.BICUBIC)
+        im = im.crop(((W - cw) / 2 + sx, (H - ch) / 2 + sy, (W + cw) / 2 + sx, (H + ch) / 2 + sy)).resize((W, H), Image.BICUBIC)
 
     arr = np.asarray(im).astype(np.float32)
     gr = grain_frames()[fi % 6]
@@ -466,6 +630,13 @@ def synth_audio(sc, total, path, sfx_only=False):
         k = np.arange(int(dur * SR)) / SR
         return amp * np.sin(2 * np.pi * f * k) * np.exp(-k * 160)
 
+    def punch(amp=0.5):
+        k = np.arange(int(0.12 * SR)) / SR
+        nz = rng.normal(0, 1, len(k)).astype(np.float32)
+        nz = np.convolve(nz, np.ones(10) / 10, mode="same")
+        body = np.sin(2 * np.pi * 110 * k * np.exp(-k * 8)) * np.exp(-k * 35)
+        return amp * (0.6 * body + 0.8 * nz * np.exp(-k * 60))
+
     def heartbeat():
         k = np.arange(int(0.5 * SR)) / SR
         b = np.sin(2 * np.pi * 50 * k) * np.exp(-k * 18)
@@ -500,8 +671,15 @@ def synth_audio(sc, total, path, sfx_only=False):
                 for f in range(int((b - a) * FPS)):
                     _, r, _ = lane_state(ln, f / FPS)
                     if r != prev:
-                        add(tick(900, 0.05, 0.10), a + f / FPS)
+                        if ln.get("tick") == "punch":
+                            add(punch(ln.get("tick_vol", 0.45)), a + f / FPS)
+                        else:
+                            add(tick(900, 0.05, 0.10), a + f / FPS)
                         prev = r
+            if ln.get("bag_break") is not None:
+                add(boom(1.8, 55) * 1.3, a + ln["bag_break"])
+                add(punch(0.9), a + ln["bag_break"])
+                add(whoosh(1.6) * 0.6, a + ln["bag_break"] + 0.05)
         if s.get("outro"):
             add(boom(2.2, 45), a + s["outro"]["t"])
     out = out / max(1e-6, np.max(np.abs(out))) * 0.85

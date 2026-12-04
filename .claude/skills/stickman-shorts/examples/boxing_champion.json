@@ -1,0 +1,370 @@
+{
+ "title": "WHO BECOMES A CHAMPION? - Day 1 to Day 365 (heavy bag)",
+ "scenes": [
+  {
+   "type": "lanes",
+   "duration": 12.5,
+   "header": "DAY 1",
+   "subheader": "WHO BECOMES A *CHAMPION*?",
+   "bpm": 70,
+   "fade_in": false,
+   "prop": "bag",
+   "fig_x": 390,
+   "caption_x": 540,
+   "caption_y": 374,
+   "lanes": [
+    {
+     "label": "MOTIVATION",
+     "base": 0,
+     "unit": "PUNCHES",
+     "gloves": true,
+     "bag_power": 0.03,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 1.4
+      },
+      {
+       "t": 3.2,
+       "do": "stand"
+      },
+      {
+       "t": 7.0,
+       "do": "sit_phone"
+      }
+     ],
+     "captions": [
+      {
+       "t": 3.4,
+       "text": "MY HANDS *HURT*."
+      },
+      {
+       "t": 7.3,
+       "text": "BOXING ISN'T FOR *ME*."
+      }
+     ]
+    },
+    {
+     "label": "DISCIPLINE",
+     "base": 0,
+     "unit": "PUNCHES",
+     "gloves": true,
+     "tick": "punch",
+     "tick_vol": 0.22,
+     "bag_power": 0.045,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 1.2
+      }
+     ],
+     "captions": [
+      {
+       "t": 5.0,
+       "text": "SLOW. BUT *EVERY DAY*."
+      }
+     ]
+    },
+    {
+     "label": "OBSESSION",
+     "label_color": "red",
+     "arms": "red",
+     "glow": 0.35,
+     "gloves": true,
+     "tick": "punch",
+     "bag_power": 0.06,
+     "shake": 2,
+     "base": 0,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 1.7
+      }
+     ],
+     "captions": [
+      {
+       "t": 9.2,
+       "text": "*AGAIN*."
+      }
+     ],
+     "unit": "PUNCHES"
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "duration": 1.4,
+   "text": "30 DAYS *LATER*"
+  },
+  {
+   "type": "lanes",
+   "duration": 9.0,
+   "header": "DAY 30",
+   "subheader": "WHO BECOMES A *CHAMPION*?",
+   "bpm": 76,
+   "prop": "bag",
+   "fig_x": 390,
+   "caption_x": 540,
+   "caption_y": 374,
+   "lanes": [
+    {
+     "label": "MOTIVATION",
+     "base": 5,
+     "unit": "PUNCHES",
+     "actions": [
+      {
+       "t": 0,
+       "do": "sit_phone"
+      }
+     ],
+     "captions": [
+      {
+       "t": 1.5,
+       "text": "I'LL WATCH A *TUTORIAL* FIRST."
+      }
+     ]
+    },
+    {
+     "label": "DISCIPLINE",
+     "base": 4860,
+     "unit": "PUNCHES",
+     "gloves": true,
+     "bulk": 1,
+     "tick": "punch",
+     "tick_vol": 0.22,
+     "bag_power": 0.05,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 1.6
+      }
+     ],
+     "captions": [
+      {
+       "t": 4.6,
+       "text": "TIRED. STILL *HERE*."
+      }
+     ]
+    },
+    {
+     "label": "OBSESSION",
+     "label_color": "red",
+     "arms": "red",
+     "glow": 0.55,
+     "gloves": true,
+     "bulk": 2,
+     "tick": "punch",
+     "bag_power": 0.07,
+     "shake": 3,
+     "base": 9212,
+     "unit": "PUNCHES",
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 2.3
+      }
+     ],
+     "captions": [
+      {
+       "t": 2.8,
+       "text": "NO DAYS *OFF*."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "duration": 1.4,
+   "text": "100 DAYS *LATER*"
+  },
+  {
+   "type": "lanes",
+   "duration": 9.0,
+   "header": "DAY 100",
+   "subheader": "WHO BECOMES A *CHAMPION*?",
+   "fx": [
+    "rain"
+   ],
+   "bpm": 82,
+   "prop": "bag",
+   "fig_x": 390,
+   "caption_x": 540,
+   "caption_y": 374,
+   "lanes": [
+    {
+     "label": "MOTIVATION",
+     "base": 5,
+     "unit": "PUNCHES",
+     "actions": [
+      {
+       "t": 0,
+       "do": "sit_phone"
+      },
+      {
+       "t": 3.8,
+       "do": "stand"
+      }
+     ],
+     "captions": [
+      {
+       "t": 4.1,
+       "text": "HE'S JUST *GIFTED*."
+      }
+     ]
+    },
+    {
+     "label": "DISCIPLINE",
+     "base": 18940,
+     "unit": "PUNCHES",
+     "gloves": true,
+     "bulk": 2,
+     "tick": "punch",
+     "tick_vol": 0.22,
+     "bag_power": 0.055,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 1.9
+      }
+     ],
+     "captions": [
+      {
+       "t": 1.0,
+       "text": "SHOW UP. *THAT'S IT*."
+      }
+     ]
+    },
+    {
+     "label": "OBSESSION",
+     "label_color": "red",
+     "arms": "red",
+     "glow": 0.8,
+     "gloves": true,
+     "bulk": 3,
+     "tick": "punch",
+     "bag_power": 0.08,
+     "shake": 3,
+     "base": 36780,
+     "unit": "PUNCHES",
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 2.8
+      }
+     ],
+     "captions": [
+      {
+       "t": 6.0,
+       "text": "GIFTED? I *BLED* FOR THIS."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "duration": 1.4,
+   "text": "365 DAYS *LATER*"
+  },
+  {
+   "type": "lanes",
+   "duration": 12.5,
+   "header": "DAY 365",
+   "subheader": "WHO BECOMES A *CHAMPION*?",
+   "fx": [
+    "stars"
+   ],
+   "bpm": 90,
+   "prop": "bag",
+   "fig_x": 390,
+   "caption_x": 540,
+   "caption_y": 374,
+   "outro": {
+    "t": 8.8,
+    "text": "WHICH ONE ARE *YOU*?",
+    "sub": "comment 1, 2 or 3"
+   },
+   "lanes": [
+    {
+     "label": "MOTIVATION",
+     "base": 5,
+     "unit": "PUNCHES",
+     "actions": [
+      {
+       "t": 0,
+       "do": "sit_phone"
+      }
+     ],
+     "captions": [
+      {
+       "t": 1.2,
+       "text": "MAYBE *SOMEDAY*."
+      }
+     ]
+    },
+    {
+     "label": "DISCIPLINE",
+     "base": 71305,
+     "unit": "PUNCHES",
+     "gloves": true,
+     "bulk": 3,
+     "tick": "punch",
+     "tick_vol": 0.22,
+     "bag_power": 0.06,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 2.0
+      }
+     ],
+     "captions": [
+      {
+       "t": 2.6,
+       "text": "THIS IS *WHO I AM*."
+      }
+     ]
+    },
+    {
+     "label": "OBSESSION",
+     "label_color": "red",
+     "arms": "red",
+     "glow": 1.0,
+     "gloves": true,
+     "bulk": 4,
+     "tick": "punch",
+     "bag_power": 0.09,
+     "shake": 4,
+     "base": 148520,
+     "unit": "PUNCHES",
+     "bag_break": 5.4,
+     "actions": [
+      {
+       "t": 0,
+       "do": "punch",
+       "rate": 3.2
+      },
+      {
+       "t": 5.6,
+       "do": "stand"
+      }
+     ],
+     "captions": [
+      {
+       "t": 6.2,
+       "text": "*NEXT*."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

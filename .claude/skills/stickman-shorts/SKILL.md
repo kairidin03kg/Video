@@ -28,7 +28,8 @@ Default track: `music/track_from_drive.m4a` (supplied by the user). Use `--sfx-v
 
 A 47 s video renders in ~4 min on 4 cores. Always check previews before a full render.
 
-Example scenario: `examples/pushups_365.json` (push-ups, Day 1/30/100/365).
+Example scenarios: `examples/pushups_365.json` (push-ups) and `examples/boxing_champion.json`
+(heavy bag, punches, bag tears open on Day 365 — strong payoff moment).
 
 ## Why this format gets 1M–30M views (analysis of the reference)
 
@@ -107,7 +108,14 @@ Write the title/description in English (global audience). Save it next to the vi
 - `*word*` → red accent word.
 - Actions: `pushup` (rate = reps/s, counts toward the counter), `hold`
   (trembling struggle), `lie` (collapsed), `stand` (hands on hips, judging),
-  `sit_phone` (scrolling, blue phone glow). Poses blend automatically (0.45 s).
+  `sit_phone` (scrolling, blue phone glow), `punch` (rate = punches/s, alternating
+  jab/cross, counted on impact). Poses blend automatically (0.45 s).
+- Boxing scene keys: `"prop": "bag"`, `"fig_x": 390`, `"caption_x": 540`,
+  `"caption_y": 374` (caption under the floor line). Lane keys: `gloves: true`,
+  `bag_power` (swing), `shake` (camera px per hit), `bag_break` (time the bag
+  tears + sand burst + flash + boom), `tick: "punch"` + `tick_vol` (hit sound).
+- Always give a payoff moment in the last block (bag breaks, record number,
+  bar bends) — it is what people rewatch and comment on.
 - `base` = counter value at scene start; keep numbers consistent across days
   (Motivation stays frozen — that is the joke).
 - `tick: true` → rep sound for that lane (use on one lane only).
