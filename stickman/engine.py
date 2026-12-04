@@ -68,51 +68,69 @@ def seg(t, a, b):
 
 # ---------------------------------------------------------------- canvas
 class Canvas:
-    def __init__(self, img: Image.Image, s: float):
+    """Drawing surface in 1080x1920 design units.
+    Optional camera transform: screen = (world * k + (tx, ty)) * s."""
+
+    def __init__(self, img: Image.Image, s: float, k: float = 1.0, tx: float = 0.0, ty: float = 0.0):
         self.img = img
         self.s = s
+        self.k, self.tx, self.ty = k, tx, ty
         self.d = ImageDraw.Draw(img, "RGBA")
 
+    def cam(self, k=1.0, tx=0.0, ty=0.0):
+        self.k, self.tx, self.ty = k, tx, ty
+        return self
+
+    def X(self, x):
+        return (x * self.k + self.tx) * self.s
+
+    def Y(self, y):
+        return (y * self.k + self.ty) * self.s
+
+    def L(self, l):
+        return l * self.k * self.s
+
     def P(self, pts):
-        s = self.s
-        return [(x * s, y * s) for x, y in pts]
+        return [(self.X(x), self.Y(y)) for x, y in pts]
 
     def rect(self, x0, y0, x1, y1, fill, outline=None, width=0, r=0):
-        s = self.s
-        box = [x0 * s, y0 * s, x1 * s, y1 * s]
+        box = [self.X(x0), self.Y(y0), self.X(x1), self.Y(y1)]
+        if box[2] < box[0] or box[3] < box[1]:
+            return
+        wd = max(1, int(self.L(width))) if outline else 0
         if r:
-            self.d.rounded_rectangle(box, r * s, fill=fill, outline=outline, width=int(width * s))
+            self.d.rounded_rectangle(box, self.L(r), fill=fill, outline=outline, width=wd)
         else:
-            self.d.rectangle(box, fill=fill, outline=outline, width=int(width * s))
+            self.d.rectangle(box, fill=fill, outline=outline, width=wd)
 
     def ellipse(self, cx, cy, rx, ry, fill, outline=None, width=0):
-        s = self.s
-        self.d.ellipse([(cx - rx) * s, (cy - ry) * s, (cx + rx) * s, (cy + ry) * s],
-                       fill=fill, outline=outline, width=int(width * s))
+        x, y, a, b = self.X(cx), self.Y(cy), self.L(rx), self.L(ry)
+        if a <= 0 or b <= 0:
+            return
+        self.d.ellipse([x - a, y - b, x + a, y + b], fill=fill, outline=outline,
+                       width=max(1, int(self.L(width))) if outline else 0)
 
     def circle(self, cx, cy, r, fill, outline=None, width=0):
         self.ellipse(cx, cy, r, r, fill, outline, width)
 
     def poly(self, pts, fill, outline=None, width=0):
         self.d.polygon(self.P(pts), fill=fill, outline=outline,
-                       width=max(1, int(width * self.s)) if outline else 1)
+                       width=max(1, int(self.L(width))) if outline else 1)
 
-    def line(self, pts, fill, width, round_caps=True):
+    def line(self, pts, fill, width, round_caps=True, min_px=0.0):
         P = self.P(pts)
-        w = width * self.s
-        self.d.line(P, fill=fill, width=int(round(w)), joint="curve")
-        if round_caps:
+        w = max(self.L(width), min_px * self.s)
+        self.d.line(P, fill=fill, width=max(1, int(round(w))), joint="curve")
+        if round_caps and w > 2:
             r = w / 2
             for x, y in (P[0], P[-1]):
                 self.d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
 
     def text(self, x, y, txt, size, fill=(255, 255, 255), anchor="mm", path=FONT_BOLD,
              spacing=0, stroke=0, stroke_fill=None):
-        f = font(size * self.s, path)
-        if spacing:
-            txt = (" " * 0).join(txt)  # no-op placeholder for clarity
-        self.d.text((x * self.s, y * self.s), txt, font=f, fill=fill, anchor=anchor,
-                    stroke_width=int(stroke * self.s), stroke_fill=stroke_fill, align="center")
+        f = font(max(4, self.L(size)), path)
+        self.d.text((self.X(x), self.Y(y)), txt, font=f, fill=fill, anchor=anchor,
+                    stroke_width=int(self.L(stroke)), stroke_fill=stroke_fill, align="center")
 
     def text_size(self, txt, size, path=FONT_BOLD):
         f = font(size * self.s, path)
@@ -542,9 +560,22 @@ class Scene:
     fade_in: float = 0.25
     fade_out: float = 0.25
     overlay: Optional[Callable] = None  # overlay(canvas_1x, t): drawn after camera, not zoomed
+    vig: bool = True  # False = full-bleed scene, only a soft radial vignette
 
 
 _vignette = None
+_soft_vig = None
+
+
+def soft_vignette():
+    global _soft_vig
+    if _soft_vig is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dx = (xx - W / 2) / (W / 2)
+        dy = (yy - H / 2) / (H / 2)
+        v = 1 - 0.38 * np.clip(dx * dx * 0.5 + dy * dy * 0.5, 0, 1) ** 1.3
+        _soft_vig = Image.fromarray((np.clip(v, 0, 1) * 255).astype(np.uint8)).convert("RGB")
+    return _soft_vig
 
 
 def vignette():
@@ -567,7 +598,7 @@ def render_scene(scene: Scene, out_path: str, preview_times=None):
     s = SS
     base = Image.new("RGB", (W * s, H * s), (0, 0, 0))
     scene.bg(base, s)
-    vig = vignette()
+    vig = vignette() if scene.vig else soft_vignette()
     n = int(round(scene.dur * FPS))
     proc = None
     if preview_times is None:
