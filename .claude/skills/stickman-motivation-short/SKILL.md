@@ -100,3 +100,15 @@ python3 story_split.py --music path/to/track.mp3      # своя дорожка
 - [ ] Текст читается на телефоне (≥ 40 px), не перекрывает лица
 - [ ] Финал — твист + мораль, последняя секунда держит кадр
 - [ ] Сюжет и реплики свои, нет чужого вотермарка
+
+## Format 4: 3D via Blender (stickman/blender/)
+
+"1% better vs 1% worse": two stickmen; one climbs a glowing spiral staircase (1.01^n), the other descends into a pit (0.99^n). Days 0→365, ending on the equations 1.01³⁶⁵ = 37.8 / 0.99³⁶⁵ = 0.03.
+
+- Install: `python3 -m venv bl && bl/bin/pip install bpy` (headless; EEVEE does not work here, so use **Cycles CPU + OIDN**).
+- Render: `bl/bin/python stickman/blender/compound.py --out stickman/out_blender --res 540 --samples 16` (≈6 s/frame on 4 CPUs; `--frames a:b` for chunks). Writes `frames/NNNN.png` and `meta_a_b.json` (day and the heroes' screen coordinates).
+- Post-processing (system python): `python3 stickman/blender/post.py stickman/out_blender renders/x.mp4 [--music stickman/assets/music_ref.wav]`.
+  - Upscales to 1080x1920 with bloom.
+  - Overlays: titles, the DAY counter, glow markers and "+1% / −1%" labels over the heroes from the meta, and the final equations.
+  - Adds sound.
+- Tiny figures in wide shots need a glow marker in post; otherwise they get lost.
