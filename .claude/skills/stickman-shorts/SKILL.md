@@ -67,6 +67,21 @@ pushing a boulder · chopping trees · studying/books · coding · boxing bag ·
 saving money · building a house · swimming. Characters can also be
 OVERTHINKING, LAZINESS, ANGER, FEAR, CONSISTENCY, PATIENCE.
 
+### Title / description template (proven: 30M-view reference)
+```
+TITLE: Motivation vs Discipline vs Obsession: 365 Days of <Activity> 🩸 #animation #discipline #motivation
+DESCRIPTION:
+Motivation quit at rep <N>.
+Discipline showed up every single day.
+Obsession never stopped — <one dramatic detail from the video>.
+
+<one rhetorical question>
+Which one are you? 👇
+
+#shorts #motivation #disciplineyourself #obsession #mindset #stickman #<activity> #calisthenics #davidgoggins #selfimprovement
+```
+Write the title/description in English (global audience). Save it next to the video as `<name>_upload.txt`.
+
 ### Upload checklist
 - Title ≤ 50 chars, a question or contrast: "Who keeps going? (Day 1 vs Day 365)".
 - First frame = thumbnail: header + counters visible.
