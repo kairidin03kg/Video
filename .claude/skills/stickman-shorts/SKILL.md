@@ -132,3 +132,26 @@ Write the title/description in English (global audience). Save it next to the vi
 - Make original videos in this genre; do not copy another channel's exact
   video, name, logo, captions or music.
 - Font: Oswald (SIL OFL, `assets/OFL.txt`).
+
+## Format 2: EASY NOW / HARD NOW → HARD LATER / EASY LATER (split screen)
+
+`scripts/split.py` — two friends, two stacked panels, ~41 s.
+```bash
+python3 .claude/skills/stickman-shorts/scripts/split.py output/video.mp4 --music music/track.m4a
+python3 .claude/skills/stickman-shorts/scripts/split.py /tmp/prev --preview 1 9 25 39   # stills
+```
+Structure that works (analysed from a reference short, 47 s, 30 fps):
+1. **Intro dialogue 6–8 s**, two characters + typed speech bubbles; last line is
+   a punchline ("YOU ONLY LIVE ONCE!" → "EXACTLY.").
+2. **5 pairs × ~2.9 s**: top = comfort (A, red cap) "EASY NOW", bottom = effort
+   (B, blue headband) "HARD NOW". Every shot is a recognisable life situation.
+3. **"10 YEARS LATER" card** (whoosh + boom).
+4. **4 pairs × ~3.2 s** flipped: "HARD LATER" vs "EASY LATER" — each one pays
+   off a phase-1 choice (games→broken car, effort→sports car, …).
+5. **End title** over the last pair: "DISCIPLINE NOW. FREEDOM LATER." + question.
+
+Edit the story in `PHASE1`, `PHASE2`, `BUBBLES`. New shot = `@bg("name")`
+(static, drawn once at 2x) + `@scene("name", "bg")` (per-frame props, figure,
+light glows via `L.append((x, y, radius, color, intensity))`).
+Poses: `body(hip, torso, legs, arms, head)` with limb angles from straight down;
+helpers `p_walk`, `p_run`, `p_sit_chair`, `p_couch`, `p_talk`, `ik`, `bike`, `car`.
