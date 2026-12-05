@@ -77,12 +77,17 @@ def main():
     t0 = float(sys.argv[2]) if len(sys.argv) > 2 else 0
     t1 = float(sys.argv[3]) if len(sys.argv) > 3 else DURATION
     name = sys.argv[4] if len(sys.argv) > 4 else 'video_noaudio.mp4'
+    remap = os.environ.get('REMAP') == '1'
+    if remap:
+        from timemap import NEW, new_to_old
+        t1 = min(t1, NEW[-1])
     n0, n1 = int(round(t0 * FPS)), int(round(t1 * FPS))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}',
                           '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
                           '-pix_fmt', 'yuv420p', f'{OUT}/{name}'], stdin=subprocess.PIPE)
     for i in range(n0, n1):
-        p.stdin.write(frame(i / FPS, i).tobytes())
+        tt = new_to_old(i / FPS) if remap else i / FPS
+        p.stdin.write(frame(tt, i).tobytes())
         if i % 60 == 0:
             print(f'{i / FPS:.1f}s', flush=True)
     p.stdin.close()

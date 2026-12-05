@@ -109,7 +109,7 @@ def joints(p, U, f):
     sh = (up[0] * T * 0.86, up[1] * T * 0.86)
     hl = math.radians(p['lean'] + p['head'])
     hd = (f * math.sin(hl), -math.cos(hl))
-    head = (neck[0] + hd[0] * 0.30 * U, neck[1] + hd[1] * 0.30 * U)
+    head = (neck[0] + hd[0] * 0.33 * U, neck[1] + hd[1] * 0.33 * U)
     J = dict(hip=(0, 0), neck=neck, sh=sh, head=head)
     for s in 'bf':
         da = _d(p['sa_' + s], f)
@@ -175,12 +175,19 @@ class Stick:
             g.add_color_stop_rgba(1, 1, 0.85, 0.5, 0)
             ctx.set_source(g)
             ctx.paint()
-        lw, ow = 0.16 * U, 0.27 * U
-        far = tuple(c * 0.74 for c in self.body)
+        lw, ow = 0.17 * U, 0.245 * U
+        far = tuple(c * 0.72 for c in self.body)
 
         def limb(pts, col):
+            # 3D 'cylinder' look: dark outline, shaded body, bright core, specular line
             _poly(ctx, pts, ow, self.line, alpha)
-            _poly(ctx, pts, lw, col, alpha)
+            _poly(ctx, pts, lw, tuple(c * 0.74 for c in col), alpha)
+            ctx.save()
+            ctx.translate(-0.022 * U, -0.022 * U)
+            _poly(ctx, pts, lw * 0.62, col, alpha)
+            ctx.translate(-0.012 * U, -0.012 * U)
+            _poly(ctx, pts, lw * 0.18, (1, 1, 1), alpha * 0.55)
+            ctx.restore()
 
         if prop and prop.get('behind'):
             prop['fn'](ctx, J, f, U, alpha)
@@ -191,16 +198,18 @@ class Stick:
         if prop and not prop.get('behind'):
             prop['fn'](ctx, J, f, U, alpha)
         limb([J['sh'], J['el_f'], J['ha_f']], self.body)
-        # head
+        # head (soft 3D sphere)
         hx, hy = J['head']
+        R = 0.28 * U
         ctx.set_source_rgba(*self.line, alpha)
-        ctx.arc(hx, hy, 0.25 * U + 0.055 * U, 0, 6.29)
+        ctx.arc(hx, hy, R + 0.04 * U, 0, 6.29)
         ctx.fill()
-        g = cairo.RadialGradient(hx - 0.08 * U * f, hy - 0.1 * U, 0, hx, hy, 0.27 * U)
+        g = cairo.RadialGradient(hx - 0.35 * R, hy - 0.4 * R, 0.05 * R, hx, hy, R * 1.05)
         g.add_color_stop_rgba(0, 1, 1, 1, alpha)
-        g.add_color_stop_rgba(1, *[c * 0.86 for c in self.body], alpha)
+        g.add_color_stop_rgba(0.55, *[c * 0.93 for c in self.body], alpha)
+        g.add_color_stop_rgba(1, *[c * 0.66 for c in self.body], alpha)
         ctx.set_source(g)
-        ctx.arc(hx, hy, 0.25 * U, 0, 6.29)
+        ctx.arc(hx, hy, R, 0, 6.29)
         ctx.fill()
         ctx.restore()
         return J

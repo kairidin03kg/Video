@@ -12,6 +12,11 @@ BEAT = 60 / BPM
 BAR = 4 * BEAT
 N = int((DUR + 3) * SR)
 rng = np.random.default_rng(7)
+import sys
+ORIG = len(sys.argv) > 1  # path to reference music -> use it instead of synth
+if ORIG:
+    from timemap import old_to_new, NEW
+    DUR = NEW[-1]
 mus = np.zeros((N, 2), np.float32)
 sfx = np.zeros((N, 2), np.float32)
 
@@ -25,6 +30,8 @@ def T(d):
 
 
 def add(buf, t0, sig, gain=1.0, pan=0.0):
+    if ORIG:
+        t0 = old_to_new(t0)
     i = int(t0 * SR)
     if i < 0:
         sig = sig[-i:]
@@ -278,14 +285,25 @@ def reverb(x, d=2.2, mix=0.28):
     return x * (1 - mix) + out * mix * 1.6
 
 
-mus = reverb(mus, 2.6, 0.35)
-sfx = reverb(sfx, 1.4, 0.18)
-mix = mus * 0.9 + sfx * 0.85
+if ORIG:
+    import subprocess
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                         capture_output=True).stdout
+    ref = np.frombuffer(raw, np.float32).reshape(-1, 2)
+    mus = np.zeros((N, 2), np.float32)
+    n = min(len(ref), N)
+    mus[:n] = ref[:n] / (np.abs(ref).max() + 1e-9) * 0.75
+    sfx = reverb(sfx, 1.4, 0.18)
+    mix = mus + sfx * 0.55
+else:
+  mus = reverb(mus, 2.6, 0.35)
+  sfx = reverb(sfx, 1.4, 0.18)
+  mix = mus * 0.9 + sfx * 0.85
 mix = mix[:int(DUR * SR)]
 tt = np.arange(len(mix)) / SR
 mix *= np.minimum(1, (DUR - tt) / 0.6)[:, None]
 mix /= np.abs(mix).max() + 1e-9
 mix = np.tanh(mix * 1.6) / np.tanh(1.6) * 0.9
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'audio.wav')
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'audio_orig.wav' if ORIG else 'audio.wav')
 wavfile.write(out, SR, (mix * 32767).astype(np.int16))
 print('ok', out)
