@@ -1,0 +1,424 @@
+# «Что если бы у тебя была кнопка ОТМЕНА?» — сценарий ~18 мин
+# Формат строки:  ТИП | разметка | текст
+#   N  — диктор; разметка = персонажи в кадре "id:эмоция" + act:действие
+#   D:id — реплика персонажа (его голосом, с липсинком)
+#   I:вставка[=параметр] — инсерт-шот под голос диктора
+#   @loc имя — смена локации (действует до следующей @loc)
+# Эмоции: neutral happy grin shock sad angry smug think sleepy cry scared love
+# Флаги в разметке: fast (резкий монтаж), rewind (после строки — эффект перемотки), punch (удар зумом)
+
+# ===================== ХУК: ВСПЫШКА ИЗ БУДУЩЕГО =====================
+@loc city_night
+N | hero:smug driver:neutral act:car fast punch | Через неделю у тебя будет машина с личным водителем.
+I:money | fast | Три миллиона рублей на счету.
+@loc police
+I:wanted | fast punch | Полиция будет искать мальчика, которого никто не может поймать.
+@loc street_day
+N | lyoha:think hero:shock fast | А твой лучший друг посмотрит на тебя и спросит…
+D:lyoha | lyoha:think hero:shock punch | Мы знакомы?
+@loc party
+N | hero:happy mom:happy sonya:grin act:cake | А началось всё с торта.
+
+# ===================== COLD OPEN =====================
+N | mom:happy sonya:grin npc1:happy npc2:happy | Маме сорок лет. В гостиной сорок гостей.
+N | hero:grin act:cake | Ты несёшь торт со свечками и чувствуешь себя героем.
+I:cake_fall | punch | Потом ты наступаешь на кота.
+N | mom:shock sonya:shock npc1:shock npc2:shock fast | Сорок гостей замолкают одновременно.
+N | hero:scared act:pocket | В кармане ты нащупываешь что-то холодное.
+I:remote | | Пульт. Одна красная кнопка. На ней написано: «ОТМЕНА».
+I:remote_press | rewind | Ты нажимаешь.
+N | hero:shock act:cake | Торт снова у тебя в руках. Свечки горят.
+N | hero:shock mom:happy | Кот ещё только идёт к тебе по коридору.
+N | hero:grin act:cake | Ты перешагиваешь кота.
+N | mom:love sonya:grin npc1:happy | Мама плачет от счастья. Никто ничего не помнит.
+N | hero:smug | Кроме тебя.
+
+# ===================== ПРЕМИСА =====================
+@loc hero_room_night
+I:remote | | У пульта одно правило. Он отматывает ровно десять секунд.
+N | hero:think act:remote | Ни секундой больше. И нажимать можно сколько угодно.
+N | hero:grin act:remote | Десять секунд кажутся ерундой.
+N | hero:smug | Через неделю ты поймёшь, что это самая опасная вещь на свете.
+N | hero:think | Но ты ещё не знаешь, что каждое нажатие стоит денег.
+N | hero:neutral punch | Только платишь ты не деньгами.
+
+# ===================== АКТ 1: СНАЧАЛА ЭТО ВЕСЕЛО =====================
+@loc school_hall
+N | hero:happy npc1:neutral npc2:neutral | Сначала это просто весело.
+N | gosha:angry hero:scared | Гоша из девятого «Б» бьёт тебя в плечо каждое утро. Три года подряд.
+D:gosha | gosha:smug hero:scared | Доброе утро, ботаник.
+I:remote_press | rewind |
+N | gosha:shock hero:smug act:dodge | Ты знаешь, когда он замахнётся. Ты делаешь шаг влево.
+N | gosha:shock act:fall | Гоша влетает в шкафчик.
+N | npc1:grin npc2:grin npc3:grin | Весь коридор это видит.
+N | gosha:sad | Гоша больше не трогает тебя. Вообще никогда.
+@loc classroom
+N | teacher:angry hero:shock | Пал Палыч вызывает тебя к доске. Ты не готов.
+D:teacher | teacher:smug | Ну, гений, сколько будет синус тридцати?
+N | hero:think | Ты говоришь «один». Класс смеётся.
+I:remote_press | rewind |
+N | hero:smug teacher:shock | Ты говоришь «одна вторая».
+D:teacher | teacher:shock | Пять.
+N | hero:grin npc1:shock npc2:shock | За неделю у тебя одни пятёрки. Ты не открыл ни одного учебника.
+@loc school_hall
+N | vika:neutral hero:love | Вика из параллельного класса ни разу с тобой не говорила.
+N | hero:grin vika:neutral | Ты говоришь ей «привет». Она проходит мимо.
+I:remote_press | rewind |
+N | hero:think vika:neutral | Ты пробуешь шутку. Не смешно.
+I:remote_press | rewind fast |
+N | hero:think vika:neutral fast | Комплимент. Не то.
+I:remote_press | rewind fast |
+N | hero:smug vika:happy | С четырнадцатой попытки она смеётся.
+D:vika | vika:happy | Ты смешной. Почему мы раньше не общались?
+N | hero:love vika:happy | Ты знаешь почему. Но ты молчишь.
+@loc home_kitchen
+N | sonya:sad hero:neutral act:icecream_drop | Сестра Соня роняет мороженое. Ей семь лет, это трагедия.
+I:remote_press | rewind |
+N | sonya:grin hero:happy act:icecream | Ты ловишь мороженое в воздухе. Соня смотрит на тебя как на супергероя.
+D:sonya | sonya:love | Ты лучший брат в мире!
+@loc canteen
+N | hero:happy npc1:neutral npc2:neutral | В столовой ты видишь, как повариха раскладывает котлеты.
+N | hero:grin npc1:shock | Тебе достаётся самая маленькая. Ты нажимаешь кнопку.
+I:remote_press | rewind fast |
+N | hero:smug act:tray | Ты встаёшь в очередь на десять секунд раньше. Тебе достаётся самая большая.
+N | hero:grin | Ты делаешь это каждый день. Девять дней подряд.
+D:cook | cook:think | Слушай, а как ты всегда первый?
+N | hero:smug | Ты пожимаешь плечами. Повезло.
+@loc stadium
+N | hero:neutral teacher:think npc1:neutral npc2:neutral | На физкультуре вы играете в футбол. Ты в воротах. Ты никогда не был в воротах.
+N | npc1:grin act:kick fast | Мяч летит в правый угол. Гол.
+I:remote_press | rewind fast |
+N | hero:smug act:jump punch | Ты прыгаешь в правый угол заранее. Мяч прилипает к рукам.
+N | npc1:shock npc2:shock teacher:shock | Ты берёшь двенадцать мячей из двенадцати.
+D:teacher | teacher:shock | Тебя в сборную города надо!
+N | hero:smug | В сборную ты не идёшь. Пульт не будет с тобой на каждом матче. Хотя будет.
+@loc street_day
+N | mom:shock hero:neutral act:newcar | Мама выезжает с парковки и цепляет соседский забор.
+I:remote_press | rewind |
+D:hero | hero:grin mom:think | Мам, правее!
+N | mom:happy hero:smug | Она выкручивает руль. Забор цел. Мама даже не узнаёт, что чуть не разорилась.
+N | hero:happy | Ты начинаешь чинить мир по десять секунд за раз.
+N | hero:grin npc1:happy | Ты ловишь телефоны, которые люди роняют. Подхватываешь стаканы. Успеваешь на каждый зелёный свет.
+N | hero:smug act:remote | Жизнь без ошибок оказывается очень удобной.
+@loc street_day
+N | lyoha:grin hero:grin | Твой лучший друг Лёха знает тебя с первого класса.
+N | lyoha:happy act:notebook | Он везде таскает блокнот, куда записывает ваши шутки.
+D:lyoha | lyoha:grin act:notebook | Запишу. Это номер триста двенадцать.
+N | hero:grin lyoha:grin | Ты не говоришь ему про пульт. Пока.
+N | hero:think | И есть одна вещь, которую ты пока не отменял ни разу.
+N | hero:sad | Ты бережёшь её на крайний случай.
+
+# ===================== CTA ПОДПИСКИ =====================
+@loc hero_room_night
+N | hero:smug act:remote subscribe | Если бы ты тоже нажал — подпишись. А мы идём дальше.
+
+# ===================== АКТ 2: ДЕСЯТЬ СЕКУНД = ДЕНЬГИ =====================
+@loc home_living
+N | hero:think act:tv | А потом ты понимаешь, что десять секунд — это деньги.
+I:tv_news=ШОУ «МИЛЛИОН ВОПРОСОВ» ИЩЕТ ИГРОКОВ | | По телевизору крутят рекламу викторины. Главный приз — три миллиона.
+N | hero:grin | В викторине на ответ дают ровно десять секунд.
+@loc tv_studio
+N | host:grin hero:smug | Через две недели ты сидишь в студии под софитами.
+D:host | host:grin | Вопрос первый! Столица Австралии?
+N | hero:think | Ты говоришь «Сидней». Красная лампа.
+I:remote_press | rewind fast |
+N | hero:smug host:shock | Канберра. Зелёная лампа.
+N | hero:smug host:shock fast | Второй вопрос. Третий. Десятый.
+N | hero:think fast | Иногда ты ошибаешься по пять раз подряд.
+N | host:shock hero:smug | Ведущий ни разу не видел, чтобы кто-то так уверенно угадывал.
+I:quiz_score=3 000 000 ₽ | punch | Последний вопрос. Три миллиона.
+D:host | host:shock act:confetti | У нас… у нас победитель!
+@loc home_kitchen
+N | mom:cry hero:happy sonya:grin | Мама плачет на кухне, держа выписку из банка.
+N | mom:shock hero:smug | Она двадцать лет ездила на работу на трёх автобусах.
+@loc street_day
+N | hero:grin mom:shock act:newcar | Ты покупаешь ей машину. И водителя.
+N | driver:happy act:newcar | Водителя зовут Рустам. Он слушает радио «Шансон» и всегда улыбается.
+D:driver | driver:grin act:newcar | Куда едем, начальник?
+N | mom:love driver:happy act:newcar | Мама в первый раз за двадцать лет опаздывает на работу. Специально.
+@loc village
+N | granny:happy hero:happy act:newcar | На выходные Рустам везёт вас к бабушке в деревню. Четыре часа по трассе.
+N | granny:shock hero:smug | У бабушки сорок лет протекает крыша. Каждую осень она ставит под неё тазики.
+N | hero:grin granny:shock | Ты нанимаешь бригаду. За три дня у бабушки новая крыша, новый забор и стиральная машина.
+D:granny | granny:cry | Внучек… да откуда ж у тебя столько?
+D:hero | hero:smug granny:cry | Повезло, бабуль.
+N | granny:love hero:happy | Бабушка крестит тебя три раза и кладёт в сумку двенадцать банок огурцов.
+N | hero:think | На обратном пути ты пытаешься вспомнить, как пахло в её доме, когда ты был маленьким.
+N | hero:sad | Пахнет новой краской. А старого запаха больше нет. Нигде.
+@loc city_day
+N | hero:smug act:crowd | О тебе пишут в новостях. «Мальчик-гений из обычной школы».
+@loc school_hall
+N | teacher:grin hero:smug npc1:happy npc2:happy | Директор вешает твою фотографию у входа в школу. Рядом с Гагариным.
+N | gosha:sad hero:smug | Гоша проходит мимо фотографии и отворачивается.
+@loc city_day
+N | hero:neutral npc1:scared | На улице с балкона падает горшок с геранью. Прямо на бабушку с сумками.
+I:remote_press | rewind fast |
+N | hero:smug act:catch punch | Ты подходишь заранее и ловишь горшок одной рукой.
+D:granny | granny:shock | Ой, внучек! Ты откуда взялся?
+N | npc1:shock npc2:shock npc3:shock | Кто-то снимает это на телефон. Видео набирает пять миллионов просмотров за ночь.
+I:phone_msg=5 000 000 просмотров | punch | Комментарии пишут на двенадцати языках.
+@loc tv_studio
+N | host:happy hero:smug | Тебя зовут на утреннее шоу. Потом на вечернее.
+D:host | host:grin | Как ты всё успеваешь?
+D:hero | hero:smug host:grin | Просто знаю, что будет через десять секунд.
+N | host:grin npc1:grin npc2:grin | Зал смеётся. Все думают, что это шутка.
+@loc city_night
+N | hero:smug driver:happy act:car | Рустам возит тебя по городу на чёрной машине. Ты сидишь сзади, как министр.
+D:driver | driver:grin act:car | Начальник, может, в школу сегодня не пойдём?
+N | hero:smug act:car | Ты разрешаешь себе прогулять. Учителя всё равно ставят пятёрки.
+@loc stadium
+N | hero:smug npc1:happy npc2:happy | Потом звонят из футбольного клуба. Им нужен вратарь на кубковый матч.
+N | teacher:shock hero:smug | Пал Палыч сам везёт тебя на стадион. Всю дорогу молчит от гордости.
+N | npc1:grin npc2:grin npc3:grin act:crowd | На трибунах двадцать тысяч человек. Счёт ноль-ноль. Серия пенальти.
+N | npc1:smug act:kick fast | Первый удар — в левый угол.
+I:remote_press | rewind fast |
+N | hero:smug act:jump punch | Ты уже там.
+N | npc1:shock act:kick fast | Второй удар — под перекладину.
+I:remote_press | rewind fast |
+N | hero:smug act:jump punch | Ты уже там.
+N | hero:grin fast | Третий. Четвёртый. Пятый. Ты не пропускаешь ни одного.
+N | npc1:grin npc2:grin npc3:grin act:crowd punch | Двадцать тысяч человек скандируют твою фамилию.
+N | hero:think | А ты в этот момент пытаешься вспомнить, как зовут твою учительницу из первого класса. И не можешь.
+@loc office
+N | boss:smug hero:neutral | После матча к тебе подходит человек в очень дорогом костюме.
+D:boss | boss:smug hero:neutral | Меня зовут Аркадий. Я не верю в чудеса. Я верю в цифры.
+N | boss:smug act:money | Он ведёт тебя в офис на сороковом этаже. Окна от пола до потолка.
+D:boss | boss:smug | Мне нужен человек, который знает, что будет через десять секунд. Сто миллионов.
+I:money | punch | Сто миллионов рублей. За один год.
+N | hero:think boss:smug | Ты понимаешь, что тебе придётся нажимать по тысяче раз в день.
+N | hero:scared | Через год ты не вспомнишь даже собственное имя.
+D:hero | hero:neutral boss:shock | Я подумаю.
+N | boss:angry | Аркадий улыбается. Так улыбаются люди, которые не слышали слова «нет» лет двадцать.
+@loc city_night
+N | hero:sad act:car | Ты едешь домой на заднем сиденье и смотришь на огни города.
+D:driver | driver:think act:car | Начальник, ты какой-то грустный. Миллионер, а грустный.
+N | hero:sad act:car | Ты не знаешь, что ему ответить. Ты не помнишь, каким был до пульта.
+N | hero:happy | Тебе пятнадцать лет. У тебя есть всё.
+N | hero:think | Кроме одного. Ты больше не помнишь, когда последний раз чего-то боялся.
+@loc city_day
+I:phone_msg=+2 418 подписчиков | fast | У тебя миллион подписчиков. Тебя узнают в метро.
+N | hero:grin npc1:happy npc2:happy npc3:happy fast | Незнакомые люди просят сфотографироваться.
+N | hero:smug | Учёные давно знают одну странную вещь про сожаления.
+N | hero:think | В исследовании Гиловича и Медвек люди в долгой перспективе сильнее жалели о том, чего не сделали, чем о своих ошибках.
+N | hero:smug act:remote | А ты больше никогда не будешь жалеть ни о чём. Ты так думаешь.
+
+# ===================== АКТ 3: НО ТЫ НАЧИНАЕШЬ ЗАМЕЧАТЬ =====================
+@loc home_kitchen
+N | sonya:happy hero:neutral act:cake2 | Но ты начинаешь замечать странные вещи.
+D:sonya | sonya:happy | Ты же помнишь, что у меня завтра день рождения?
+N | hero:shock | Ты не помнишь. Совсем. Ни даты, ни того, что ей исполнится восемь.
+N | sonya:sad hero:shock | Соня смотрит на тебя так, будто ты разбил ей мороженое.
+@loc hero_room_night
+N | hero:think act:radio | Ты пытаешься вспомнить свою любимую песню. Её нет.
+N | hero:scared | Есть пустое место, где она раньше была.
+N | mom:neutral hero:think act:soup | Мама готовит твой любимый суп. Ты не помнишь, какой у него вкус.
+I:notebook=1. песня? 2. Соня — д.р.? 3. вкус супа? | | Ты начинаешь записывать всё, что пропало.
+I:notebook=47 нажатий = 47 дыр | punch | Сорок семь нажатий. Сорок семь пустых мест.
+N | hero:scared act:remote | Каждое нажатие что-то забирает. Одно воспоминание. Случайное.
+N | hero:think | Учёные знают, что память и без пульта ненадёжная.
+N | hero:think | Ещё Эббингауз в девятнадцатом веке показал, что за сутки мы забываем больше половины выученного.
+N | hero:scared | Но тебе страшно не от того, что ты забываешь. А от того, что ты не знаешь, что именно.
+@loc street_day
+N | lyoha:grin hero:neutral act:notebook | Лёха рассказывает шутку из блокнота. Номер сто сорок.
+D:lyoha | lyoha:grin act:notebook | Помнишь, как мы в пятом классе застряли в лифте с директором?
+N | hero:neutral lyoha:think | Ты смеёшься. Ты не помнишь никакого лифта.
+N | lyoha:sad hero:neutral | Лёха замечает. Он ничего не говорит. Но закрывает блокнот.
+@loc city_day
+N | hero:shock act:walk | Однажды ты выходишь из школы и не знаешь, в какую сторону идти домой.
+N | hero:scared | Ты ходишь по этой улице девять лет. Улица чужая.
+N | hero:scared act:phone | Ты открываешь карту в телефоне, чтобы найти собственный дом.
+@loc hero_room_night
+N | hero:think act:bike | В шкафу стоит велосипед. Ты не помнишь, как на нём ездить.
+N | hero:sad | Ты учился летом в шесть лет. Папа держал седло. Ты знаешь это только потому, что мама рассказывала.
+N | hero:scared act:remote | Ты считаешь нажатия в блокноте. Сто двенадцать.
+I:notebook=112 | punch | Сто двенадцать дыр в голове.
+N | hero:think act:remote | Ты решаешь нажимать только в крайнем случае.
+N | hero:smug | Крайний случай наступает на следующий день. Потом ещё через день. Потом каждый день.
+
+# ===================== АКТ 4: ЭСКАЛАЦИЯ =====================
+@loc store
+N | hero:neutral npc1:neutral | Ты должен остановиться. Но вечером ты заходишь в магазин за хлебом.
+N | robber:angry npc1:scared hero:shock fast punch | Вбегает человек в маске. Кассирша кричит.
+I:remote_press | rewind fast |
+N | hero:think fast | Ты пробуешь крикнуть. Не помогает.
+I:remote_press | rewind fast |
+N | hero:think fast | Ты пробуешь закрыть дверь. Не успеваешь.
+I:remote_press | rewind fast |
+N | hero:scared fast | Ты нажимаешь двадцать, тридцать, сорок раз.
+N | hero:smug act:shelf | На сорок первый раз ты роняешь стеллаж с консервами прямо ему под ноги.
+N | robber:shock act:fall punch | Грабитель падает. Охранник прыгает сверху.
+N | hero:neutral act:run | Ты уходишь, пока никто не спросил твоё имя.
+@loc police
+N | cop:think act:board | Утром полиция смотрит записи с камер.
+N | cop:shock | На видео мальчик заранее знает каждое движение грабителя. За секунду до того, как оно случится.
+I:wanted | punch | Тебя ищут. Не как преступника. Как загадку.
+D:cop | cop:think | Найдите мне этого пацана. Я хочу знать, как он это делает.
+@loc school_hall
+N | cop:think hero:scared npc1:shock | Через три дня в коридоре школы стоит человек в форме. Майор Соколов.
+D:cop | cop:smug hero:scared | Можно тебя на минутку, герой?
+N | hero:scared act:remote fast | Ты нажимаешь. Ты сворачиваешь в туалет за десять секунд до встречи.
+I:remote_press | rewind fast |
+N | cop:think fast | Майор приходит на следующий день. Ты уходишь через спортзал.
+I:remote_press | rewind fast |
+N | cop:angry fast | Он ждёт у подъезда. Ты уходишь через крышу.
+@loc rooftop_night
+N | hero:scared act:run | Ты бегаешь от него неделю. Нажимаешь по тридцать раз в день.
+N | hero:sad | Каждый побег стоит тебе ещё одного кусочка жизни.
+N | hero:think | Ты не помнишь своё первое сентября. Не помнишь море, где был с родителями.
+N | hero:sad act:remote | Ты спасаешь себя от вопросов. И теряешь ответы.
+@loc school_hall
+N | vika:happy hero:neutral | Вика приглашает тебя в кино.
+N | vika:happy hero:sad | Но каждая её улыбка — это четырнадцатая попытка.
+N | hero:sad | Ты не знаешь, понравился бы ты ей с первой.
+@loc cafe
+N | vika:happy hero:neutral | В кафе после кино Вика рассказывает про свою собаку. Её зовут Пончик.
+N | vika:happy hero:think | Ты киваешь. Ты пытаешься запомнить. Пончик. Пончик. Пончик.
+D:vika | vika:happy | А ты помнишь, как меня зовут? Шучу.
+N | hero:scared vika:happy punch | Ты не помнишь. Ты правда не помнишь.
+I:remote_press | rewind fast |
+N | hero:scared act:phone | Ты отматываешь, достаёшь телефон и подсматриваешь в переписке. Вика. Её зовут Вика.
+N | vika:love hero:sad | Она так и не узнаёт. А ты платишь за эту ложь ещё одним воспоминанием.
+N | hero:sad | Ты выходишь из кафе и не помнишь, какое мороженое заказывал.
+N | gosha:sad hero:neutral | Гоша теперь ходит по коридору, прижимаясь к стене.
+N | hero:sad | Ты вдруг понимаешь, что тоже его боишься. Себя.
+@loc home_living
+N | mom:happy hero:neutral act:tv | Мама смотрит твоё интервью по телевизору третий раз подряд.
+D:mom | mom:happy | Я так тобой горжусь, сынок.
+N | hero:sad mom:happy | Ты не помнишь, как она называла тебя, когда ты был маленьким. А она называла. Каждый вечер.
+@loc home_kitchen
+N | mom:think hero:neutral | Ночью мама находит тебя на кухне. Ты сидишь над блокнотом со списком пропавших воспоминаний.
+D:mom | mom:think | Ты почему не спишь?
+D:hero | hero:sad mom:think | Мам, а как ты меня называла в детстве?
+N | mom:shock hero:sad | Мама замирает. Потом садится рядом.
+D:mom | mom:love | Зайчонок. Ты сам себя так называл. Ты что, забыл?
+N | hero:cry mom:love | Ты киваешь. Мама обнимает тебя и ничего не спрашивает.
+N | mom:love | Она не знает про пульт. Но она знает, что с её сыном что-то не так.
+N | hero:sad act:remote | Ты мог бы отмотать этот разговор. Ты не отматываешь.
+
+# ===================== ДНО =====================
+@loc party
+N | lyoha:happy hero:neutral npc1:happy npc2:happy | Суббота. День рождения Лёхи. Он позвал только тебя и пару ребят.
+N | lyoha:grin act:notebook | Он дарит тебе подарок. Свой блокнот. Все пятьсот шуток.
+D:lyoha | lyoha:grin act:notebook | Тут всё про нас. С первого класса.
+N | hero:shock | Ты открываешь первую страницу. Там написано имя.
+N | hero:scared punch | И ты не знаешь, чьё это имя.
+D:hero | hero:scared lyoha:sad | Спасибо… э-э… друг.
+N | lyoha:sad hero:scared | Лёха смотрит на тебя очень долго.
+D:lyoha | lyoha:sad | Мы знакомы?
+N | lyoha:sad act:walk_away | Он говорит это как шутку. Но ему не смешно.
+I:remote | | Пульт лежит в кармане. Десять секунд. Можно всё исправить.
+N | hero:cry | Но исправить можно слово. Нельзя исправить то, что ты забыл его имя.
+
+# ===================== ОТКАЗ =====================
+@loc hero_room_night
+N | hero:sad act:drawer | Ты кладёшь пульт в ящик стола. Под старые тетради.
+N | hero:neutral | Утром ты проливаешь чай на брюки. И просто идёшь переодеваться.
+@loc classroom
+N | teacher:smug hero:neutral | Пал Палыч вызывает к доске. Ты получаешь тройку.
+N | hero:happy | Это самая честная оценка за весь год.
+@loc school_hall
+N | gosha:neutral hero:neutral | Ты подходишь к Гоше и извиняешься. Он не понимает за что.
+N | gosha:happy hero:happy | Но кивает. И первый раз за три года говорит нормально.
+D:gosha | gosha:happy | Ладно. Проехали.
+@loc street_day
+N | lyoha:neutral hero:sad | Ты приходишь к Лёхе и говоришь правду. Про пульт. Про торт. Про лифт, которого не помнишь.
+N | lyoha:think act:notebook | Лёха долго молчит. Потом открывает блокнот на первой странице.
+N | lyoha:happy hero:neutral act:notebook | И начинает читать тебе вашу жизнь. Шутку за шуткой.
+N | hero:think | Психологи знают, что каждый раз, когда мы вспоминаем что-то, мозг собирает воспоминание заново.
+N | hero:happy lyoha:grin | Лёха собирает тебя заново. Страница за страницей.
+D:lyoha | lyoha:grin act:notebook | Шутка номер один. Ты тогда сказал, что Пал Палыч похож на шкаф. Он услышал.
+N | hero:grin lyoha:grin | Ты смеёшься. Ты не помнишь этого. Но смеёшься по-настоящему.
+@loc police
+N | cop:think hero:neutral | Ты сам приходишь к майору Соколову. Без пульта.
+D:cop | cop:think | Ну и как ты это делал?
+D:hero | hero:neutral cop:think | Я просто знал, что будет через десять секунд. Больше не знаю.
+N | cop:smug | Майор долго смотрит на тебя. Потом закрывает папку.
+D:cop | cop:smug | Знаешь, через десять секунд я никогда не знаю, что будет. И ничего, живу.
+@loc home_kitchen
+N | mom:happy hero:happy sonya:grin | Вечером ты просишь маму рассказать, как ты учился ездить на велосипеде.
+N | mom:love hero:happy | Мама рассказывает. Три раза подряд. Ты просишь ещё.
+N | sonya:grin hero:happy | Соня рассказывает, как ты ловил её мороженое. Она помнит то, чего уже не помнишь ты.
+N | hero:happy | Оказывается, твою жизнь хранят другие люди. Нужно только спросить.
+@loc office
+N | boss:angry hero:neutral | Аркадий звонит тебе каждый день. Потом присылает людей к школе.
+D:boss | boss:angry | Сто пятьдесят миллионов. Последнее предложение.
+D:hero | hero:neutral boss:angry | Я больше ничего не знаю про будущее. Честно.
+N | boss:shock hero:happy | Ты кладёшь трубку. Это первое «нет», которое ты не отменяешь.
+@loc street_day
+N | lyoha:grin hero:happy act:walk | Вы с Лёхой снова ходите домой пешком. Через гаражи, как в пятом классе.
+D:lyoha | lyoha:grin | Слушай, а помнишь… а, ладно. Я тебе расскажу.
+N | hero:happy lyoha:grin | Ты спотыкаешься о бордюр. Лёха ржёт. Ты тоже.
+N | hero:happy | Ты не отменяешь. Это смешно. Это твоё.
+
+# ===================== КУЛЬМИНАЦИЯ =====================
+@loc home_living
+N | sonya:grin hero:happy act:balloons | В воскресенье у Сони день рождения. Восемь лет.
+N | sonya:grin hero:happy | Ты встаёшь в шесть утра и надуваешь сорок шариков. Без всякого пульта.
+N | hero:grin act:balloons fast | Три шарика лопаются у тебя перед носом. Ты подпрыгиваешь каждый раз.
+D:sonya | sonya:love | Это лучшее утро в моей жизни!
+N | hero:happy sonya:love | Она говорит это каждый год. Но этот год ты точно запомнишь.
+N | mom:happy hero:happy act:remote | Мама убирается в твоей комнате и находит пульт в ящике. Думает, что от телевизора.
+N | lyoha:grin act:notebook | Лёха приходит с подарком и блокнотом. Записывает Сонины шутки. Они лучше ваших.
+D:lyoha | lyoha:grin act:notebook | Номер пятьсот один. Автор — Соня.
+N | hero:happy | Ты думаешь, что всё наконец закончилось.
+N | hero:neutral punch | Ты ошибаешься.
+@loc crosswalk
+N | sonya:grin mom:happy hero:happy | Восемь лет Соне вы празднуете в парке через дорогу.
+N | sonya:grin act:ball | У неё новый мяч. Мяч катится на проезжую часть.
+N | sonya:grin act:run fast | Соня бежит за ним.
+N | bus:scared act:bus_brake fast punch | Автобус не успевает затормозить.
+N | hero:scared fast | Пульт дома. В ящике. Под тетрадями.
+N | hero:scared act:pocket punch | Но твоя рука в кармане нащупывает что-то холодное.
+D:mom | mom:shock | Сыночек, ты забыл его на столе. Я положила тебе в куртку.
+I:remote_press | rewind fast |
+N | hero:scared act:run fast | Ты бежишь. Не успеваешь.
+I:remote_press | rewind fast |
+N | hero:scared fast | Ты кричишь. Она не слышит.
+I:remote_press | rewind fast |
+N | hero:scared fast | Десяти секунд не хватает. Тебе нужно начать раньше. Ещё раньше. Ещё.
+N | hero:cry act:remote | Ты знаешь, сколько это стоит. Ты считаешь нажатия.
+I:notebook=23 нажатия | punch | Двадцать три нажатия. Двадцать три воспоминания.
+N | hero:cry | Ты не знаешь, какие. Может быть, мамино лицо. Может быть, Лёха.
+N | hero:scared act:remote | Ты нажимаешь.
+I:remote_press | rewind fast |
+N | hero:scared act:run | На двадцать третий раз ты оказываешься у дороги раньше мяча.
+N | hero:shock sonya:shock act:catch punch | Ты ловишь мяч. Соня врезается в тебя. Автобус проезжает мимо.
+N | bus:happy | Водитель сигналит и машет вам рукой.
+I:remote_crack | punch | Пульт в твоей руке трескается. Кнопка гаснет.
+N | hero:neutral | Ты не помнишь, откуда он у тебя взялся.
+N | mom:cry hero:neutral sonya:cry act:hug | Мама прижимает вас обоих так сильно, что у тебя хрустит спина.
+N | hero:happy mom:cry | И ты помнишь её лицо. Ты помнишь его.
+
+# ===================== РАЗВЯЗКА-ЗЕРКАЛО =====================
+@loc party
+N | mom:happy hero:grin act:cake | Через год маме исполняется сорок один. Ты снова несёшь торт.
+I:cake_fall | punch | И снова наступаешь на кота.
+N | mom:grin sonya:grin npc1:grin npc2:grin | Сорок гостей смеются. Мама смеётся громче всех.
+N | hero:happy | Отменять нечего.
+N | driver:grin act:newcar | Рустам всё ещё возит маму. Теперь он слушает ещё и Сонины песни.
+N | gosha:happy hero:happy | Гоша приходит на праздник. С подарком.
+N | vika:happy hero:love | Вика сидит рядом с тобой. С первой попытки.
+D:vika | vika:happy | Ты всё ещё смешной.
+N | lyoha:grin act:notebook | Лёха дарит тебе новый блокнот. Пустой.
+D:lyoha | lyoha:grin act:notebook | Этот заполним заново. Шутка номер один.
+N | hero:grin lyoha:grin | Ты рассказываешь ему шутку. Она ужасная.
+D:lyoha | lyoha:smug | Не смешно. Записываю.
+
+# ===================== ВОПРОС И CTA =====================
+@loc hero_room_night
+@loc stadium
+N | hero:grin npc1:grin teacher:happy | В субботу ты играешь в футбол во дворе школы. Пропускаешь семь мячей.
+D:teacher | teacher:grin | Ну ты и дырявый! Завтра опять в ворота.
+N | hero:happy | Ты смеёшься громче всех. Завтра ты снова встанешь в ворота.
+@loc home_kitchen
+N | mom:happy hero:happy sonya:grin | Мама снова готовит суп. Ты пробуешь его как в первый раз.
+D:mom | mom:happy | Ну как?
+D:hero | hero:grin mom:happy | Это мой любимый. Теперь точно.
+N | sonya:grin act:icecream_drop | Соня роняет мороженое. Ты не ловишь.
+N | hero:grin sonya:grin act:icecream | Ты отдаёшь ей своё. Это ещё лучше.
+@loc hero_room_night
+N | hero:think act:remote_broken | Пульт лежит в ящике. Сломанный. Ты его не выбрасываешь.
+N | hero:think | Иногда ты достаёшь его и смотришь на погасшую кнопку.
+N | hero:happy | А потом убираешь обратно. Ошибки теперь твои. И воспоминания тоже.
+N | hero:smug | А ты бы нажал на кнопку, если бы знал цену?
+N | hero:grin subscribe | Напиши в комментариях. И подпишись — завтра новая история.
