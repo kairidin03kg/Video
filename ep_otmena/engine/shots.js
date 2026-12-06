@@ -4,7 +4,7 @@ function hashStr(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%10
 const STRONG=new Set(['shock','scared','cry','smug','angry','love']);
 
 function plan(tl){
-  TL=tl;SHOTS=[];
+  TL=tl;SHOTS=[];LANG=tl.lang||'ru';
   const L=tl.lines;let lastScene=null,lastLoc=null,ctr=0,press=0;
   for(let i=0;i<L.length;i++){
     const line=L[i],t0=line.start,t1=i+1<L.length?L[i+1].start:tl.total;

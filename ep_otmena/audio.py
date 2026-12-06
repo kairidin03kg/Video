@@ -58,17 +58,22 @@ for i, l in enumerate(L):
         put(voice, load(l['wav']), l['start'])
 
 # ---------- секции музыки ----------
-def find(sub):
+def find(*subs):  # маркер секции: первая строка, содержащая любой из вариантов (ru/en)
     for l in L:
-        if sub in l['text']:
+        if any(x in l['text'] for x in subs):
             return l['start']
-    raise KeyError(sub)
+    raise KeyError(subs)
 
-marks = [(0, 'tense'), (find('Маме сорок лет'), 'happy'), (find('А потом ты понимаешь'), 'bright'),
-         (find('Но ты начинаешь замечать'), 'dark'), (find('Ты должен остановиться'), 'tense'),
-         (find('Суббота. День рождения'), 'dark'), (find('Ты кладёшь пульт в ящик'), 'warm'),
-         (find('Восемь лет Соне вы празднуете'), 'tense'), (find('Пульт в твоей руке трескается'), 'warm'),
-         (find('Через год маме'), 'happy'), (find('Пульт лежит в ящике. Сломанный'), 'warm'), (TOTAL, None)]
+marks = [(0, 'tense'), (find('Маме сорок лет', 'Mom is turning forty'), 'happy'),
+         (find('А потом ты понимаешь', 'And then you realize'), 'bright'),
+         (find('Но ты начинаешь замечать', 'But you start noticing'), 'dark'),
+         (find('Ты должен остановиться', 'You need to stop'), 'tense'),
+         (find('Суббота. День рождения', "Saturday. Leo's birthday"), 'dark'),
+         (find('Ты кладёшь пульт в ящик', 'You put the remote in your desk'), 'warm'),
+         (find('Восемь лет Соне вы празднуете', "You celebrate Sophie's eighth"), 'tense'),
+         (find('Пульт в твоей руке трескается', 'The remote cracks in your hand'), 'warm'),
+         (find('Через год маме', 'A year later, Mom turns'), 'happy'),
+         (find('Пульт лежит в ящике. Сломанный', 'The remote sits in the drawer. Broken'), 'warm'), (TOTAL, None)]
 mus = np.zeros(N)
 beat = 60 / 100
 bar = 4 * beat

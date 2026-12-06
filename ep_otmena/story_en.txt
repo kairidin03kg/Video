@@ -1,0 +1,420 @@
+# "What if you had an UNDO button?" — English script, ~18 min
+# Same format as story.txt:  TYPE | markup | text
+# Names: Leo (best friend), Gus (bully), Mr. Palmer (teacher), Vicky, Sophie (sister),
+#        Ray (driver), Mr. Archer (businessman), Detective Cole
+
+# ===================== HOOK: FLASH-FORWARD =====================
+@loc city_night
+N | hero:smug driver:neutral act:car fast punch | In one week, you'll have a car with a personal driver.
+I:money | fast | Three million dollars in your bank account.
+@loc police
+I:wanted | fast punch | The police will be hunting for a kid nobody can catch.
+@loc street_day
+N | lyoha:think hero:shock fast | And your best friend will look at you and ask…
+D:lyoha | lyoha:think hero:shock punch | Do I know you?
+@loc party
+N | hero:happy mom:happy sonya:grin act:cake | And it all started with a cake.
+
+# ===================== COLD OPEN =====================
+N | mom:happy sonya:grin npc1:happy npc2:happy | Mom is turning forty. There are forty guests in the living room.
+N | hero:grin act:cake | You're carrying the cake with the candles, and you feel like a hero.
+I:cake_fall | punch | Then you step on the cat.
+N | mom:shock sonya:shock npc1:shock npc2:shock fast | Forty guests go silent at the exact same time.
+N | hero:scared act:pocket | In your pocket, you feel something cold.
+I:remote | | A remote. One red button. It says: UNDO.
+I:remote_press | rewind | You press it.
+N | hero:shock act:cake | The cake is back in your hands. The candles are burning.
+N | hero:shock mom:happy | The cat is only just walking down the hallway.
+N | hero:grin act:cake | You step over the cat.
+N | mom:love sonya:grin npc1:happy | Mom cries happy tears. Nobody remembers a thing.
+N | hero:smug | Except you.
+
+# ===================== PREMISE =====================
+@loc hero_room_night
+I:remote | | The remote has one rule. It rewinds exactly ten seconds.
+N | hero:think act:remote | Not a second more. And you can press it as many times as you want.
+N | hero:grin act:remote | Ten seconds sounds like nothing.
+N | hero:smug | In a week, you'll realize it's the most dangerous thing in the world.
+N | hero:think | But you don't know yet that every press has a price.
+N | hero:neutral punch | And you don't pay with money.
+
+# ===================== ACT 1: AT FIRST IT'S FUN =====================
+@loc school_hall
+N | hero:happy npc1:neutral npc2:neutral | At first, it's just fun.
+N | gosha:angry hero:scared | Gus from ninth grade punches you in the shoulder every single morning. Three years in a row.
+D:gosha | gosha:smug hero:scared | Morning, nerd.
+I:remote_press | rewind |
+N | gosha:shock hero:smug act:dodge | Now you know exactly when he'll swing. You step to the left.
+N | gosha:shock act:fall | Gus flies straight into the lockers.
+N | npc1:grin npc2:grin npc3:grin | The whole hallway sees it.
+N | gosha:sad | Gus never touches you again. Never ever.
+@loc classroom
+N | teacher:angry hero:shock | Mr. Palmer calls you up to the board. You're not ready.
+D:teacher | teacher:smug | Well, genius, what's the sine of thirty degrees?
+N | hero:think | You say "one." The whole class laughs.
+I:remote_press | rewind |
+N | hero:smug teacher:shock | You say "one half."
+D:teacher | teacher:shock | A plus.
+N | hero:grin npc1:shock npc2:shock | In one week, you have straight A's. You haven't opened a single textbook.
+@loc school_hall
+N | vika:neutral hero:love | Vicky from the class next door has never said a word to you.
+N | hero:grin vika:neutral | You say "hi." She walks right past.
+I:remote_press | rewind |
+N | hero:think vika:neutral | You try a joke. Not funny.
+I:remote_press | rewind fast |
+N | hero:think vika:neutral fast | A compliment. Nope.
+I:remote_press | rewind fast |
+N | hero:smug vika:happy | On the fourteenth try, she laughs.
+D:vika | vika:happy | You're funny. Why haven't we ever talked before?
+N | hero:love vika:happy | You know why. But you don't say it.
+@loc home_kitchen
+N | sonya:sad hero:neutral act:icecream_drop | Your little sister Sophie drops her ice cream. She's seven. This is a tragedy.
+I:remote_press | rewind |
+N | sonya:grin hero:happy act:icecream | You catch the ice cream in midair. Sophie looks at you like you're a superhero.
+D:sonya | sonya:love | You're the best brother in the world!
+@loc canteen
+N | hero:happy npc1:neutral npc2:neutral | In the cafeteria, you watch the lunch lady serving pizza.
+N | hero:grin npc1:shock | You get the smallest slice. You press the button.
+I:remote_press | rewind fast |
+N | hero:smug act:tray | You get in line ten seconds earlier. You get the biggest slice.
+N | hero:grin | You do it every day. Nine days in a row.
+D:cook | cook:think | Hey, how are you always first?
+N | hero:smug | You shrug. Lucky, I guess.
+@loc stadium
+N | hero:neutral teacher:think npc1:neutral npc2:neutral | In gym class, you play soccer. You're in goal. You've never been in goal.
+N | npc1:grin act:kick fast | The ball flies into the right corner. Goal.
+I:remote_press | rewind fast |
+N | hero:smug act:jump punch | You dive to the right corner early. The ball sticks to your hands.
+N | npc1:shock npc2:shock teacher:shock | You save twelve shots out of twelve.
+D:teacher | teacher:shock | You should be on the city team!
+N | hero:smug | You don't join the team. The remote won't be with you at every game. Actually, it will.
+@loc street_day
+N | mom:shock hero:neutral act:newcar | Mom backs out of the driveway and clips the neighbor's fence.
+I:remote_press | rewind |
+D:hero | hero:grin mom:think | Mom, go right!
+N | mom:happy hero:smug | She turns the wheel. The fence is fine. Mom never even finds out she almost went broke.
+N | hero:happy | You start fixing the world, ten seconds at a time.
+N | hero:grin npc1:happy | You catch phones people drop. You catch falling cups. You make every green light.
+N | hero:smug act:remote | A life without mistakes turns out to be very convenient.
+@loc street_day
+N | lyoha:grin hero:grin | Your best friend Leo has known you since first grade.
+N | lyoha:happy act:notebook | He carries a notebook everywhere, and he writes down all your inside jokes.
+D:lyoha | lyoha:grin act:notebook | Writing that down. That's number three hundred twelve.
+N | hero:grin lyoha:grin | You don't tell him about the remote. Not yet.
+N | hero:think | And there's one thing you haven't undone even once.
+N | hero:sad | You're saving it for an emergency.
+
+# ===================== SUBSCRIBE CTA =====================
+@loc hero_room_night
+N | hero:smug act:remote subscribe | If you would have pressed it too, subscribe. Now let's keep going.
+
+# ===================== ACT 2: TEN SECONDS = MONEY =====================
+@loc home_living
+N | hero:think act:tv | And then you realize that ten seconds is money.
+I:tv_news="MILLION QUESTIONS" IS LOOKING FOR PLAYERS | | A quiz show ad comes on TV. The grand prize is three million dollars.
+N | hero:grin | On this quiz show, you get exactly ten seconds to answer.
+@loc tv_studio
+N | host:grin hero:smug | Two weeks later, you're sitting in the studio under the spotlights.
+D:host | host:grin | Question one! What is the capital of Australia?
+N | hero:think | You say "Sydney." Red light.
+I:remote_press | rewind fast |
+N | hero:smug host:shock | Canberra. Green light.
+N | hero:smug host:shock fast | Question two. Three. Ten.
+N | hero:think fast | Sometimes you get it wrong five times in a row.
+N | host:shock hero:smug | The host has never seen anyone guess with this much confidence.
+I:quiz_score=$3,000,000 | punch | Final question. Three million dollars.
+D:host | host:shock act:confetti | We… we have a winner!
+@loc home_kitchen
+N | mom:cry hero:happy sonya:grin | Mom is crying in the kitchen, holding the bank statement.
+N | mom:shock hero:smug | For twenty years, she took three buses to get to work.
+@loc street_day
+N | hero:grin mom:shock act:newcar | You buy her a car. And a driver.
+N | driver:happy act:newcar | The driver's name is Ray. He listens to old country songs and he's always smiling.
+D:driver | driver:grin act:newcar | Where to, boss?
+N | mom:love driver:happy act:newcar | For the first time in twenty years, Mom is late for work. On purpose.
+@loc village
+N | granny:happy hero:happy act:newcar | On the weekend, Ray drives you all to Grandma's farm. Four hours on the highway.
+N | granny:shock hero:smug | Grandma's roof has been leaking for forty years. Every fall, she puts buckets under it.
+N | hero:grin granny:shock | You hire a crew. In three days, Grandma has a new roof, a new fence, and a washing machine.
+D:granny | granny:cry | Sweetheart… where did you get all this money?
+D:hero | hero:smug granny:cry | Got lucky, Grandma.
+N | granny:love hero:happy | Grandma hugs you three times and packs twelve jars of pickles into your bag.
+N | hero:think | On the way home, you try to remember how her house used to smell when you were little.
+N | hero:sad | It smells like fresh paint. And the old smell is gone. Everywhere.
+@loc city_day
+N | hero:smug act:crowd | You're on the news. "The boy genius from an ordinary school."
+@loc school_hall
+N | teacher:grin hero:smug npc1:happy npc2:happy | The principal hangs your photo at the school entrance. Right next to the astronauts.
+N | gosha:sad hero:smug | Gus walks past the photo and looks away.
+@loc city_day
+N | hero:neutral npc1:scared | On the street, a flower pot falls off a balcony. Right above an old lady with grocery bags.
+I:remote_press | rewind fast |
+N | hero:smug act:catch punch | You walk over early and catch the pot with one hand.
+D:granny | granny:shock | Oh, young man! Where did you come from?
+N | npc1:shock npc2:shock npc3:shock | Someone films it on their phone. The video gets five million views overnight.
+I:phone_msg=5,000,000 views | punch | People are commenting in twelve languages.
+@loc tv_studio
+N | host:happy hero:smug | You get invited on the morning show. Then the late night show.
+D:host | host:grin | How do you always do it?
+D:hero | hero:smug host:grin | I just know what happens ten seconds from now.
+N | host:grin npc1:grin npc2:grin | The audience laughs. Everyone thinks it's a joke.
+@loc city_night
+N | hero:smug driver:happy act:car | Ray drives you around the city in a black car. You sit in the back, like a president.
+D:driver | driver:grin act:car | Boss, how about we skip school today?
+N | hero:smug act:car | You let yourself skip. The teachers give you A's anyway.
+@loc stadium
+N | hero:smug npc1:happy npc2:happy | Then a soccer club calls. They need a goalkeeper for the cup final.
+N | teacher:shock hero:smug | Mr. Palmer drives you to the stadium himself. He's silent the whole way, out of pride.
+N | npc1:grin npc2:grin npc3:grin act:crowd | Twenty thousand people in the stands. Zero to zero. Penalty shootout.
+N | npc1:smug act:kick fast | The first kick: bottom left.
+I:remote_press | rewind fast |
+N | hero:smug act:jump punch | You're already there.
+N | npc1:shock act:kick fast | The second kick: top corner.
+I:remote_press | rewind fast |
+N | hero:smug act:jump punch | You're already there.
+N | hero:grin fast | Third. Fourth. Fifth. You don't let a single one in.
+N | npc1:grin npc2:grin npc3:grin act:crowd punch | Twenty thousand people are chanting your name.
+N | hero:think | And right at that moment, you're trying to remember your first grade teacher's name. And you can't.
+@loc office
+N | boss:smug hero:neutral | After the game, a man in a very expensive suit walks up to you.
+D:boss | boss:smug hero:neutral | My name is Mr. Archer. I don't believe in miracles. I believe in numbers.
+N | boss:smug act:money | He takes you to his office on the fortieth floor. Floor-to-ceiling windows.
+D:boss | boss:smug | I need someone who knows what happens ten seconds from now. One hundred million.
+I:money | punch | One hundred million dollars. For one year.
+N | hero:think boss:smug | You realize you'd have to press the button a thousand times a day.
+N | hero:scared | In a year, you wouldn't even remember your own name.
+D:hero | hero:neutral boss:shock | I'll think about it.
+N | boss:angry | Mr. Archer smiles. It's the smile of a man who hasn't heard the word "no" in twenty years.
+@loc city_night
+N | hero:sad act:car | You ride home in the back seat, watching the city lights.
+D:driver | driver:think act:car | Boss, you look kind of sad. A millionaire, and sad.
+N | hero:sad act:car | You don't know what to tell him. You don't remember who you were before the remote.
+N | hero:happy | You're fifteen. You have everything.
+N | hero:think | Except one thing. You can't remember the last time you were scared of anything.
+@loc city_day
+I:phone_msg=+2,418 followers | fast | You have a million followers. People recognize you on the subway.
+N | hero:grin npc1:happy npc2:happy npc3:happy fast | Strangers ask you for selfies.
+N | hero:smug | Scientists have known one strange thing about regret for a long time.
+N | hero:think | In a study by Gilovich and Medvec, over the long run, people regretted the things they didn't do more than their mistakes.
+N | hero:smug act:remote | And you'll never regret anything again. Or so you think.
+
+# ===================== ACT 3: BUT YOU START NOTICING =====================
+@loc home_kitchen
+N | sonya:happy hero:neutral act:cake2 | But you start noticing strange things.
+D:sonya | sonya:happy | You remember my birthday is tomorrow, right?
+N | hero:shock | You don't remember. At all. Not the date, not that she's turning eight.
+N | sonya:sad hero:shock | Sophie looks at you like you just smashed her ice cream.
+@loc hero_room_night
+N | hero:think act:radio | You try to remember your favorite song. It's gone.
+N | hero:scared | There's just an empty space where it used to be.
+N | mom:neutral hero:think act:soup | Mom makes your favorite soup. You can't remember what it tastes like.
+I:notebook=1. song? 2. Sophie's b-day? 3. soup taste? | | You start writing down everything that's missing.
+I:notebook=47 presses = 47 holes | punch | Forty-seven presses. Forty-seven empty spaces.
+N | hero:scared act:remote | Every press takes something away. One memory. A random one.
+N | hero:think | Scientists know memory is unreliable even without a remote.
+N | hero:think | Back in the eighteen hundreds, Ebbinghaus showed that we forget more than half of what we learn within a day.
+N | hero:scared | But what scares you isn't that you're forgetting. It's that you don't know what.
+@loc street_day
+N | lyoha:grin hero:neutral act:notebook | Leo tells a joke from the notebook. Number one hundred forty.
+D:lyoha | lyoha:grin act:notebook | Remember in fifth grade when we got stuck in the elevator with the principal?
+N | hero:neutral lyoha:think | You laugh. You don't remember any elevator.
+N | lyoha:sad hero:neutral | Leo notices. He doesn't say anything. But he closes the notebook.
+@loc city_day
+N | hero:shock act:walk | One day, you walk out of school and you don't know which way is home.
+N | hero:scared | You've walked down this street for nine years. It feels like a stranger's street.
+N | hero:scared act:phone | You open the map on your phone to find your own house.
+@loc hero_room_night
+N | hero:think act:bike | There's a bike in your closet. You don't remember how to ride it.
+N | hero:sad | You learned one summer when you were six. Dad held the seat. You only know that because Mom told you.
+N | hero:scared act:remote | You count the presses in your notebook. One hundred twelve.
+I:notebook=112 | punch | One hundred twelve holes in your head.
+N | hero:think act:remote | You decide to press it only in emergencies.
+N | hero:smug | The emergency comes the very next day. And the day after that. And then every day.
+
+# ===================== ACT 4: ESCALATION =====================
+@loc store
+N | hero:neutral npc1:neutral | You need to stop. But that evening, you stop by the store for some bread.
+N | robber:angry npc1:scared hero:shock fast punch | A man in a mask bursts in. The cashier screams.
+I:remote_press | rewind fast |
+N | hero:think fast | You try shouting. Doesn't work.
+I:remote_press | rewind fast |
+N | hero:think fast | You try locking the door. Too slow.
+I:remote_press | rewind fast |
+N | hero:scared fast | You press it twenty, thirty, forty times.
+N | hero:smug act:shelf | On the forty-first try, you knock a shelf of canned food right under his feet.
+N | robber:shock act:fall punch | The robber goes down. The security guard jumps on top of him.
+N | hero:neutral act:run | You leave before anyone can ask your name.
+@loc police
+N | cop:think act:board | In the morning, the police watch the security footage.
+N | cop:shock | In the video, a kid knows every move the robber makes. One second before it happens.
+I:wanted | punch | They're looking for you. Not as a criminal. As a mystery.
+D:cop | cop:think | Find me that kid. I want to know how he does it.
+@loc school_hall
+N | cop:think hero:scared npc1:shock | Three days later, a man in uniform is standing in your school hallway. Detective Cole.
+D:cop | cop:smug hero:scared | Got a minute, hero?
+N | hero:scared act:remote fast | You press it. You duck into the bathroom ten seconds before you meet.
+I:remote_press | rewind fast |
+N | cop:think fast | The detective comes back the next day. You slip out through the gym.
+I:remote_press | rewind fast |
+N | cop:angry fast | He waits outside your building. You escape over the roof.
+@loc rooftop_night
+N | hero:scared act:run | You run from him for a whole week. Thirty presses a day.
+N | hero:sad | Every escape costs you one more piece of your life.
+N | hero:think | You don't remember your first day of school. You don't remember the beach trip with your parents.
+N | hero:sad act:remote | You save yourself from the questions. And you lose the answers.
+@loc school_hall
+N | vika:happy hero:neutral | Vicky asks you to the movies.
+N | vika:happy hero:sad | But every smile of hers is the fourteenth try.
+N | hero:sad | You'll never know if she would've liked you on the first one.
+@loc cafe
+N | vika:happy hero:neutral | At the café after the movie, Vicky tells you about her dog. His name is Muffin.
+N | vika:happy hero:think | You nod. You try to remember. Muffin. Muffin. Muffin.
+D:vika | vika:happy | Do you even remember my name? Just kidding.
+N | hero:scared vika:happy punch | You don't. You really don't.
+I:remote_press | rewind fast |
+N | hero:scared act:phone | You rewind, pull out your phone, and peek at your messages. Vicky. Her name is Vicky.
+N | vika:love hero:sad | She never finds out. And you pay for that lie with one more memory.
+N | hero:sad | You walk out of the café, and you can't remember what ice cream you ordered.
+N | gosha:sad hero:neutral | Gus walks the hallways pressed against the wall now.
+N | hero:sad | And suddenly you realize you're scared too. Of yourself.
+@loc home_living
+N | mom:happy hero:neutral act:tv | Mom watches your TV interview for the third time in a row.
+D:mom | mom:happy | I'm so proud of you, sweetie.
+N | hero:sad mom:happy | You can't remember what she used to call you when you were little. And she did. Every night.
+@loc home_kitchen
+N | mom:think hero:neutral | Late at night, Mom finds you in the kitchen. You're sitting over your notebook, with the list of lost memories.
+D:mom | mom:think | Why aren't you asleep?
+D:hero | hero:sad mom:think | Mom, what did you call me when I was little?
+N | mom:shock hero:sad | Mom freezes. Then she sits down next to you.
+D:mom | mom:love | Bunny. You called yourself that. Did you forget?
+N | hero:cry mom:love | You nod. Mom hugs you and doesn't ask anything.
+N | mom:love | She doesn't know about the remote. But she knows something is wrong with her son.
+N | hero:sad act:remote | You could rewind this conversation. You don't.
+
+# ===================== ROCK BOTTOM =====================
+@loc party
+N | lyoha:happy hero:neutral npc1:happy npc2:happy | Saturday. Leo's birthday. He only invited you and a couple of friends.
+N | lyoha:grin act:notebook | He gives you a present. His notebook. All five hundred jokes.
+D:lyoha | lyoha:grin act:notebook | It's all about us. Since first grade.
+N | hero:shock | You open the first page. There's a name written there.
+N | hero:scared punch | And you don't know whose name it is.
+D:hero | hero:scared lyoha:sad | Thanks… uh… buddy.
+N | lyoha:sad hero:scared | Leo looks at you for a very long time.
+D:lyoha | lyoha:sad | Do I know you?
+N | lyoha:sad act:walk_away | He says it like a joke. But he's not laughing.
+I:remote | | The remote is in your pocket. Ten seconds. You could fix everything.
+N | hero:cry | But you can only fix a word. You can't fix forgetting his name.
+
+# ===================== GIVING IT UP =====================
+@loc hero_room_night
+N | hero:sad act:drawer | You put the remote in your desk drawer. Under your old notebooks.
+N | hero:neutral | In the morning, you spill tea on your pants. And you just go change.
+@loc classroom
+N | teacher:smug hero:neutral | Mr. Palmer calls you to the board. You get a C.
+N | hero:happy | It's the most honest grade you've gotten all year.
+@loc school_hall
+N | gosha:neutral hero:neutral | You walk up to Gus and apologize. He doesn't understand what for.
+N | gosha:happy hero:happy | But he nods. And for the first time in three years, he talks to you like a normal person.
+D:gosha | gosha:happy | Okay. We're good.
+@loc street_day
+N | lyoha:neutral hero:sad | You go to Leo and tell him the truth. About the remote. The cake. The elevator you can't remember.
+N | lyoha:think act:notebook | Leo is quiet for a long time. Then he opens the notebook to the first page.
+N | lyoha:happy hero:neutral act:notebook | And he starts reading your life back to you. Joke by joke.
+N | hero:think | Psychologists know that every time we recall something, the brain rebuilds that memory from scratch.
+N | hero:happy lyoha:grin | Leo is rebuilding you. Page by page.
+D:lyoha | lyoha:grin act:notebook | Joke number one. You said Mr. Palmer looks like a wardrobe. He heard you.
+N | hero:grin lyoha:grin | You laugh. You don't remember it. But you laugh for real.
+@loc police
+N | cop:think hero:neutral | You go see Detective Cole yourself. Without the remote.
+D:cop | cop:think | So, how did you do it?
+D:hero | hero:neutral cop:think | I just knew what would happen ten seconds from now. I don't anymore.
+N | cop:smug | The detective looks at you for a long time. Then he closes the file.
+D:cop | cop:smug | You know, I never know what happens ten seconds from now. And I'm doing fine.
+@loc home_kitchen
+N | mom:happy hero:happy sonya:grin | That evening, you ask Mom to tell you how you learned to ride a bike.
+N | mom:love hero:happy | Mom tells you. Three times in a row. You ask for more.
+N | sonya:grin hero:happy | Sophie tells you how you caught her ice cream. She remembers what you can't anymore.
+N | hero:happy | Turns out, other people are keeping your life safe. You just have to ask.
+@loc office
+N | boss:angry hero:neutral | Mr. Archer calls you every day. Then he sends people to your school.
+D:boss | boss:angry | One hundred fifty million. Final offer.
+D:hero | hero:neutral boss:angry | I don't know anything about the future anymore. Honestly.
+N | boss:shock hero:happy | You hang up. It's the first "no" you don't undo.
+@loc street_day
+N | lyoha:grin hero:happy act:walk | You and Leo start walking home together again. The long way, like in fifth grade.
+D:lyoha | lyoha:grin | Hey, remember when… actually, never mind. I'll tell you.
+N | hero:happy lyoha:grin | You trip over the curb. Leo cracks up. So do you.
+N | hero:happy | You don't undo it. It's funny. It's yours.
+
+# ===================== CLIMAX =====================
+@loc home_living
+N | sonya:grin hero:happy act:balloons | Sunday is Sophie's birthday. She's turning eight.
+N | sonya:grin hero:happy | You get up at six in the morning and blow up forty balloons. No remote.
+N | hero:grin act:balloons fast | Three balloons pop right in your face. You jump every single time.
+D:sonya | sonya:love | This is the best morning of my life!
+N | hero:happy sonya:love | She says that every year. But this year, you'll definitely remember.
+N | mom:happy hero:happy act:remote | Mom is cleaning your room and finds the remote in the drawer. She thinks it's for the TV.
+N | lyoha:grin act:notebook | Leo shows up with a present and the notebook. He writes down Sophie's jokes. They're better than yours.
+D:lyoha | lyoha:grin act:notebook | Number five hundred one. Written by Sophie.
+N | hero:happy | You think it's finally over.
+N | hero:neutral punch | You're wrong.
+@loc crosswalk
+N | sonya:grin mom:happy hero:happy | You celebrate Sophie's eighth birthday in the park across the street.
+N | sonya:grin act:ball | She has a new ball. The ball rolls into the road.
+N | sonya:grin act:run fast | Sophie runs after it.
+N | bus:scared act:bus_brake fast punch | The bus can't stop in time.
+N | hero:scared fast | The remote is at home. In the drawer. Under the notebooks.
+N | hero:scared act:pocket punch | But your hand finds something cold in your pocket.
+D:mom | mom:shock | Sweetie, you left it on the table. I put it in your jacket.
+I:remote_press | rewind fast |
+N | hero:scared act:run fast | You run. Too late.
+I:remote_press | rewind fast |
+N | hero:scared fast | You scream. She can't hear you.
+I:remote_press | rewind fast |
+N | hero:scared fast | Ten seconds isn't enough. You need to start earlier. Earlier. Earlier.
+N | hero:cry act:remote | You know what it costs. You're counting the presses.
+I:notebook=23 presses | punch | Twenty-three presses. Twenty-three memories.
+N | hero:cry | You don't know which ones. Maybe Mom's face. Maybe Leo.
+N | hero:scared act:remote | You press it.
+I:remote_press | rewind fast |
+N | hero:scared act:run | On the twenty-third try, you reach the road before the ball does.
+N | hero:shock sonya:shock act:catch punch | You catch the ball. Sophie crashes into you. The bus drives past.
+N | bus:happy | The driver honks and waves at you.
+I:remote_crack | punch | The remote cracks in your hand. The button goes dark.
+N | hero:neutral | You don't remember where you got it.
+N | mom:cry hero:neutral sonya:cry act:hug | Mom hugs you both so hard your back cracks.
+N | hero:happy mom:cry | And you remember her face. You remember it.
+
+# ===================== MIRROR ENDING =====================
+@loc party
+N | mom:happy hero:grin act:cake | A year later, Mom turns forty-one. You're carrying the cake again.
+I:cake_fall | punch | And once again, you step on the cat.
+N | mom:grin sonya:grin npc1:grin npc2:grin | Forty guests laugh. Mom laughs the loudest.
+N | hero:happy | There's nothing to undo.
+N | driver:grin act:newcar | Ray still drives Mom around. Now he listens to Sophie's songs too.
+N | gosha:happy hero:happy | Gus comes to the party. With a present.
+N | vika:happy hero:love | Vicky sits next to you. On the first try.
+D:vika | vika:happy | You're still funny.
+N | lyoha:grin act:notebook | Leo gives you a new notebook. Empty.
+D:lyoha | lyoha:grin act:notebook | We'll fill this one from scratch. Joke number one.
+N | hero:grin lyoha:grin | You tell him a joke. It's terrible.
+D:lyoha | lyoha:smug | Not funny. Writing it down.
+
+# ===================== QUESTION AND CTA =====================
+@loc hero_room_night
+@loc stadium
+N | hero:grin npc1:grin teacher:happy | On Saturday, you play soccer in the schoolyard. You let in seven goals.
+D:teacher | teacher:grin | You're a total sieve! Back in goal tomorrow.
+N | hero:happy | You laugh the loudest. Tomorrow, you'll be back in goal.
+@loc home_kitchen
+N | mom:happy hero:happy sonya:grin | Mom makes the soup again. You taste it like it's the first time.
+D:mom | mom:happy | Well?
+D:hero | hero:grin mom:happy | It's my favorite. For sure this time.
+N | sonya:grin act:icecream_drop | Sophie drops her ice cream. You don't catch it.
+N | hero:grin sonya:grin act:icecream | You give her yours. That's even better.
+@loc hero_room_night
+N | hero:think act:remote_broken | The remote sits in the drawer. Broken. You don't throw it away.
+N | hero:think | Sometimes you take it out and look at the dark button.
+N | hero:happy | And then you put it back. The mistakes are yours now. And so are the memories.
+N | hero:smug | Would you press the button if you knew the price?
+N | hero:grin subscribe | Tell me in the comments. And subscribe, there's a new story tomorrow.

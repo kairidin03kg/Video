@@ -78,10 +78,10 @@ const INSERTS={
     s+=`<g transform="translate(${820-lt*60},860)">${E(0,0,140,70,'#f09a3e')}${C(110,-60,62,'#f09a3e')}<path d="M80,-110 L90,-160 L120,-118Z M140,-110 L150,-158 L168,-104Z" fill="#f09a3e"/>${C(96,-66,8,'#222')}${C(128,-66,8,'#222')}<path d="M-130,10 Q-220,-40 -200,-120" stroke="#f09a3e" stroke-width="24" fill="none" stroke-linecap="round"/>${T(60,-150,60,'!','#e23b3b','font-weight="900"')}</g>`;
     s+=`<g transform="translate(1250,620)">${R(-40,0,30,260,'#2b2d4a','rx="14"')}${R(10,0,30,260,'#2b2d4a','rx="14"')}<path d="M-50,250 Q-50,220 -10,220 L-10,270 L-60,270Z" fill="#f6f5f1"/></g>`;
     return {svg:s,cam:[960,560,lerp(1.05,1.15,eo(lt/d))],shake:lt>0.6?6:0};},
-  money(lt,d,T0,line){const big=/Сто/.test(line.text);const tgt=big?100000000:3000000;const v=Math.round(tgt*eo(clamp(lt/1.1)));
+  money(lt,d,T0,line){const big=/Сто|hundred/i.test(line.text);const tgt=big?100000000:3000000;const v=Math.round(tgt*eo(clamp(lt/1.1)));
     let s=R(-500,-400,2900,1900,'#1a3a2a')+C(960,540,700,'#3dff7a','opacity="0.18" filter="url(#blur24)"');
     for(let i=0;i<14;i++){const a=(T0*40+i*26)%360;s+=`<g transform="translate(${300+rnd(i)*1320},${((lt*300+rnd(i+5)*1200)%1300)-150}) rotate(${a})">${R(-70,-34,140,68,'#c9d9b6','rx="5" stroke="#7f9a6c" stroke-width="3"')}${T(0,10,26,'₽','#5d7a4a','font-weight="900" text-anchor="middle"')}</g>`}
-    const inner=`${R(-206,-396,412,140,'#1fb5a8','rx="44"')}${T(0,-300,30,'МОЙ БАНК','#fff','font-weight="800" text-anchor="middle"')}${T(0,-150,26,'Баланс','#6b7186','text-anchor="middle"')}${T(0,-60,big?52:62,money(v)+' ₽','#14161e','font-weight="900" text-anchor="middle"')}${R(-160,40,320,70,'#3dbb6a','rx="35"')}${T(0,86,26,'+ ПОПОЛНЕНИЕ','#fff','font-weight="800" text-anchor="middle"')}`;
+    const inner=`${R(-206,-396,412,140,'#1fb5a8','rx="44"')}${T(0,-300,30,'МОЙ БАНК','#fff','font-weight="800" text-anchor="middle"')}${T(0,-150,26,'Баланс','#6b7186','text-anchor="middle"')}${T(0,-60,big?52:62,cur(v),'#14161e','font-weight="900" text-anchor="middle"')}${R(-160,40,320,70,'#3dbb6a','rx="35"')}${T(0,86,26,'+ ПОПОЛНЕНИЕ','#fff','font-weight="800" text-anchor="middle"')}`;
     s+=phoneScreen(960,560,inner);
     return {svg:s,cam:[960,500,lerp(1.1,1.25,eo(lt/d))]};},
   wanted(lt,d){let s=R(-500,-400,2900,1900,'#b58a5a')+R(-500,-400,2900,1900,'#c9a26e','opacity="0.6"');
@@ -104,7 +104,7 @@ const INSERTS={
     return {svg:s,cam:[960,420,lerp(1.15,1.3,eo(lt/d))]};},
   quiz_score(lt,d,T0,line){let s=R(-500,-400,2900,1900,'url(#studioGrad)');const k=eo(clamp(lt/1.0));
     s+=R(260,200,1400,620,'#14102a','rx="30" stroke="#ffcf3d" stroke-width="10"')+T(960,380,56,'ПОСЛЕДНИЙ ВОПРОС','#c38bff','font-weight="900" text-anchor="middle"');
-    s+=T(960,580,150,money(Math.round(3000000*k))+' ₽','#ffcf3d','font-weight="900" text-anchor="middle"');
+    s+=T(960,580,150,cur(3000000*k),'#ffcf3d','font-weight="900" text-anchor="middle"');
     for(let i=0;i<40;i++){const x=rnd(i)*1920,y=((lt*500*(0.6+rnd(i+3)))+rnd(i+7)*1100)%1200-60;s+=R(x,y,16,26,['#ff3d9a','#3dd8ff','#ffcf3d','#7aff7a'][i%4],`transform="rotate(${lt*200+i*30} ${x} ${y})"`)}
     return {svg:s,cam:[960,520,lerp(1.0,1.12,eo(lt/d))]};},
   notebook(lt,d,T0,line){let s=R(-500,-400,2900,1900,'url(#deskTop)');

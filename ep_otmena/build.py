@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Сценарий story.txt -> озвучка по строкам -> timeline.json (+ огибающие для липсинка).
-python3 build.py PIPER_BIN VOICES_DIR WORK_DIR
+python3 build.py PIPER_BIN VOICES_DIR WORK_DIR [ru|en]
 """
 import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 PIPER, VOICES, WORK = sys.argv[1], sys.argv[2], sys.argv[3]
+LANG = sys.argv[4] if len(sys.argv) > 4 else 'ru'
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(f"{WORK}/tts", exist_ok=True)
 
@@ -26,6 +27,25 @@ VOICE = {
     'cook': ('irina', 0.95, 0.93),
     'granny': ('irina', 1.05, 0.9),
 }
+# английская версия: модели en_US-*.onnx (качество указано в имени)
+VOICE_EN = {
+    'narrator': ('ryan-high', 0.98, 1.0),
+    'hero': ('bryce-medium', 0.92, 1.1),
+    'lyoha': ('joe-medium', 0.92, 1.12),
+    'gosha': ('john-medium', 0.95, 0.9),
+    'teacher': ('norman-medium', 0.98, 0.95),
+    'host': ('john-medium', 0.88, 1.02),
+    'cop': ('norman-medium', 1.0, 0.86),
+    'driver': ('joe-medium', 0.95, 0.88),
+    'boss': ('ryan-high', 1.02, 0.85),
+    'mom': ('kristin-medium', 0.95, 1.0),
+    'vika': ('amy-medium', 0.92, 1.08),
+    'sonya': ('hfc_female-medium', 0.88, 1.28),
+    'cook': ('lessac-medium', 0.95, 0.93),
+    'granny': ('kristin-medium', 1.08, 0.88),
+}
+if LANG == 'en':
+    VOICE = VOICE_EN
 
 
 def parse(path):
@@ -68,7 +88,7 @@ def tts(i, item):
     model, ls, pitch = VOICE.get(who, VOICE['narrator'])
     raw = fn + '.raw.wav'
     text = item['text'].replace('«', '').replace('»', '')
-    subprocess.run([PIPER, '-m', f"{VOICES}/ru_RU-{model}-medium.onnx", '--length-scale', str(ls),
+    subprocess.run([PIPER, '-m', (f"{VOICES}/en_US-{model}.onnx" if LANG == 'en' else f"{VOICES}/ru_RU-{model}-medium.onnx"), '--length-scale', str(ls),
                     '--sentence-silence', '0.12', '-f', raw], input=text.encode(), capture_output=True)
     sr = 22050
     af = 'silenceremove=start_periods=1:start_threshold=-50dB'
@@ -95,7 +115,7 @@ def envelope(fn, fps=30):
 
 
 if __name__ == '__main__':
-    items = parse(os.path.join(HERE, 'story.txt'))
+    items = parse(os.path.join(HERE, 'story_en.txt' if LANG == 'en' else 'story.txt'))
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(lambda p: tts(*p), enumerate(items)))
     t = 0.3
@@ -110,5 +130,5 @@ if __name__ == '__main__':
             item['env'] = envelope(fn)
         item['start'] = round(t, 3)
         t += item['dur'] + gap
-    json.dump({'lines': items, 'total': round(t + 1.5, 2)}, open(f"{WORK}/timeline.json", 'w'), ensure_ascii=False)
+    json.dump({'lang': LANG, 'lines': items, 'total': round(t + 1.5, 2)}, open(f"{WORK}/timeline.json", 'w'), ensure_ascii=False)
     print('lines', len(items), 'total sec', round(t, 1), 'min', round(t / 60, 2))

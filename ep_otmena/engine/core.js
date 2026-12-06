@@ -13,7 +13,19 @@ function blinkAt(t,seed){const per=2.4+rnd(seed)*1.8;const ph=(t+rnd(seed+3)*per
 function R(x,y,w,h,f,ex=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`}
 function C(x,y,r,f,ex=''){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`}
 function E(x,y,rx,ry,f,ex=''){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${ex}/>`}
-function T(x,y,s,txt,f,ex=''){return `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" ${ex}>${txt}</text>`}
+function T(x,y,s,txt,f,ex=''){return `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" ${ex}>${tr(txt)}</text>`}
+// ---- локализация надписей в кадре: язык берётся из timeline.json (lang) ----
+let LANG='ru';
+const EN={'+ ПОПОЛНЕНИЕ':'+ ADD MONEY','24 ЧАСА':'24/7','7 · ЦЕНТР':'7 · DOWNTOWN','АПТЕКА':'PHARMACY','БАР':'BAR','Баланс':'Balance',
+ 'ВОПРОСОВ':'QUESTIONS','ВСЕ, КТО ВИДЕЛ — ЗВОНИТЕ 02':'IF YOU SEE HIM — CALL 911','ВЫ ПОДПИСАНЫ':'SUBSCRIBED','ГОРОДСКОЙ КУБОК · ГОРОДСКОЙ КУБОК':'CITY CUP · CITY CUP · CITY CUP',
+ 'ЗНАЕТ БУДУЩЕЕ':'KNOWS THE FUTURE','КАРАОКЕ':'KARAOKE','КИНО':'CINEMA','КОФЕ':'COFFEE','МАЛЬЧИК, КОТОРЫЙ':'THE BOY WHO','МИЛЛИОН ВОПРОСОВ':'MILLION QUESTIONS',
+ 'МИЛЛИОН':'MILLION','МОЙ БАНК':'MY BANK','НОВОСТИ · НОВОСТИ · НОВОСТИ':'BREAKING NEWS · BREAKING NEWS','ОБУВЬ':'SHOES','ОТМЕНА':'UNDO','ОТМЕНА.ТВ':'UNDO.TV',
+ 'ПАМЯТЬ':'MEMORY','ПОДПИСАТЬСЯ':'SUBSCRIBE','ПОСЛЕДНИЙ ВОПРОС':'FINAL QUESTION','ПРОДУКТЫ':'GROCERY','РАЗЫСКИВАЕТСЯ':'WANTED','С ДНЁМ РОЖДЕНИЯ':'HAPPY BIRTHDAY',
+ 'С ПРАЗДНИКОМ':'CONGRATS!','СТОЛОВАЯ':'CAFETERIA','ТЫ В ЭФИРЕ':'YOU ARE ON AIR','ЦВЕТЫ':'FLOWERS','Что если?':'What if?','ШАУРМА':'TACOS',
+ 'истории каждый день':'a new story every day','₽':'$','−1 воспоминание':'−1 memory','−10 СЕК':'−10 SEC','◀◀ 10 СЕК':'◀◀ 10 SEC',
+ '❤ нравится':'❤ liked','💬 «как ты это сделал??»':'💬 "how did you do that??"','💬 «легенда»':'💬 "legend"','🔁 репост':'🔁 shared'};
+function tr(s){return LANG==='en'&&typeof s==='string'&&EN[s]!==undefined?EN[s]:s}
+function cur(v){v=Math.round(v);return LANG==='en'?'$'+v.toLocaleString('en-US'):money(v)+' ₽'}
 
 // ---------- роли (внешность) ----------
 const CAST={
