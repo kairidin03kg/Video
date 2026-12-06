@@ -29,7 +29,7 @@ VOICE = {
 }
 # английская версия: модели en_US-*.onnx (качество указано в имени)
 VOICE_EN = {
-    'narrator': ('ryan-high', 0.98, 1.0),
+    'narrator': ('ryan-high', 1.0, 1.0),
     'hero': ('bryce-medium', 0.92, 1.1),
     'lyoha': ('joe-medium', 0.92, 1.12),
     'gosha': ('john-medium', 0.95, 0.9),

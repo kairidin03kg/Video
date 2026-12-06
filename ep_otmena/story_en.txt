@@ -100,6 +100,12 @@ N | hero:smug act:remote | A life without mistakes turns out to be very convenie
 N | lyoha:grin hero:grin | Your best friend Leo has known you since first grade.
 N | lyoha:happy act:notebook | He carries a notebook everywhere, and he writes down all your inside jokes.
 D:lyoha | lyoha:grin act:notebook | Writing that down. That's number three hundred twelve.
+N | lyoha:smug hero:grin | Leo challenges you to rock, paper, scissors. Loser buys the sodas.
+N | hero:think act:remote | You lose. You press the button.
+I:remote_press | rewind fast |
+N | hero:smug lyoha:shock fast | You win. And again. And again. Fifty times in a row.
+D:lyoha | lyoha:shock | Okay, that's not normal. Are you reading my mind?
+N | hero:grin lyoha:think act:notebook | You laugh it off. Leo writes it down anyway. Joke number three hundred thirteen.
 N | hero:grin lyoha:grin | You don't tell him about the remote. Not yet.
 N | hero:think | And there's one thing you haven't undone even once.
 N | hero:sad | You're saving it for an emergency.
@@ -226,6 +232,9 @@ N | hero:scared act:phone | You open the map on your phone to find your own hous
 @loc hero_room_night
 N | hero:think act:bike | There's a bike in your closet. You don't remember how to ride it.
 N | hero:sad | You learned one summer when you were six. Dad held the seat. You only know that because Mom told you.
+N | hero:think act:phone | You scroll through old photos on your phone. A birthday. A lake. A dog you don't recognize.
+N | hero:scared | Mom says it was your dog. His name was Biscuit. You had him for five years.
+N | hero:sad act:phone | You stare at the photo for an hour. Nothing. Not even a feeling.
 N | hero:scared act:remote | You count the presses in your notebook. One hundred twelve.
 I:notebook=112 | punch | One hundred twelve holes in your head.
 N | hero:think act:remote | You decide to press it only in emergencies.
@@ -259,6 +268,10 @@ I:remote_press | rewind fast |
 N | cop:angry fast | He waits outside your building. You escape over the roof.
 @loc rooftop_night
 N | hero:scared act:run | You run from him for a whole week. Thirty presses a day.
+N | hero:scared act:run fast | Down the fire escape. Across the parking lot. Through a stranger's backyard.
+N | cop:angry fast | And every time you think you're safe, Detective Cole is already there.
+I:remote_press | rewind fast |
+N | hero:scared act:run fast | So you rewind. And run the other way.
 N | hero:sad | Every escape costs you one more piece of your life.
 N | hero:think | You don't remember your first day of school. You don't remember the beach trip with your parents.
 N | hero:sad act:remote | You save yourself from the questions. And you lose the answers.

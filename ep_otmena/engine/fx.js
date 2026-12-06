@@ -109,10 +109,10 @@ const INSERTS={
     return {svg:s,cam:[960,520,lerp(1.0,1.12,eo(lt/d))]};},
   notebook(lt,d,T0,line){let s=R(-500,-400,2900,1900,'url(#deskTop)');
     for(let i=0;i<18;i++){const y=-200+i*80;s+=`<path d="M-400,${y} Q600,${y+20*rnd(i)} 2320,${y+8}" stroke="#9b6131" stroke-width="3" fill="none" opacity="0.3"/>`}
-    const lines=(line.param||'').split(/(?<=\?|\.)\s+|\s(?=\d+\.)/).filter(Boolean);
+    const lines=(line.param||'').split(/\s(?=\d+\.\s)|\s(?==)/).filter(Boolean);
     s+=`<g transform="translate(960,560) rotate(-3)">${R(-460,-440,920,880,'#000','opacity="0.2" filter="url(#blur14)" transform="translate(14,18)"')}${R(-460,-440,920,880,'url(#paperGrad)','rx="10"')}${Array.from({length:14},(_,i)=>`<line x1="-420" y1="${-360+i*56}" x2="420" y2="${-360+i*56}" stroke="#a8c4e6" stroke-width="2"/>`).join('')}<line x1="-340" y1="-440" x2="-340" y2="440" stroke="#e8a0a0" stroke-width="3"/>`;
     const total=lines.join(' ').length;let shown=Math.floor(total*clamp(lt/(d*0.7)));let yy=-250;
-    lines.forEach((l,i)=>{const part=l.slice(0,Math.max(0,shown));shown-=l.length+1;const big=lines.length===1;s+=T(-310,yy,big?120:58,part,'#1f3a8a',`font-family="'DejaVu Sans'" font-style="italic" font-weight="700"`);yy+=big?0:120;});
+    lines.forEach((l,i)=>{const part=l.slice(0,Math.max(0,shown));shown-=l.length+1;const big=lines.length===1;const fs=Math.min(big?120:58,Math.floor(1300/Math.max(1,l.length)));s+=T(-310,yy,fs,part,'#1f3a8a',`font-family="'DejaVu Sans'" font-style="italic" font-weight="700"`);yy+=big?0:120;});
     s+=`</g>`;
     s+=bigHand(1250+Math.sin(T0*14)*10,560+Math.cos(T0*11)*6,25,'#1fb5a8',54)+`<g transform="translate(${1250+Math.sin(T0*14)*10},${560+Math.cos(T0*11)*6}) rotate(-30)">${R(-8,-200,22,200,'#2f63b8')}<path d="M-8,0 L3,28 L14,0Z" fill="#ddd"/></g>`;
     return {svg:s,cam:[880,500,lerp(1.05,1.15,eo(lt/d))]};},
