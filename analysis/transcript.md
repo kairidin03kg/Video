@@ -1,0 +1,230 @@
+# Транскрипт референса «What if you had 500 charisma» (9:29)
+
+Расшифровка: faster-whisper small (en). В скобках — сколько монтажных склеек пришлось на фразу.
+
+- `0:00` (2) You throw the dodgeball as hard as you can and it goes straight through the gym window.
+- `0:05` (2) The whole gym goes silent. Coach points at the door.
+- `0:09` (2) Principal Hale has never smiled in her life.
+- `0:13` (2) She's already filling out your detention slip when you sit down.
+- `0:16` (2) Sorry about the window. Is that a real fish?
+- `0:20` (3) She stops writing. She looks at the fish tank. Then she looks at you.
+- `0:25` (0) Nobody ever asks about Gerald.
+- `0:28` (2) Ten minutes later, she's showing you baby pictures of Gerald.
+- `0:32` (1) Twenty minutes later, the window was nobody's fault.
+- `0:35` (3) By the bell, there's no detention and she's asked if you'd like to read the morning announcements.
+- `0:40` (2) You walk out with the keys to the vending machine.
+- `0:44` (1) Most people have about ten charisma.
+- `0:47` (1) You have five hundred.
+- `0:50` (1) At first, it's amazing.
+- `0:52` (1) Mom has said no to a dog for six years.
+- `0:56` (2) At breakfast, you ask one more time.
+- `0:59` (1) By Friday, there's a dog.
+- `1:01` (1) Mom looks at it like she's not sure where it came from.
+- `1:04` (2) Ms. Duvall announces a pop quiz.
+- `1:07` (1) You ask if it can be open book.
+- `1:09` (3) It's open book and the whole class gets an A.
+- `1:12` (2) Dex has taken your hat every day since fourth grade.
+- `1:16` (1) On Tuesday, you ask for it back.
+- `1:18` (3) He hands it over, says sorry and carries your backpack to the bus.
+- `1:22` (2) He carries it every day after that.
+- `1:25` (1) He starts saving you the corner piece of pizza.
+- `1:28` (1) The one with the most cheese.
+- `1:30` (3) Your little sister Ruby hands over the TV remote without a fight
+- `1:34` (0) for the first time in her life.
+- `1:36` (1) It works on video calls too.
+- `1:38` (3) Grandma, who has pinched your cheeks at every visit you can remember,
+- `1:42` (1) promises never to do it again.
+- `1:45` (1) There's only one person you haven't asked for anything yet.
+- `1:48` (1) Priya, who sits by the window in science.
+- `1:51` (1) You're saving that one.
+- `1:53` (1) Then it gets bigger.
+- `1:55` (2) Scientists found that people make up their minds about a new face
+- `1:58` (0) in about a tenth of a second.
+- `2:00` (1) And everyone who makes up their mind about you
+- `2:03` (1) wants you to meet somebody more important.
+- `2:06` (1) Mom's boss meets you at school pickup.
+- `2:08` (2) By Monday, Mom has a raise.
+- `2:11` (1) At the fall festival, the mayor shakes your hand and won't let go.
+- `2:15` (0) You ask him why the town doesn't have a skate park.
+- `2:18` (2) Six weeks later, it opens and the sign has your name on it.
+- `2:22` (2) At the ribbon cutting, the governor asks if you've ever been in a helicopter.
+- `2:26` (1) Twenty minutes later, you're over the lake in his
+- `2:29` (2) and you ask if you can steer.
+- `2:31` (3) He lets you for about four seconds.
+- `2:34` (1) He gets you court-side seats at the basketball game.
+- `2:37` (2) At halftime, the best player in the league hands you the ball
+- `2:40` (1) and lets you take the half court shot.
+- `2:42` (0) You miss by a mile.
+- `2:44` (2) 19,000 people cheer anyway.
+- `2:47` (1) Then an envelope comes on White House paper.
+- `2:50` (2) You're invited to the Easter egg roll in April
+- `2:52` (1) and the president wants to meet you.
+- `2:54` (1) You can bring two guests.
+- `2:56` (0) Mom frames the envelope.
+- `2:58` (1) You pick Mom and your best friend Owen.
+- `3:01` (1) But nobody can say no to you.
+- `3:04` (0) Not even when they want to.
+- `3:06` (2) In the grocery line, you tell a lady her ring is pretty.
+- `3:09` (1) She takes it off and puts it in your hand.
+- `3:11` (1) You try to give it back.
+- `3:13` (0) She won't take it.
+- `3:14` (0) She's smiling and her eyes are wet.
+- `3:17` (1) On grandma's birthday, you go to her house for dinner.
+- `3:21` (1) When you walk in, her hands come up for your cheeks
+- `3:24` (0) the way they have your whole life.
+- `3:26` (1) Then they stop in the air.
+- `3:28` (1) She sits on them for the rest of the night.
+- `3:31` (0) You tell Ruby her room is way better than yours.
+- `3:34` (1) That night, she drags her mattress across the hall into yours.
+- `3:38` (0) You tell her to move back.
+- `3:40` (0) She drags it back smiling like that was her idea too.
+- `3:44` (1) In March, you finally ask Priya to the spring dance.
+- `3:48` (0) She says yes before you finish the question.
+- `3:51` (2) The next day, you hear her at her locker.
+- `3:54` (0) I don't know why I said yes.
+- `3:57` (2) At lunch, you tell a joke you know is terrible.
+- `4:00` (1) Owen used to tell you when a joke wasn't funny.
+- `4:03` (1) Today, he laughs the hardest.
+- `4:05` (0) Then you say comics are kind of for babies.
+- `4:08` (1) You don't even mean it.
+- `4:10` (1) Owen has been drawing the same comic since second grade.
+- `4:13` (2) The next morning, it's in the recycling bin.
+- `4:16` (2) You ask mom if you can skip school and go to the arcade.
+- `4:20` (1) She drives you.
+- `4:21` (1) She doesn't say a word the whole way.
+- `4:24` (1) That night, through the wall, you hear her on the phone.
+- `4:28` (1) I can't say no to him.
+- `4:30` (1) I don't know what's wrong with me.
+- `4:32` (1) And the worst part isn't what people do for you.
+- `4:35` (0) It's what they do if you asked.
+- `4:38` (2) So you start testing it.
+- `4:40` (0) You ask a man at the bus stop for his shoes,
+- `4:42` (1) and he walks home in his socks.
+- `4:44` (1) You ask the bus driver to take the bus to the beach,
+- `4:47` (2) and 40 kids miss school.
+- `4:49` (1) Psychologists once had students ask strangers
+- `4:52` (1) to write the word pickle in pen in a library book.
+- `4:56` (2) The students guessed they'd have to ask about 11 people
+- `4:59` (1) to get three yeses.
+- `5:01` (0) They only had to ask about five.
+- `5:03` (2) And those students only had normal charisma.
+- `5:06` (2) On Saturday, up on Owen's garage roof,
+- `5:09` (0) you say it without thinking.
+- `5:11` (1) Bet you won't jump.
+- `5:13` (0) He jumps.
+- `5:14` (2) His arm breaks in two places.
+- `5:16` (2) He smiles at you the whole way to the hospital.
+- `5:19` (1) In the waiting room, you try to say sorry.
+- `5:22` (0) He doesn't let you finish.
+- `5:24` (1) It's fine. Best day ever.
+- `5:27` (1) You'll never know if he would have forgiven you.
+- `5:30` (1) After that, you stop asking anyone for anything.
+- `5:34` (2) You don't ask for help with homework.
+- `5:36` (0) You don't ask for seconds.
+- `5:37` (0) At dinner, the salt is right next to Ruby,
+- `5:40` (0) and you get up and walk all the way around the table
+- `5:42` (0) to get it yourself.
+- `5:44` (0) Ruby watches you the whole time,
+- `5:46` (0) waiting for you to ask her for something.
+- `5:48` (1) Before the White House trip,
+- `5:50` (1) the local news comes to do a story on you.
+- `5:53` (2) The reporter asks what you'd change about your school.
+- `5:56` (2) You just shrug and say what every kid in America would say.
+- `5:59` (1) The lunches.
+- `6:01` (1) By Monday, there's a new lunch company,
+- `6:03` (1) and it brings its own lunch ladies.
+- `6:05` (1) The one who saved you the corner piece
+- `6:07` (1) doesn't work at your school anymore.
+- `6:09` (1) Dex still carries your backpack every day.
+- `6:12` (1) He quit the basketball team to do it.
+- `6:14` (1) You never asked him to.
+- `6:16` (1) Every essay you hand in gets an A.
+- `6:19` (1) You write one on the bus in 10 minutes.
+- `6:21` (1) The assignment was a book report.
+- `6:23` (1) Yours is about your sandwich.
+- `6:25` (2) This duval gives it an A plus
+- `6:27` (1) and reads it out loud to the class
+- `6:29` (1) like a famous speech.
+- `6:31` (1) On your birthday,
+- `6:33` (0) 100 people come to your party.
+- `6:35` (0) Mom has to rent the school gym.
+- `6:37` (0) Kids you've only said hi to once bring presents,
+- `6:40` (0) and every single one is something you once said you liked,
+- `6:43` (0) out loud, to somebody.
+- `6:45` (0) By spring,
+- `6:47` (0) everyone who has ever met you loves you,
+- `6:49` (0) and you can't name one person
+- `6:51` (0) who'd still like you if they had a choice.
+- `6:53` (1) In April,
+- `6:55` (1) the President of the United States
+- `6:57` (0) is going to ask what you want,
+- `6:59` (0) live, in front of the whole country.
+- `7:01` (0) And whatever you say,
+- `7:03` (0) they'll all say yes.
+- `7:05` (1) The Easter egg roll fills
+- `7:07` (1) the White House lawn.
+- `7:09` (1) 30,000 people,
+- `7:11` (1) and cameras from every channel in the country.
+- `7:13` (0) The President puts his hand on your shoulder.
+- `7:15` (2) Son, I've never met anybody like you.
+- `7:19` (0) Whatever you want, name it.
+- `7:21` (1) In the front row,
+- `7:23` (1) Mom is smiling the same smile
+- `7:25` (0) as everybody else.
+- `7:27` (1) Next to her, Owen is smiling it too,
+- `7:29` (0) just covered in signatures.
+- `7:31` (1) You lean into the microphones.
+- `7:33` (0) Don't do anything just because I asked.
+- `7:36` (0) Ever.
+- `7:37` (1) And don't like me unless you actually do.
+- `7:40` (1) And because it's you asking,
+- `7:42` (1) every single one of them says yes.
+- `7:45` (1) You feel it go,
+- `7:47` (1) like a room getting colder.
+- `7:49` (1) The President takes his hand off your shoulder
+- `7:52` (1) and checks his watch.
+- `7:54` (1) Who invited this kid?
+- `7:56` (0) 30,000 people look at you
+- `7:58` (1) and just some kid at an Easter egg roll.
+- `8:00` (1) Nobody claps.
+- `8:02` (1) Then, in the front row,
+- `8:04` (1) somebody does.
+- `8:06` (1) One hand, slapping against a cast.
+- `8:08` (1) On Monday,
+- `8:10` (2) Principal Hale calls you into her office
+- `8:12` (0) and slides a detention slip across the desk.
+- `8:14` (1) For the window.
+- `8:16` (2) Dex takes your hat.
+- `8:18` (1) Ruby takes the remote back.
+- `8:20` (0) The lunch lady is back
+- `8:22` (1) and you get whatever piece is next.
+- `8:24` (1) Grandma comes over and pinches your cheeks
+- `8:26` (1) so hard they stay red for an hour.
+- `8:28` (1) At dinner,
+- `8:30` (0) you ask mom for pizza for breakfast.
+- `8:32` (0) No.
+- `8:34` (0) You hug her so hard,
+- `8:36` (0) she drops her fork.
+- `8:38` (0) The dog stays though.
+- `8:40` (1) I actually like the dog.
+- `8:42` (1) Owen is drawing his comic again.
+- `8:44` (0) You tell him a joke.
+- `8:46` (1) Not funny.
+- `8:48` (1) Every now and then,
+- `8:50` (1) you meet somebody who wasn't watching.
+- `8:52` (0) A waiter. A new kid.
+- `8:54` (0) You ask Priya
+- `8:56` (1) if she wants to sit with you at lunch.
+- `8:58` (0) She actually thinks about it.
+- `9:00` (1) Maybe Friday.
+- `9:02` (0) Psychologists found that after two people
+- `9:04` (1) talk for the first time,
+- `9:06` (1) they tend to think the other person liked them
+- `9:08` (0) less than they really did.
+- `9:10` (1) On Friday,
+- `9:12` (1) she sits down.
+- `9:14` (0) So would you want 500 charisma?
+- `9:16` (0) Play the what if card game tonight.
+- `9:18` (0) Scan the code
+- `9:20` (0) or click on the link in the description.
+- `9:22` (0) To get started for free.
