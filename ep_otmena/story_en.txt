@@ -3,36 +3,36 @@
 # Names: Leo (best friend), Gus (bully), Mr. Palmer (teacher), Vicky, Sophie (sister),
 #        Ray (driver), Mr. Archer (businessman), Detective Cole
 
-# ===================== HOOK: FLASH-FORWARD =====================
-@loc city_night
-N | hero:smug driver:neutral act:car fast punch | In one week, you'll have a car with a personal driver.
-I:money | fast | Three million dollars in your bank account.
-@loc police
-I:wanted | fast punch | The police will be hunting for a kid nobody can catch.
-@loc street_day
-N | lyoha:think hero:shock fast | And your best friend will look at you and ask…
-D:lyoha | lyoha:think hero:shock punch | Do I know you?
+# ===================== HOOK: STRAIGHT INTO ACTION (like the reference) =====================
 @loc party
-N | hero:happy mom:happy sonya:grin act:cake | And it all started with a cake.
-
-# ===================== COLD OPEN =====================
-N | mom:happy sonya:grin npc1:happy npc2:happy | Mom is turning forty. There are forty guests in the living room.
-N | hero:grin act:cake | You're carrying the cake with the candles, and you feel like a hero.
+N | hero:grin mom:happy sonya:grin act:cake | You're carrying Mom's fortieth birthday cake into a living room with forty guests.
+N | hero:grin act:cake fast | Forty candles. Your hands are shaking a little.
 I:cake_fall | punch | Then you step on the cat.
 N | mom:shock sonya:shock npc1:shock npc2:shock fast | Forty guests go silent at the exact same time.
-N | hero:scared act:pocket | In your pocket, you feel something cold.
-I:remote | | A remote. One red button. It says: UNDO.
+D:mom | mom:sad | My cake…
+N | hero:scared act:pocket | In your pocket, your fingers find something cold.
+I:remote | | A remote. One red button. It says UNDO.
 I:remote_press | rewind | You press it.
 N | hero:shock act:cake | The cake is back in your hands. The candles are burning.
 N | hero:shock mom:happy | The cat is only just walking down the hallway.
 N | hero:grin act:cake | You step over the cat.
 N | mom:love sonya:grin npc1:happy | Mom cries happy tears. Nobody remembers a thing.
 N | hero:smug | Except you.
+N | hero:scared npc1:shock npc2:shock fast | Ten minutes later, you knock over the punch bowl.
+I:remote_press | rewind fast |
+N | hero:smug npc1:happy fast | You don't.
+N | hero:grin npc1:neutral npc2:neutral | You tell a joke. Nobody laughs.
+I:remote_press | rewind fast |
+N | hero:grin npc1:grin npc2:grin | You tell a better one. The whole room laughs.
+N | hero:smug npc1:happy npc2:happy act:crowd | By the end of the night, Uncle Mike is asking for your autograph.
+@loc hero_room_night
+N | hero:think act:remote | Most people get one try at everything.
+N | hero:smug act:remote punch | You get as many as you want.
 
 # ===================== PREMISE =====================
 @loc hero_room_night
 I:remote | | The remote has one rule. It rewinds exactly ten seconds.
-N | hero:think act:remote | Not a second more. And you can press it as many times as you want.
+N | hero:think act:remote | Not a second more. And it never runs out.
 N | hero:grin act:remote | Ten seconds sounds like nothing.
 N | hero:smug | In a week, you'll realize it's the most dangerous thing in the world.
 N | hero:think | But you don't know yet that every press has a price.

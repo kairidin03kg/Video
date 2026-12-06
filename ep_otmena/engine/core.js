@@ -65,15 +65,39 @@ const FACE={
 };
 
 // ---------- персонаж ----------
+const ARM_L1=90,ARM_L2=84;
+// IK двухзвенной руки: цель кисти (hx,hy) в локальных координатах персонажа -> [плечо, локоть] в градусах
+function ik(side,hx,hy,turn=0,pref=[0.75,0.6]){
+  const sx=side*56*(1-0.22*Math.abs(turn))+turn*10,sy=-298,L1=ARM_L1,L2=ARM_L2;
+  const u=side*(hx-sx),v=hy-sy;let d=Math.hypot(u,v);d=clamp(d,24,L1+L2-0.5);
+  const phi=Math.atan2(u,v),al=Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1));
+  const tu=Math.sin(phi)*d,tv=Math.cos(phi)*d;
+  let best=null,bs=-9;
+  for(const a0 of [phi+al,phi-al]){const eu=Math.sin(a0)*L1,ev=Math.cos(a0)*L1;const sc=eu/L1*pref[0]+ev/L1*pref[1];if(sc>bs){bs=sc;best=[a0,Math.atan2(tu-eu,tv-ev)]}}
+  return [best[0]/D2R,(best[1]-best[0])/D2R];
+}
+// значки эмоций у головы (координаты головы)
+function emoFX(fx,t,turn){
+  const p=k=>0.5+0.5*Math.sin(t*k);let s='';
+  if(fx==='sweat'){const y=-40+((t*40)%30);s+=`<path d="M${70-turn*10},${y-26} Q${86-turn*10},${y} ${70-turn*10},${y+8} Q${54-turn*10},${y} ${70-turn*10},${y-26}Z" fill="#8fd3ff" stroke="#fff" stroke-width="3"/>`;}
+  if(fx==='anger'){const k=1+0.15*p(14);s+=`<g transform="translate(58,-62) scale(${k})" stroke="#ff3b3b" stroke-width="7" stroke-linecap="round" fill="none"><path d="M-14,-4 Q-4,-4 -4,-14 M4,-14 Q4,-4 14,-4 M14,4 Q4,4 4,14 M-4,14 Q-4,4 -14,4"/></g>`;}
+  if(fx==='hearts'){for(let i=0;i<3;i++){const ph=(t*0.8+i/3)%1;const x=-60+i*55+Math.sin(t*3+i)*8,y=-90-ph*90;s+=`<path transform="translate(${x},${y}) scale(${0.9+0.3*(1-ph)})" d="M0,8 C-18,-6 -10,-22 0,-12 C10,-22 18,-6 0,8Z" fill="#ff5f8f" opacity="${1-ph}"/>`;}}
+  if(fx==='sparkle'){for(let i=0;i<3;i++){const ph=(t*1.2+i/3)%1,x=[-84,86,70][i],y=[-70,-50,40][i],r=8+16*Math.sin(ph*Math.PI);s+=`<path transform="translate(${x},${y}) scale(${r/20})" d="M0,-20 Q2,-2 20,0 Q2,2 0,20 Q-2,2 -20,0 Q-2,-2 0,-20Z" fill="#fff3b0"/>`;}}
+  if(fx==='question'){const b=Math.sin(t*4)*6;s+=`<text x="${62}" y="${-80+b}" font-size="64" font-weight="900" fill="#fff" stroke="#14161e" stroke-width="7" paint-order="stroke" transform="rotate(14 62 -80)">?</text>`;}
+  if(fx==='shock'){for(let i=0;i<7;i++){const a=(-160+i*23)*D2R,r1=96+p(18)*6;s+=`<line x1="${Math.cos(a)*r1}" y1="${Math.sin(a)*r1}" x2="${Math.cos(a)*(r1+30)}" y2="${Math.sin(a)*(r1+30)}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;}}
+  if(fx==='gloom'){for(let i=0;i<5;i++)s+=`<line x1="${-40+i*20}" y1="-66" x2="${-40+i*20}" y2="${-20-((i*13)%20)}" stroke="#6b7dff" stroke-width="5" opacity="0.55" stroke-linecap="round"/>`;}
+  if(fx==='dots'){for(let i=0;i<3;i++)s+=C(70+i*24,-92,7,'#fff',`opacity="${(Math.floor(t*3)%4)>i?1:0.25}" stroke="#14161e" stroke-width="3"`);}
+  return s;
+}
 function char(o){
   const d={x:960,y:900,s:1,hoodie:'#1fb5a8',pants:'#262d4a',shoe:'#f6f5f1',hair:null,hairColor:'#4a3020',acc:null,outfit:'hoodie',
     look:[0,0],blink:0,eyes:'normal',mouth:'smile',brow:0,armL:[12,8],armR:[12,8],legL:0,legR:0,lean:0,glow:0,glowT:0,glowCol:'cyan',
-    bob:0,seated:false,hold:null,holdL:null,flip:1,cheek:true,headTilt:0,tears:0,talk:0,blushK:1,shadow:true};
+    bob:0,seated:false,hold:null,holdL:null,flip:1,cheek:true,headTilt:0,tears:0,talk:0,blushK:1,shadow:true,turn:0,sq:0,fx:null,fxT:0,rim:1};
   o={...d,...o};
   const R0=70,hipY=-190,neckY=-322,hcy=-392;
-  const tr=`translate(${o.x},${o.y+o.bob}) scale(${o.s*o.flip},${o.s}) rotate(${o.lean})`;
+  const tr=`translate(${o.x},${o.y+o.bob}) scale(${o.s*o.flip*(1-o.sq*0.55)},${o.s*(1+o.sq)}) rotate(${o.lean})`;
   let g=`<g transform="${tr}">`;
-  if(!o.seated&&o.shadow) g+=`<ellipse cx="0" cy="4" rx="88" ry="14" fill="#1e1308" opacity="0.18" filter="url(#blur3)"/>`;
+  if(!o.seated&&o.shadow) g+=`<ellipse cx="0" cy="6" rx="104" ry="17" fill="#1e1308" opacity="0.32" filter="url(#blur6)"/><ellipse cx="0" cy="4" rx="70" ry="9" fill="#120b05" opacity="0.28" filter="url(#blur3)"/>`;
   if(o.glow>0){
     const pr=1+0.06*Math.sin(o.glowT*5);
     g+=`<circle cx="0" cy="${hcy}" r="${160*pr}" fill="url(#${o.glowCol==='gold'?'glowGold':'glowCyan'})" opacity="${o.glow}"/>`;
@@ -90,7 +114,7 @@ function char(o){
     });
   }
   const arm=(side,ang)=>{
-    const sx=side*56,sy=neckY+24,L1=74,L2=66;
+    const sx=side*56*(1-0.22*Math.abs(o.turn))+o.turn*10,sy=neckY+24,L1=ARM_L1,L2=ARM_L2;
     const ex=sx+side*Math.sin(ang[0]*D2R)*L1,ey=sy+Math.cos(ang[0]*D2R)*L1;
     const a2=ang[0]+ang[1];
     const hx=ex+side*Math.sin(a2*D2R)*L2,hy=ey+Math.cos(a2*D2R)*L2;
@@ -108,6 +132,7 @@ function char(o){
   const body=`M-60,${neckY+2} Q-66,${neckY-4} -48,${neckY-8} L48,${neckY-8} Q66,${neckY-4} 60,${neckY+2} L66,${hipY+14} Q66,${hipY+26} 52,${hipY+26} L-52,${hipY+26} Q-66,${hipY+26} -66,${hipY+14} Z`;
   g+=`<path d="${body}" fill="${o.hoodie}" stroke="${hOut}" stroke-width="3.5"/>`;
   g+=`<path d="M30,${neckY+4} L58,${neckY+4} L62,${hipY+20} L40,${hipY+20}Z" fill="#000" opacity="0.08"/>`;
+  g+=`<g transform="translate(${o.turn*16},0)">`;
   if(o.outfit==='hoodie'){
     g+=`<path d="M-40,${hipY-34} L40,${hipY-34} L46,${hipY+4} L-46,${hipY+4} Z" fill="${shade(o.hoodie,-0.1)}" stroke="${shade(o.hoodie,-0.25)}" stroke-width="2"/>
         <rect x="-66" y="${hipY+12}" width="132" height="14" rx="6" fill="${shade(o.hoodie,-0.12)}"/>
@@ -145,12 +170,15 @@ function char(o){
         <rect x="-74" y="${neckY-34}" width="30" height="44" rx="12" fill="#ff8a3d" stroke="#c45f1d" stroke-width="3" transform="rotate(-14 -59 ${neckY-12})"/>
         <rect x="44" y="${neckY-34}" width="30" height="44" rx="12" fill="#ff8a3d" stroke="#c45f1d" stroke-width="3" transform="rotate(14 59 ${neckY-12})"/>`;
   }
+  g+=`</g>`;
   // голова
   g+=`<g transform="translate(0,${hcy}) rotate(${o.headTilt})">`;
   if(o.hair==='long'||o.hair==='ponytail'||o.hair==='pigtails') g+=hairBack(o);
   g+=`<circle r="${R0}" fill="url(#headGrad)"/><circle r="${R0-1.5}" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
       <ellipse cx="-30" cy="-38" rx="22" ry="11" transform="rotate(-32 -30 -38)" fill="#fff" opacity="0.38" filter="url(#blur3)"/>`;
   g+=hair(o);
+  if(o.rim) g+=`<path d="M${-o.turn*20-52},-48 A70,70 0 0 0 ${-o.turn*20-40},58" fill="none" stroke="#ffd9a8" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>`;
+  g+=`<g transform="translate(${o.turn*24},0) scale(${1-0.14*Math.abs(o.turn)},1)">`;
   const lx=o.look[0],ly=o.look[1];
   [-1,1].forEach(sd=>{
     const ex=sd*27+lx*4,ey=-6+ly*3;
@@ -175,6 +203,8 @@ function char(o){
   if(o.tears>0) g+=`<path d="M-27,22 q-4,${18*o.tears} 0,${30*o.tears}" stroke="#8fd3ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M27,22 q4,${18*o.tears} 0,${30*o.tears}" stroke="#8fd3ff" stroke-width="6" fill="none" stroke-linecap="round"/>`;
   if(o.acc==='mustache'||o.acc==='mustache_whistle') g+=`<path d="M-26,30 Q-12,18 0,26 Q12,18 26,30 Q12,34 0,30 Q-12,34 -26,30Z" fill="#d8d8de"/>`;
   g+= o.talk>0.12 ? talkMouth(o.talk) : mouth(o.mouth);
+  g+=`</g>`;
+  if(o.fx) g+=emoFX(o.fx,o.fxT,o.turn);
   if(o.hair==='balaclava') g+=`<path d="M-70,0 A70,70 0 0 1 70,0 L70,-20 L-70,-20Z" fill="none"/>`;
   g+=`</g></g>`;
   let f=`<g transform="${tr}">`+arm(1,o.armR)+`</g>`;

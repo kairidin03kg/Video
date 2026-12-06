@@ -1,6 +1,6 @@
 // node render.js TIMELINE.json OUT [chunk chunks] | --preview "t1,t2,..." OUTDIR
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'); const { spawn } = require('child_process');
-const GRADE = "eq=saturation=0.9:gamma=0.92:contrast=1.04,colorbalance=rs=0.03:gs=0.01:bs=-0.03:rm=0.02:bm=-0.02,split[a][b];[b]gblur=sigma=22,curves=all='0/0 0.72/0.05 1/0.55'[g];[a][g]blend=all_mode=screen:all_opacity=0.3,format=yuv420p";
+const GRADE = "eq=saturation=0.8:gamma=0.97:contrast=0.95,colorbalance=rs=0.05:gs=0.0:bs=-0.05:rm=0.04:gm=-0.01:bm=-0.04,curves=all='0/0.06 0.5/0.52 1/0.96',split[a][b];[b]gblur=sigma=26,curves=all='0/0 0.7/0.05 1/0.5'[g];[a][g]blend=all_mode=screen:all_opacity=0.3,vignette=PI/5,noise=alls=5:allf=t,format=yuv420p";
 (async () => {
   const tl = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

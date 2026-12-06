@@ -21,7 +21,7 @@ function plan(tl){
     for(let p=0;p<parts;p++){
       const a=t0+dur*p/parts,b=t0+dur*(p+1)/parts;
       const fr=chooseFraming(line,p,locChanged,ctr++);
-      const sh={kind:'scene',t0:a,t1:b,line,fr,move:chooseMove(line,ctr,p),part:p};
+      const sh={kind:'scene',t0:a,t1:b,line,fr,move:chooseMove(line,ctr,p),part:p,entry:locChanged&&p===0&&fr.type==='wide'&&!!line.chars.hero};
       SHOTS.push(sh);lastScene=sh;
     }
   }
@@ -140,21 +140,23 @@ function props(line,lt,T,pos){
 function renderScene(sh,T){
   const line=sh.line,loc=LOC[line.loc]||LOC.street_day,lt=T-sh.t0,dur=sh.t1-sh.t0;
   if(sh.fr.type==='carint'||sh.fr.type==='carclose') return renderCar(sh,T,lt,dur);
-  const st=locState(line,lt,T);let s=loc.draw(T,st);
+  const st=locState(line,lt,T);let s=loc.draw(T,st);s+=extras(line.loc,T);
   const list=ids(line);const pos=placeChars(line.loc,list);
   const heroX=pos.hero?pos.hero[0]:undefined;
   const sp=line.speaker?{id:line.speaker,line,pos:pos[line.speaker]}:null;
   const fr=sh.fr;
   const drawn=list.filter(k=>!(fr.type==='ots'&&k===fr.listener));
-  const chars=drawn.map(k=>{const p=pos[k].slice();p.heroX=heroX;return poseChar(k,line.chars[k],line,lt,dur,T,p,sp,line.acts)}).sort((a,b)=>a.y-b.y);
+  const chars=drawn.map(k=>{const p=pos[k].slice();p.heroX=heroX;p.entry=sh.entry;const oth=list.filter(j=>j!==k);p.focusX=k==='hero'?(oth.length?oth.reduce((a,j)=>a+pos[j][0],0)/oth.length:undefined):heroX;return poseChar(k,line.chars[k],line,lt,dur,T,p,sp,line.acts)}).sort((a,b)=>a.y-b.y);
   s+=chars.map(o=>char(o)).join('');
   s+=props(line,lt,T,pos);
+  s+=fgTable(line.loc,sh.fr,pos,drawn);
   s+=loc.fg(T);
+  s+=lightFX(line.loc,T);
   // камера
   let cx=960,cy=540,sc=1.0;
   if(fr.type==='wide'){cx=960;cy=540;sc=1.02;}
-  else if(fr.type==='medium'){const xs=list.map(k=>pos[k][0]);const mn=Math.min(...xs),mx=Math.max(...xs);const hp=list.map(k=>headPos(k,pos[k]));cx=(mn+mx)/2;sc=clamp(1500/((mx-mn)+700),1.15,1.75);cy=Math.min(...hp.map(h=>h[1]))+300/sc+10;}
-  else if(fr.type==='close'||fr.type==='ots'){const k=fr.target in pos?fr.target:list[0];const h=headPos(k,pos[k]);sc=(fr.type==='ots'?1.75:2.25)/h[2]*1.0;cx=h[0]+(fr.type==='ots'?(fr.listener&&pos[fr.listener]&&pos[fr.listener][0]<h[0]?-120:120):0);cy=h[1]+130/ (sc/2) ;}
+  else if(fr.type==='medium'){const xs=list.map(k=>pos[k][0]);const mn=Math.min(...xs),mx=Math.max(...xs);const hp=list.map(k=>headPos(k,pos[k]));cx=(mn+mx)/2;sc=clamp(1650/((mx-mn)+620),1.4,2.0);cy=Math.min(...hp.map(h=>h[1]))+215/sc+10;}
+  else if(fr.type==='close'||fr.type==='ots'){const k=fr.target in pos?fr.target:list[0];const h=headPos(k,pos[k]);sc=(fr.type==='ots'?1.95:2.6)/h[2]*1.0;cx=h[0]+(fr.type==='ots'?(fr.listener&&pos[fr.listener]&&pos[fr.listener][0]<h[0]?-120:120):0);cy=h[1]+150/sc;}
   const mv=sh.move,k=lt/dur;
   let msc=1,dx=0,dy=0;
   if(mv.type==='push') msc=lerp(1,1.07,eo(k));else if(mv.type==='pull') msc=lerp(1.07,1,eo(k));

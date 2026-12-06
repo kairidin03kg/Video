@@ -64,7 +64,7 @@ def find(*subs):  # маркер секции: первая строка, сод
             return l['start']
     raise KeyError(subs)
 
-marks = [(0, 'tense'), (find('Маме сорок лет', 'Mom is turning forty'), 'happy'),
+marks = [(0, 'tense'), (find('Маме сорок лет', 'Mom is turning forty', "You're carrying Mom's"), 'happy'),
          (find('А потом ты понимаешь', 'And then you realize'), 'bright'),
          (find('Но ты начинаешь замечать', 'But you start noticing'), 'dark'),
          (find('Ты должен остановиться', 'You need to stop'), 'tense'),
