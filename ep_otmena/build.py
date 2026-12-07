@@ -43,19 +43,27 @@ VOICE_EN = {
     'sonya': ('hfc_female-medium', 0.88, 1.28),
     'cook': ('lessac-medium', 0.95, 0.93),
     'granny': ('kristin-medium', 1.08, 0.88),
+    'npc1': ('joe-medium', 0.95, 0.95),
+    'npc2': ('amy-medium', 0.95, 1.12),
+    'npc3': ('john-medium', 0.95, 1.05),
+    'robber': ('norman-medium', 1.0, 0.82),
 }
+STORY = sys.argv[5] if len(sys.argv) > 5 else None
 if LANG == 'en':
     VOICE = VOICE_EN
 
 
 def parse(path):
-    lines, loc = [], None
+    lines, loc, music = [], None, None
     for raw in open(path, encoding='utf-8'):
         s = raw.strip()
         if not s or s.startswith('#'):
             continue
         if s.startswith('@loc'):
             loc = s.split()[1]
+            continue
+        if s.startswith('@music'):
+            music = s.split()[1]
             continue
         typ, mark, text = [x.strip() for x in s.split('|', 2)]
         chars, acts, flags = {}, [], []
@@ -68,6 +76,8 @@ def parse(path):
             else:
                 flags.append(tok)
         item = {'type': typ[0], 'loc': loc, 'chars': chars, 'acts': acts, 'flags': flags, 'text': text}
+        if music:
+            item['music'], music = music, None
         if typ.startswith('D:'):
             item['speaker'] = typ[2:]
         if typ.startswith('I:'):
@@ -95,6 +105,8 @@ def tts(i, item):
     if abs(pitch - 1) > 1e-3:
         af += f',asetrate={int(sr * pitch)},aresample={sr},atempo={1 / pitch:.4f}'
     af += ',areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse'
+    if 'thought' in item['flags']:  # мысль: мягкое эхо и чуть приглушённый верх
+        af += ',lowpass=f=6500,aecho=0.85:0.55:70|140:0.32|0.18,apad=pad_dur=0.25'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '48000', '-ac', '1', fn])
     os.remove(raw)
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', fn],
@@ -115,7 +127,7 @@ def envelope(fn, fps=30):
 
 
 if __name__ == '__main__':
-    items = parse(os.path.join(HERE, 'story_en.txt' if LANG == 'en' else 'story.txt'))
+    items = parse(os.path.join(HERE, STORY or ('story_en.txt' if LANG == 'en' else 'story.txt')))
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(lambda p: tts(*p), enumerate(items)))
     t = 0.3

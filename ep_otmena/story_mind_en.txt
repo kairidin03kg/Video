@@ -1,0 +1,225 @@
+# "What if you could hear everyone's thoughts?" — English script, ~10 min
+# Format: TYPE | markup | text.   D:<id> with flag "thought" = a thought (bubble, echo voice, mouth closed)
+# @music <kind> switches the music section at the next line.
+# Names: Max (lyoha, best friend), Emma (vika), Tyler (gosha, bully), Mr. Grant (teacher),
+#        Lily (sonya, little sister), Mr. Stone (boss), Officer Diaz (cop), quiz host (host)
+
+# ===================== HOOK: STRAIGHT INTO ACTION =====================
+@music tense
+@loc classroom
+N | hero:scared teacher:smug lyoha:neutral vika:neutral | You're sitting in a math test. You didn't study. Not a single page.
+N | hero:scared act:headache fast | And then the whispers start.
+D:lyoha | lyoha:think hero:shock thought | Question one is B. Obviously.
+N | hero:shock lyoha:neutral fast | You look at Max. His mouth is closed.
+D:npc2 | npc2:scared hero:shock thought | Please don't let anyone see my cheat sheet.
+D:teacher | teacher:smug hero:shock thought | If anyone gets a hundred, I'll eat my tie.
+N | hero:smug act:write | You write down every answer you hear.
+I:test_paper=100 | punch | One hundred out of one hundred.
+N | teacher:shock hero:smug fast | Mr. Grant doesn't eat his tie. But he really thinks about it.
+D:vika | vika:love hero:neutral thought | He's kind of cute when he's nervous.
+N | hero:shock vika:love punch | You drop your pen.
+@music bright
+@loc hero_room_night
+N | hero:think | Everyone around you has a voice inside their head.
+N | hero:smug punch | Since this morning, you can hear every single one of them.
+N | hero:think | People lie all the time. Just not to you. Not anymore.
+N | hero:scared punch | And by Friday, one thought will turn your whole life upside down.
+
+# ===================== PREMISE =====================
+@loc home_kitchen
+N | hero:sleepy mom:neutral act:coffee | It started this morning in the kitchen.
+D:mom | mom:happy act:coffee | Good morning, sweetie!
+D:mom | mom:sad hero:neutral thought | I hope he doesn't notice I burned the toast. Again.
+N | hero:think mom:neutral | You noticed. But she never said it out loud.
+D:sonya | sonya:smug hero:neutral thought | I ate his chocolate. He will never know.
+N | hero:smug sonya:shock | Lily freezes when you look at her. You know.
+I:stat=MIND READING:10 | punch | Range: ten meters. Anyone. Any time.
+N | hero:think | You can't turn it off. But you can choose who to listen to.
+N | hero:grin | And for the first week, it's the best thing that ever happened to you.
+@loc street_day
+N | hero:happy npc1:neutral npc3:neutral act:bus_brake | The bus to school sounds like a radio with fifty stations.
+D:npc1 | npc1:love hero:neutral thought | Tonight I ask her to marry me. Don't drop the ring. Don't drop the ring.
+D:npc3 | npc3:scared hero:neutral thought | I definitely left the iron on. Definitely.
+N | hero:grin npc1:shock npc3:shock | You laugh out loud. The whole bus stares at you.
+
+# ===================== ACT 1: AT FIRST IT'S FUN =====================
+@music happy
+@loc school_hall
+N | gosha:angry hero:neutral npc1:neutral npc3:neutral | Tyler has pushed you into a locker every Monday for two years.
+D:gosha | gosha:smug hero:neutral thought | Three steps. Then I shove him. Right... now.
+N | hero:smug gosha:shock act:dodge | You step to the side on the exact second.
+N | gosha:shock act:fall | Tyler flies straight into the lockers.
+N | npc1:grin npc3:grin hero:smug act:crowd | The whole hallway goes crazy.
+D:gosha | gosha:sad hero:neutral thought | Dad's gonna kill me if I fail math again.
+N | hero:think gosha:sad | And suddenly, Tyler isn't scary anymore. He's just scared.
+N | hero:happy gosha:shock act:give_notebook | So you give him your notes.
+D:gosha | gosha:shock | Why are you helping me?
+N | hero:smug gosha:happy | He never pushes you again. Ever.
+@loc canteen
+N | hero:happy cook:neutral act:tray | At lunch, the cook stares at the last slice of pizza.
+D:cook | cook:smug hero:neutral thought | The first kid who smiles at me gets the big slice.
+N | hero:grin cook:love | You smile like it's picture day.
+N | hero:grin act:tray | Biggest slice in school history.
+@loc stadium
+N | hero:neutral teacher:neutral npc1:neutral | After school, it's soccer tryouts. You have never scored a goal in your life.
+D:teacher | teacher:smug hero:neutral thought | This kid won't last five minutes.
+D:npc1 | npc1:smug hero:neutral thought | He's nervous. He'll shoot left. So I jump left.
+N | hero:smug npc1:smug | You shoot right.
+N | npc1:shock hero:grin act:crowd | Goal. Then another one. And another.
+D:teacher | teacher:shock hero:smug | Where have you been all my life, kid?
+N | hero:smug teacher:happy | You make the team. You still can't really play soccer.
+@loc store
+N | hero:neutral granny:neutral | At the store, an old lady is counting coins at the register.
+D:granny | granny:sad hero:neutral thought | Not enough for my medicine. Maybe next week.
+N | hero:think granny:happy | She smiles at the cashier like everything is fine.
+N | hero:happy granny:shock act:give_money | You pay with your birthday money before she can say no.
+D:granny | granny:cry hero:happy | Thank you, sweetheart.
+N | hero:happy granny:love | For the first time, the power feels like a real superpower.
+@loc school_hall
+N | vika:neutral hero:love | And then there's Emma.
+D:vika | vika:sad hero:neutral thought | Nobody ever asks me about my drawings.
+D:hero | hero:grin vika:shock | Hey, Emma... Can I see your drawings?
+N | vika:love hero:grin | She smiles so hard that her ears turn red.
+D:vika | vika:happy hero:love | Nobody has ever asked me that before.
+@loc cafe
+N | hero:grin vika:happy act:coffee | Your first date is perfect. Too perfect.
+D:vika | vika:think hero:neutral thought | I really want the strawberry cake.
+N | hero:smug vika:shock | You order it before she says a word.
+D:vika | vika:shock | How did you know?
+D:hero | hero:smug | I just... know you.
+N | hero:think vika:happy | It feels amazing. And a tiny bit like cheating.
+
+# ===================== ACT 2: MONEY =====================
+@music bright
+@loc tv_studio
+N | hero:grin host:happy | Then you see an ad. A TV quiz show. One million dollars.
+N | hero:smug host:neutral | The questions are hard. But the host has every answer on a card.
+D:host | host:smug hero:neutral | Final question. What is the capital of Australia?
+D:host | host:smug hero:neutral thought | Canberra. Everybody says Sydney. Nobody gets this one.
+D:hero | hero:smug host:shock | Canberra.
+N | host:shock hero:smug act:confetti | Confetti everywhere.
+I:cash=1000000 | punch | One million dollars. You're fourteen.
+@loc home_living
+N | mom:shock sonya:shock hero:smug act:tv | At home, your family watches the show three times in a row.
+D:sonya | sonya:shock hero:smug | You're famous!
+D:mom | mom:think hero:neutral thought | How did he know that? He can't even find Australia on a map.
+N | hero:scared mom:think | You laugh nervously. Mom laughs too. Nobody believes the laugh.
+@loc office
+N | boss:smug hero:neutral | The next day, a man in a grey suit is waiting outside your school.
+D:boss | boss:smug act:money | I'm Mr. Stone. I saw you on TV. Nobody is that lucky.
+D:boss | boss:smug hero:neutral thought | This kid is a gold mine.
+N | hero:think boss:smug | He offers you a job. Sit in his meetings. Tell him what people really think.
+D:boss | boss:grin hero:neutral act:give_money | Ten thousand dollars a week.
+N | hero:grin boss:smug | You say yes. Of course you say yes.
+N | boss:smug hero:neutral npc3:neutral | In meetings, his rivals smile and shake his hand.
+D:npc3 | npc3:smug hero:neutral thought | My offer is fake. I'll steal his clients next week.
+N | hero:smug boss:shock | You whisper it to Mr. Stone. He wins the deal.
+D:boss | boss:grin hero:smug | Kid, you're the best investment I ever made.
+I:stat=DEALS WON:12: | | Twelve deals in one month. Zero mistakes.
+I:cash=250000 | | A month later, you have more money than your parents.
+@loc street_day
+N | hero:smug mom:shock act:newcar | You buy Mom a new car.
+N | mom:love hero:happy act:hug | She cries. Happy tears this time.
+
+# ===================== ACT 3: THE NOISE =====================
+@music dark
+@loc city_day
+N | hero:neutral npc1:neutral npc2:neutral npc3:neutral | But you start to notice something.
+N | hero:scared act:noise | The thoughts are getting louder.
+D:npc1 | npc1:angry hero:scared act:noise thought | Late again. My boss will kill me.
+D:npc2 | npc2:sad hero:scared act:noise thought | Does anyone even like me?
+D:npc3 | npc3:think hero:scared act:noise thought | Did I leave the stove on?
+N | hero:scared act:headache noise | Thousands of voices. All day. Every day.
+N | hero:sleepy | At night you can't sleep. Your neighbors dream too loud.
+@loc canteen
+N | hero:neutral npc1:neutral npc2:neutral npc3:neutral | At lunch, you hear what the whole school thinks about you now.
+D:npc2 | npc2:angry hero:neutral thought | Show-off. He thinks he's better than all of us.
+D:npc3 | npc3:smug hero:neutral thought | Bet his money is stolen.
+D:gosha | gosha:happy hero:neutral thought | He helped me. Nobody touches him. Nobody.
+N | hero:sad gosha:happy | Tyler, of all people, is the only one on your side.
+@loc school_hall
+N | lyoha:neutral hero:happy | And then you hear what Max really thinks.
+D:lyoha | lyoha:sad hero:neutral thought | He changed. I liked him better before the money.
+N | hero:sad lyoha:neutral | Your best friend. Smiling at you. Thinking that.
+D:hero | hero:sad | Max... are we cool?
+D:lyoha | lyoha:grin | Sure, man. We're cool.
+D:lyoha | lyoha:sad thought | We're not.
+@loc home_kitchen
+N | mom:happy hero:neutral | At home, Mom thanks you for the car. Again.
+D:mom | mom:sad hero:neutral thought | I miss the old him. He never just talks to me anymore.
+D:sonya | sonya:sad hero:neutral thought | Nobody listens to me in this house.
+N | hero:cry | You can hear everyone. And somehow, you've stopped listening.
+@loc hero_room_night
+N | hero:sad | That night, you lie in bed and listen.
+N | hero:sad act:noise | Three hundred neighbors. Three hundred worries.
+N | hero:cry | You have a million dollars. And you've never felt this alone.
+
+# ===================== FRIDAY: THE TWIST =====================
+@music tense
+@loc office
+N | boss:smug hero:neutral | Friday. Mr. Stone's biggest meeting.
+D:boss | boss:smug hero:neutral thought | Monday, I move the money. And the kid takes the blame.
+N | hero:shock boss:smug punch | Your name is on every document.
+N | hero:scared boss:smug | You have three days before you become a criminal.
+D:boss | boss:think hero:scared thought | Why is the kid sweating? Does he know?
+N | hero:scared boss:think | You think about puppies. Pizza. Anything except the plan.
+D:boss | boss:smug hero:scared | Everything okay, partner?
+D:hero | hero:scared boss:smug | Totally. Just... hungry.
+@loc party
+N | hero:scared vika:neutral npc1:happy npc2:happy | That night, at the school party, you can't stop shaking.
+N | vika:think hero:scared | And then you hear the one thought you never expected.
+D:vika | vika:neutral hero:shock thought | I know you can hear me. Don't trust Mr. Stone.
+N | hero:shock vika:smug punch | Emma is looking right at you.
+D:vika | vika:smug | You're not the only one.
+N | hero:shock vika:smug | She's been hearing thoughts for a year. Including yours. On every date.
+D:hero | hero:shock | Even the strawberry cake?
+D:vika | vika:grin | Especially the strawberry cake.
+D:vika | vika:think | The noise stops when you really listen to one person. That's the trick.
+N | hero:think vika:neutral | And she knows where Mr. Stone hides the real files.
+
+# ===================== THE PLAN =====================
+@music tense
+@loc police
+N | hero:scared cop:neutral vika:neutral | Monday morning. Officer Diaz doesn't believe a word.
+D:cop | cop:angry | Kids. Reading minds. Sure.
+D:cop | cop:think hero:neutral thought | My daughter's birthday is today. And I forgot the gift.
+D:hero | hero:smug cop:shock | She wants the purple bike. The one from the window on Main Street.
+N | cop:shock hero:smug punch | Officer Diaz drops his coffee.
+D:cop | cop:shock hero:smug | How do you know that?
+D:vika | vika:smug cop:shock | Lucky guess.
+D:cop | cop:shock | Okay. I'm listening.
+@loc city_night
+N | hero:scared vika:scared cop:neutral | That evening, Mr. Stone tries to leave the city.
+D:boss | boss:smug thought | Bag in the trunk. Passport in my pocket. Easy.
+N | hero:smug vika:smug | You both hear exactly where everything is.
+N | cop:angry boss:shock act:fall | The police find it all in two minutes.
+I:news=BUSINESSMAN ARRESTED — TEENS HELPED POLICE | punch | Mr. Stone is arrested. Your name is cleared.
+@loc school_hall
+N | gosha:grin hero:happy npc1:grin npc3:grin act:crowd | At school, everyone has seen the news.
+D:gosha | gosha:grin hero:happy | That's my friend! I always said he was a genius.
+N | hero:smug gosha:grin | He did not always say that.
+
+# ===================== ENDING =====================
+@music warm
+@loc school_hall
+N | hero:neutral lyoha:neutral | The next day, you do something you haven't done in weeks.
+N | hero:think lyoha:neutral | You stop listening to Max's thoughts.
+D:hero | hero:sad lyoha:shock | Max, I was a terrible friend. I'm sorry.
+D:lyoha | lyoha:happy hero:happy | Took you long enough, man.
+N | lyoha:grin hero:grin act:give_ball | And for the first time in a month, you don't know what he'll say next. It's great.
+@loc home_kitchen
+N | mom:happy hero:happy sonya:neutral act:coffee | At dinner, you put your phone away and ask Mom about her day.
+D:mom | mom:love hero:happy | You really want to know?
+N | mom:love hero:happy | She talks for an hour. You don't read a single thought.
+D:sonya | sonya:smug hero:neutral thought | I still ate his chocolate.
+N | hero:smug sonya:shock | Some thoughts you still hear.
+D:sonya | sonya:happy hero:happy | Can you play with me?
+N | sonya:grin hero:grin | You play dolls for two hours. Best two hours of the whole week.
+@loc rooftop_night
+N | hero:think vika:happy | Most people can only guess what others think.
+N | hero:smug vika:love | You learned something better. How to ask.
+D:vika | vika:smug hero:neutral | Do you want to know what I'm thinking right now?
+D:hero | hero:happy vika:love | No. Tell me.
+N | vika:love hero:love | So she does.
+N | hero:happy vika:happy | And the voice in your own head? For the first time in weeks, it's quiet.
+N | hero:grin vika:grin subscribe | If you liked this story, subscribe. I'll know if you didn't.

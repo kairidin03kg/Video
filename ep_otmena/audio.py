@@ -64,7 +64,8 @@ def find(*subs):  # маркер секции: первая строка, сод
             return l['start']
     raise KeyError(subs)
 
-marks = [(0, 'tense'), (find('Маме сорок лет', 'Mom is turning forty', "You're carrying Mom's"), 'happy'),
+MUS = [(l['start'], l['music']) for l in L if l.get('music')]
+marks = MUS + [(TOTAL, None)] if MUS else [(0, 'tense'), (find('Маме сорок лет', 'Mom is turning forty', "You're carrying Mom's"), 'happy'),
          (find('А потом ты понимаешь', 'And then you realize'), 'bright'),
          (find('Но ты начинаешь замечать', 'But you start noticing'), 'dark'),
          (find('Ты должен остановиться', 'You need to stop'), 'tense'),
@@ -165,6 +166,18 @@ def cheer(d=2.5):
 for i, l in enumerate(L):
     t = l['start']
     fl, acts, ins = l['flags'], l['acts'], l.get('insert')
+    if 'thought' in fl:  # мерцающий «звон мысли»
+        for k, f in enumerate((1568, 2093, 2637)):
+            put(sfx, tone(f, 0.5, (1, .3), 0.18), t - 0.12 + k * 0.05, 0.05)
+    if ins in ('test_paper', 'stat', 'news'):
+        put(sfx, ding(1760), t + 0.15, 0.14)
+    if ins == 'cash':
+        for k in range(6):
+            put(sfx, ding(1200 + k * 110), t + 0.1 + k * 0.12, 0.12)
+    if 'noise' in acts:
+        x = sum(lowpass(noise(l['dur'] + 0.5), 6 + 4 * k) for k in range(3))
+        tt = np.arange(len(x)) / SR
+        put(sfx, x * np.minimum(1, tt / 0.4) * np.minimum(1, (tt[-1] - tt) / 0.4), t, 0.04)
     if ins == 'remote_press':
         put(sfx, click(), t + 0.2, 0.8)
         if 'rewind' in fl:

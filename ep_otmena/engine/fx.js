@@ -1,7 +1,7 @@
 // ===== fx: defs, вставки, перемотка, UI =====
 const DEFS=`<defs>
-<radialGradient id="headGrad" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#3a4058"/><stop offset="0.55" stop-color="#1d2133"/><stop offset="1" stop-color="#0b0d16"/></radialGradient>
-<radialGradient id="handGrad" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#3a4058"/><stop offset="1" stop-color="#0d0f18"/></radialGradient>
+<radialGradient id="headGrad" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#2e2e38"/><stop offset="0.55" stop-color="#111116"/><stop offset="1" stop-color="#060608"/></radialGradient>
+<radialGradient id="handGrad" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#3a3a46"/><stop offset="0.6" stop-color="#121218"/><stop offset="1" stop-color="#060608"/></radialGradient>
 <radialGradient id="glowGold"><stop offset="0" stop-color="#ffd77a" stop-opacity="0.95"/><stop offset="0.45" stop-color="#ffc552" stop-opacity="0.5"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowCyan"><stop offset="0" stop-color="#bff3ff" stop-opacity="0.95"/><stop offset="0.45" stop-color="#5fd3f0" stop-opacity="0.5"/><stop offset="1" stop-color="#3dbbe8" stop-opacity="0"/></radialGradient>
 <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stop-color="#2a1a0c" stop-opacity="0"/><stop offset="0.8" stop-color="#2a1a0c" stop-opacity="0.26"/><stop offset="1" stop-color="#1e1208" stop-opacity="0.55"/></radialGradient>
