@@ -174,6 +174,17 @@ for i, l in enumerate(L):
     if ins == 'cash':
         for k in range(6):
             put(sfx, ding(1200 + k * 110), t + 0.1 + k * 0.12, 0.12)
+    if 'vanish' in acts or 'appear' in acts or ins == 'hands':  # мерцающий «вжух» невидимости
+        put(sfx, whoosh(0.6), t + 0.25, 0.3)
+        for k, f in enumerate((2637, 2093, 1568, 1319) if 'vanish' in acts or ins == 'hands' else (1319, 1568, 2093, 2637)):
+            put(sfx, tone(f, 0.45, (1, .3), 0.15), t + 0.3 + k * 0.09, 0.05)
+    if 'jumpscare' in acts:
+        put(sfx, tone(90, 0.3, (1, .5), 0.1), t, 0.4)
+    if ins == 'mirror':
+        put(sfx, ding(1568), t + 0.15, 0.12)
+    if 'glitch' in acts:
+        for k in range(8):
+            put(sfx, tone(1800 + 300 * (k % 3), 0.06, (1,), 0.01), t + 0.2 + k * 0.17, 0.05)
     if 'noise' in acts:
         x = sum(lowpass(noise(l['dur'] + 0.5), 6 + 4 * k) for k in range(3))
         tt = np.arange(len(x)) / SR

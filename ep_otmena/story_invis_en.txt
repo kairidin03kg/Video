@@ -1,0 +1,222 @@
+# "What if you could turn invisible?" — English script, ~8 min
+# Markup: invis = hero is invisible; act:vanish / act:appear / act:glitch; act:search = others look around;
+#         act:float_<item> = item floats in the air; act:jumpscare = others jump in fright.
+# Names: Max (lyoha), Emma (vika), Tyler (gosha), Mr. Grant (teacher), Lily (sonya), Officer Diaz (cop), the thief (robber)
+
+# ===================== HOOK =====================
+@music tense
+@loc classroom
+N | hero:scared teacher:neutral lyoha:neutral vika:neutral | You're standing in front of the whole class. Your speech is in your hand. Your mind is empty.
+D:teacher | teacher:smug hero:scared | Whenever you're ready.
+N | hero:scared gosha:smug npc2:neutral fast | Somebody laughs. Your face turns red.
+N | hero:scared punch | You wish you could just disappear.
+N | hero:shock act:vanish punch | And then you do.
+I:hands | | Your fingers fade. Then your arms. Then everything.
+D:vika | vika:shock teacher:shock act:search invis | Where did he go?
+D:teacher | teacher:shock gosha:shock act:search invis | He was right here!
+N | gosha:scared npc2:scared act:search invis | Thirty people are staring at the place where you're standing.
+N | hero:grin teacher:shock act:float_notebook invis | And your speech is floating in the air.
+N | npc2:scared gosha:scared act:jumpscare invis punch | The whole class screams.
+@music bright
+@loc hero_room_night
+N | hero:think | Being invisible sounds like the best superpower in the world.
+N | hero:smug | No rules. No cameras. Nobody watching you. Ever.
+N | hero:scared punch | But by Friday, being invisible will save a life. And almost erase yours.
+
+# ===================== PREMISE =====================
+@loc home_kitchen
+N | hero:sleepy mom:neutral act:coffee | It started this morning. You brushed your teeth like always.
+I:mirror | punch | Except the mirror was empty.
+N | hero:shock sonya:neutral | Only a toothbrush, floating in the air.
+N | hero:think | It took you an hour to figure out the rules.
+I:stat=INVISIBILITY:100:% | punch | When you feel scared or embarrassed, you vanish.
+N | hero:grin act:appear | And when you laugh, you come back.
+N | hero:smug mom:neutral act:vanish | Clothes go with you. Shoes too. Even your backpack.
+D:mom | mom:neutral act:search invis act:coffee | Sweetie? Breakfast! Where is that boy?
+N | hero:grin mom:neutral invis | You're standing right next to her. Eating her toast.
+D:sonya | sonya:shock invis act:search | Mom! The toast is flying!
+D:mom | mom:smug sonya:neutral | Lily, no cartoons before school.
+@loc street_day
+N | hero:grin npc1:neutral npc3:neutral act:walk invis | On the way to school, you test it. You walk right between two people.
+D:npc1 | npc1:shock npc3:shock act:search invis | Did you just feel something?
+D:npc3 | npc3:scared npc1:shock act:search invis | A ghost. Definitely a ghost.
+N | hero:grin npc1:scared npc3:scared act:jumpscare invis | You whisper boo. They run in two different directions.
+N | hero:happy act:appear | You laugh so hard that you pop back into the world.
+
+# ===================== ACT 1: FUN =====================
+@music happy
+@loc school_hall
+N | gosha:angry hero:neutral npc1:neutral npc3:neutral | Tyler has pushed you into a locker every Monday for two years.
+D:gosha | gosha:smug hero:scared | Hey, loser. Locker time.
+N | hero:scared gosha:smug act:vanish | You get scared. So you vanish.
+N | gosha:shock act:search invis | Tyler grabs nothing but air.
+N | gosha:shock npc1:grin act:fall invis | You give him the tiniest push. He flies into his own locker.
+N | npc1:grin npc3:grin gosha:shock act:crowd invis | The whole hallway goes crazy.
+D:gosha | gosha:scared act:search invis | Who did that? Who's there?
+N | gosha:scared invis | From that day on, Tyler checks behind him every single second.
+@loc canteen
+N | hero:grin cook:neutral act:float_tray invis | At lunch, nobody can see who takes the extra pizza.
+D:cook | cook:shock act:search invis | The tray. It's walking by itself!
+N | hero:grin cook:shock invis | You eat three slices. Nobody says a word.
+@loc stadium
+N | hero:smug npc1:neutral npc3:neutral teacher:neutral invis | After school, you sneak into the big game. No ticket. Front row.
+N | npc1:shock npc3:shock teacher:shock act:crowd invis | A ghost walks across the field. The crowd loses its mind.
+@loc school_hall
+N | vika:neutral npc2:neutral hero:neutral invis | And then you hear Emma talking to her friend.
+D:vika | vika:sad npc2:neutral invis | He never talks to me. I don't think he even knows my name.
+N | hero:shock invis punch | She's talking about you.
+D:npc2 | npc2:smug vika:sad invis | Then talk to him first.
+D:vika | vika:scared npc2:smug invis | I can't. I'd rather disappear.
+N | hero:think invis | You know exactly how that feels.
+@loc cafe
+N | hero:scared vika:neutral | So the next day, you finally ask Emma out. To your surprise, she says yes.
+D:vika | vika:happy hero:scared act:coffee | So... what do you like to do?
+N | hero:scared vika:happy | You open your mouth. Nothing comes out.
+N | hero:scared vika:neutral act:vanish punch | And you vanish. In the middle of your first date.
+D:vika | vika:shock act:search invis | Hello? Did he just leave?
+N | vika:sad invis | Emma sits alone for ten minutes. Then she goes home.
+N | hero:cry invis | Your superpower ruined the one thing you actually wanted.
+
+# ===================== ACT 2: TEMPTATION =====================
+@music bright
+@loc classroom
+N | hero:smug teacher:neutral invis | On Wednesday there's a big math test. You didn't study.
+N | hero:smug teacher:neutral act:float_notebook invis | But Mr. Grant keeps the answers in his desk.
+N | teacher:think act:search invis | He looks right at you. He sees nothing.
+I:test_paper=100 | punch | One hundred out of one hundred.
+D:teacher | teacher:shock hero:smug | A hundred? You? This is a miracle.
+N | hero:smug teacher:think | It's not a miracle. It's cheating. But it feels great.
+@loc stadium
+N | hero:smug teacher:neutral npc1:neutral invis | At soccer tryouts, you kick the ball while you're invisible.
+N | npc1:shock teacher:shock act:crowd invis | The ball flies into the goal all by itself.
+D:teacher | teacher:shock npc1:shock act:search invis | Who kicked that? Nobody kicked that!
+N | hero:smug invis | You start skipping class. You stop answering texts.
+N | hero:smug invis | Why be seen when you can just watch?
+@loc store
+N | hero:smug npc1:neutral invis | You start going everywhere without paying. The movies. The bus. The arcade.
+N | hero:grin act:float_money invis | One day, a twenty-dollar bill is just lying on the counter.
+N | hero:think invis | Nobody would ever know.
+N | hero:sad granny:neutral invis | Then you see whose it is. The old lady from your street.
+D:granny | granny:sad act:search invis | Where's my money? It was right here.
+N | hero:sad granny:sad act:float_money invis punch | The bill floats back onto the counter.
+D:granny | granny:shock invis | Well. Thank you... whoever you are.
+N | hero:happy invis | That felt better than the test. Way better.
+@loc school_hall
+N | lyoha:neutral npc3:neutral hero:neutral invis | But then you hear Max talking about you.
+D:lyoha | lyoha:sad npc3:neutral invis | He's always gone lately. I text him, he doesn't answer.
+D:npc3 | npc3:smug lyoha:sad invis | Maybe he found better friends.
+D:lyoha | lyoha:sad invis | Yeah. Maybe.
+N | hero:sad invis | You're standing right there. And you've never felt so far away.
+
+# ===================== ACT 3: FADING =====================
+@music dark
+@loc home_kitchen
+N | hero:sad mom:neutral sonya:neutral invis | On Thursday you wake up invisible. And you can't come back.
+N | hero:scared act:glitch | You try to laugh. You flicker. Then nothing.
+D:mom | mom:neutral sonya:neutral invis | Breakfast is ready! Three plates.
+N | hero:cry invis punch | Three. Not four.
+N | hero:sad mom:neutral invis | She doesn't even notice the empty chair.
+@loc classroom
+N | teacher:neutral vika:neutral lyoha:neutral hero:sad invis | At school, Mr. Grant calls the roll.
+D:teacher | teacher:neutral invis | Everyone's here? Good.
+N | hero:cry invis | Everyone's here. Except you. And nobody says your name.
+N | hero:sad invis | The longer you hide, the more the world forgets you.
+@loc party
+N | lyoha:happy vika:neutral gosha:neutral npc1:happy hero:sad invis | That evening, it's Max's birthday party. You were supposed to bring the music.
+D:lyoha | lyoha:sad vika:neutral invis | He said he'd come. He promised.
+N | hero:cry invis | You're standing right behind him. Yelling his name.
+D:lyoha | lyoha:sad act:search invis | I guess he's not coming.
+N | hero:cry lyoha:sad invis punch | He can't hear you. Nobody can.
+@loc home_living
+N | mom:sad sonya:neutral hero:sad invis act:tv | At home, Mom is watching TV. She keeps checking her phone.
+D:mom | mom:sad act:phone invis | He hasn't called all day. Is that normal?
+N | hero:sad mom:sad invis | You sit down right next to her. The sofa doesn't even move.
+D:mom | mom:sad sonya:neutral invis | I just feel like I'm losing him.
+N | hero:cry invis | You want to hug her. Your arms go straight through the moment.
+I:stat=VISIBLE:2:% | punch | You're not just invisible anymore. You're disappearing.
+@loc hero_room_night
+N | hero:cry invis | That night, you sit in your room and nobody knocks.
+D:sonya | sonya:neutral hero:cry invis | Why are you crying?
+N | hero:shock sonya:neutral invis punch | Lily is looking right at you.
+D:sonya | sonya:smug invis | I can always see you. You're just a bit blurry.
+D:hero | hero:shock invis | You can see me? This whole time?
+D:sonya | sonya:happy invis | Yeah. You look sad when you're invisible.
+N | hero:think sonya:happy invis | Little kids see what grown-ups stop looking for.
+D:sonya | sonya:think invis | Mom says the best way to be seen is to help someone.
+
+# ===================== FRIDAY: THE RESCUE =====================
+@music tense
+@loc city_night
+N | hero:sad invis | On Friday night, you walk the streets alone. Nobody moves out of your way.
+N | robber:smug hero:neutral invis | And then you see a man in a mask outside the corner store.
+D:robber | robber:smug invis | Easy. Old lady, no cameras. In and out.
+N | hero:shock invis punch | It's her store. The old lady with the twenty dollars.
+@loc store
+N | robber:angry granny:scared invis | He storms inside.
+D:robber | robber:angry granny:scared invis | The money. Now.
+D:granny | granny:scared robber:angry | Please. It's all I have.
+N | hero:scared invis | You're terrified. For once, that's perfect.
+N | hero:angry robber:shock act:float_bag invis | His bag floats out of his hands.
+D:robber | robber:shock act:search invis | What the... Who's there?
+N | robber:scared act:jumpscare invis | The lights flicker. Cans fly off the shelves.
+D:hero | hero:angry robber:scared invis | Leave. Her. Alone.
+N | robber:scared act:fall invis punch | He trips over nothing and lands flat on his back.
+D:cop | cop:angry robber:shock granny:shock | Police! Nobody move!
+N | hero:grin act:appear punch | And then you laugh. Out loud. And you come back.
+N | cop:shock granny:shock hero:happy | Right in the middle of the store. Holding the bag.
+D:cop | cop:shock hero:happy | Where did you come from, kid?
+D:hero | hero:grin cop:shock | I was here the whole time.
+D:granny | granny:cry hero:happy | You saved my store. You saved me.
+@loc police
+N | cop:neutral hero:neutral robber:sad | At the station, the thief can't stop shaking.
+D:robber | robber:scared cop:neutral | There was a ghost in there. I swear. The bag was flying.
+D:cop | cop:smug robber:scared | Sure, buddy. A ghost.
+D:cop | cop:think hero:neutral | And you, kid. How did you get inside without me seeing you?
+D:hero | hero:smug cop:think | I'm very... quiet.
+D:cop | cop:happy hero:smug | Well, quiet hero, the city owes you one.
+I:news=TEEN STOPS STORE ROBBERY | punch | By morning, everyone knows your name.
+@loc tv_studio
+N | host:happy hero:scared | On Saturday, you're on a TV show. Millions of people are watching you.
+D:host | host:happy hero:scared | So, young hero. Weren't you scared?
+N | hero:scared host:happy | Your hands start to flicker. Not now. Please, not now.
+D:hero | hero:think host:happy | I was terrified. But being scared doesn't mean you have to disappear.
+N | host:love hero:happy act:confetti | The studio explodes with applause.
+N | hero:happy host:happy | And for the first time, you don't fade at all.
+
+# ===================== ENDING =====================
+@music warm
+@loc school_hall
+N | gosha:grin hero:happy npc1:grin npc3:grin act:crowd | At school, everyone wants to talk to you.
+D:gosha | gosha:grin hero:happy | That's my guy! I always knew he was brave.
+N | hero:smug gosha:grin | He did not always know that.
+N | lyoha:sad hero:neutral | But there's one person you need to talk to first.
+D:hero | hero:sad lyoha:neutral | Max. I'm sorry. I was gone. I won't do that again.
+D:lyoha | lyoha:happy hero:sad | Took you long enough.
+N | hero:happy lyoha:grin act:give_ball | Same as old times.
+@loc classroom
+N | hero:neutral teacher:neutral vika:neutral gosha:neutral | On Monday, you stand in front of the class again. Same speech.
+N | hero:scared vika:neutral | Your hands start to fade.
+N | hero:think vika:happy | Then you look at Emma. She gives you a tiny thumbs up.
+N | hero:happy act:appear | You stay.
+D:hero | hero:happy teacher:happy | My speech is about being invisible.
+N | teacher:happy vika:love gosha:grin act:crowd | Everyone claps. Even Mr. Grant. Even Tyler.
+@loc home_kitchen
+N | mom:happy sonya:happy hero:happy | At dinner, there are four plates again.
+D:mom | mom:love hero:happy act:hug | I feel like I haven't seen you in days.
+D:hero | hero:grin mom:love | You have no idea.
+D:sonya | sonya:smug hero:grin | I do.
+N | hero:happy sonya:happy mom:happy | You tell them everything. The mirror. The pizza. The ghost in the store.
+D:mom | mom:shock hero:happy | You were invisible? For a week?
+D:sonya | sonya:smug mom:shock | I told you the toast was flying!
+N | mom:happy sonya:grin hero:grin | Mom laughs so hard she spills her tea.
+@loc rooftop_night
+N | hero:neutral vika:neutral | Later, you meet Emma on the roof.
+D:vika | vika:scared hero:neutral | Can I tell you something? Sometimes I wish I could just disappear.
+D:hero | hero:smug vika:scared | Trust me. It's overrated.
+D:hero | hero:grin vika:think | Want to see a magic trick?
+N | hero:grin vika:shock act:vanish | You disappear.
+N | vika:happy act:search invis | And she laughs so hard that you come right back.
+N | hero:happy vika:love act:appear | Being invisible is easy. Being seen is the real superpower.
+D:vika | vika:love hero:happy | Next time, don't vanish on our date. Deal?
+D:hero | hero:grin vika:love | Deal. Same cafe. Same cake.
+N | hero:smug | If you could turn invisible, what would you do first? Tell me in the comments. And subscribe, so you don't disappear.
