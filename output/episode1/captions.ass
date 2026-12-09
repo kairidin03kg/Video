@@ -1,0 +1,1189 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Montserrat SemiBold,66,&H00FFFFFF,&H00FFFFFF,&H28000000,&H28000000,0,0,0,0,100,100,0,0,3,14,0,2,160,160,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.88,Cap,,0,0,0,,The title officer slid the last page\Nacross the table, cleared her throat,
+Dialogue: 0,0:00:03.88,0:00:09.72,Cap,,0,0,0,,and said the sentence my father had\Nspent three months making sure no one\Nwould ever say out loud.
+Dialogue: 0,0:00:09.72,0:00:11.59,Cap,,0,0,0,,"Mr. Donovan, I'm sorry.
+Dialogue: 0,0:00:11.59,0:00:12.64,Cap,,0,0,0,,There's a problem.
+Dialogue: 0,0:00:12.64,0:00:13.94,Cap,,0,0,0,,You can't sell this farm.
+Dialogue: 0,0:00:13.94,0:00:15.48,Cap,,0,0,0,,It isn't yours."
+Dialogue: 0,0:00:15.48,0:00:16.58,Cap,,0,0,0,,My father laughed.
+Dialogue: 0,0:00:16.58,0:00:17.77,Cap,,0,0,0,,He actually laughed.
+Dialogue: 0,0:00:17.77,0:00:22.17,Cap,,0,0,0,,He tapped the deed with one finger and\Nsaid, "My father signed it over to me in\NSeptember.
+Dialogue: 0,0:00:22.17,0:00:23.73,Cap,,0,0,0,,It's all right there."
+Dialogue: 0,0:00:23.73,0:00:25.61,Cap,,0,0,0,,The title officer didn't laugh back.
+Dialogue: 0,0:00:25.61,0:00:29.35,Cap,,0,0,0,,She turned her laptop around so everyone\Nat the table could see the screen.
+Dialogue: 0,0:00:29.35,0:00:31.79,Cap,,0,0,0,,Then she looked past my father, past my\Nmother,
+Dialogue: 0,0:00:31.79,0:00:35.68,Cap,,0,0,0,,past my brother Tyler and the two\Nlawyers from the development company.
+Dialogue: 0,0:00:35.68,0:00:36.67,Cap,,0,0,0,,She looked at me.
+Dialogue: 0,0:00:36.67,0:00:40.42,Cap,,0,0,0,,The quiet one in the navy blue coat,\Nsitting at the very end of the table,
+Dialogue: 0,0:00:40.42,0:00:43.20,Cap,,0,0,0,,the one nobody had bothered to\Nintroduce.
+Dialogue: 0,0:00:43.20,0:00:47.11,Cap,,0,0,0,,"The farm has belonged to a trust since\N2017," she said.
+Dialogue: 0,0:00:47.11,0:00:49.37,Cap,,0,0,0,,"And the trustee is sitting in this\Nroom."
+Dialogue: 0,0:00:49.37,0:00:51.95,Cap,,0,0,0,,My mother's coffee cup stopped halfway\Nto her mouth.
+Dialogue: 0,0:00:51.95,0:00:53.45,Cap,,0,0,0,,My brother's face went white.
+Dialogue: 0,0:00:53.45,0:00:55.48,Cap,,0,0,0,,And my father turned to look at me,\Nslowly,
+Dialogue: 0,0:00:55.48,0:00:58.78,Cap,,0,0,0,,the way you look at a stranger who just\Nsaid your name.
+Dialogue: 0,0:00:58.78,0:00:59.84,Cap,,0,0,0,,"You," he said.
+Dialogue: 0,0:00:59.84,0:01:01.45,Cap,,0,0,0,,"You weren't even here."
+Dialogue: 0,0:01:01.45,0:01:02.72,Cap,,0,0,0,,He was right about that.
+Dialogue: 0,0:01:02.72,0:01:03.64,Cap,,0,0,0,,I wasn't there.
+Dialogue: 0,0:01:03.64,0:01:06.56,Cap,,0,0,0,,And that was exactly what they had\Ncounted on.
+Dialogue: 0,0:01:06.56,0:01:08.09,Cap,,0,0,0,,My name is Claire Donovan.
+Dialogue: 0,0:01:08.09,0:01:11.99,Cap,,0,0,0,,I'm thirty-four years old, and I'm a\Nlieutenant in the United States Navy.
+Dialogue: 0,0:01:11.99,0:01:12.83,Cap,,0,0,0,,I'm a nurse.
+Dialogue: 0,0:01:12.83,0:01:17.79,Cap,,0,0,0,,For most of the last two years, I worked\Non a hospital ship in the Pacific,\Ntwelve hours a day,
+Dialogue: 0,0:01:17.79,0:01:22.97,Cap,,0,0,0,,sometimes sixteen, taking care of people\Nwho were having the worst day of their\Nlives.
+Dialogue: 0,0:01:22.97,0:01:26.23,Cap,,0,0,0,,And while I was gone, my family sold my\Ngrandfather's farm.
+Dialogue: 0,0:01:26.23,0:01:28.13,Cap,,0,0,0,,Or at least, they tried to.
+Dialogue: 0,0:01:28.13,0:01:32.35,Cap,,0,0,0,,Before I tell you how they did it, tell\Nme in the comments where you're\Nlistening from tonight.
+Dialogue: 0,0:01:32.35,0:01:33.95,Cap,,0,0,0,,And stay with me until the end,
+Dialogue: 0,0:01:33.95,0:01:39.93,Cap,,0,0,0,,because the letter my grandfather left\Nme is the part of this story I still\Ncan't read without crying.
+Dialogue: 0,0:01:39.93,0:01:41.81,Cap,,0,0,0,,Let me start at the beginning.
+Dialogue: 0,0:01:41.81,0:01:43.60,Cap,,0,0,0,,I grew up in Maple Ridge, Iowa.
+Dialogue: 0,0:01:43.60,0:01:47.81,Cap,,0,0,0,,One stoplight, two churches, and a grain\Nelevator you could see for miles.
+Dialogue: 0,0:01:47.81,0:01:50.97,Cap,,0,0,0,,But the place I really grew up was seven\Nmiles out of town,
+Dialogue: 0,0:01:50.97,0:01:55.54,Cap,,0,0,0,,on two hundred and twelve acres of corn\Nand soybeans that belonged to my\Ngrandfather,
+Dialogue: 0,0:01:55.54,0:01:57.04,Cap,,0,0,0,,Walter Donovan.
+Dialogue: 0,0:01:57.04,0:01:58.47,Cap,,0,0,0,,Everybody called him Walt.
+Dialogue: 0,0:01:58.47,0:01:59.21,Cap,,0,0,0,,He was a tall,
+Dialogue: 0,0:01:59.21,0:02:03.72,Cap,,0,0,0,,quiet man with enormous hands and a\Nvoice that never got louder than it\Nneeded to.
+Dialogue: 0,0:02:03.72,0:02:06.57,Cap,,0,0,0,,He'd been farming that land since he was\Nsixteen years old.
+Dialogue: 0,0:02:06.57,0:02:08.21,Cap,,0,0,0,,His father farmed it before him.
+Dialogue: 0,0:02:08.21,0:02:11.81,Cap,,0,0,0,,There was a red barn with a crooked\Nweather vane shaped like a rooster,
+Dialogue: 0,0:02:11.81,0:02:15.05,Cap,,0,0,0,,a white house with a porch swing that\Nsqueaked on the left side,
+Dialogue: 0,0:02:15.05,0:02:18.85,Cap,,0,0,0,,and a kitchen that always smelled like\Ncoffee and wood smoke.
+Dialogue: 0,0:02:18.85,0:02:19.94,Cap,,0,0,0,,And there was a tin.
+Dialogue: 0,0:02:19.94,0:02:23.87,Cap,,0,0,0,,A dented blue tin of butterscotch\Ncandies on the windowsill above the\Nsink.
+Dialogue: 0,0:02:23.87,0:02:26.83,Cap,,0,0,0,,Every time I did something brave, or\Nhonest, or hard,
+Dialogue: 0,0:02:26.83,0:02:30.65,Cap,,0,0,0,,Grandpa would open that tin and hand me\Nexactly one butterscotch.
+Dialogue: 0,0:02:30.65,0:02:31.45,Cap,,0,0,0,,Not two.
+Dialogue: 0,0:02:31.45,0:02:32.32,Cap,,0,0,0,,Never two.
+Dialogue: 0,0:02:32.32,0:02:34.34,Cap,,0,0,0,,"One is a reward," he used to say.
+Dialogue: 0,0:02:34.34,0:02:35.88,Cap,,0,0,0,,"Two is a bribe."
+Dialogue: 0,0:02:35.88,0:02:38.62,Cap,,0,0,0,,I'm telling you about that tin because\Nit matters later.
+Dialogue: 0,0:02:38.62,0:02:40.01,Cap,,0,0,0,,Remember it.
+Dialogue: 0,0:02:40.01,0:02:42.17,Cap,,0,0,0,,My brother Tyler is three years younger\Nthan me.
+Dialogue: 0,0:02:42.17,0:02:45.44,Cap,,0,0,0,,If you've ever lived with a golden\Nchild, you already know Tyler.
+Dialogue: 0,0:02:45.44,0:02:46.50,Cap,,0,0,0,,He was the baby.
+Dialogue: 0,0:02:46.50,0:02:47.51,Cap,,0,0,0,,He was charming.
+Dialogue: 0,0:02:47.51,0:02:51.90,Cap,,0,0,0,,He was the one my father took to ball\Ngames, the one my mother bragged about\Nat church,
+Dialogue: 0,0:02:51.90,0:02:55.49,Cap,,0,0,0,,the one whose mistakes were always\Nsomebody else's fault.
+Dialogue: 0,0:02:55.49,0:02:56.50,Cap,,0,0,0,,I was different.
+Dialogue: 0,0:02:56.50,0:02:57.75,Cap,,0,0,0,,I was the serious one.
+Dialogue: 0,0:02:57.75,0:03:02.02,Cap,,0,0,0,,The one who did homework at Grandpa's\Nkitchen table while he read the farm\Nreport.
+Dialogue: 0,0:03:02.02,0:03:06.04,Cap,,0,0,0,,The one who got up at five in the summer\Nto help him check the irrigation lines.
+Dialogue: 0,0:03:06.04,0:03:11.23,Cap,,0,0,0,,My father used to joke that I was\N"Walt's kid," and he didn't always mean\Nit as a compliment.
+Dialogue: 0,0:03:11.23,0:03:14.94,Cap,,0,0,0,,When I told him I was joining the Navy,\Nhe was quiet for a long time.
+Dialogue: 0,0:03:14.94,0:03:16.88,Cap,,0,0,0,,Then he said, "They're lucky to get\Nyou."
+Dialogue: 0,0:03:16.88,0:03:17.76,Cap,,0,0,0,,That was it.
+Dialogue: 0,0:03:17.76,0:03:19.09,Cap,,0,0,0,,That was the whole speech.
+Dialogue: 0,0:03:19.09,0:03:24.44,Cap,,0,0,0,,But I carried those five words with me\Nto every base and every ship for the\Nnext eight years.
+Dialogue: 0,0:03:24.44,0:03:25.06,Cap,,0,0,0,,Now.
+Dialogue: 0,0:03:25.06,0:03:26.98,Cap,,0,0,0,,Here's the part I didn't know back then.
+Dialogue: 0,0:03:26.98,0:03:29.10,Cap,,0,0,0,,The part that would save everything.
+Dialogue: 0,0:03:29.10,0:03:35.03,Cap,,0,0,0,,In the spring of 2017, my grandfather\Nmade a trip to town that nobody in my\Nfamily knew about.
+Dialogue: 0,0:03:35.03,0:03:39.32,Cap,,0,0,0,,He climbed the narrow stairs above the\Nhardware store on Main Street to the law\Noffice of
+Dialogue: 0,0:03:39.32,0:03:40.87,Cap,,0,0,0,,a woman named Margaret Hale.
+Dialogue: 0,0:03:40.87,0:03:42.79,Cap,,0,0,0,,Margaret was seventy-one years old.
+Dialogue: 0,0:03:42.79,0:03:47.09,Cap,,0,0,0,,She'd been doing wills and land deals in\NMaple Ridge since before I was born.
+Dialogue: 0,0:03:47.09,0:03:52.60,Cap,,0,0,0,,She wore reading glasses on a beaded\Nchain and she never, ever threw away a\Npiece of paper.
+Dialogue: 0,0:03:52.60,0:03:55.81,Cap,,0,0,0,,Grandpa sat down in her office and he\Ntold her he was worried.
+Dialogue: 0,0:03:55.81,0:03:58.83,Cap,,0,0,0,,My father had just asked him, for the\Nthird time that year,
+Dialogue: 0,0:03:58.83,0:04:02.20,Cap,,0,0,0,,to "borrow against the land" to cover\None of Tyler's problems.
+Dialogue: 0,0:04:02.20,0:04:06.02,Cap,,0,0,0,,And Grandpa told Margaret something he\Nnever told anyone else.
+Dialogue: 0,0:04:06.02,0:04:07.63,Cap,,0,0,0,,"I love my son," he said.
+Dialogue: 0,0:04:07.63,0:04:09.63,Cap,,0,0,0,,"But I don't trust him with dirt."
+Dialogue: 0,0:04:09.63,0:04:13.28,Cap,,0,0,0,,So, quietly, without a family meeting,\Nwithout a word to anyone,
+Dialogue: 0,0:04:13.28,0:04:15.81,Cap,,0,0,0,,Walter Donovan put his farm into a\Ntrust.
+Dialogue: 0,0:04:15.81,0:04:17.50,Cap,,0,0,0,,And he named a successor trustee.
+Dialogue: 0,0:04:17.50,0:04:21.73,Cap,,0,0,0,,Somebody who would control the land if\Nanything ever happened to him.
+Dialogue: 0,0:04:21.73,0:04:23.16,Cap,,0,0,0,,He named me.
+Dialogue: 0,0:04:23.16,0:04:25.68,Cap,,0,0,0,,I didn't find out about any of this for\Nsix more years.
+Dialogue: 0,0:04:25.68,0:04:30.34,Cap,,0,0,0,,I didn't find out until I was standing\Nin a funeral home parking lot, in my\Ndress uniform,
+Dialogue: 0,0:04:30.34,0:04:32.13,Cap,,0,0,0,,three weeks too late.
+Dialogue: 0,0:04:32.13,0:04:34.20,Cap,,0,0,0,,But I'm getting ahead of myself.
+Dialogue: 0,0:04:34.20,0:04:38.08,Cap,,0,0,0,,Last fall, I was deployed on a hospital\Nship in the Western Pacific.
+Dialogue: 0,0:04:38.08,0:04:41.05,Cap,,0,0,0,,A floating hospital the size of three\Nfootball fields.
+Dialogue: 0,0:04:41.05,0:04:43.34,Cap,,0,0,0,,The work was the most meaningful I've\Never done.
+Dialogue: 0,0:04:43.34,0:04:47.85,Cap,,0,0,0,,But the internet on board was terrible,\Nand phone calls home were short and\Nrare.
+Dialogue: 0,0:04:47.85,0:04:50.47,Cap,,0,0,0,,I called my grandfather every Sunday\Nthat I could.
+Dialogue: 0,0:04:50.47,0:04:51.86,Cap,,0,0,0,,Our calls were never long.
+Dialogue: 0,0:04:51.86,0:04:54.33,Cap,,0,0,0,,He'd tell me about the weather and the\Nprice of corn.
+Dialogue: 0,0:04:54.33,0:04:58.63,Cap,,0,0,0,,I'd tell him about a little girl who\Ncould finally see after her cataract\Nsurgery.
+Dialogue: 0,0:04:58.63,0:04:59.72,Cap,,0,0,0,,He'd say, "Good.
+Dialogue: 0,0:04:59.72,0:05:00.92,Cap,,0,0,0,,That's good, Clairebear."
+Dialogue: 0,0:05:00.92,0:05:03.36,Cap,,0,0,0,,Nobody else in the world called me that.
+Dialogue: 0,0:05:03.36,0:05:05.96,Cap,,0,0,0,,In the middle of September, he didn't\Nanswer.
+Dialogue: 0,0:05:05.96,0:05:06.95,Cap,,0,0,0,,I didn't panic.
+Dialogue: 0,0:05:06.95,0:05:10.81,Cap,,0,0,0,,He was eighty-seven, he was stubborn,\Nand he often left his phone in the\Ntruck.
+Dialogue: 0,0:05:10.81,0:05:12.39,Cap,,0,0,0,,I called again the next Sunday.
+Dialogue: 0,0:05:12.39,0:05:13.32,Cap,,0,0,0,,No answer.
+Dialogue: 0,0:05:13.32,0:05:15.10,Cap,,0,0,0,,So I called my mother.
+Dialogue: 0,0:05:15.10,0:05:16.70,Cap,,0,0,0,,She picked up on the fourth ring.
+Dialogue: 0,0:05:16.70,0:05:20.01,Cap,,0,0,0,,There was noise in the background, a\Ntelevision, people laughing.
+Dialogue: 0,0:05:20.01,0:05:21.88,Cap,,0,0,0,,She sounded distracted.
+Dialogue: 0,0:05:21.88,0:05:22.73,Cap,,0,0,0,,"Oh, Claire.
+Dialogue: 0,0:05:22.73,0:05:23.58,Cap,,0,0,0,,Hi, honey.
+Dialogue: 0,0:05:23.58,0:05:24.86,Cap,,0,0,0,,Your grandpa's fine.
+Dialogue: 0,0:05:24.86,0:05:26.00,Cap,,0,0,0,,He's just tired.
+Dialogue: 0,0:05:26.00,0:05:27.59,Cap,,0,0,0,,He had a little fall, that's all.
+Dialogue: 0,0:05:27.59,0:05:29.05,Cap,,0,0,0,,He's resting."
+Dialogue: 0,0:05:29.05,0:05:29.79,Cap,,0,0,0,,"A fall?
+Dialogue: 0,0:05:29.79,0:05:31.60,Cap,,0,0,0,,Is he in the hospital?"
+Dialogue: 0,0:05:31.60,0:05:32.94,Cap,,0,0,0,,"He's being looked after.
+Dialogue: 0,0:05:32.94,0:05:34.10,Cap,,0,0,0,,Don't worry about it.
+Dialogue: 0,0:05:34.10,0:05:36.33,Cap,,0,0,0,,You've got enough going on over there."
+Dialogue: 0,0:05:36.33,0:05:38.05,Cap,,0,0,0,,"Can I talk to him?"
+Dialogue: 0,0:05:38.05,0:05:39.31,Cap,,0,0,0,,"He's sleeping, honey.
+Dialogue: 0,0:05:39.31,0:05:41.05,Cap,,0,0,0,,I'll tell him you called."
+Dialogue: 0,0:05:41.05,0:05:45.53,Cap,,0,0,0,,And then she said she had to go, because\NTyler was there, and they were about to\Neat.
+Dialogue: 0,0:05:45.53,0:05:47.41,Cap,,0,0,0,,I want you to remember that phone call.
+Dialogue: 0,0:05:47.41,0:05:48.08,Cap,,0,0,0,,Because later,
+Dialogue: 0,0:05:48.08,0:05:53.08,Cap,,0,0,0,,I found out exactly what was happening\Nin that room while my mother told me not\Nto worry.
+Dialogue: 0,0:05:53.08,0:05:55.07,Cap,,0,0,0,,For the next two weeks I sent messages.
+Dialogue: 0,0:05:55.07,0:05:56.30,Cap,,0,0,0,,Emails to my mother.
+Dialogue: 0,0:05:56.30,0:05:57.62,Cap,,0,0,0,,Emails to my father.
+Dialogue: 0,0:05:57.62,0:06:00.41,Cap,,0,0,0,,A letter to Grandpa's address on County\NRoad Twelve.
+Dialogue: 0,0:06:00.41,0:06:02.90,Cap,,0,0,0,,My mother answered once, with three\Nsentences.
+Dialogue: 0,0:06:02.90,0:06:04.02,Cap,,0,0,0,,"He's doing better.
+Dialogue: 0,0:06:04.02,0:06:05.31,Cap,,0,0,0,,Rehab is going fine.
+Dialogue: 0,0:06:05.31,0:06:06.59,Cap,,0,0,0,,Love you."
+Dialogue: 0,0:06:06.59,0:06:07.33,Cap,,0,0,0,,Rehab.
+Dialogue: 0,0:06:07.33,0:06:10.09,Cap,,0,0,0,,That was the first time anyone used the\Nword.
+Dialogue: 0,0:06:10.09,0:06:12.29,Cap,,0,0,0,,My father never answered at all.
+Dialogue: 0,0:06:12.29,0:06:15.43,Cap,,0,0,0,,And then, in October, I got an email\Nfrom Dale Pruitt.
+Dialogue: 0,0:06:15.43,0:06:17.48,Cap,,0,0,0,,Dale owned the farm next to Grandpa's.
+Dialogue: 0,0:06:17.48,0:06:22.15,Cap,,0,0,0,,He'd helped Grandpa with harvest for\Ntwenty years, but he had never once\Nemailed me.
+Dialogue: 0,0:06:22.15,0:06:25.42,Cap,,0,0,0,,The subject line just said: "Claire,\Nplease call me."
+Dialogue: 0,0:06:25.42,0:06:27.17,Cap,,0,0,0,,"Claire, it's Dale from next door.
+Dialogue: 0,0:06:27.17,0:06:28.59,Cap,,0,0,0,,I'm so sorry about Walt.
+Dialogue: 0,0:06:28.59,0:06:30.11,Cap,,0,0,0,,I didn't see you at the service.
+Dialogue: 0,0:06:30.11,0:06:33.39,Cap,,0,0,0,,There's something going on with the farm\NI think you need to know about.
+Dialogue: 0,0:06:33.39,0:06:34.89,Cap,,0,0,0,,Please call me."
+Dialogue: 0,0:06:34.89,0:06:36.20,Cap,,0,0,0,,I read it four times.
+Dialogue: 0,0:06:36.20,0:06:37.69,Cap,,0,0,0,,"I'm so sorry about Walt."
+Dialogue: 0,0:06:37.69,0:06:39.72,Cap,,0,0,0,,"I didn't see you at the service."
+Dialogue: 0,0:06:39.72,0:06:41.07,Cap,,0,0,0,,The service.
+Dialogue: 0,0:06:41.07,0:06:42.73,Cap,,0,0,0,,He answered on the first ring.
+Dialogue: 0,0:06:42.73,0:06:46.70,Cap,,0,0,0,,And when he heard my voice, this big,\Ntough farmer started to cry.
+Dialogue: 0,0:06:46.70,0:06:48.24,Cap,,0,0,0,,"They didn't tell you," he said.
+Dialogue: 0,0:06:48.24,0:06:49.09,Cap,,0,0,0,,"Oh, honey.
+Dialogue: 0,0:06:49.09,0:06:50.68,Cap,,0,0,0,,They didn't tell you."
+Dialogue: 0,0:06:50.68,0:06:53.31,Cap,,0,0,0,,My grandfather had died on September\Ntwenty-ninth.
+Dialogue: 0,0:06:53.31,0:06:57.05,Cap,,0,0,0,,He'd had a stroke in early September,\Nthe "little fall" my mother described.
+Dialogue: 0,0:06:57.05,0:07:01.47,Cap,,0,0,0,,He spent two weeks in the hospital in\NCedar Falls and then went to a rehab\Nfacility.
+Dialogue: 0,0:07:01.47,0:07:02.79,Cap,,0,0,0,,He'd been asking for me.
+Dialogue: 0,0:07:02.79,0:07:04.04,Cap,,0,0,0,,Every day, Dale said.
+Dialogue: 0,0:07:04.04,0:07:05.81,Cap,,0,0,0,,Asking the nurses to call Claire.
+Dialogue: 0,0:07:05.81,0:07:08.08,Cap,,0,0,0,,Asking my parents to call Claire.
+Dialogue: 0,0:07:08.08,0:07:10.14,Cap,,0,0,0,,The funeral had been on October fourth.
+Dialogue: 0,0:07:10.14,0:07:12.46,Cap,,0,0,0,,Nine days before Dale's email.
+Dialogue: 0,0:07:12.46,0:07:13.44,Cap,,0,0,0,,I had missed it.
+Dialogue: 0,0:07:13.44,0:07:17.13,Cap,,0,0,0,,The visitation, the service, the burial\Nbehind the Methodist church.
+Dialogue: 0,0:07:17.13,0:07:17.97,Cap,,0,0,0,,I'm a nurse.
+Dialogue: 0,0:07:17.97,0:07:21.03,Cap,,0,0,0,,I have held the hands of hundreds of\Nstrangers while they died.
+Dialogue: 0,0:07:21.03,0:07:24.92,Cap,,0,0,0,,And I wasn't there for the one person\Nwho had always been there for me.
+Dialogue: 0,0:07:24.92,0:07:27.88,Cap,,0,0,0,,When the Navy has a family emergency,\Nthere's a system.
+Dialogue: 0,0:07:27.88,0:07:32.27,Cap,,0,0,0,,The Red Cross sends a message through\Nofficial channels, and the command can\Nsend you home.
+Dialogue: 0,0:07:32.27,0:07:35.63,Cap,,0,0,0,,I asked my chief later whether any\Nmessage had ever come for me.
+Dialogue: 0,0:07:35.63,0:07:36.44,Cap,,0,0,0,,He checked.
+Dialogue: 0,0:07:36.44,0:07:37.17,Cap,,0,0,0,,Twice.
+Dialogue: 0,0:07:37.17,0:07:37.89,Cap,,0,0,0,,Nothing.
+Dialogue: 0,0:07:37.89,0:07:38.99,Cap,,0,0,0,,Not one message.
+Dialogue: 0,0:07:38.99,0:07:41.24,Cap,,0,0,0,,Nobody ever contacted the Red Cross.
+Dialogue: 0,0:07:41.24,0:07:43.35,Cap,,0,0,0,,Nobody ever even tried.
+Dialogue: 0,0:07:43.35,0:07:45.13,Cap,,0,0,0,,But Dale wasn't finished.
+Dialogue: 0,0:07:45.13,0:07:46.24,Cap,,0,0,0,,"Claire," he said.
+Dialogue: 0,0:07:46.24,0:07:47.36,Cap,,0,0,0,,"There's something else.
+Dialogue: 0,0:07:47.36,0:07:50.75,Cap,,0,0,0,,Two weeks before Walt died, your dad\Nbrought a man out to the farm.
+Dialogue: 0,0:07:50.75,0:07:52.64,Cap,,0,0,0,,Real estate guy, from Des Moines.
+Dialogue: 0,0:07:52.64,0:07:54.24,Cap,,0,0,0,,They walked the fields with a drone.
+Dialogue: 0,0:07:54.24,0:07:57.61,Cap,,0,0,0,,And yesterday there was a sign at the\Nend of the driveway."
+Dialogue: 0,0:07:57.61,0:07:59.20,Cap,,0,0,0,,"What kind of sign?"
+Dialogue: 0,0:07:59.20,0:08:00.50,Cap,,0,0,0,,"For sale," he said.
+Dialogue: 0,0:08:00.50,0:08:02.08,Cap,,0,0,0,,"Two hundred and twelve acres.
+Dialogue: 0,0:08:02.08,0:08:03.51,Cap,,0,0,0,,Prime development land.
+Dialogue: 0,0:08:03.51,0:08:05.26,Cap,,0,0,0,,Your dad's selling the farm, Claire.
+Dialogue: 0,0:08:05.26,0:08:10.16,Cap,,0,0,0,,And the way he's telling it around town,\NWalt signed it all over to him before he\Npassed."
+Dialogue: 0,0:08:10.16,0:08:12.09,Cap,,0,0,0,,I didn't say anything for a long time.
+Dialogue: 0,0:08:12.09,0:08:14.14,Cap,,0,0,0,,Dale thought the call had dropped.
+Dialogue: 0,0:08:14.14,0:08:15.70,Cap,,0,0,0,,Then I asked him one question.
+Dialogue: 0,0:08:15.70,0:08:16.39,Cap,,0,0,0,,"Dale.
+Dialogue: 0,0:08:16.39,0:08:18.79,Cap,,0,0,0,,When Grandpa supposedly signed the farm\Nover.
+Dialogue: 0,0:08:18.79,0:08:20.22,Cap,,0,0,0,,Where was he?"
+Dialogue: 0,0:08:20.22,0:08:22.35,Cap,,0,0,0,,There was a long pause on the line.
+Dialogue: 0,0:08:22.35,0:08:24.58,Cap,,0,0,0,,"In the rehab place," Dale said quietly.
+Dialogue: 0,0:08:24.58,0:08:25.86,Cap,,0,0,0,,"Right after the stroke.
+Dialogue: 0,0:08:25.86,0:08:28.55,Cap,,0,0,0,,Claire, honey, he couldn't even hold a\Nfork."
+Dialogue: 0,0:08:28.55,0:08:31.84,Cap,,0,0,0,,That was the moment something inside me\Nwent very, very calm.
+Dialogue: 0,0:08:31.84,0:08:36.23,Cap,,0,0,0,,The way I get in the ICU when a patient\Ncrashes and everyone else starts\Nshouting.
+Dialogue: 0,0:08:36.23,0:08:39.45,Cap,,0,0,0,,The calm that comes right before you do\Nthe next right thing.
+Dialogue: 0,0:08:39.45,0:08:41.60,Cap,,0,0,0,,But I made one more call before I hung\Nup.
+Dialogue: 0,0:08:41.60,0:08:44.93,Cap,,0,0,0,,Because Dale said something at the very\Nend, almost as an afterthought,
+Dialogue: 0,0:08:44.93,0:08:47.32,Cap,,0,0,0,,that I couldn't stop thinking about.
+Dialogue: 0,0:08:47.32,0:08:52.14,Cap,,0,0,0,,"Walt said if anything ever happened to\Nhim," Dale told me, "you should go see\NMargaret Hale.
+Dialogue: 0,0:08:52.14,0:08:53.93,Cap,,0,0,0,,He said you'd know why."
+Dialogue: 0,0:08:53.93,0:08:54.99,Cap,,0,0,0,,I didn't know why.
+Dialogue: 0,0:08:54.99,0:08:57.20,Cap,,0,0,0,,I had no idea who Margaret Hale was.
+Dialogue: 0,0:08:57.20,0:09:02.04,Cap,,0,0,0,,I had no idea that a seventy-seven-year-\Nold woman above a hardware store had\Nbeen waiting
+Dialogue: 0,0:09:02.04,0:09:04.86,Cap,,0,0,0,,six years for me to walk up her stairs.
+Dialogue: 0,0:09:04.86,0:09:06.87,Cap,,0,0,0,,But I was about to find out.
+Dialogue: 0,0:09:06.87,0:09:08.70,Cap,,0,0,0,,It took me eleven days to get home.
+Dialogue: 0,0:09:08.70,0:09:11.04,Cap,,0,0,0,,I didn't tell my parents I was coming.
+Dialogue: 0,0:09:11.04,0:09:13.07,Cap,,0,0,0,,I drove straight to the cemetery first.
+Dialogue: 0,0:09:13.07,0:09:14.25,Cap,,0,0,0,,It was almost dark.
+Dialogue: 0,0:09:14.25,0:09:16.74,Cap,,0,0,0,,The grass over his grave hadn't grown\Nback yet,
+Dialogue: 0,0:09:16.74,0:09:22.24,Cap,,0,0,0,,just a long rectangle of raw dirt and a\Ntemporary metal marker with his name\Ntyped on a little card.
+Dialogue: 0,0:09:22.24,0:09:23.76,Cap,,0,0,0,,Walter James Donovan.
+Dialogue: 0,0:09:23.76,0:09:24.92,Cap,,0,0,0,,Eighty-seven years.
+Dialogue: 0,0:09:24.92,0:09:27.83,Cap,,0,0,0,,A whole life on a card the size of my\Nhand.
+Dialogue: 0,0:09:27.83,0:09:31.35,Cap,,0,0,0,,I stood there in my uniform in the rain\Nand I told him I was sorry.
+Dialogue: 0,0:09:31.35,0:09:32.68,Cap,,0,0,0,,I told him I didn't know.
+Dialogue: 0,0:09:32.68,0:09:35.87,Cap,,0,0,0,,I told him that if I had known, I would\Nhave swum home.
+Dialogue: 0,0:09:35.87,0:09:38.49,Cap,,0,0,0,,And then I drove out County Road Twelve.
+Dialogue: 0,0:09:38.49,0:09:40.90,Cap,,0,0,0,,The sign was exactly where Dale said it\Nwould be.
+Dialogue: 0,0:09:40.90,0:09:43.93,Cap,,0,0,0,,A big, professional sign at the end of\Nthe gravel driveway,
+Dialogue: 0,0:09:43.93,0:09:46.49,Cap,,0,0,0,,with a photo of the fields taken from\Nthe air.
+Dialogue: 0,0:09:46.49,0:09:48.14,Cap,,0,0,0,,"Prime Development Opportunity.
+Dialogue: 0,0:09:48.14,0:09:49.62,Cap,,0,0,0,,212 Acres.
+Dialogue: 0,0:09:49.62,0:09:51.56,Cap,,0,0,0,,Zoned for Residential Conversion."
+Dialogue: 0,0:09:51.56,0:09:55.65,Cap,,0,0,0,,And underneath, in smaller letters,\N"Contact Richard Donovan."
+Dialogue: 0,0:09:55.65,0:09:56.79,Cap,,0,0,0,,My father's name.
+Dialogue: 0,0:09:56.79,0:09:57.90,Cap,,0,0,0,,Not Grandpa's.
+Dialogue: 0,0:09:57.90,0:09:59.34,Cap,,0,0,0,,My father's.
+Dialogue: 0,0:09:59.34,0:10:00.64,Cap,,0,0,0,,The porch light was off.
+Dialogue: 0,0:10:00.64,0:10:01.83,Cap,,0,0,0,,The house was dark.
+Dialogue: 0,0:10:01.83,0:10:05.17,Cap,,0,0,0,,I still had my key, the one Grandpa gave\Nme when I was twelve,
+Dialogue: 0,0:10:05.17,0:10:07.42,Cap,,0,0,0,,on a ring with a little brass tractor.
+Dialogue: 0,0:10:07.42,0:10:09.09,Cap,,0,0,0,,I let myself in.
+Dialogue: 0,0:10:09.09,0:10:10.34,Cap,,0,0,0,,The house smelled wrong.
+Dialogue: 0,0:10:10.34,0:10:11.93,Cap,,0,0,0,,That's the first thing I noticed.
+Dialogue: 0,0:10:11.93,0:10:14.47,Cap,,0,0,0,,It didn't smell like coffee and wood\Nsmoke anymore.
+Dialogue: 0,0:10:14.47,0:10:16.63,Cap,,0,0,0,,It smelled like cardboard and cleaning\Nspray.
+Dialogue: 0,0:10:16.63,0:10:18.09,Cap,,0,0,0,,There were boxes everywhere.
+Dialogue: 0,0:10:18.09,0:10:20.34,Cap,,0,0,0,,Grandma's china was wrapped in\Nnewspaper.
+Dialogue: 0,0:10:20.34,0:10:22.02,Cap,,0,0,0,,Grandpa's recliner was gone.
+Dialogue: 0,0:10:22.02,0:10:27.35,Cap,,0,0,0,,The pictures were off the walls, leaving\Npale rectangles on the old wallpaper\Nlike ghosts.
+Dialogue: 0,0:10:27.35,0:10:30.42,Cap,,0,0,0,,I walked into the kitchen and turned on\Nthe light over the sink.
+Dialogue: 0,0:10:30.42,0:10:32.32,Cap,,0,0,0,,And I looked at the windowsill.
+Dialogue: 0,0:10:32.32,0:10:34.08,Cap,,0,0,0,,The blue tin was gone.
+Dialogue: 0,0:10:34.08,0:10:36.72,Cap,,0,0,0,,I don't know why that was the thing that\Nfinally broke me.
+Dialogue: 0,0:10:36.72,0:10:37.67,Cap,,0,0,0,,Not the sign.
+Dialogue: 0,0:10:37.67,0:10:38.80,Cap,,0,0,0,,Not the boxes.
+Dialogue: 0,0:10:38.80,0:10:40.12,Cap,,0,0,0,,Not the missing funeral.
+Dialogue: 0,0:10:40.12,0:10:42.25,Cap,,0,0,0,,A dented tin of butterscotch candies.
+Dialogue: 0,0:10:42.25,0:10:46.48,Cap,,0,0,0,,I sat down on the kitchen floor with my\Nback against the cabinets, in my\Nuniform,
+Dialogue: 0,0:10:46.48,0:10:50.10,Cap,,0,0,0,,and I cried harder than I had cried\Nsince I was a child.
+Dialogue: 0,0:10:50.10,0:10:52.69,Cap,,0,0,0,,When I finally got up, it was almost ten\No'clock.
+Dialogue: 0,0:10:52.69,0:10:54.67,Cap,,0,0,0,,I washed my face in Grandpa's sink.
+Dialogue: 0,0:10:54.67,0:10:56.90,Cap,,0,0,0,,And I drove to my parents' house.
+Dialogue: 0,0:10:56.90,0:10:59.11,Cap,,0,0,0,,Every Sunday, my mother made pot roast.
+Dialogue: 0,0:10:59.11,0:11:00.81,Cap,,0,0,0,,It's been that way for thirty years.
+Dialogue: 0,0:11:00.81,0:11:04.00,Cap,,0,0,0,,And even though it was a Thursday, when\NI pulled into the driveway,
+Dialogue: 0,0:11:04.00,0:11:08.38,Cap,,0,0,0,,I could see through the front window\Nthat the whole family was at the dining\Nroom table.
+Dialogue: 0,0:11:08.38,0:11:09.15,Cap,,0,0,0,,My mother.
+Dialogue: 0,0:11:09.15,0:11:09.99,Cap,,0,0,0,,My father.
+Dialogue: 0,0:11:09.99,0:11:11.44,Cap,,0,0,0,,Tyler, and Tyler's girlfriend,
+Dialogue: 0,0:11:11.44,0:11:15.50,Cap,,0,0,0,,a nice girl named Brooke who looked like\Nshe didn't know what she'd gotten into.
+Dialogue: 0,0:11:15.50,0:11:18.40,Cap,,0,0,0,,And a bottle of champagne in the middle\Nof the table.
+Dialogue: 0,0:11:18.40,0:11:19.76,Cap,,0,0,0,,Champagne.
+Dialogue: 0,0:11:19.76,0:11:22.01,Cap,,0,0,0,,I found out later what they were\Ncelebrating.
+Dialogue: 0,0:11:22.01,0:11:25.64,Cap,,0,0,0,,That afternoon, the development company\Nhad made an offer on the farm.
+Dialogue: 0,0:11:25.64,0:11:27.87,Cap,,0,0,0,,One point nine million dollars.
+Dialogue: 0,0:11:27.87,0:11:28.80,Cap,,0,0,0,,I didn't knock.
+Dialogue: 0,0:11:28.80,0:11:31.05,Cap,,0,0,0,,I still had a key to that house too.
+Dialogue: 0,0:11:31.05,0:11:34.08,Cap,,0,0,0,,When I walked into the dining room, my\Nmother dropped her fork.
+Dialogue: 0,0:11:34.08,0:11:35.89,Cap,,0,0,0,,It hit the plate so hard it chipped.
+Dialogue: 0,0:11:35.89,0:11:38.28,Cap,,0,0,0,,Tyler stood up so fast his chair fell\Nover.
+Dialogue: 0,0:11:38.28,0:11:42.67,Cap,,0,0,0,,My father just sat there with his glass\Nin his hand, and for a second, just a\Nsecond,
+Dialogue: 0,0:11:42.67,0:11:46.32,Cap,,0,0,0,,I saw something on his face that I had\Nnever seen before.
+Dialogue: 0,0:11:46.32,0:11:47.46,Cap,,0,0,0,,Fear.
+Dialogue: 0,0:11:47.46,0:11:50.33,Cap,,0,0,0,,Then it was gone, and he put the glass\Ndown and smiled.
+Dialogue: 0,0:11:50.33,0:11:51.02,Cap,,0,0,0,,"Claire.
+Dialogue: 0,0:11:51.02,0:11:52.09,Cap,,0,0,0,,Well, look at that.
+Dialogue: 0,0:11:52.09,0:11:53.70,Cap,,0,0,0,,The sailor's home."
+Dialogue: 0,0:11:53.70,0:11:55.33,Cap,,0,0,0,,"Grandpa died," I said.
+Dialogue: 0,0:11:55.33,0:11:56.82,Cap,,0,0,0,,"On September twenty-ninth.
+Dialogue: 0,0:11:56.82,0:11:58.43,Cap,,0,0,0,,You didn't tell me."
+Dialogue: 0,0:11:58.43,0:12:01.17,Cap,,0,0,0,,My mother started talking immediately,\Nvery fast.
+Dialogue: 0,0:12:01.17,0:12:02.26,Cap,,0,0,0,,"Honey, we tried.
+Dialogue: 0,0:12:02.26,0:12:05.70,Cap,,0,0,0,,We called the Navy, we did everything,\Nthe messages just didn't go through,
+Dialogue: 0,0:12:05.70,0:12:10.48,Cap,,0,0,0,,you know how it is on those ships, we\Ndidn't want to upset you while you were\Nworking..."
+Dialogue: 0,0:12:10.48,0:12:12.92,Cap,,0,0,0,,"Nobody contacted the Red Cross," I\Nsaid.
+Dialogue: 0,0:12:12.92,0:12:13.73,Cap,,0,0,0,,"I checked.
+Dialogue: 0,0:12:13.73,0:12:14.98,Cap,,0,0,0,,Twice."
+Dialogue: 0,0:12:14.98,0:12:16.70,Cap,,0,0,0,,She stopped talking.
+Dialogue: 0,0:12:16.70,0:12:18.47,Cap,,0,0,0,,"He was asking for me," I said.
+Dialogue: 0,0:12:18.47,0:12:19.30,Cap,,0,0,0,,"Every day.
+Dialogue: 0,0:12:19.30,0:12:20.64,Cap,,0,0,0,,The nurses told Dale.
+Dialogue: 0,0:12:20.64,0:12:22.42,Cap,,0,0,0,,He asked you to call me."
+Dialogue: 0,0:12:22.42,0:12:26.89,Cap,,0,0,0,,"He was confused," my father said,\Ncalmly, like he was explaining it to a\Nchild.
+Dialogue: 0,0:12:26.89,0:12:28.17,Cap,,0,0,0,,"He had a stroke, Claire.
+Dialogue: 0,0:12:28.17,0:12:30.69,Cap,,0,0,0,,Half the time he thought your\Ngrandmother was still alive.
+Dialogue: 0,0:12:30.69,0:12:34.47,Cap,,0,0,0,,There was no point pulling you halfway\Naround the world to sit by a bed with a\Nman who
+Dialogue: 0,0:12:34.47,0:12:36.31,Cap,,0,0,0,,didn't know who you were."
+Dialogue: 0,0:12:36.31,0:12:37.29,Cap,,0,0,0,,That was a lie.
+Dialogue: 0,0:12:37.29,0:12:39.87,Cap,,0,0,0,,I knew it was a lie, because Dale had\Nvisited him.
+Dialogue: 0,0:12:39.87,0:12:43.08,Cap,,0,0,0,,Dale told me Grandpa recognized him\Nevery single time.
+Dialogue: 0,0:12:43.08,0:12:47.53,Cap,,0,0,0,,Dale told me Grandpa had asked him, on\Nthe last visit, "Is Claire coming?"
+Dialogue: 0,0:12:47.53,0:12:48.47,Cap,,0,0,0,,"And the farm?"
+Dialogue: 0,0:12:48.47,0:12:49.70,Cap,,0,0,0,,I said.
+Dialogue: 0,0:12:49.70,0:12:50.65,Cap,,0,0,0,,Tyler laughed.
+Dialogue: 0,0:12:50.65,0:12:53.37,Cap,,0,0,0,,He actually laughed, and Brooke looked\Ndown at her plate.
+Dialogue: 0,0:12:53.37,0:12:55.49,Cap,,0,0,0,,"Here we go," Tyler said.
+Dialogue: 0,0:12:55.49,0:12:57.19,Cap,,0,0,0,,My father leaned back in his chair.
+Dialogue: 0,0:12:57.19,0:12:59.56,Cap,,0,0,0,,"Dad signed the farm over to me in\NSeptember.
+Dialogue: 0,0:12:59.56,0:13:00.73,Cap,,0,0,0,,Everything's legal.
+Dialogue: 0,0:13:00.73,0:13:01.52,Cap,,0,0,0,,It's done.
+Dialogue: 0,0:13:01.52,0:13:05.42,Cap,,0,0,0,,He knew he couldn't run it anymore, and\Nhe knew this family needed the money."
+Dialogue: 0,0:13:05.42,0:13:06.84,Cap,,0,0,0,,"This family," I said.
+Dialogue: 0,0:13:06.84,0:13:08.41,Cap,,0,0,0,,"You mean Tyler."
+Dialogue: 0,0:13:08.41,0:13:09.11,Cap,,0,0,0,,"Yes!"
+Dialogue: 0,0:13:09.11,0:13:12.54,Cap,,0,0,0,,He slammed his hand on the table and the\Nchampagne glasses jumped.
+Dialogue: 0,0:13:12.54,0:13:13.44,Cap,,0,0,0,,"Where were you?
+Dialogue: 0,0:13:13.44,0:13:15.03,Cap,,0,0,0,,Where have you been for eight years?
+Dialogue: 0,0:13:15.03,0:13:19.13,Cap,,0,0,0,,You send a Christmas card and a picture\Nof yourself on a boat and you think that\Nmakes
+Dialogue: 0,0:13:19.13,0:13:20.47,Cap,,0,0,0,,you part of this family?
+Dialogue: 0,0:13:20.47,0:13:22.54,Cap,,0,0,0,,You weren't here when the roof on that\Nhouse leaked.
+Dialogue: 0,0:13:22.54,0:13:24.92,Cap,,0,0,0,,You weren't here when he needed rides to\Nthe doctor.
+Dialogue: 0,0:13:24.92,0:13:25.61,Cap,,0,0,0,,We were.
+Dialogue: 0,0:13:25.61,0:13:26.37,Cap,,0,0,0,,I was.
+Dialogue: 0,0:13:26.37,0:13:31.67,Cap,,0,0,0,,So don't you walk into my house with\Nthat uniform on and act like you're the\Nonly one who loved him."
+Dialogue: 0,0:13:31.67,0:13:34.32,Cap,,0,0,0,,And here is the thing that I need you to\Nunderstand.
+Dialogue: 0,0:13:34.32,0:13:37.99,Cap,,0,0,0,,For about five seconds, standing in that\Ndining room, I believed him.
+Dialogue: 0,0:13:37.99,0:13:39.10,Cap,,0,0,0,,I felt guilty.
+Dialogue: 0,0:13:39.10,0:13:40.47,Cap,,0,0,0,,I felt like the bad daughter.
+Dialogue: 0,0:13:40.47,0:13:43.61,Cap,,0,0,0,,Because that is what a family like mine\Ntrains you to feel.
+Dialogue: 0,0:13:43.61,0:13:44.54,Cap,,0,0,0,,That's the trick.
+Dialogue: 0,0:13:44.54,0:13:48.32,Cap,,0,0,0,,They make you defend yourself, so you\Nnever ask the real question.
+Dialogue: 0,0:13:48.32,0:13:49.37,Cap,,0,0,0,,But I am a nurse.
+Dialogue: 0,0:13:49.37,0:13:52.47,Cap,,0,0,0,,And nurses are trained to ask the real\Nquestion.
+Dialogue: 0,0:13:52.47,0:13:53.67,Cap,,0,0,0,,"Okay," I said.
+Dialogue: 0,0:13:53.67,0:13:56.29,Cap,,0,0,0,,"Then you won't mind showing me the\Npaperwork."
+Dialogue: 0,0:13:56.29,0:13:58.21,Cap,,0,0,0,,The room went very quiet.
+Dialogue: 0,0:13:58.21,0:13:59.17,Cap,,0,0,0,,"Excuse me?"
+Dialogue: 0,0:13:59.17,0:14:00.71,Cap,,0,0,0,,my father said.
+Dialogue: 0,0:14:00.71,0:14:01.69,Cap,,0,0,0,,"The paperwork.
+Dialogue: 0,0:14:01.69,0:14:03.58,Cap,,0,0,0,,Where Grandpa signed the farm over to\Nyou.
+Dialogue: 0,0:14:03.58,0:14:04.73,Cap,,0,0,0,,You said it's legal.
+Dialogue: 0,0:14:04.73,0:14:05.77,Cap,,0,0,0,,You said it's done.
+Dialogue: 0,0:14:05.77,0:14:07.35,Cap,,0,0,0,,I'd like to see it."
+Dialogue: 0,0:14:07.35,0:14:09.21,Cap,,0,0,0,,"That's none of your business."
+Dialogue: 0,0:14:09.21,0:14:10.74,Cap,,0,0,0,,"I think it is," I said.
+Dialogue: 0,0:14:10.74,0:14:14.17,Cap,,0,0,0,,"Because, Dad, Grandpa had a stroke in\Nthe first week of September.
+Dialogue: 0,0:14:14.17,0:14:15.92,Cap,,0,0,0,,Dale says he couldn't hold a fork.
+Dialogue: 0,0:14:15.92,0:14:18.60,Cap,,0,0,0,,So I'd really like to see how he held a\Npen."
+Dialogue: 0,0:14:18.60,0:14:19.78,Cap,,0,0,0,,My father stood up.
+Dialogue: 0,0:14:19.78,0:14:22.25,Cap,,0,0,0,,He's not a big man, but he stood up\Nclose to me,
+Dialogue: 0,0:14:22.25,0:14:26.68,Cap,,0,0,0,,close enough that I could smell the\Nchampagne on his breath, and he said\Nvery quietly,
+Dialogue: 0,0:14:26.68,0:14:28.16,Cap,,0,0,0,,"You get out of my house.
+Dialogue: 0,0:14:28.16,0:14:31.62,Cap,,0,0,0,,You don't get to fly in after two years\Nand start accusing me of things.
+Dialogue: 0,0:14:31.62,0:14:32.52,Cap,,0,0,0,,You weren't here.
+Dialogue: 0,0:14:32.52,0:14:34.14,Cap,,0,0,0,,You don't get a vote."
+Dialogue: 0,0:14:34.14,0:14:35.85,Cap,,0,0,0,,I looked at him for a long moment.
+Dialogue: 0,0:14:35.85,0:14:39.36,Cap,,0,0,0,,And then I did something that I think\Nsurprised all of us.
+Dialogue: 0,0:14:39.36,0:14:40.21,Cap,,0,0,0,,I nodded.
+Dialogue: 0,0:14:40.21,0:14:41.34,Cap,,0,0,0,,I said, "Okay."
+Dialogue: 0,0:14:41.34,0:14:42.73,Cap,,0,0,0,,And I left.
+Dialogue: 0,0:14:42.73,0:14:43.78,Cap,,0,0,0,,I didn't argue.
+Dialogue: 0,0:14:43.78,0:14:44.80,Cap,,0,0,0,,I didn't scream.
+Dialogue: 0,0:14:44.80,0:14:46.60,Cap,,0,0,0,,I didn't cry, not in front of them.
+Dialogue: 0,0:14:46.60,0:14:50.32,Cap,,0,0,0,,Because I'd learned something on that\Nhospital ship that I want to share with\Nyou.
+Dialogue: 0,0:14:50.32,0:14:52.99,Cap,,0,0,0,,When the room is on fire and everyone is\Npanicking,
+Dialogue: 0,0:14:52.99,0:14:57.72,Cap,,0,0,0,,the person who stays calm is the person\Nwho gets to decide what happens next.
+Dialogue: 0,0:14:57.72,0:15:00.35,Cap,,0,0,0,,My father thought I left because I'd\Nlost.
+Dialogue: 0,0:15:00.35,0:15:03.85,Cap,,0,0,0,,I left because I had an appointment at\Nnine o'clock the next morning.
+Dialogue: 0,0:15:03.85,0:15:05.20,Cap,,0,0,0,,Above the hardware store.
+Dialogue: 0,0:15:05.20,0:15:06.76,Cap,,0,0,0,,On Main Street.
+Dialogue: 0,0:15:06.76,0:15:08.28,Cap,,0,0,0,,Margaret herself was tiny.
+Dialogue: 0,0:15:08.28,0:15:11.12,Cap,,0,0,0,,White hair pinned up, reading glasses on\Na beaded chain,
+Dialogue: 0,0:15:11.12,0:15:13.56,Cap,,0,0,0,,a cardigan with a pen clipped to the\Npocket.
+Dialogue: 0,0:15:13.56,0:15:16.93,Cap,,0,0,0,,She looked at me over those glasses for\Na long time when I walked in.
+Dialogue: 0,0:15:16.93,0:15:19.52,Cap,,0,0,0,,Then she stood up and came around the\Ndesk and hugged me.
+Dialogue: 0,0:15:19.52,0:15:20.45,Cap,,0,0,0,,A real hug.
+Dialogue: 0,0:15:20.45,0:15:22.37,Cap,,0,0,0,,Like she'd known me for years.
+Dialogue: 0,0:15:22.37,0:15:24.00,Cap,,0,0,0,,"Walt said you'd come," she said.
+Dialogue: 0,0:15:24.00,0:15:25.78,Cap,,0,0,0,,"He said you'd come in uniform, too.
+Dialogue: 0,0:15:25.78,0:15:27.73,Cap,,0,0,0,,I told him that was a little dramatic.
+Dialogue: 0,0:15:27.73,0:15:30.13,Cap,,0,0,0,,He said, 'You don't know my\Ngranddaughter.'"
+Dialogue: 0,0:15:30.13,0:15:32.79,Cap,,0,0,0,,I laughed for the first time in eleven\Ndays.
+Dialogue: 0,0:15:32.79,0:15:36.53,Cap,,0,0,0,,She sat me down, poured me a cup of\Ncoffee that could have stripped paint,
+Dialogue: 0,0:15:36.53,0:15:41.43,Cap,,0,0,0,,and opened a thick green folder that had\Nmy name written on the tab in Grandpa's\Nhandwriting.
+Dialogue: 0,0:15:41.43,0:15:42.31,Cap,,0,0,0,,Not hers.
+Dialogue: 0,0:15:42.31,0:15:42.97,Cap,,0,0,0,,His.
+Dialogue: 0,0:15:42.97,0:15:44.56,Cap,,0,0,0,,Big, careful block letters.
+Dialogue: 0,0:15:44.56,0:15:45.73,Cap,,0,0,0,,CLAIRE.
+Dialogue: 0,0:15:45.73,0:15:50.12,Cap,,0,0,0,,"Claire," she said, "how much do you\Nknow about the Walter Donovan Land\NTrust?"
+Dialogue: 0,0:15:50.12,0:15:51.40,Cap,,0,0,0,,"The what?"
+Dialogue: 0,0:15:51.40,0:15:52.90,Cap,,0,0,0,,She smiled, just a little.
+Dialogue: 0,0:15:52.90,0:15:54.54,Cap,,0,0,0,,"That's what I thought."
+Dialogue: 0,0:15:54.54,0:15:57.79,Cap,,0,0,0,,And then, for the next hour, she\Nexplained everything.
+Dialogue: 0,0:15:57.79,0:16:02.87,Cap,,0,0,0,,In the spring of 2017, Grandpa had moved\Nthe whole farm into a living trust.
+Dialogue: 0,0:16:02.87,0:16:05.19,Cap,,0,0,0,,While he was alive, he controlled it\Ncompletely.
+Dialogue: 0,0:16:05.19,0:16:09.53,Cap,,0,0,0,,But legally, from that day on, the land\Ndidn't belong to Walter Donovan the man.
+Dialogue: 0,0:16:09.53,0:16:11.37,Cap,,0,0,0,,It belonged to the trust.
+Dialogue: 0,0:16:11.37,0:16:14.98,Cap,,0,0,0,,And when he died, control of that trust\Npassed to the successor trustee.
+Dialogue: 0,0:16:14.98,0:16:16.11,Cap,,0,0,0,,Me.
+Dialogue: 0,0:16:16.11,0:16:20.25,Cap,,0,0,0,,"But my father says Grandpa signed the\Nfarm over to him in September," I said.
+Dialogue: 0,0:16:20.25,0:16:22.04,Cap,,0,0,0,,"He says he has a deed."
+Dialogue: 0,0:16:22.04,0:16:25.19,Cap,,0,0,0,,Margaret took off her glasses and let\Nthem hang on the chain.
+Dialogue: 0,0:16:25.19,0:16:27.36,Cap,,0,0,0,,"Oh, I'm sure he has a deed," she said.
+Dialogue: 0,0:16:27.36,0:16:28.99,Cap,,0,0,0,,"I'm sure it's a very nice deed.
+Dialogue: 0,0:16:28.99,0:16:30.30,Cap,,0,0,0,,Notarized, even.
+Dialogue: 0,0:16:30.30,0:16:32.58,Cap,,0,0,0,,Would you like to know the problem with\Nit?"
+Dialogue: 0,0:16:32.58,0:16:33.79,Cap,,0,0,0,,"Yes."
+Dialogue: 0,0:16:33.79,0:16:37.21,Cap,,0,0,0,,"Your grandfather can't give your father\Nsomething he didn't own," she said.
+Dialogue: 0,0:16:37.21,0:16:39.76,Cap,,0,0,0,,"In September, the farm belonged to the\Ntrust.
+Dialogue: 0,0:16:39.76,0:16:45.71,Cap,,0,0,0,,A deed signed by Walt as a private\Nperson is worth about as much as me\Nsigning over the Brooklyn Bridge.
+Dialogue: 0,0:16:45.71,0:16:47.67,Cap,,0,0,0,,Only the trustee can move that land.
+Dialogue: 0,0:16:47.67,0:16:49.65,Cap,,0,0,0,,And nobody called me, Claire."
+Dialogue: 0,0:16:49.65,0:16:51.35,Cap,,0,0,0,,I sat there trying to understand.
+Dialogue: 0,0:16:51.35,0:16:52.88,Cap,,0,0,0,,"So how did he even get a deed?
+Dialogue: 0,0:16:52.88,0:16:54.91,Cap,,0,0,0,,How did the county accept it?"
+Dialogue: 0,0:16:54.91,0:16:56.45,Cap,,0,0,0,,Margaret's mouth went tight.
+Dialogue: 0,0:16:56.45,0:16:58.44,Cap,,0,0,0,,She pulled a second folder from the\Nstack.
+Dialogue: 0,0:16:58.44,0:17:02.19,Cap,,0,0,0,,This one was thinner, and it had a\Nyellow sticky note on the front that\Nsaid,
+Dialogue: 0,0:17:02.19,0:17:03.81,Cap,,0,0,0,,in her handwriting, "Richard.
+Dialogue: 0,0:17:03.81,0:17:05.56,Cap,,0,0,0,,2018."
+Dialogue: 0,0:17:05.56,0:17:08.83,Cap,,0,0,0,,"Because," she said, "your father has\Ndone this before."
+Dialogue: 0,0:17:08.83,0:17:09.31,Cap,,0,0,0,,In 2018,
+Dialogue: 0,0:17:09.31,0:17:15.78,Cap,,0,0,0,,my father had tried to use an old power\Nof attorney to borrow two hundred\Nthousand dollars against the farm,
+Dialogue: 0,0:17:15.78,0:17:16.94,Cap,,0,0,0,,for Tyler's bar.
+Dialogue: 0,0:17:16.94,0:17:18.30,Cap,,0,0,0,,The bank called Grandpa.
+Dialogue: 0,0:17:18.30,0:17:22.38,Cap,,0,0,0,,And that same afternoon, with Margaret\Nsitting beside him, Grandpa revoked it.
+Dialogue: 0,0:17:22.38,0:17:23.25,Cap,,0,0,0,,In writing.
+Dialogue: 0,0:17:23.25,0:17:24.11,Cap,,0,0,0,,Notarized.
+Dialogue: 0,0:17:24.11,0:17:26.00,Cap,,0,0,0,,Recorded with the county.
+Dialogue: 0,0:17:26.00,0:17:29.84,Cap,,0,0,0,,"So the power of attorney was cancelled\Nfive years ago," I said.
+Dialogue: 0,0:17:29.84,0:17:32.51,Cap,,0,0,0,,"Cancelled, recorded, and filed,"\NMargaret said.
+Dialogue: 0,0:17:32.51,0:17:34.91,Cap,,0,0,0,,"Which means, if your father used it\Nagain this fall,
+Dialogue: 0,0:17:34.91,0:17:37.64,Cap,,0,0,0,,he either didn't know it had been\Nrevoked..."
+Dialogue: 0,0:17:37.64,0:17:41.17,Cap,,0,0,0,,"Or he knew," I said, "and he hoped\Nnobody would check."
+Dialogue: 0,0:17:41.17,0:17:43.24,Cap,,0,0,0,,"And there's one more thing," Margaret\Nsaid.
+Dialogue: 0,0:17:43.24,0:17:46.20,Cap,,0,0,0,,"The deed your father filed is dated\NSeptember twelfth.
+Dialogue: 0,0:17:46.20,0:17:48.58,Cap,,0,0,0,,Your grandfather was in the stroke unit\Nthat day.
+Dialogue: 0,0:17:48.58,0:17:50.42,Cap,,0,0,0,,The hospital keeps visitor logs.
+Dialogue: 0,0:17:50.42,0:17:51.67,Cap,,0,0,0,,He had two visitors.
+Dialogue: 0,0:17:51.67,0:17:52.53,Cap,,0,0,0,,Your father.
+Dialogue: 0,0:17:52.53,0:17:56.69,Cap,,0,0,0,,And a notary from Des Moines who works\Npart-time for the firm that's listing\Nthe farm."
+Dialogue: 0,0:17:56.69,0:17:59.13,Cap,,0,0,0,,She slid a piece of paper across to me.
+Dialogue: 0,0:17:59.13,0:18:00.42,Cap,,0,0,0,,I stared at the paper.
+Dialogue: 0,0:18:00.42,0:18:01.73,Cap,,0,0,0,,My hands were shaking.
+Dialogue: 0,0:18:01.73,0:18:03.62,Cap,,0,0,0,,"So Grandpa signed it?"
+Dialogue: 0,0:18:03.62,0:18:05.46,Cap,,0,0,0,,"Maybe," Margaret said gently.
+Dialogue: 0,0:18:05.46,0:18:07.67,Cap,,0,0,0,,"Maybe someone held his hand around a\Npen.
+Dialogue: 0,0:18:07.67,0:18:10.48,Cap,,0,0,0,,Maybe someone told him it was a hospital\Nform.
+Dialogue: 0,0:18:10.48,0:18:11.40,Cap,,0,0,0,,Or maybe..."
+Dialogue: 0,0:18:11.40,0:18:12.23,Cap,,0,0,0,,She paused.
+Dialogue: 0,0:18:12.23,0:18:14.20,Cap,,0,0,0,,"Maybe it isn't his signature at all.
+Dialogue: 0,0:18:14.20,0:18:16.32,Cap,,0,0,0,,That's not for you and me to decide,\Ndear.
+Dialogue: 0,0:18:16.32,0:18:18.43,Cap,,0,0,0,,That's for people with badges."
+Dialogue: 0,0:18:18.43,0:18:19.41,Cap,,0,0,0,,"What do I do?"
+Dialogue: 0,0:18:19.41,0:18:20.74,Cap,,0,0,0,,I asked.
+Dialogue: 0,0:18:20.74,0:18:21.82,Cap,,0,0,0,,"Well," she said.
+Dialogue: 0,0:18:21.82,0:18:24.49,Cap,,0,0,0,,"First, you're going to let them keep\Nselling it."
+Dialogue: 0,0:18:24.49,0:18:25.67,Cap,,0,0,0,,"What?"
+Dialogue: 0,0:18:25.67,0:18:29.49,Cap,,0,0,0,,"The closing with the development\Ncompany is scheduled for November\Neighteenth.
+Dialogue: 0,0:18:29.49,0:18:31.21,Cap,,0,0,0,,At the title office in Waterloo.
+Dialogue: 0,0:18:31.21,0:18:36.02,Cap,,0,0,0,,Your father thinks he's going to walk\Nout of that room with a check for one\Npoint nine million dollars."
+Dialogue: 0,0:18:36.02,0:18:37.33,Cap,,0,0,0,,She tapped my folder.
+Dialogue: 0,0:18:37.33,0:18:39.39,Cap,,0,0,0,,"I think you should be in that room."
+Dialogue: 0,0:18:39.39,0:18:40.77,Cap,,0,0,0,,"Why not just stop it now?
+Dialogue: 0,0:18:40.77,0:18:43.44,Cap,,0,0,0,,Call the title company, call the\Npolice..."
+Dialogue: 0,0:18:43.44,0:18:48.31,Cap,,0,0,0,,"Because right now," Margaret said,\N"your father can still say it's a family\Nmisunderstanding.
+Dialogue: 0,0:18:48.31,0:18:52.00,Cap,,0,0,0,,A confused old man, a grieving son, a\Nmix-up with the paperwork.
+Dialogue: 0,0:18:52.00,0:18:54.70,Cap,,0,0,0,,Lawyers can argue about\Nmisunderstandings for years.
+Dialogue: 0,0:18:54.70,0:18:58.16,Cap,,0,0,0,,But if he sits down at that table, in\Nfront of the buyer's attorneys,
+Dialogue: 0,0:18:58.16,0:19:02.17,Cap,,0,0,0,,and signs a sworn affidavit that he is\Nthe sole legal owner of that land..."
+Dialogue: 0,0:19:02.17,0:19:03.56,Cap,,0,0,0,,She raised one eyebrow.
+Dialogue: 0,0:19:03.56,0:19:06.16,Cap,,0,0,0,,"Then it isn't a misunderstanding\Nanymore.
+Dialogue: 0,0:19:06.16,0:19:07.82,Cap,,0,0,0,,Then it's a choice."
+Dialogue: 0,0:19:07.82,0:19:09.15,Cap,,0,0,0,,I sat back in the chair.
+Dialogue: 0,0:19:09.15,0:19:10.87,Cap,,0,0,0,,The radiator clanked.
+Dialogue: 0,0:19:10.87,0:19:12.52,Cap,,0,0,0,,"He'll know I'm coming," I said.
+Dialogue: 0,0:19:12.52,0:19:13.92,Cap,,0,0,0,,"He'll see me."
+Dialogue: 0,0:19:13.92,0:19:15.48,Cap,,0,0,0,,"He won't see you," she said.
+Dialogue: 0,0:19:15.48,0:19:16.89,Cap,,0,0,0,,"He's never seen you, Claire.
+Dialogue: 0,0:19:16.89,0:19:18.21,Cap,,0,0,0,,That's the whole problem.
+Dialogue: 0,0:19:18.21,0:19:20.59,Cap,,0,0,0,,That's why your grandfather did all\Nthis."
+Dialogue: 0,0:19:20.59,0:19:24.48,Cap,,0,0,0,,And then she reached into the bottom\Ndrawer of her desk, under all the\Nfolders,
+Dialogue: 0,0:19:24.48,0:19:26.45,Cap,,0,0,0,,and took out a plain white envelope.
+Dialogue: 0,0:19:26.45,0:19:27.16,Cap,,0,0,0,,Sealed.
+Dialogue: 0,0:19:27.16,0:19:30.66,Cap,,0,0,0,,My name on the front, in the same\Ncareful block letters.
+Dialogue: 0,0:19:30.66,0:19:32.39,Cap,,0,0,0,,"He left this for you," she said.
+Dialogue: 0,0:19:32.39,0:19:33.83,Cap,,0,0,0,,"He made me promise something.
+Dialogue: 0,0:19:33.83,0:19:36.41,Cap,,0,0,0,,He said you're not to open it until this\Nis over.
+Dialogue: 0,0:19:36.41,0:19:38.42,Cap,,0,0,0,,Not until the farm is safe."
+Dialogue: 0,0:19:38.42,0:19:40.40,Cap,,0,0,0,,I held that envelope in both hands.
+Dialogue: 0,0:19:40.40,0:19:41.29,Cap,,0,0,0,,It was thin.
+Dialogue: 0,0:19:41.29,0:19:42.68,Cap,,0,0,0,,One page, maybe two.
+Dialogue: 0,0:19:42.68,0:19:44.83,Cap,,0,0,0,,I could feel the weight of it anyway.
+Dialogue: 0,0:19:44.83,0:19:46.28,Cap,,0,0,0,,"How will I know when it's over?"
+Dialogue: 0,0:19:46.28,0:19:47.61,Cap,,0,0,0,,I asked.
+Dialogue: 0,0:19:47.61,0:19:48.78,Cap,,0,0,0,,Margaret smiled.
+Dialogue: 0,0:19:48.78,0:19:50.10,Cap,,0,0,0,,"Walt said you'd ask that.
+Dialogue: 0,0:19:50.10,0:19:53.94,Cap,,0,0,0,,He said to tell you, you'll know when\Nyou're sitting on the porch swing\Nagain."
+Dialogue: 0,0:19:53.94,0:19:56.87,Cap,,0,0,0,,I put that envelope in the inside pocket\Nof my coat.
+Dialogue: 0,0:19:56.87,0:19:58.16,Cap,,0,0,0,,And I didn't open it.
+Dialogue: 0,0:19:58.16,0:19:59.11,Cap,,0,0,0,,Not that day.
+Dialogue: 0,0:19:59.11,0:20:00.09,Cap,,0,0,0,,Not that week.
+Dialogue: 0,0:20:00.09,0:20:04.71,Cap,,0,0,0,,Not for twenty-six more days, even\Nthough it was the hardest thing I have\Never done.
+Dialogue: 0,0:20:04.71,0:20:06.62,Cap,,0,0,0,,And I'm going to make you wait for it\Ntoo.
+Dialogue: 0,0:20:06.62,0:20:07.48,Cap,,0,0,0,,I'm sorry.
+Dialogue: 0,0:20:07.48,0:20:09.29,Cap,,0,0,0,,I promise it's worth it.
+Dialogue: 0,0:20:09.29,0:20:11.03,Cap,,0,0,0,,If you're still here with me, thank you.
+Dialogue: 0,0:20:11.03,0:20:11.90,Cap,,0,0,0,,Seriously.
+Dialogue: 0,0:20:11.90,0:20:14.87,Cap,,0,0,0,,If this story is hitting home for you,\Nhit that like button,
+Dialogue: 0,0:20:14.87,0:20:17.65,Cap,,0,0,0,,it really does help these stories reach\Nmore people.
+Dialogue: 0,0:20:17.65,0:20:18.92,Cap,,0,0,0,,And tell me in the comments,
+Dialogue: 0,0:20:18.92,0:20:23.05,Cap,,0,0,0,,have you ever had a family member try to\Nrewrite history while you weren't in the\Nroom?
+Dialogue: 0,0:20:23.05,0:20:25.02,Cap,,0,0,0,,I read every single one.
+Dialogue: 0,0:20:25.02,0:20:27.90,Cap,,0,0,0,,Now let me tell you about the three\Nweeks before the closing.
+Dialogue: 0,0:20:27.90,0:20:30.73,Cap,,0,0,0,,Because my family didn't just sit still\Nand wait.
+Dialogue: 0,0:20:30.73,0:20:33.52,Cap,,0,0,0,,The first one to come for me was my\Nmother.
+Dialogue: 0,0:20:33.52,0:20:35.71,Cap,,0,0,0,,I was staying at a cheap motel on the\Nhighway.
+Dialogue: 0,0:20:35.71,0:20:39.66,Cap,,0,0,0,,Two days after the dinner, my mother\Nknocked on my door at seven in the\Nmorning,
+Dialogue: 0,0:20:39.66,0:20:42.17,Cap,,0,0,0,,holding a container of pot roast like a\Nshield.
+Dialogue: 0,0:20:42.17,0:20:46.23,Cap,,0,0,0,,She sat on the edge of the bed and\Ndidn't say anything for a long time.
+Dialogue: 0,0:20:46.23,0:20:49.61,Cap,,0,0,0,,"Your father's not a bad man, Claire,"\Nshe finally said.
+Dialogue: 0,0:20:49.61,0:20:51.11,Cap,,0,0,0,,I didn't answer.
+Dialogue: 0,0:20:51.11,0:20:53.07,Cap,,0,0,0,,"He's under a lot of pressure," she\Nsaid.
+Dialogue: 0,0:20:53.07,0:20:54.27,Cap,,0,0,0,,"Tyler owes money.
+Dialogue: 0,0:20:54.27,0:20:55.27,Cap,,0,0,0,,Not to a bank.
+Dialogue: 0,0:20:55.27,0:20:57.93,Cap,,0,0,0,,To a man in Des Moines who sends people\Nto the house.
+Dialogue: 0,0:20:57.93,0:21:00.81,Cap,,0,0,0,,Three hundred and eighty thousand\Ndollars, Claire."
+Dialogue: 0,0:21:00.81,0:21:02.69,Cap,,0,0,0,,I sat down in the chair across from her.
+Dialogue: 0,0:21:02.69,0:21:03.38,Cap,,0,0,0,,"Mom.
+Dialogue: 0,0:21:03.38,0:21:05.84,Cap,,0,0,0,,Did Dad forge Grandpa's signature?"
+Dialogue: 0,0:21:05.84,0:21:07.49,Cap,,0,0,0,,She looked at me like I'd slapped her.
+Dialogue: 0,0:21:07.49,0:21:09.40,Cap,,0,0,0,,"How can you even say that?"
+Dialogue: 0,0:21:09.40,0:21:11.66,Cap,,0,0,0,,"Did Grandpa know what he was signing?"
+Dialogue: 0,0:21:11.66,0:21:12.84,Cap,,0,0,0,,She opened her mouth.
+Dialogue: 0,0:21:12.84,0:21:14.04,Cap,,0,0,0,,And then she closed it.
+Dialogue: 0,0:21:14.04,0:21:16.20,Cap,,0,0,0,,And she looked down at the pot roast in\Nher lap.
+Dialogue: 0,0:21:16.20,0:21:18.79,Cap,,0,0,0,,And in that silence, I got my answer.
+Dialogue: 0,0:21:18.79,0:21:21.56,Cap,,0,0,0,,"He was going to give it to Tyler\Nanyway," she whispered.
+Dialogue: 0,0:21:21.56,0:21:22.30,Cap,,0,0,0,,"Someday.
+Dialogue: 0,0:21:22.30,0:21:23.33,Cap,,0,0,0,,Your father said.
+Dialogue: 0,0:21:23.33,0:21:25.55,Cap,,0,0,0,,It was all going to come to the family\Nanyway.
+Dialogue: 0,0:21:25.55,0:21:27.72,Cap,,0,0,0,,We just needed it a little early."
+Dialogue: 0,0:21:27.72,0:21:29.62,Cap,,0,0,0,,"Grandpa asked for me," I said.
+Dialogue: 0,0:21:29.62,0:21:30.69,Cap,,0,0,0,,"Every day, Mom.
+Dialogue: 0,0:21:30.69,0:21:31.72,Cap,,0,0,0,,Dale told me.
+Dialogue: 0,0:21:31.72,0:21:33.07,Cap,,0,0,0,,The nurses told Dale.
+Dialogue: 0,0:21:33.07,0:21:34.34,Cap,,0,0,0,,He asked you to call me.
+Dialogue: 0,0:21:34.34,0:21:36.04,Cap,,0,0,0,,Why didn't you call me?"
+Dialogue: 0,0:21:36.04,0:21:37.46,Cap,,0,0,0,,My mother started to cry.
+Dialogue: 0,0:21:37.46,0:21:38.33,Cap,,0,0,0,,Not loud.
+Dialogue: 0,0:21:38.33,0:21:41.80,Cap,,0,0,0,,Just tears running down her face while\Nshe stared at the carpet.
+Dialogue: 0,0:21:41.80,0:21:45.75,Cap,,0,0,0,,"Your father said if you came home," she\Nsaid, "you'd ask questions."
+Dialogue: 0,0:21:45.75,0:21:48.58,Cap,,0,0,0,,I will never forget that sentence for as\Nlong as I live.
+Dialogue: 0,0:21:48.58,0:21:53.33,Cap,,0,0,0,,They didn't let me say goodbye to the\Nman who raised me, because I might ask\Nquestions.
+Dialogue: 0,0:21:53.33,0:21:55.28,Cap,,0,0,0,,She left the pot roast on the dresser.
+Dialogue: 0,0:21:55.28,0:21:56.73,Cap,,0,0,0,,I didn't eat it.
+Dialogue: 0,0:21:56.73,0:21:59.22,Cap,,0,0,0,,And then came the visit I didn't expect.
+Dialogue: 0,0:21:59.22,0:22:00.71,Cap,,0,0,0,,Four days before the closing,
+Dialogue: 0,0:22:00.71,0:22:04.66,Cap,,0,0,0,,I was sitting in my rental car in the\Nparking lot of the Maple Ridge library,
+Dialogue: 0,0:22:04.66,0:22:07.29,Cap,,0,0,0,,using their Wi-Fi to answer emails from\Nmy command,
+Dialogue: 0,0:22:07.29,0:22:10.25,Cap,,0,0,0,,when someone tapped on the passenger\Nwindow.
+Dialogue: 0,0:22:10.25,0:22:11.14,Cap,,0,0,0,,It was Brooke.
+Dialogue: 0,0:22:11.14,0:22:12.33,Cap,,0,0,0,,Tyler's girlfriend.
+Dialogue: 0,0:22:12.33,0:22:16.19,Cap,,0,0,0,,The quiet girl from the dinner table who\Nhad gotten up and gone to the kitchen.
+Dialogue: 0,0:22:16.19,0:22:19.19,Cap,,0,0,0,,She looked over her shoulder twice\Nbefore she got in.
+Dialogue: 0,0:22:19.19,0:22:20.93,Cap,,0,0,0,,"I can't stay long," she said.
+Dialogue: 0,0:22:20.93,0:22:22.87,Cap,,0,0,0,,"Tyler thinks I'm at work."
+Dialogue: 0,0:22:22.87,0:22:23.98,Cap,,0,0,0,,"Brooke, are you okay?
+Dialogue: 0,0:22:23.98,0:22:25.26,Cap,,0,0,0,,Is he..."
+Dialogue: 0,0:22:25.26,0:22:27.35,Cap,,0,0,0,,"He's not hurting me," she said quickly.
+Dialogue: 0,0:22:27.35,0:22:28.42,Cap,,0,0,0,,"He's just scared.
+Dialogue: 0,0:22:28.42,0:22:31.03,Cap,,0,0,0,,Everybody in that family is scared all\Nthe time.
+Dialogue: 0,0:22:31.03,0:22:32.75,Cap,,0,0,0,,I found something in Tyler's truck.
+Dialogue: 0,0:22:32.75,0:22:33.69,Cap,,0,0,0,,Under the seat.
+Dialogue: 0,0:22:33.69,0:22:35.56,Cap,,0,0,0,,I think it belongs to you."
+Dialogue: 0,0:22:35.56,0:22:37.27,Cap,,0,0,0,,She put it in my lap.
+Dialogue: 0,0:22:37.27,0:22:38.50,Cap,,0,0,0,,A dented blue tin.
+Dialogue: 0,0:22:38.50,0:22:40.31,Cap,,0,0,0,,Butterscotch candies.
+Dialogue: 0,0:22:40.31,0:22:41.33,Cap,,0,0,0,,I couldn't speak.
+Dialogue: 0,0:22:41.33,0:22:43.56,Cap,,0,0,0,,The lid had the same little dent on the\Ncorner,
+Dialogue: 0,0:22:43.56,0:22:47.48,Cap,,0,0,0,,from when I dropped it on the porch\Nsteps when I was nine years old.
+Dialogue: 0,0:22:47.48,0:22:50.30,Cap,,0,0,0,,"Tyler took it when they cleaned out the\Nhouse," Brooke said.
+Dialogue: 0,0:22:50.30,0:22:51.82,Cap,,0,0,0,,"I don't think he even knew why.
+Dialogue: 0,0:22:51.82,0:22:54.30,Cap,,0,0,0,,I think he just wanted something of his\Ngrandpa's.
+Dialogue: 0,0:22:54.30,0:22:55.67,Cap,,0,0,0,,But Claire, look inside.
+Dialogue: 0,0:22:55.67,0:22:57.08,Cap,,0,0,0,,There's something else in there.
+Dialogue: 0,0:22:57.08,0:22:58.58,Cap,,0,0,0,,Under the candy."
+Dialogue: 0,0:22:58.58,0:22:59.68,Cap,,0,0,0,,I opened the lid.
+Dialogue: 0,0:22:59.68,0:23:03.84,Cap,,0,0,0,,The smell of butterscotch hit me so hard\NI had to close my eyes.
+Dialogue: 0,0:23:03.84,0:23:07.61,Cap,,0,0,0,,And under the layer of candy, folded\Nflat at the very bottom of the tin,
+Dialogue: 0,0:23:07.61,0:23:09.23,Cap,,0,0,0,,was a small brown notebook.
+Dialogue: 0,0:23:09.23,0:23:12.67,Cap,,0,0,0,,The kind they sell at the feed store,\Nwith a calendar on the back cover.
+Dialogue: 0,0:23:12.67,0:23:14.59,Cap,,0,0,0,,Grandpa used those for everything.
+Dialogue: 0,0:23:14.59,0:23:15.42,Cap,,0,0,0,,Rainfall.
+Dialogue: 0,0:23:15.42,0:23:16.39,Cap,,0,0,0,,Seed orders.
+Dialogue: 0,0:23:16.39,0:23:17.96,Cap,,0,0,0,,Fuel prices.
+Dialogue: 0,0:23:17.96,0:23:19.38,Cap,,0,0,0,,I opened it.
+Dialogue: 0,0:23:19.38,0:23:20.93,Cap,,0,0,0,,Most of it was farm notes.
+Dialogue: 0,0:23:20.93,0:23:22.99,Cap,,0,0,0,,Rain, seed orders, fuel prices.
+Dialogue: 0,0:23:22.99,0:23:25.35,Cap,,0,0,0,,But starting in June, there were other\Nentries.
+Dialogue: 0,0:23:25.35,0:23:26.17,Cap,,0,0,0,,Short ones.
+Dialogue: 0,0:23:26.17,0:23:28.57,Cap,,0,0,0,,In his big, careful handwriting.
+Dialogue: 0,0:23:28.57,0:23:29.68,Cap,,0,0,0,,June 14th.
+Dialogue: 0,0:23:29.68,0:23:31.52,Cap,,0,0,0,,Richard asked about the land again.
+Dialogue: 0,0:23:31.52,0:23:32.96,Cap,,0,0,0,,Says Tyler is in trouble.
+Dialogue: 0,0:23:32.96,0:23:34.39,Cap,,0,0,0,,Told him no.
+Dialogue: 0,0:23:34.39,0:23:35.43,Cap,,0,0,0,,July 2nd.
+Dialogue: 0,0:23:35.43,0:23:36.85,Cap,,0,0,0,,Richard brought papers.
+Dialogue: 0,0:23:36.85,0:23:39.61,Cap,,0,0,0,,Wants me to sign the farm to him "for\Ntax reasons."
+Dialogue: 0,0:23:39.61,0:23:40.59,Cap,,0,0,0,,Did not sign.
+Dialogue: 0,0:23:40.59,0:23:41.63,Cap,,0,0,0,,Called Margaret.
+Dialogue: 0,0:23:41.63,0:23:43.17,Cap,,0,0,0,,She says the trust is solid.
+Dialogue: 0,0:23:43.17,0:23:44.31,Cap,,0,0,0,,Good.
+Dialogue: 0,0:23:44.31,0:23:45.39,Cap,,0,0,0,,August 20th.
+Dialogue: 0,0:23:45.39,0:23:46.40,Cap,,0,0,0,,Richard angry.
+Dialogue: 0,0:23:46.40,0:23:49.99,Cap,,0,0,0,,Says I'm a stubborn old fool and I'll\Ndie before I help my own son.
+Dialogue: 0,0:23:49.99,0:23:50.89,Cap,,0,0,0,,Maybe so.
+Dialogue: 0,0:23:50.89,0:23:51.87,Cap,,0,0,0,,Not signing.
+Dialogue: 0,0:23:51.87,0:23:53.14,Cap,,0,0,0,,The land is for Claire.
+Dialogue: 0,0:23:53.14,0:23:55.04,Cap,,0,0,0,,She'll know what to do with it.
+Dialogue: 0,0:23:55.04,0:23:56.09,Cap,,0,0,0,,August 30th.
+Dialogue: 0,0:23:56.09,0:23:57.39,Cap,,0,0,0,,Tyler came by alone.
+Dialogue: 0,0:23:57.39,0:23:58.81,Cap,,0,0,0,,Cried at the kitchen table.
+Dialogue: 0,0:23:58.81,0:24:00.29,Cap,,0,0,0,,Owes money to bad people.
+Dialogue: 0,0:24:00.29,0:24:02.37,Cap,,0,0,0,,Gave him ten thousand from my savings.
+Dialogue: 0,0:24:02.37,0:24:03.64,Cap,,0,0,0,,Told him it's the last.
+Dialogue: 0,0:24:03.64,0:24:05.05,Cap,,0,0,0,,Told him go to the sheriff.
+Dialogue: 0,0:24:05.05,0:24:05.83,Cap,,0,0,0,,He won't.
+Dialogue: 0,0:24:05.83,0:24:07.15,Cap,,0,0,0,,Poor boy.
+Dialogue: 0,0:24:07.15,0:24:08.40,Cap,,0,0,0,,And then the last entry.
+Dialogue: 0,0:24:08.40,0:24:09.46,Cap,,0,0,0,,September 3rd.
+Dialogue: 0,0:24:09.46,0:24:11.00,Cap,,0,0,0,,Three days before his stroke.
+Dialogue: 0,0:24:11.00,0:24:14.12,Cap,,0,0,0,,The handwriting was a little shakier\Nthan the others.
+Dialogue: 0,0:24:14.12,0:24:15.19,Cap,,0,0,0,,September 3rd.
+Dialogue: 0,0:24:15.19,0:24:16.19,Cap,,0,0,0,,Called Clairebear.
+Dialogue: 0,0:24:16.19,0:24:17.20,Cap,,0,0,0,,Couldn't get through.
+Dialogue: 0,0:24:17.20,0:24:18.66,Cap,,0,0,0,,Ship must be out of range.
+Dialogue: 0,0:24:18.66,0:24:22.90,Cap,,0,0,0,,Wanted to tell her: whatever they say\Nabout me after, I did not change my\Nmind.
+Dialogue: 0,0:24:22.90,0:24:24.16,Cap,,0,0,0,,Not ever.
+Dialogue: 0,0:24:24.16,0:24:29.41,Cap,,0,0,0,,I sat in that library parking lot and I\Nread that last line over and over until\Nthe words blurred.
+Dialogue: 0,0:24:29.41,0:24:32.18,Cap,,0,0,0,,Brooke put her hand on my shoulder and\Ndidn't say anything,
+Dialogue: 0,0:24:32.18,0:24:34.81,Cap,,0,0,0,,which was exactly the right thing to\Nsay.
+Dialogue: 0,0:24:34.81,0:24:36.34,Cap,,0,0,0,,"I did not change my mind.
+Dialogue: 0,0:24:36.34,0:24:37.64,Cap,,0,0,0,,Not ever."
+Dialogue: 0,0:24:37.64,0:24:42.31,Cap,,0,0,0,,Three weeks before a deed with his\Nsignature on it supposedly gave the farm\Nto my father,
+Dialogue: 0,0:24:42.31,0:24:46.29,Cap,,0,0,0,,my grandfather wrote down, in his own\Nhand, that he would never sign it.
+Dialogue: 0,0:24:46.29,0:24:48.05,Cap,,0,0,0,,Three separate times he'd refused.
+Dialogue: 0,0:24:48.05,0:24:50.12,Cap,,0,0,0,,And he'd written down the dates.
+Dialogue: 0,0:24:50.12,0:24:51.26,Cap,,0,0,0,,"Brooke," I said.
+Dialogue: 0,0:24:51.26,0:24:52.58,Cap,,0,0,0,,"Why are you giving me this?
+Dialogue: 0,0:24:52.58,0:24:54.75,Cap,,0,0,0,,Tyler's going to be furious."
+Dialogue: 0,0:24:54.75,0:24:57.33,Cap,,0,0,0,,She looked out the windshield for a long\Ntime.
+Dialogue: 0,0:24:57.33,0:24:59.49,Cap,,0,0,0,,"Because I love him," she said finally.
+Dialogue: 0,0:24:59.49,0:25:04.09,Cap,,0,0,0,,"And if this sale goes through, Tyler\Nlearns that his dad can make any problem\Ndisappear.
+Dialogue: 0,0:25:04.09,0:25:05.81,Cap,,0,0,0,,Next time it'll be something worse.
+Dialogue: 0,0:25:05.81,0:25:07.50,Cap,,0,0,0,,Somebody has to make this stop."
+Dialogue: 0,0:25:07.50,0:25:08.68,Cap,,0,0,0,,She smiled a little.
+Dialogue: 0,0:25:08.68,0:25:09.55,Cap,,0,0,0,,"Besides.
+Dialogue: 0,0:25:09.55,0:25:13.37,Cap,,0,0,0,,Your grandpa gave me a butterscotch\Nonce, for carrying his groceries.
+Dialogue: 0,0:25:13.37,0:25:14.54,Cap,,0,0,0,,One butterscotch.
+Dialogue: 0,0:25:14.54,0:25:15.88,Cap,,0,0,0,,Not two."
+Dialogue: 0,0:25:15.88,0:25:17.56,Cap,,0,0,0,,And then she was gone.
+Dialogue: 0,0:25:17.56,0:25:19.45,Cap,,0,0,0,,I drove straight to Margaret's office.
+Dialogue: 0,0:25:19.45,0:25:24.05,Cap,,0,0,0,,She read the notebook at her desk with\Nher glasses on the end of her nose, page\Nby page,
+Dialogue: 0,0:25:24.05,0:25:25.19,Cap,,0,0,0,,not saying a word.
+Dialogue: 0,0:25:25.19,0:25:26.64,Cap,,0,0,0,,When she got to the last entry,
+Dialogue: 0,0:25:26.64,0:25:30.80,Cap,,0,0,0,,she took off her glasses and pressed her\Nfingers to her eyes for a moment.
+Dialogue: 0,0:25:30.80,0:25:31.89,Cap,,0,0,0,,"Well," she said.
+Dialogue: 0,0:25:31.89,0:25:33.42,Cap,,0,0,0,,"That old goat."
+Dialogue: 0,0:25:33.42,0:25:36.45,Cap,,0,0,0,,Then she picked up the phone, and she\Nmade three calls.
+Dialogue: 0,0:25:36.45,0:25:41.38,Cap,,0,0,0,,The first was to the title company, to\Nsay she'd be at the closing,\Nrepresenting the trustee.
+Dialogue: 0,0:25:41.38,0:25:45.29,Cap,,0,0,0,,The second was to the county attorney,\Nan old friend named Gene Whitaker.
+Dialogue: 0,0:25:45.29,0:25:47.17,Cap,,0,0,0,,"Gene, bring your reading glasses."
+Dialogue: 0,0:25:47.17,0:25:51.57,Cap,,0,0,0,,And the third was to the sheriff's\Noffice, asking for a deputy in Waterloo\Nthat morning.
+Dialogue: 0,0:25:51.57,0:25:53.12,Cap,,0,0,0,,"Just in case," she said.
+Dialogue: 0,0:25:53.12,0:25:55.03,Cap,,0,0,0,,"Families get emotional."
+Dialogue: 0,0:25:55.03,0:25:57.44,Cap,,0,0,0,,When she hung up, she looked at me\Nacross the desk.
+Dialogue: 0,0:25:57.44,0:25:59.65,Cap,,0,0,0,,"Are you ready for this, Lieutenant?"
+Dialogue: 0,0:25:59.65,0:26:01.17,Cap,,0,0,0,,"No," I said honestly.
+Dialogue: 0,0:26:01.17,0:26:02.68,Cap,,0,0,0,,"But I'll be there."
+Dialogue: 0,0:26:02.68,0:26:03.85,Cap,,0,0,0,,Margaret smiled.
+Dialogue: 0,0:26:03.85,0:26:05.11,Cap,,0,0,0,,"That's the right answer.
+Dialogue: 0,0:26:05.11,0:26:06.47,Cap,,0,0,0,,Nobody's ever ready.
+Dialogue: 0,0:26:06.47,0:26:08.02,Cap,,0,0,0,,You just show up."
+Dialogue: 0,0:26:08.02,0:26:10.19,Cap,,0,0,0,,The night before the closing, I couldn't\Nsleep.
+Dialogue: 0,0:26:10.19,0:26:12.53,Cap,,0,0,0,,At two in the morning, I drove out to\Nthe farm.
+Dialogue: 0,0:26:12.53,0:26:16.79,Cap,,0,0,0,,The for-sale sign was still at the end\Nof the driveway, glowing white in my\Nheadlights.
+Dialogue: 0,0:26:16.79,0:26:20.71,Cap,,0,0,0,,I parked by the barn and walked up onto\Nthe porch and sat down on the swing.
+Dialogue: 0,0:26:20.71,0:26:23.91,Cap,,0,0,0,,It squeaked on the left side, the way it\Nalways had.
+Dialogue: 0,0:26:23.91,0:26:26.49,Cap,,0,0,0,,I took the envelope out and held it for\Na long time.
+Dialogue: 0,0:26:26.49,0:26:28.80,Cap,,0,0,0,,But he'd said, not until the farm is\Nsafe.
+Dialogue: 0,0:26:28.80,0:26:30.56,Cap,,0,0,0,,So I opened the blue tin instead.
+Dialogue: 0,0:26:30.56,0:26:35.10,Cap,,0,0,0,,I took out exactly one butterscotch, and\NI ate it slowly in the cold Iowa dark,
+Dialogue: 0,0:26:35.10,0:26:38.96,Cap,,0,0,0,,and I told my grandfather, out loud,\Nthat I was scared.
+Dialogue: 0,0:26:38.96,0:26:41.66,Cap,,0,0,0,,The wind moved through the dead\Ncornstalks in the field.
+Dialogue: 0,0:26:41.66,0:26:44.70,Cap,,0,0,0,,The rooster weather vane creaked on top\Nof the barn.
+Dialogue: 0,0:26:44.70,0:26:47.57,Cap,,0,0,0,,And then, for the first time since I'd\Nlanded, I slept.
+Dialogue: 0,0:26:47.57,0:26:52.35,Cap,,0,0,0,,Right there on the swing, wrapped in my\Ncoat, until the sun came up over the\Nfields.
+Dialogue: 0,0:26:52.35,0:26:54.42,Cap,,0,0,0,,The closing was at ten o'clock.
+Dialogue: 0,0:26:54.42,0:26:57.21,Cap,,0,0,0,,I got to the title office in Waterloo at\Nnine-forty,
+Dialogue: 0,0:26:57.21,0:27:01.54,Cap,,0,0,0,,with Margaret on my arm and her worn\Nleather briefcase holding three folders.
+Dialogue: 0,0:27:01.54,0:27:02.34,Cap,,0,0,0,,The trust.
+Dialogue: 0,0:27:02.34,0:27:03.37,Cap,,0,0,0,,The revocation.
+Dialogue: 0,0:27:03.37,0:27:06.64,Cap,,0,0,0,,And Grandpa's notebook, sealed in a\Nplastic sleeve.
+Dialogue: 0,0:27:06.64,0:27:09.59,Cap,,0,0,0,,I was wearing a plain navy coat over a\Nsweater and jeans.
+Dialogue: 0,0:27:09.59,0:27:10.64,Cap,,0,0,0,,No uniform.
+Dialogue: 0,0:27:10.64,0:27:11.78,Cap,,0,0,0,,Margaret's idea.
+Dialogue: 0,0:27:11.78,0:27:13.79,Cap,,0,0,0,,"Let them underestimate you," she said.
+Dialogue: 0,0:27:13.79,0:27:15.79,Cap,,0,0,0,,"They've had a lot of practice."
+Dialogue: 0,0:27:15.79,0:27:20.76,Cap,,0,0,0,,The title officer, Janet, had gone\Nthrough every document twice after\NMargaret called her.
+Dialogue: 0,0:27:20.76,0:27:24.92,Cap,,0,0,0,,She'd thanked Margaret for telling her\Nbefore she put her license on the line.
+Dialogue: 0,0:27:24.92,0:27:27.01,Cap,,0,0,0,,Janet put us at the far end of the\Ntable.
+Dialogue: 0,0:27:27.01,0:27:30.62,Cap,,0,0,0,,Then she said, "When they come in, I'm\Ngoing to do this the normal way.
+Dialogue: 0,0:27:30.62,0:27:32.31,Cap,,0,0,0,,I want everything on the record.
+Dialogue: 0,0:27:32.31,0:27:34.87,Cap,,0,0,0,,Please don't say anything until I ask."
+Dialogue: 0,0:27:34.87,0:27:37.31,Cap,,0,0,0,,At five minutes to ten, they arrived.
+Dialogue: 0,0:27:37.31,0:27:38.59,Cap,,0,0,0,,First came the buyers.
+Dialogue: 0,0:27:38.59,0:27:41.38,Cap,,0,0,0,,Two lawyers from the development company\Nin dark suits.
+Dialogue: 0,0:27:41.38,0:27:44.58,Cap,,0,0,0,,The man, Mr. Benson, nodded at us\Nwithout really looking.
+Dialogue: 0,0:27:44.58,0:27:46.67,Cap,,0,0,0,,I think he thought we were from the\Nbank.
+Dialogue: 0,0:27:46.67,0:27:48.27,Cap,,0,0,0,,Then my family.
+Dialogue: 0,0:27:48.27,0:27:49.37,Cap,,0,0,0,,Then my family.
+Dialogue: 0,0:27:49.37,0:27:54.45,Cap,,0,0,0,,My father in his good sport coat,\Nsmiling, shaking hands, making jokes\Nabout the weather.
+Dialogue: 0,0:27:54.45,0:27:56.64,Cap,,0,0,0,,My mother holding her purse with both\Nhands.
+Dialogue: 0,0:27:56.64,0:28:01.04,Cap,,0,0,0,,And Tyler, in a shirt that was too\Ntight, with dark circles under his eyes.
+Dialogue: 0,0:28:01.04,0:28:03.98,Cap,,0,0,0,,My father saw me about three steps into\Nthe room.
+Dialogue: 0,0:28:03.98,0:28:04.84,Cap,,0,0,0,,He stopped.
+Dialogue: 0,0:28:04.84,0:28:05.96,Cap,,0,0,0,,Just for a second.
+Dialogue: 0,0:28:05.96,0:28:09.38,Cap,,0,0,0,,The smile stayed on his face but\Neverything behind it went cold.
+Dialogue: 0,0:28:09.38,0:28:13.24,Cap,,0,0,0,,Then he walked straight over to my end\Nof the table and leaned down close.
+Dialogue: 0,0:28:13.24,0:28:14.40,Cap,,0,0,0,,"What are you doing here?"
+Dialogue: 0,0:28:14.40,0:28:16.38,Cap,,0,0,0,,he said, very quietly.
+Dialogue: 0,0:28:16.38,0:28:18.24,Cap,,0,0,0,,"Watching," I said.
+Dialogue: 0,0:28:18.24,0:28:19.47,Cap,,0,0,0,,He looked at Margaret.
+Dialogue: 0,0:28:19.47,0:28:23.21,Cap,,0,0,0,,Margaret looked back at him over her\Nglasses and said, "Good morning,\NRichard.
+Dialogue: 0,0:28:23.21,0:28:24.24,Cap,,0,0,0,,It's been a while.
+Dialogue: 0,0:28:24.24,0:28:26.54,Cap,,0,0,0,,2018, I believe."
+Dialogue: 0,0:28:26.54,0:28:27.99,Cap,,0,0,0,,My father's jaw tightened.
+Dialogue: 0,0:28:27.99,0:28:32.72,Cap,,0,0,0,,He straightened up, turned to Janet, and\Nsaid, loudly enough for the whole room,\N"I'm sorry,
+Dialogue: 0,0:28:32.72,0:28:36.16,Cap,,0,0,0,,is there a reason my daughter and her\Nfriend are at my closing?
+Dialogue: 0,0:28:36.16,0:28:38.29,Cap,,0,0,0,,This is a private transaction."
+Dialogue: 0,0:28:38.29,0:28:40.41,Cap,,0,0,0,,Janet didn't even look up from her\Npapers.
+Dialogue: 0,0:28:40.41,0:28:45.11,Cap,,0,0,0,,"Ms. Hale represents a party with an\Ninterest in the property, Mr. Donovan.
+Dialogue: 0,0:28:45.11,0:28:46.03,Cap,,0,0,0,,It's standard.
+Dialogue: 0,0:28:46.03,0:28:47.18,Cap,,0,0,0,,Please, have a seat.
+Dialogue: 0,0:28:47.18,0:28:48.77,Cap,,0,0,0,,We'll get started."
+Dialogue: 0,0:28:48.77,0:28:49.58,Cap,,0,0,0,,He sat.
+Dialogue: 0,0:28:49.58,0:28:50.96,Cap,,0,0,0,,My mother sat next to him.
+Dialogue: 0,0:28:50.96,0:28:53.81,Cap,,0,0,0,,Tyler sat on the other side and wouldn't\Nlook at me.
+Dialogue: 0,0:28:53.81,0:28:57.03,Cap,,0,0,0,,Finally, Janet picked up a single sheet\Nof paper.
+Dialogue: 0,0:28:57.03,0:28:58.70,Cap,,0,0,0,,"Mr. Donovan," she said.
+Dialogue: 0,0:28:58.70,0:29:02.32,Cap,,0,0,0,,"Before the funds are released, I need\Nyou to sign the seller's affidavit.
+Dialogue: 0,0:29:02.32,0:29:06.65,Cap,,0,0,0,,It states, under penalty of perjury,\Nthat you are the sole legal owner of the\Nproperty,
+Dialogue: 0,0:29:06.65,0:29:08.65,Cap,,0,0,0,,that you have full authority to sell it,
+Dialogue: 0,0:29:08.65,0:29:12.34,Cap,,0,0,0,,and that you're not aware of any other\Nparty with a claim to the land.
+Dialogue: 0,0:29:12.34,0:29:14.20,Cap,,0,0,0,,Please read it carefully."
+Dialogue: 0,0:29:14.20,0:29:16.28,Cap,,0,0,0,,She slid it across the table.
+Dialogue: 0,0:29:16.28,0:29:17.67,Cap,,0,0,0,,My father didn't read it.
+Dialogue: 0,0:29:17.67,0:29:18.87,Cap,,0,0,0,,He picked up the pen.
+Dialogue: 0,0:29:18.87,0:29:20.13,Cap,,0,0,0,,And I watched his hand.
+Dialogue: 0,0:29:20.13,0:29:22.42,Cap,,0,0,0,,And I swear to you, it was perfectly\Nsteady.
+Dialogue: 0,0:29:22.42,0:29:27.53,Cap,,0,0,0,,He signed his name with a little\Nflourish at the end, the way he always\Ndoes, and slid it back.
+Dialogue: 0,0:29:27.53,0:29:28.67,Cap,,0,0,0,,That was the moment.
+Dialogue: 0,0:29:28.67,0:29:29.83,Cap,,0,0,0,,Margaret's choice.
+Dialogue: 0,0:29:29.83,0:29:32.15,Cap,,0,0,0,,Not a misunderstanding anymore.
+Dialogue: 0,0:29:32.15,0:29:34.44,Cap,,0,0,0,,Janet looked at the signature for a long\Ntime.
+Dialogue: 0,0:29:34.44,0:29:37.08,Cap,,0,0,0,,Then she put it down very gently on top\Nof the pile.
+Dialogue: 0,0:29:37.08,0:29:38.72,Cap,,0,0,0,,She took off her reading glasses.
+Dialogue: 0,0:29:38.72,0:29:40.48,Cap,,0,0,0,,She folded her hands.
+Dialogue: 0,0:29:40.48,0:29:41.95,Cap,,0,0,0,,And she said it.
+Dialogue: 0,0:29:41.95,0:29:43.82,Cap,,0,0,0,,"Mr. Donovan, I'm sorry.
+Dialogue: 0,0:29:43.82,0:29:44.87,Cap,,0,0,0,,There's a problem.
+Dialogue: 0,0:29:44.87,0:29:46.17,Cap,,0,0,0,,You can't sell this farm.
+Dialogue: 0,0:29:46.17,0:29:47.71,Cap,,0,0,0,,It isn't yours."
+Dialogue: 0,0:29:47.71,0:29:51.35,Cap,,0,0,0,,You already know what happened next,\Nbecause that's how I started this story.
+Dialogue: 0,0:29:51.35,0:29:52.45,Cap,,0,0,0,,My father laughed.
+Dialogue: 0,0:29:52.45,0:29:54.90,Cap,,0,0,0,,He said his father signed it over in\NSeptember.
+Dialogue: 0,0:29:54.90,0:29:59.70,Cap,,0,0,0,,And Janet turned her laptop around, so\Nthe whole table could see the county\Nrecords.
+Dialogue: 0,0:29:59.70,0:30:05.70,Cap,,0,0,0,,"The property was transferred into the\NWalter Donovan Land Trust in April of\N2017," she said.
+Dialogue: 0,0:30:05.70,0:30:10.44,Cap,,0,0,0,,"The deed you recorded in September was\Nsigned by Walter Donovan as an\Nindividual.
+Dialogue: 0,0:30:10.44,0:30:14.50,Cap,,0,0,0,,But in September, Walter Donovan as an\Nindividual didn't own this land.
+Dialogue: 0,0:30:14.50,0:30:15.48,Cap,,0,0,0,,The trust did.
+Dialogue: 0,0:30:15.48,0:30:18.00,Cap,,0,0,0,,Which means the deed you recorded\Nconveyed nothing.
+Dialogue: 0,0:30:18.00,0:30:20.66,Cap,,0,0,0,,You've never owned this property, Mr.\NDonovan.
+Dialogue: 0,0:30:20.66,0:30:22.33,Cap,,0,0,0,,Not for one day."
+Dialogue: 0,0:30:22.33,0:30:25.88,Cap,,0,0,0,,Mr. Benson, the buyer's lawyer, put down\Nhis coffee.
+Dialogue: 0,0:30:25.88,0:30:27.84,Cap,,0,0,0,,"Then who the hell are we buying it\Nfrom?"
+Dialogue: 0,0:30:27.84,0:30:29.08,Cap,,0,0,0,,he said.
+Dialogue: 0,0:30:29.08,0:30:30.75,Cap,,0,0,0,,And Janet looked down the table.
+Dialogue: 0,0:30:30.75,0:30:31.83,Cap,,0,0,0,,Past my father.
+Dialogue: 0,0:30:31.83,0:30:32.83,Cap,,0,0,0,,Past my mother.
+Dialogue: 0,0:30:32.83,0:30:33.75,Cap,,0,0,0,,Past Tyler.
+Dialogue: 0,0:30:33.75,0:30:37.39,Cap,,0,0,0,,All the way to the end, to the quiet\Nwoman in the navy coat.
+Dialogue: 0,0:30:37.39,0:30:38.83,Cap,,0,0,0,,"The trustee," she said.
+Dialogue: 0,0:30:38.83,0:30:40.76,Cap,,0,0,0,,"Lieutenant Claire Donovan."
+Dialogue: 0,0:30:40.76,0:30:43.89,Cap,,0,0,0,,The room was so quiet I could hear the\Nheater ticking.
+Dialogue: 0,0:30:43.89,0:30:45.56,Cap,,0,0,0,,My father turned and looked at me.
+Dialogue: 0,0:30:45.56,0:30:49.14,Cap,,0,0,0,,And he said the words I've heard in my\Nhead every day since.
+Dialogue: 0,0:30:49.14,0:30:49.79,Cap,,0,0,0,,"You.
+Dialogue: 0,0:30:49.79,0:30:51.41,Cap,,0,0,0,,You weren't even here."
+Dialogue: 0,0:30:51.41,0:30:52.55,Cap,,0,0,0,,"No," I said.
+Dialogue: 0,0:30:52.55,0:30:53.35,Cap,,0,0,0,,"I wasn't.
+Dialogue: 0,0:30:53.35,0:30:55.01,Cap,,0,0,0,,You made sure of that."
+Dialogue: 0,0:30:55.01,0:30:56.64,Cap,,0,0,0,,Then he exploded.
+Dialogue: 0,0:30:56.64,0:30:58.81,Cap,,0,0,0,,He stood up so fast his chair hit the\Nwall.
+Dialogue: 0,0:30:58.81,0:31:00.07,Cap,,0,0,0,,He said it was a lie.
+Dialogue: 0,0:31:00.07,0:31:04.37,Cap,,0,0,0,,He said Margaret was a senile old woman\Nwho'd poisoned his father against him.
+Dialogue: 0,0:31:04.37,0:31:06.12,Cap,,0,0,0,,He said, and I'm quoting him exactly,
+Dialogue: 0,0:31:06.12,0:31:09.66,Cap,,0,0,0,,"She's been after that land since she\Nwas twelve years old."
+Dialogue: 0,0:31:09.66,0:31:11.01,Cap,,0,0,0,,Margaret let him finish.
+Dialogue: 0,0:31:11.01,0:31:12.42,Cap,,0,0,0,,She didn't interrupt once.
+Dialogue: 0,0:31:12.42,0:31:17.27,Cap,,0,0,0,,When he finally stopped to breathe, she\Nopened her briefcase and took out the\Nfirst folder.
+Dialogue: 0,0:31:17.27,0:31:22.59,Cap,,0,0,0,,"The trust, executed April 11th, 2017,"\Nshe said, sliding it across.
+Dialogue: 0,0:31:22.59,0:31:24.09,Cap,,0,0,0,,"Witnessed and notarized.
+Dialogue: 0,0:31:24.09,0:31:26.50,Cap,,0,0,0,,Recorded with Black Hawk County the same\Nweek.
+Dialogue: 0,0:31:26.50,0:31:28.04,Cap,,0,0,0,,Walt signed it in my office.
+Dialogue: 0,0:31:28.04,0:31:29.86,Cap,,0,0,0,,He was eighty-one and sharp as a tack,
+Dialogue: 0,0:31:29.86,0:31:33.44,Cap,,0,0,0,,and he brought his own pen because he\Nsaid mine were cheap."
+Dialogue: 0,0:31:33.44,0:31:34.96,Cap,,0,0,0,,Second folder.
+Dialogue: 0,0:31:34.96,0:31:39.09,Cap,,0,0,0,,"A revocation of the power of attorney\NWalt gave you in 2011.
+Dialogue: 0,0:31:39.09,0:31:40.41,Cap,,0,0,0,,Executed in March 2018,
+Dialogue: 0,0:31:40.41,0:31:46.86,Cap,,0,0,0,,the day after you tried to use it to\Nborrow two hundred thousand dollars\Nagainst the farm for your son's bar.
+Dialogue: 0,0:31:46.86,0:31:47.98,Cap,,0,0,0,,Also recorded.
+Dialogue: 0,0:31:47.98,0:31:49.36,Cap,,0,0,0,,Also public record."
+Dialogue: 0,0:31:49.36,0:31:50.47,Cap,,0,0,0,,She looked up at him.
+Dialogue: 0,0:31:50.47,0:31:51.97,Cap,,0,0,0,,"You knew about this one, Richard.
+Dialogue: 0,0:31:51.97,0:31:54.65,Cap,,0,0,0,,You were sitting in the bank lobby when\Nhe signed it."
+Dialogue: 0,0:31:54.65,0:31:56.23,Cap,,0,0,0,,My father didn't say anything.
+Dialogue: 0,0:31:56.23,0:31:58.94,Cap,,0,0,0,,His face had gone a very strange color.
+Dialogue: 0,0:31:58.94,0:32:00.14,Cap,,0,0,0,,And then the third thing.
+Dialogue: 0,0:32:00.14,0:32:01.30,Cap,,0,0,0,,The plastic sleeve.
+Dialogue: 0,0:32:01.30,0:32:03.92,Cap,,0,0,0,,The little brown notebook from the feed\Nstore.
+Dialogue: 0,0:32:03.92,0:32:07.55,Cap,,0,0,0,,"And this," Margaret said, "is Walter\NDonovan's own handwriting.
+Dialogue: 0,0:32:07.55,0:32:09.32,Cap,,0,0,0,,June through September of this year."
+Dialogue: 0,0:32:09.32,0:32:13.93,Cap,,0,0,0,,She opened it to the pages she'd marked\Nwith little yellow tabs and read them\Nout loud,
+Dialogue: 0,0:32:13.93,0:32:16.07,Cap,,0,0,0,,in her clear, steady voice.
+Dialogue: 0,0:32:16.07,0:32:17.17,Cap,,0,0,0,,"July 2nd.
+Dialogue: 0,0:32:17.17,0:32:18.59,Cap,,0,0,0,,Richard brought papers.
+Dialogue: 0,0:32:18.59,0:32:22.62,Cap,,0,0,0,,Wants me to sign the farm to him 'for\Ntax reasons.' Did not sign."
+Dialogue: 0,0:32:22.62,0:32:23.70,Cap,,0,0,0,,"August 20th.
+Dialogue: 0,0:32:23.70,0:32:24.71,Cap,,0,0,0,,Richard angry.
+Dialogue: 0,0:32:24.71,0:32:25.69,Cap,,0,0,0,,Not signing.
+Dialogue: 0,0:32:25.69,0:32:27.48,Cap,,0,0,0,,The land is for Claire."
+Dialogue: 0,0:32:27.48,0:32:28.56,Cap,,0,0,0,,"September 3rd.
+Dialogue: 0,0:32:28.56,0:32:31.79,Cap,,0,0,0,,Whatever they say about me after, I did\Nnot change my mind.
+Dialogue: 0,0:32:31.79,0:32:33.09,Cap,,0,0,0,,Not ever."
+Dialogue: 0,0:32:33.09,0:32:34.87,Cap,,0,0,0,,She closed the notebook.
+Dialogue: 0,0:32:34.87,0:32:37.73,Cap,,0,0,0,,"Three days later," Margaret said, "Walt\Nhad a stroke.
+Dialogue: 0,0:32:37.73,0:32:41.93,Cap,,0,0,0,,And nine days after that, while he was\Nin the stroke unit and could not hold a\Nfork,
+Dialogue: 0,0:32:41.93,0:32:43.99,Cap,,0,0,0,,a deed appeared with his signature on\Nit,
+Dialogue: 0,0:32:43.99,0:32:48.04,Cap,,0,0,0,,notarized by a woman who works part-time\Nfor the firm listing this property."
+Dialogue: 0,0:32:48.04,0:32:49.68,Cap,,0,0,0,,She turned to the buyer's lawyers.
+Dialogue: 0,0:32:49.68,0:32:52.57,Cap,,0,0,0,,"The county attorney's office has copies\Nof all of this.
+Dialogue: 0,0:32:52.57,0:32:56.02,Cap,,0,0,0,,Mr. Whitaker is expecting a call from\Nyou, Mr. Benson.
+Dialogue: 0,0:32:56.02,0:32:57.63,Cap,,0,0,0,,I'd make it soon."
+Dialogue: 0,0:32:57.63,0:33:00.38,Cap,,0,0,0,,Mr. Benson was already closing his\Nlaptop.
+Dialogue: 0,0:33:00.38,0:33:05.83,Cap,,0,0,0,,The woman next to him was gathering\Nevery piece of paper they'd signed and\Nputting it back into a folder,
+Dialogue: 0,0:33:05.83,0:33:08.08,Cap,,0,0,0,,very fast, without looking up.
+Dialogue: 0,0:33:08.08,0:33:10.55,Cap,,0,0,0,,"We're done here," Mr. Benson said to\NJanet.
+Dialogue: 0,0:33:10.55,0:33:11.83,Cap,,0,0,0,,"We won't be proceeding.
+Dialogue: 0,0:33:11.83,0:33:12.67,Cap,,0,0,0,,And Mr. Donovan,
+Dialogue: 0,0:33:12.67,0:33:18.25,Cap,,0,0,0,,my client will be speaking with our\Nattorneys about the deposit and the\Ncosts we've incurred."
+Dialogue: 0,0:33:18.25,0:33:19.69,Cap,,0,0,0,,"Wait," my father said.
+Dialogue: 0,0:33:19.69,0:33:20.40,Cap,,0,0,0,,"Wait.
+Dialogue: 0,0:33:20.40,0:33:21.55,Cap,,0,0,0,,We can fix this.
+Dialogue: 0,0:33:21.55,0:33:22.52,Cap,,0,0,0,,She can sign.
+Dialogue: 0,0:33:22.52,0:33:24.02,Cap,,0,0,0,,Claire, you can sign as the...
+Dialogue: 0,0:33:24.02,0:33:25.29,Cap,,0,0,0,,the trustee, whatever.
+Dialogue: 0,0:33:25.29,0:33:26.21,Cap,,0,0,0,,We split it.
+Dialogue: 0,0:33:26.21,0:33:26.89,Cap,,0,0,0,,Fine.
+Dialogue: 0,0:33:26.89,0:33:27.81,Cap,,0,0,0,,You get a share.
+Dialogue: 0,0:33:27.81,0:33:29.14,Cap,,0,0,0,,Everybody gets a share.
+Dialogue: 0,0:33:29.14,0:33:29.95,Cap,,0,0,0,,That's fair.
+Dialogue: 0,0:33:29.95,0:33:31.94,Cap,,0,0,0,,That's what Dad would have wanted."
+Dialogue: 0,0:33:31.94,0:33:34.06,Cap,,0,0,0,,I looked at him for a long time.
+Dialogue: 0,0:33:34.06,0:33:35.41,Cap,,0,0,0,,"No, Dad," I said.
+Dialogue: 0,0:33:35.41,0:33:36.70,Cap,,0,0,0,,"It's not what he wanted.
+Dialogue: 0,0:33:36.70,0:33:38.27,Cap,,0,0,0,,He wrote down what he wanted.
+Dialogue: 0,0:33:38.27,0:33:39.70,Cap,,0,0,0,,Three times."
+Dialogue: 0,0:33:39.70,0:33:41.42,Cap,,0,0,0,,That's when my mother started crying.
+Dialogue: 0,0:33:41.42,0:33:43.23,Cap,,0,0,0,,Not quiet tears like in the motel.
+Dialogue: 0,0:33:43.23,0:33:45.60,Cap,,0,0,0,,Real sobbing, with her hands over her\Nface.
+Dialogue: 0,0:33:45.60,0:33:50.28,Cap,,0,0,0,,And between the sobs, she said something\Nthat made everyone in the room turn\Naround.
+Dialogue: 0,0:33:50.28,0:33:51.66,Cap,,0,0,0,,"Richard, just tell them.
+Dialogue: 0,0:33:51.66,0:33:52.88,Cap,,0,0,0,,Please, just tell them.
+Dialogue: 0,0:33:52.88,0:33:54.77,Cap,,0,0,0,,I can't do this anymore."
+Dialogue: 0,0:33:54.77,0:33:56.50,Cap,,0,0,0,,"Linda, be quiet."
+Dialogue: 0,0:33:56.50,0:33:57.28,Cap,,0,0,0,,"I can't!
+Dialogue: 0,0:33:57.28,0:33:58.75,Cap,,0,0,0,,I can't be quiet anymore!"
+Dialogue: 0,0:33:58.75,0:34:01.88,Cap,,0,0,0,,She looked at me, and her mascara was\Nrunning down her face.
+Dialogue: 0,0:34:01.88,0:34:03.20,Cap,,0,0,0,,"He didn't sign it, Claire.
+Dialogue: 0,0:34:03.20,0:34:05.18,Cap,,0,0,0,,Your grandfather never signed anything.
+Dialogue: 0,0:34:05.18,0:34:06.00,Cap,,0,0,0,,He couldn't.
+Dialogue: 0,0:34:06.00,0:34:07.47,Cap,,0,0,0,,He couldn't even hold the pen.
+Dialogue: 0,0:34:07.47,0:34:10.07,Cap,,0,0,0,,Richard held his hand and moved it on\Nthe paper.
+Dialogue: 0,0:34:10.07,0:34:11.71,Cap,,0,0,0,,And when that didn't look right, he..."
+Dialogue: 0,0:34:11.71,0:34:13.09,Cap,,0,0,0,,She stopped.
+Dialogue: 0,0:34:13.09,0:34:15.04,Cap,,0,0,0,,The whole room was waiting.
+Dialogue: 0,0:34:15.04,0:34:17.46,Cap,,0,0,0,,It was Tyler who finished the sentence.
+Dialogue: 0,0:34:17.46,0:34:20.56,Cap,,0,0,0,,My little brother, who had not said one\Nword the entire morning,
+Dialogue: 0,0:34:20.56,0:34:25.56,Cap,,0,0,0,,who had been staring at the table like\Nit might open up and swallow him, lifted\Nhis head.
+Dialogue: 0,0:34:25.56,0:34:27.95,Cap,,0,0,0,,"Dad signed it himself," he said,\Nquietly.
+Dialogue: 0,0:34:27.95,0:34:28.80,Cap,,0,0,0,,"In the car.
+Dialogue: 0,0:34:28.80,0:34:30.43,Cap,,0,0,0,,In the hospital parking lot.
+Dialogue: 0,0:34:30.43,0:34:31.89,Cap,,0,0,0,,I was in the passenger seat.
+Dialogue: 0,0:34:31.89,0:34:36.48,Cap,,0,0,0,,He practiced Grandpa's signature on a\Nnapkin from McDonald's like six times\Nfirst."
+Dialogue: 0,0:34:36.48,0:34:37.73,Cap,,0,0,0,,Tyler's voice broke.
+Dialogue: 0,0:34:37.73,0:34:40.63,Cap,,0,0,0,,"And then he went back inside and had\Nthe notary stamp it.
+Dialogue: 0,0:34:40.63,0:34:42.75,Cap,,0,0,0,,And Grandpa was asleep the whole time.
+Dialogue: 0,0:34:42.75,0:34:44.45,Cap,,0,0,0,,He didn't even know."
+Dialogue: 0,0:34:44.45,0:34:47.90,Cap,,0,0,0,,My father looked at his son like he'd\Nnever seen him before.
+Dialogue: 0,0:34:47.90,0:34:49.11,Cap,,0,0,0,,"Tyler," he said.
+Dialogue: 0,0:34:49.11,0:34:50.61,Cap,,0,0,0,,"What are you doing?"
+Dialogue: 0,0:34:50.61,0:34:53.51,Cap,,0,0,0,,"I don't want those guys' money anymore,\NDad," Tyler said.
+Dialogue: 0,0:34:53.51,0:34:54.85,Cap,,0,0,0,,He was crying now too.
+Dialogue: 0,0:34:54.85,0:34:56.01,Cap,,0,0,0,,"I don't want any of it.
+Dialogue: 0,0:34:56.01,0:34:57.34,Cap,,0,0,0,,I just want it to stop.
+Dialogue: 0,0:34:57.34,0:35:02.78,Cap,,0,0,0,,Grandpa gave me ten thousand dollars out\Nof his own savings in August and told me\Nto go to the sheriff.
+Dialogue: 0,0:35:02.78,0:35:03.71,Cap,,0,0,0,,And I didn't.
+Dialogue: 0,0:35:03.71,0:35:04.72,Cap,,0,0,0,,And then he died.
+Dialogue: 0,0:35:04.72,0:35:06.13,Cap,,0,0,0,,And I never said thank you."
+Dialogue: 0,0:35:06.13,0:35:07.79,Cap,,0,0,0,,He wiped his face with his sleeve.
+Dialogue: 0,0:35:07.79,0:35:09.10,Cap,,0,0,0,,"I'm done lying for you.
+Dialogue: 0,0:35:09.10,0:35:10.39,Cap,,0,0,0,,I'm done."
+Dialogue: 0,0:35:10.39,0:35:12.25,Cap,,0,0,0,,There was a knock at the door.
+Dialogue: 0,0:35:12.25,0:35:13.82,Cap,,0,0,0,,Janet stood up and opened it.
+Dialogue: 0,0:35:13.82,0:35:18.46,Cap,,0,0,0,,A sheriff's deputy was standing in the\Nhallway, a young woman with her hat\Nunder her arm,
+Dialogue: 0,0:35:18.46,0:35:20.02,Cap,,0,0,0,,looking politely confused.
+Dialogue: 0,0:35:20.02,0:35:21.98,Cap,,0,0,0,,Margaret's "just in case."
+Dialogue: 0,0:35:21.98,0:35:23.49,Cap,,0,0,0,,"Everything all right in here?"
+Dialogue: 0,0:35:23.49,0:35:25.02,Cap,,0,0,0,,the deputy said.
+Dialogue: 0,0:35:25.02,0:35:27.40,Cap,,0,0,0,,Nobody answered for a long moment.
+Dialogue: 0,0:35:27.40,0:35:29.60,Cap,,0,0,0,,And then my father sat back down in his\Nchair.
+Dialogue: 0,0:35:29.60,0:35:30.58,Cap,,0,0,0,,Very slowly.
+Dialogue: 0,0:35:30.58,0:35:31.69,Cap,,0,0,0,,Like an old man.
+Dialogue: 0,0:35:31.69,0:35:33.42,Cap,,0,0,0,,Like his own father, at the end.
+Dialogue: 0,0:35:33.42,0:35:36.74,Cap,,0,0,0,,He put both hands flat on the table and\Nstared at them.
+Dialogue: 0,0:35:36.74,0:35:39.10,Cap,,0,0,0,,"I'd like to call a lawyer," he said.
+Dialogue: 0,0:35:39.10,0:35:41.14,Cap,,0,0,0,,The deputy didn't arrest anyone that\Nday.
+Dialogue: 0,0:35:41.14,0:35:43.33,Cap,,0,0,0,,Not for paper crimes, not right away.
+Dialogue: 0,0:35:43.33,0:35:44.35,Cap,,0,0,0,,She took names.
+Dialogue: 0,0:35:44.35,0:35:47.50,Cap,,0,0,0,,She took Tyler's statement right there\Nin the hallway, while Brooke,
+Dialogue: 0,0:35:47.50,0:35:51.44,Cap,,0,0,0,,who had been waiting in the parking lot\Nthe whole time, held his hand.
+Dialogue: 0,0:35:51.44,0:35:52.99,Cap,,0,0,0,,My mother left with my father.
+Dialogue: 0,0:35:52.99,0:35:54.29,Cap,,0,0,0,,She didn't look back at me.
+Dialogue: 0,0:35:54.29,0:35:56.06,Cap,,0,0,0,,I didn't expect her to.
+Dialogue: 0,0:35:56.06,0:35:59.06,Cap,,0,0,0,,And I walked Margaret down the stairs,\None step at a time,
+Dialogue: 0,0:35:59.06,0:36:02.04,Cap,,0,0,0,,because elevators are for people in a\Nhurry.
+Dialogue: 0,0:36:02.04,0:36:04.43,Cap,,0,0,0,,At the bottom, she stopped and squeezed\Nmy arm.
+Dialogue: 0,0:36:04.43,0:36:05.93,Cap,,0,0,0,,"Well, Lieutenant," she said.
+Dialogue: 0,0:36:05.93,0:36:07.45,Cap,,0,0,0,,"How do you feel?"
+Dialogue: 0,0:36:07.45,0:36:09.02,Cap,,0,0,0,,I thought about it.
+Dialogue: 0,0:36:09.02,0:36:10.24,Cap,,0,0,0,,"Tired," I said.
+Dialogue: 0,0:36:10.24,0:36:11.05,Cap,,0,0,0,,"And sad.
+Dialogue: 0,0:36:11.05,0:36:13.07,Cap,,0,0,0,,I thought I'd feel like I won."
+Dialogue: 0,0:36:13.07,0:36:14.48,Cap,,0,0,0,,Margaret nodded slowly.
+Dialogue: 0,0:36:14.48,0:36:16.65,Cap,,0,0,0,,"That's how you know you did it right,"\Nshe said.
+Dialogue: 0,0:36:16.65,0:36:19.60,Cap,,0,0,0,,"People who feel like they won usually\Ndidn't."
+Dialogue: 0,0:36:19.60,0:36:22.39,Cap,,0,0,0,,I'd love to tell you that everything got\Nbetter right away.
+Dialogue: 0,0:36:22.39,0:36:23.20,Cap,,0,0,0,,It didn't.
+Dialogue: 0,0:36:23.20,0:36:25.29,Cap,,0,0,0,,Real life isn't like that.
+Dialogue: 0,0:36:25.29,0:36:27.35,Cap,,0,0,0,,But let me tell you what did happen.
+Dialogue: 0,0:36:27.35,0:36:30.85,Cap,,0,0,0,,It took the county attorney about six\Nweeks to go through everything.
+Dialogue: 0,0:36:30.85,0:36:32.42,Cap,,0,0,0,,The hospital visitor logs.
+Dialogue: 0,0:36:32.42,0:36:33.21,Cap,,0,0,0,,The deed.
+Dialogue: 0,0:36:33.21,0:36:34.32,Cap,,0,0,0,,Tyler's statement.
+Dialogue: 0,0:36:34.32,0:36:37.27,Cap,,0,0,0,,My mother's statement, which she gave in\NJanuary, alone.
+Dialogue: 0,0:36:37.27,0:36:42.06,Cap,,0,0,0,,And a handwriting expert's report\Ncomparing the deed to a McDonald's\Nnapkin that Tyler,
+Dialogue: 0,0:36:42.06,0:36:46.61,Cap,,0,0,0,,for reasons he still can't explain, had\Nkept in his glove compartment.
+Dialogue: 0,0:36:46.61,0:36:50.81,Cap,,0,0,0,,My father was charged with forgery and\Nfraudulent recording of a document.
+Dialogue: 0,0:36:50.81,0:36:52.05,Cap,,0,0,0,,He pleaded guilty.
+Dialogue: 0,0:36:52.05,0:36:55.45,Cap,,0,0,0,,Because it was his first offense, he got\Nfive years of probation,
+Dialogue: 0,0:36:55.45,0:36:59.11,Cap,,0,0,0,,and he had to repay every dollar the\Ndevelopment company had lost.
+Dialogue: 0,0:36:59.11,0:37:04.04,Cap,,0,0,0,,Which meant selling his boat, his truck,\Nand the lake lot he'd bragged about for\Na decade.
+Dialogue: 0,0:37:04.04,0:37:05.73,Cap,,0,0,0,,The notary lost her commission.
+Dialogue: 0,0:37:05.73,0:37:08.00,Cap,,0,0,0,,The real estate firm let her go.
+Dialogue: 0,0:37:08.00,0:37:12.59,Cap,,0,0,0,,I sat in the back of the courtroom at\Nhis sentencing and looked at the gray\Nhair over his collar.
+Dialogue: 0,0:37:12.59,0:37:16.62,Cap,,0,0,0,,And I thought about him teaching me to\Nride a bike on the gravel driveway at\Nthe farm.
+Dialogue: 0,0:37:16.62,0:37:21.35,Cap,,0,0,0,,Running behind me, holding the seat,\Nnever once letting go until I was ready.
+Dialogue: 0,0:37:21.35,0:37:23.12,Cap,,0,0,0,,I don't know when that man disappeared.
+Dialogue: 0,0:37:23.12,0:37:24.36,Cap,,0,0,0,,Maybe he never did.
+Dialogue: 0,0:37:24.36,0:37:27.48,Cap,,0,0,0,,Maybe he just got buried under thirty\Nyears of being afraid,
+Dialogue: 0,0:37:27.48,0:37:29.61,Cap,,0,0,0,,of never being enough for his own\Nfather,
+Dialogue: 0,0:37:29.61,0:37:33.84,Cap,,0,0,0,,of trying to fix everything for Tyler\Nwith money instead of with no.
+Dialogue: 0,0:37:33.84,0:37:36.26,Cap,,0,0,0,,He didn't look at me when he walked out\Nof the courtroom.
+Dialogue: 0,0:37:36.26,0:37:38.11,Cap,,0,0,0,,We haven't spoken since.
+Dialogue: 0,0:37:38.11,0:37:39.68,Cap,,0,0,0,,Tyler surprised all of us.
+Dialogue: 0,0:37:39.68,0:37:42.03,Cap,,0,0,0,,He went to the sheriff about the man in\NDes Moines,
+Dialogue: 0,0:37:42.03,0:37:46.19,Cap,,0,0,0,,and his statement turned out to be the\Npiece the state investigators had been\Nmissing.
+Dialogue: 0,0:37:46.19,0:37:49.24,Cap,,0,0,0,,Nobody comes to his apartment at night\Nanymore.
+Dialogue: 0,0:37:49.24,0:37:51.29,Cap,,0,0,0,,He got a job at the grain elevator.
+Dialogue: 0,0:37:51.29,0:37:52.86,Cap,,0,0,0,,Early mornings, hard work.
+Dialogue: 0,0:37:52.86,0:37:56.02,Cap,,0,0,0,,He goes to a meeting every Tuesday night\Nin the church basement,
+Dialogue: 0,0:37:56.02,0:37:58.49,Cap,,0,0,0,,and he's been sober for nine months.
+Dialogue: 0,0:37:58.49,0:38:00.49,Cap,,0,0,0,,Last month, he and Brooke got engaged.
+Dialogue: 0,0:38:00.49,0:38:02.21,Cap,,0,0,0,,He called me on the ship to tell me.
+Dialogue: 0,0:38:02.21,0:38:03.63,Cap,,0,0,0,,He asked if I'd be there.
+Dialogue: 0,0:38:03.63,0:38:05.44,Cap,,0,0,0,,I said I wouldn't miss it.
+Dialogue: 0,0:38:05.44,0:38:09.05,Cap,,0,0,0,,And then he said something that made me\Nput the phone down for a minute.
+Dialogue: 0,0:38:09.05,0:38:09.74,Cap,,0,0,0,,"Claire.
+Dialogue: 0,0:38:09.74,0:38:10.59,Cap,,0,0,0,,I'm sorry.
+Dialogue: 0,0:38:10.59,0:38:11.51,Cap,,0,0,0,,For all of it.
+Dialogue: 0,0:38:11.51,0:38:12.67,Cap,,0,0,0,,For not calling you.
+Dialogue: 0,0:38:12.67,0:38:14.48,Cap,,0,0,0,,I knew Grandpa was asking for you.
+Dialogue: 0,0:38:14.48,0:38:15.34,Cap,,0,0,0,,I heard him.
+Dialogue: 0,0:38:15.34,0:38:19.43,Cap,,0,0,0,,And I didn't call you because Dad said\Nnot to, and I always did what Dad said.
+Dialogue: 0,0:38:19.43,0:38:21.88,Cap,,0,0,0,,I'm sorry you didn't get to say\Ngoodbye."
+Dialogue: 0,0:38:21.88,0:38:23.42,Cap,,0,0,0,,I told him I forgave him.
+Dialogue: 0,0:38:23.42,0:38:25.73,Cap,,0,0,0,,And the strange thing is, I meant it.
+Dialogue: 0,0:38:25.73,0:38:27.44,Cap,,0,0,0,,My mother is harder.
+Dialogue: 0,0:38:27.44,0:38:29.22,Cap,,0,0,0,,She left my father in February.
+Dialogue: 0,0:38:29.22,0:38:32.21,Cap,,0,0,0,,She's renting a little apartment over\Nthe bakery in town.
+Dialogue: 0,0:38:32.21,0:38:33.73,Cap,,0,0,0,,She calls me every Sunday.
+Dialogue: 0,0:38:33.73,0:38:35.87,Cap,,0,0,0,,Most of the time, we talk about nothing.
+Dialogue: 0,0:38:35.87,0:38:36.63,Cap,,0,0,0,,The weather.
+Dialogue: 0,0:38:36.63,0:38:37.99,Cap,,0,0,0,,Tyler's wedding plans.
+Dialogue: 0,0:38:37.99,0:38:39.05,Cap,,0,0,0,,What she's reading.
+Dialogue: 0,0:38:39.05,0:38:42.86,Cap,,0,0,0,,Sometimes she starts to say something\Nabout the hospital, about September,
+Dialogue: 0,0:38:42.86,0:38:45.88,Cap,,0,0,0,,and her voice gets very small, and she\Nstops.
+Dialogue: 0,0:38:45.88,0:38:48.19,Cap,,0,0,0,,Once, in April, she didn't stop.
+Dialogue: 0,0:38:48.19,0:38:51.58,Cap,,0,0,0,,"He held your grandfather's hand the\Nwhole last afternoon," she said.
+Dialogue: 0,0:38:51.58,0:38:52.46,Cap,,0,0,0,,"Your father.
+Dialogue: 0,0:38:52.46,0:38:53.70,Cap,,0,0,0,,I want you to know that.
+Dialogue: 0,0:38:53.70,0:38:56.97,Cap,,0,0,0,,At the very end, he sat there and held\Nhis hand and he cried.
+Dialogue: 0,0:38:56.97,0:38:58.31,Cap,,0,0,0,,He did love him, Claire.
+Dialogue: 0,0:38:58.31,0:39:00.82,Cap,,0,0,0,,I think he just loved being afraid\Nmore."
+Dialogue: 0,0:39:00.82,0:39:02.27,Cap,,0,0,0,,I don't know what to do with that.
+Dialogue: 0,0:39:02.27,0:39:03.68,Cap,,0,0,0,,I'm still figuring it out.
+Dialogue: 0,0:39:03.68,0:39:05.62,Cap,,0,0,0,,Maybe I always will be.
+Dialogue: 0,0:39:05.62,0:39:07.48,Cap,,0,0,0,,Some wounds don't close all the way.
+Dialogue: 0,0:39:07.48,0:39:10.52,Cap,,0,0,0,,In nursing, we call that healing by\Nsecondary intention.
+Dialogue: 0,0:39:10.52,0:39:13.62,Cap,,0,0,0,,The wound stays open and heals slowly\Nfrom the bottom up.
+Dialogue: 0,0:39:13.62,0:39:14.71,Cap,,0,0,0,,It takes longer.
+Dialogue: 0,0:39:14.71,0:39:16.02,Cap,,0,0,0,,It leaves a bigger scar.
+Dialogue: 0,0:39:16.02,0:39:17.45,Cap,,0,0,0,,But it heals.
+Dialogue: 0,0:39:17.45,0:39:19.00,Cap,,0,0,0,,As for the farm.
+Dialogue: 0,0:39:19.00,0:39:22.34,Cap,,0,0,0,,I'm still in the Navy, with eighteen\Nmonths left on my contract.
+Dialogue: 0,0:39:22.34,0:39:25.15,Cap,,0,0,0,,In the meantime, Dale Pruitt is farming\Nthe land for me.
+Dialogue: 0,0:39:25.15,0:39:28.78,Cap,,0,0,0,,Corn this year, soybeans next, just like\NGrandpa did it.
+Dialogue: 0,0:39:28.78,0:39:32.06,Cap,,0,0,0,,Dale mowed the grass at the cemetery\Nevery two weeks all summer.
+Dialogue: 0,0:39:32.06,0:39:33.26,Cap,,0,0,0,,I didn't ask him to.
+Dialogue: 0,0:39:33.26,0:39:35.22,Cap,,0,0,0,,When I tried to pay him, he said,
+Dialogue: 0,0:39:35.22,0:39:40.10,Cap,,0,0,0,,"Walt pulled my combine out of a ditch\Nin 1994 and never let me buy him a beer.
+Dialogue: 0,0:39:40.10,0:39:41.81,Cap,,0,0,0,,I'm just catching up."
+Dialogue: 0,0:39:41.81,0:39:43.52,Cap,,0,0,0,,In May, I came home on leave.
+Dialogue: 0,0:39:43.52,0:39:46.43,Cap,,0,0,0,,Brooke and Tyler helped me unpack every\Nsingle box.
+Dialogue: 0,0:39:46.43,0:39:48.60,Cap,,0,0,0,,We put Grandma's china back in the\Ncabinet.
+Dialogue: 0,0:39:48.60,0:39:50.98,Cap,,0,0,0,,We hung the pictures over the pale\Nrectangles.
+Dialogue: 0,0:39:50.98,0:39:54.76,Cap,,0,0,0,,Tyler found Grandpa's recliner in a\Nstorage unit my father had rented,
+Dialogue: 0,0:39:54.76,0:39:59.19,Cap,,0,0,0,,and he hauled it home and set it by the\Nwindow without saying a word.
+Dialogue: 0,0:39:59.19,0:40:01.89,Cap,,0,0,0,,And I put the blue tin back on the\Nwindowsill over the sink.
+Dialogue: 0,0:40:01.89,0:40:03.58,Cap,,0,0,0,,Right where it belongs.
+Dialogue: 0,0:40:03.58,0:40:08.56,Cap,,0,0,0,,That night, after everyone had gone\Nhome, I made a pot of coffee in\NGrandpa's old percolator.
+Dialogue: 0,0:40:08.56,0:40:10.66,Cap,,0,0,0,,The whole kitchen smelled like coffee\Nagain.
+Dialogue: 0,0:40:10.66,0:40:15.30,Cap,,0,0,0,,I opened every window and let the spring\Nair in, and the smell of turned dirt\Nfrom the fields,
+Dialogue: 0,0:40:15.30,0:40:18.07,Cap,,0,0,0,,where Dale had started planting that\Nweek.
+Dialogue: 0,0:40:18.07,0:40:20.30,Cap,,0,0,0,,Then I went out and sat down on the\Nporch swing.
+Dialogue: 0,0:40:20.30,0:40:22.26,Cap,,0,0,0,,It squeaked on the left side.
+Dialogue: 0,0:40:22.26,0:40:23.59,Cap,,0,0,0,,And I knew.
+Dialogue: 0,0:40:23.59,0:40:26.27,Cap,,0,0,0,,You'll know when you're sitting on the\Nporch swing again.
+Dialogue: 0,0:40:26.27,0:40:28.28,Cap,,0,0,0,,I took the envelope out of my pocket.
+Dialogue: 0,0:40:28.28,0:40:29.94,Cap,,0,0,0,,It was soft and creased by then.
+Dialogue: 0,0:40:29.94,0:40:32.03,Cap,,0,0,0,,I'd carried it across the Pacific twice.
+Dialogue: 0,0:40:32.03,0:40:33.63,Cap,,0,0,0,,And I opened it.
+Dialogue: 0,0:40:33.63,0:40:34.75,Cap,,0,0,0,,It was one page.
+Dialogue: 0,0:40:34.75,0:40:36.30,Cap,,0,0,0,,His careful block letters.
+Dialogue: 0,0:40:36.30,0:40:37.10,Cap,,0,0,0,,Blue ink.
+Dialogue: 0,0:40:37.10,0:40:39.93,Cap,,0,0,0,,I'm going to read it to you exactly the\Nway he wrote it.
+Dialogue: 0,0:40:39.93,0:40:44.87,Cap,,0,0,0,,I've read it maybe a thousand times now,\Nand I still can't get through it without\Nstopping.
+Dialogue: 0,0:40:44.87,0:40:46.12,Cap,,0,0,0,,"Clairebear.
+Dialogue: 0,0:40:46.12,0:40:49.48,Cap,,0,0,0,,If you are reading this, I'm gone, and\Nyou've had to do something hard.
+Dialogue: 0,0:40:49.48,0:40:50.66,Cap,,0,0,0,,I'm sorry for that.
+Dialogue: 0,0:40:50.66,0:40:52.12,Cap,,0,0,0,,I would have spared you if I could.
+Dialogue: 0,0:40:52.12,0:40:55.59,Cap,,0,0,0,,But I've known for a long time that\Nyou'd be the one who had to stand up,
+Dialogue: 0,0:40:55.59,0:40:59.95,Cap,,0,0,0,,because you're the only one in this\Nfamily who never learned how to sit\Ndown.
+Dialogue: 0,0:40:59.95,0:41:01.90,Cap,,0,0,0,,I want you to know some things.
+Dialogue: 0,0:41:01.90,0:41:04.88,Cap,,0,0,0,,I did not pick you because you are the\Nsmartest, though you are.
+Dialogue: 0,0:41:04.88,0:41:08.21,Cap,,0,0,0,,I did not pick you because you are the\Nstrongest, though you are that too.
+Dialogue: 0,0:41:08.21,0:41:10.74,Cap,,0,0,0,,I picked you because when you were nine\Nyears old,
+Dialogue: 0,0:41:10.74,0:41:13.68,Cap,,0,0,0,,you dropped my candy tin on the porch\Nsteps and dented it,
+Dialogue: 0,0:41:13.68,0:41:16.20,Cap,,0,0,0,,and you came and told me before I ever\Nsaw it.
+Dialogue: 0,0:41:16.20,0:41:17.15,Cap,,0,0,0,,You were crying.
+Dialogue: 0,0:41:17.15,0:41:18.58,Cap,,0,0,0,,You thought I'd be angry.
+Dialogue: 0,0:41:18.58,0:41:20.38,Cap,,0,0,0,,I gave you a butterscotch instead.
+Dialogue: 0,0:41:20.38,0:41:21.35,Cap,,0,0,0,,Do you remember?
+Dialogue: 0,0:41:21.35,0:41:24.69,Cap,,0,0,0,,That was the day I knew who would take\Ncare of this land.
+Dialogue: 0,0:41:24.69,0:41:28.26,Cap,,0,0,0,,People who tell the truth when it costs\Nthem something are rare, Claire.
+Dialogue: 0,0:41:28.26,0:41:29.71,Cap,,0,0,0,,Rarer than good farmland.
+Dialogue: 0,0:41:29.71,0:41:31.66,Cap,,0,0,0,,Rarer than rain in August.
+Dialogue: 0,0:41:31.66,0:41:34.31,Cap,,0,0,0,,Do not let them make you feel guilty for\Nbeing away.
+Dialogue: 0,0:41:34.31,0:41:35.34,Cap,,0,0,0,,You were not away.
+Dialogue: 0,0:41:35.34,0:41:38.59,Cap,,0,0,0,,You were out there doing exactly what I\Nhoped you would do with your life,
+Dialogue: 0,0:41:38.59,0:41:40.10,Cap,,0,0,0,,helping people who needed you.
+Dialogue: 0,0:41:40.10,0:41:41.75,Cap,,0,0,0,,That is not leaving your family.
+Dialogue: 0,0:41:41.75,0:41:43.67,Cap,,0,0,0,,That is being the best of it.
+Dialogue: 0,0:41:43.67,0:41:45.62,Cap,,0,0,0,,Be gentle with your father, if you can.
+Dialogue: 0,0:41:45.62,0:41:48.95,Cap,,0,0,0,,He was always a frightened boy, and I\Ndid not know how to help him.
+Dialogue: 0,0:41:48.95,0:41:50.82,Cap,,0,0,0,,That is my failure, not yours.
+Dialogue: 0,0:41:50.82,0:41:52.16,Cap,,0,0,0,,And look after your brother.
+Dialogue: 0,0:41:52.16,0:41:53.38,Cap,,0,0,0,,He has a good heart.
+Dialogue: 0,0:41:53.38,0:41:55.91,Cap,,0,0,0,,He has just never been allowed to use\Nit.
+Dialogue: 0,0:41:55.91,0:41:57.68,Cap,,0,0,0,,The land does not care who owns it.
+Dialogue: 0,0:41:57.68,0:41:59.25,Cap,,0,0,0,,It only cares who shows up.
+Dialogue: 0,0:41:59.25,0:42:01.88,Cap,,0,0,0,,Show up for it, and it will show up for\Nyou.
+Dialogue: 0,0:42:01.88,0:42:03.00,Cap,,0,0,0,,I am proud of you.
+Dialogue: 0,0:42:03.00,0:42:04.92,Cap,,0,0,0,,I was proud of you every single day.
+Dialogue: 0,0:42:04.92,0:42:09.97,Cap,,0,0,0,,I just did not say it enough, because I\Nam an old fool who thinks five words is\Na speech.
+Dialogue: 0,0:42:09.97,0:42:12.05,Cap,,0,0,0,,There is one butterscotch in the tin for\Nyou.
+Dialogue: 0,0:42:12.05,0:42:12.85,Cap,,0,0,0,,Not two.
+Dialogue: 0,0:42:12.85,0:42:14.34,Cap,,0,0,0,,You know the rule.
+Dialogue: 0,0:42:14.34,0:42:16.10,Cap,,0,0,0,,All my love, forever.
+Dialogue: 0,0:42:16.10,0:42:17.49,Cap,,0,0,0,,Grandpa."
+Dialogue: 0,0:42:17.49,0:42:18.96,Cap,,0,0,0,,I went back into the kitchen.
+Dialogue: 0,0:42:18.96,0:42:22.40,Cap,,0,0,0,,My hands were shaking so badly I almost\Ndropped the tin again.
+Dialogue: 0,0:42:22.40,0:42:23.82,Cap,,0,0,0,,I opened it.
+Dialogue: 0,0:42:23.82,0:42:26.77,Cap,,0,0,0,,I had eaten the last butterscotch the\Nnight before the closing.
+Dialogue: 0,0:42:26.77,0:42:27.72,Cap,,0,0,0,,I knew I had.
+Dialogue: 0,0:42:27.72,0:42:33.17,Cap,,0,0,0,,I remembered sitting on that swing in\Nthe dark, eating it slowly, telling\NGrandpa I was scared.
+Dialogue: 0,0:42:33.17,0:42:35.99,Cap,,0,0,0,,But there was one more butterscotch at\Nthe bottom of the tin.
+Dialogue: 0,0:42:35.99,0:42:36.61,Cap,,0,0,0,,One.
+Dialogue: 0,0:42:36.61,0:42:38.54,Cap,,0,0,0,,Wrapped in its gold paper.
+Dialogue: 0,0:42:38.54,0:42:40.59,Cap,,0,0,0,,I found out later that Brooke had put it\Nthere.
+Dialogue: 0,0:42:40.59,0:42:43.07,Cap,,0,0,0,,She'd gone to the drugstore in town and\Nbought a bag,
+Dialogue: 0,0:42:43.07,0:42:46.54,Cap,,0,0,0,,and slipped one into the tin when she\Nhelped me unpack that afternoon.
+Dialogue: 0,0:42:46.54,0:42:49.03,Cap,,0,0,0,,She said she just thought it shouldn't\Nbe empty.
+Dialogue: 0,0:42:49.03,0:42:50.42,Cap,,0,0,0,,She didn't know about the letter.
+Dialogue: 0,0:42:50.42,0:42:51.79,Cap,,0,0,0,,She didn't know about the rule.
+Dialogue: 0,0:42:51.79,0:42:54.25,Cap,,0,0,0,,She just did it, because she's a good\Negg.
+Dialogue: 0,0:42:54.25,0:42:57.65,Cap,,0,0,0,,I sat on the porch swing until the sun\Nwent down over the cornfield,
+Dialogue: 0,0:42:57.65,0:42:59.55,Cap,,0,0,0,,with that butterscotch in my hand.
+Dialogue: 0,0:42:59.55,0:43:00.49,Cap,,0,0,0,,I didn't eat it.
+Dialogue: 0,0:43:00.49,0:43:04.19,Cap,,0,0,0,,It's still in the tin, on the\Nwindowsill, right now, while I'm telling\Nyou this.
+Dialogue: 0,0:43:04.19,0:43:06.49,Cap,,0,0,0,,I'm saving it for something brave.
+Dialogue: 0,0:43:06.49,0:43:08.01,Cap,,0,0,0,,I don't know yet what that will be.
+Dialogue: 0,0:43:08.01,0:43:10.26,Cap,,0,0,0,,But I think Grandpa would like that.
+Dialogue: 0,0:43:10.26,0:43:11.50,Cap,,0,0,0,,So that's my story.
+Dialogue: 0,0:43:11.50,0:43:14.07,Cap,,0,0,0,,If you've stayed with me all the way to\Nthe end, thank you.
+Dialogue: 0,0:43:14.07,0:43:14.80,Cap,,0,0,0,,Truly.
+Dialogue: 0,0:43:14.80,0:43:16.61,Cap,,0,0,0,,I know it was a long one.
+Dialogue: 0,0:43:16.61,0:43:20.58,Cap,,0,0,0,,And if you've always been "the one who's\Naway," hear what my grandfather told me.
+Dialogue: 0,0:43:20.58,0:43:21.61,Cap,,0,0,0,,You are not away.
+Dialogue: 0,0:43:21.61,0:43:23.98,Cap,,0,0,0,,You're out there living the life you\Nwere meant to live.
+Dialogue: 0,0:43:23.98,0:43:26.11,Cap,,0,0,0,,And the ones who rewrite history while\Nyou're gone?
+Dialogue: 0,0:43:26.11,0:43:29.39,Cap,,0,0,0,,Sooner or later, somebody always checks\Nthe records.
+Dialogue: 0,0:43:29.39,0:43:33.61,Cap,,0,0,0,,If this story meant something to you,\Nplease subscribe and turn on\Nnotifications,
+Dialogue: 0,0:43:33.61,0:43:36.36,Cap,,0,0,0,,because I have more stories like this\None coming.
+Dialogue: 0,0:43:36.36,0:43:39.03,Cap,,0,0,0,,And tell me in the comments, who was\Nyour Grandpa Walt?
+Dialogue: 0,0:43:39.03,0:43:43.17,Cap,,0,0,0,,Who was the one person who always saw\Nyou, even when the rest of the family\Ndidn't?
+Dialogue: 0,0:43:43.17,0:43:45.12,Cap,,0,0,0,,I'd love to hear about them.
+Dialogue: 0,0:43:45.12,0:43:47.28,Cap,,0,0,0,,Until next time, take care of yourself.
+Dialogue: 0,0:43:47.28,0:43:49.82,Cap,,0,0,0,,And tell the truth, even when it costs\Nyou something.
+Dialogue: 0,0:43:49.82,0:43:50.67,Cap,,0,0,0,,Especially then.
