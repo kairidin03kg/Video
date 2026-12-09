@@ -1,0 +1,4 @@
+gauge-*/
+*.wav
+*.raw.f32
+__pycache__/
