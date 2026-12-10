@@ -124,7 +124,7 @@ def rot(px, py, cx, cy, deg):
 
 def figure(c, x, ground, size, emo="happy", armL=0, armR=0, tilt=0, bob=0, lean=0,
            walk=None, talk=0, blink=0, look=None, flip=False, propR="", propL="",
-           overrides=None, shadow=True, head_extra="", squash=1.0):
+           overrides=None, shadow=True, head_extra="", squash=1.0, elbowL=0, elbowR=0, breath=0.0, sway=0.0, turn=0.0):
     """Персонаж в полный рост. size — радиус головы в пикселях кадра.
     armL/armR — угол подъёма руки наружу (градусы, 0 = вниз; >90 = вверх; <0 = к центру).
     walk — фаза шага (рад) или None. propR/propL — SVG в координатах кисти (центр кисти 0,0, r=1 = размер головы 46)."""
@@ -216,20 +216,26 @@ def figure(c, x, ground, size, emo="happy", armL=0, armR=0, tilt=0, bob=0, lean=
         hx0, hy0 = ax + sgn * r * 0.03, sh_y + r * 0.1 + arm + r * 0.08
         hx, hy = rot(hx0, hy0, pvx, pvy, deg)
         hands[sgn] = (hx, hy)
+        el = elbowL if sgn < 0 else elbowR
+        ex, ey = ax, sh_y + r * 0.1 + arm * 0.5
+        edeg = sgn * el
         part = [f'<g transform="rotate({deg:.2f} {pvx:.1f} {pvy:.1f})">',
-                capsule(ax, sh_y + r * 0.1, aw, arm, sleeve, so)]
+                capsule(ax, sh_y + r * 0.1, aw, arm * 0.56, sleeve, so),
+                f'<g transform="rotate({edeg:.2f} {ex:.1f} {ey:.1f})">',
+                capsule(ax, ey - aw * 0.1, aw, arm * 0.5 + aw * 0.1, sleeve, so)]
         cy = sh_y + r * 0.1 + arm - aw * 0.75
         part.append(f'<line x1="{ax-aw/2+1.5:.1f}" y1="{cy:.1f}" x2="{ax+aw/2-1.5:.1f}" y2="{cy:.1f}" stroke="{so}" stroke-width="2.4"/>')
-        part.append('</g>')
-        part.append(ball_hand(hx, hy, r * 0.25))
+        part.append(ball_hand(hx0, hy0, r * 0.25))
         if prop:
-            part.append(f'<g transform="translate({hx:.1f},{hy:.1f}) scale({r/46:.3f})">{prop}</g>')
+            part.append(f'<g transform="translate({hx0:.1f},{hy0:.1f}) rotate({-(deg+edeg):.2f}) scale({r/46:.3f})">{prop}</g>')
+        part.append('</g></g>')
         arms_front.append("".join(part))
     # голова
     d, hg = face_svg(c, emo, talk=talk, blink=blink, look=look, overrides=overrides)
     hs = S_HEAD * (1 if not kid else 0.92)
     head = (f'<g transform="translate({X:.1f},{head_y - bob*0.3:.1f}) rotate({tilt:.2f} 0 {r*0.8:.1f}) scale({hs:.4f})">{hg}{head_extra}</g>')
-    inner = "".join(g) + f'<g transform="translate(0,{-bob*0.15:.1f})">' + "".join(body) + "".join(arms_front) + head + '</g>'
+    inner = ("".join(g) + f'<g transform="translate({sway:.1f},{-bob*0.15:.1f}) rotate({sway*0.15:.2f} 0 {hip_y:.1f}) translate(0,{hip_y:.1f}) scale({1+breath*0.3:.4f},{1+breath:.4f}) translate(0,{-hip_y:.1f})">'
+             + "".join(body) + "".join(arms_front) + head + '</g>')
     k = size / BASE_R
     flipT = " scale(-1,1)" if flip else ""
     sq = f" scale({1/squash**0.5:.3f},{squash:.3f})" if squash != 1.0 else ""
