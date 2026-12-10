@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+production/ep1_island/audio/*.f32
