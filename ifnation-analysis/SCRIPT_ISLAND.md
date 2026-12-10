@@ -1,6 +1,6 @@
 # Сценарий: «What If You Had Infinite IQ on a Deserted Island?»
 
-**Длина:** около 3 000 слов. При темпе 150 слов в минуту это примерно 20 минут.
+**Длина:** около 2 750 слов озвучки. При темпе 150 слов в минуту и с паузами в драматичных местах это 19–20 минут.
 **Язык:** озвучка на английском, во 2-м лице и в настоящем времени («You…»), как у IFNation.
 **Строки в квадратных скобках [КАДР] — это заметки для анимации, не озвучка.**
 
@@ -101,7 +101,7 @@ Day one is basically a vacation.
 
 ---
 
-## АКТ 1. Фантазия силы (0:35–4:00)
+## АКТ 1. Фантазия силы (0:35–5:00)
 
 [КАДР: самолёт в лагуне, таймер **9:00:00**.]
 
@@ -175,6 +175,30 @@ Mr. Vance offers anybody $1,000 for a coconut. Nobody takes it. Down here, money
 
 The mosquitoes come out at dark. You burn coconut husks. The smoke keeps them away all night. 212 people slap their arms one last time.
 
+[КАДР: гамаки из ремней безопасности и пледов между пальмами.]
+
+Nobody wants to sleep on the sand with the crabs. So you unbolt 212 seatbelts from the seat frames you saved and tie them between palm trees with airline blankets. Everybody gets a hammock.
+
+[КАДР: ночь, огромные кокосовые крабы тащат сумку. Плашка **COCONUT CRAB — 4 KG**.]
+
+At midnight something huge steals Mr. Vance's shoe. It's a coconut crab. It weighs four kilos and it can crack a coconut with its claws.
+
+[КАДР: утро, крабы под перевёрнутой тележкой.]
+
+By morning you've trapped eleven of them under a meal cart. They taste like lobster. Mr. Vance gets his shoe back.
+
+[КАДР: мистер Вэнс с телефоном, **1%**. Толпа вокруг.]
+
+Mr. Vance's phone has one percent battery. 200 people want to take a selfie with it. You let them take one. A group photo. It's the last picture that phone ever takes.
+
+[КАДР: палка-солнечные часы с отметками из ракушек.]
+
+You put a stick in the middle of camp and mark the shadow with shells every hour. Now the island has a clock.
+
+[КАДР: схема пляжа: туалетная зона внизу по течению, стрелки течения. Плашка **TOILET: DOWNSTREAM**.]
+
+You pick the bathroom spot by watching which way the current flows at high tide. Everything goes out to sea. Nothing comes back to the lagoon. Nobody ever has to ask why.
+
 [КАДР: днём горка из надувного трапа уходит в лагуну, дети съезжают.]
 
 On day three you hook the evacuation slide to a palm tree and point it into the lagoon.
@@ -201,7 +225,7 @@ Every evening you and Pip fly his kite over the beach. Every evening he asks if 
 
 ---
 
-## АКТ 2а. Растёт масштаб (4:00–7:45)
+## АКТ 2а. Растёт масштаб (5:00–9:30)
 
 [КАДР: палка в песке, тень. Плашка **DAY 6 — NOON**.]
 
@@ -251,6 +275,34 @@ The fish are getting smart. So you build a fish trap out of stones on the reef. 
 
 Hawaiians built ponds like this 800 years ago. Some of them still work.
 
+[КАДР: Пип раскапывает песок, там белые яйца. Плашка **TURTLE NEST — 112 EGGS**.]
+
+Pip finds a turtle nest at the top of the beach. 112 eggs. Somebody says "breakfast." You say no. You put shells around it in a circle.
+
+[КАДР: герой меряет песок ладонью, плашка **HATCH: DAY 66**.]
+
+From how warm the sand is, you work out when they'll hatch. Day 66. Pip writes it on a coconut and keeps it under his hammock.
+
+[КАДР: середина острова, герой роет яму, на дне вода.]
+
+The rain won't last forever. So you walk to the exact middle of the island and start to dig.
+
+[КАДР: разрез острова: пресная «линза» плавает на солёной воде. Плашка **FRESHWATER LENS**.]
+
+Rain soaks into the sand and floats on top of the seawater underneath, because fresh water is lighter. On small islands there's a hidden lens of fresh water right in the middle.
+
+[КАДР: в яме чистая вода, люди с кофейниками в очереди.]
+
+One and a half meters down, there it is. You never boil seawater again.
+
+[КАДР: в лагуне плавник акулы. Люди на берегу в ужасе.]
+
+On day 13 there's a shark in the lagoon.
+
+[КАДР: схема рифа с проходом, таблица приливов. Плашка **4–6 PM: SHARKS**.]
+
+There's only one gap in the reef. Sharks come through it when the tide is high and the sun is low. You make one rule: nobody swims between four and six. Nobody ever sees the shark again.
+
 [КАДР: на ноге Нии порез, рядом пакетики сахара.]
 
 Nia is 13. She swims better than anybody on the island. On day 15 she cuts her foot on the reef and it gets infected.
@@ -271,9 +323,25 @@ On day 18 it rains. You turn the evacuation slide upside down. It catches 2,000 
 
 Every night, 212 people sit around the radio to hear the search planes. It's the best show on the island.
 
+[КАДР: старушка держится за грудь, люди вокруг.]
+
+On day 19 Mrs. Okafor from row 40 can't breathe. She's 81. Her heart pills went down with the plane.
+
+[КАДР: герой читает этикетки в аптечках, плашка **ASPIRIN — 24**.]
+
+You read every label in every first-aid kit. There's aspirin. You know the dose to the milligram. You know how much to give her each day so it lasts until day 120.
+
+[КАДР: через неделю миссис Окафор учит детей вязать сеть из шнурков.]
+
+A week later she's teaching the kids to knot fishing nets out of shoelaces.
+
+[КАДР: вечер, у костра герой рисует на песке созвездия, дети смотрят. Плашка **NIGHT SCHOOL**.]
+
+There are 31 kids on the island. Their parents keep asking about school. So every night after the radio you teach them by the fire. Math in the sand. Stars over your head. By day 20, a six-year-old can find south by the Southern Cross.
+
 ---
 
-## СЕРЕДИНА. Поворот (7:45–9:00)
+## СЕРЕДИНА. Поворот (9:30–10:30)
 
 [КАДР: плашка **DAY 21**. Рация, все спят, только герой в наушниках.]
 
@@ -317,7 +385,7 @@ Pip asks if Mom can see the kite tonight. You say yes.
 
 ---
 
-## АКТ 2б. Тёмная часть (9:00–14:30)
+## АКТ 2б. Тёмная часть (10:30–15:45)
 
 [КАДР: утро, капитан на костыле.]
 
@@ -359,6 +427,14 @@ From day 35, the island runs on your math.
 
 Every fish gets weighed. Every person gets a number. The fish trap opens only on even days.
 
+[КАДР: половина гамаков свёрнута, люди спят по очереди. Плашка **DAY SHIFT / NIGHT SHIFT**.]
+
+Half the hammocks get taken down for nets. So two people share every hammock. One sleeps days. One sleeps nights.
+
+[КАДР: на пляже вырезано в песке **THE MACHINE SAYS**, люди проходят мимо, хмурые.]
+
+Nobody fishes for fun anymore. Nobody laughs at the fire. Everybody does exactly what you say, and every one of them wants to know why.
+
 [КАДР: Пип у горки, она свёрнута.]
 
 You shut down the slide. Every ride burns 15 calories of screaming.
@@ -378,6 +454,38 @@ Mr. Vance says it quietly so only you hear: "You're not a kid. You're a machine.
 [КАДР: к вечеру все говорят тише, когда герой проходит.]
 
 By the end of the week, the whole island calls you the Machine. Just not to your face.
+
+[КАДР: плашка **DAY 52**. Двое мужчин дерутся у садка за рыбу.]
+
+On day 52, two dads get into a fight at the fish trap over one fish.
+
+[КАДР: герой спокойно стоит в стороне.]
+
+You saw it coming three days ago from the way they were standing in line. It takes five people to pull them apart.
+
+[КАДР: мистер Ортис вяжет плот из подушек сидений.]
+
+On day 56 Mr. Ortiz from row 12 builds a raft out of seat cushions. He says he'll paddle for help.
+
+[КАДР: карта течений, стрелка уходит в пустой океан. Плашка **NEXT LAND: 2,100 KM**.]
+
+You've watched every coconut that floats off this beach. The current goes one way: out into 2,000 kilometers of nothing.
+
+[КАДР: герой рядом с плотом, мистер Ортис садится на песок.]
+
+You show him. He sits down on the sand for a long time. Then he takes the raft apart. He doesn't ask about the radio. You're glad.
+
+[КАДР: ночь, плашка **DAY 66**, крошечные черепашки бегут к воде под луной. Пип и Ния смотрят.]
+
+On day 66 the turtles hatch. All 112. Pip runs to get you.
+
+[КАДР: герой в наушниках у рации, не поднимает голову.]
+
+You're on the radio. You say you'll come in a minute.
+
+[КАДР: Пип и Ния на пляже, последняя черепашка уходит в волну.]
+
+Nia goes with him instead. By the time you look up, the beach is empty.
 
 [КАДР: толпа у костра. Плашка **DAY 60**.]
 
@@ -445,7 +553,7 @@ You know exactly what can fly 80 meters high.
 
 ---
 
-## КУЛЬМИНАЦИЯ (14:30–17:30)
+## КУЛЬМИНАЦИЯ (15:45–18:15)
 
 [КАДР: плашка **DAY 100**. Утро. 212 человек на пляже с сумками, все смотрят на горизонт.]
 
@@ -531,9 +639,21 @@ At midnight Mr. Vance opens a bag nobody knew about and passes pretzels around t
 
 At 2 a.m. the water comes. In the lightning you watch it take the wing.
 
+[КАДР: в пещере Пип прижимается к герою, держит змея.]
+
+Pip falls asleep against your arm, holding his kite. For the first time in two months, you don't get up to check the radio.
+
+[КАДР: мистер Ортис держит фонарик-брелок, светит на всех.]
+
+At 4 a.m. the wind stops all at once. Somebody cheers. You tell them to stay inside. It's the eye of the storm. The other half is coming.
+
+[КАДР: вторая волна ветра, пещера трясётся. Потом тишина.]
+
+The other half comes. Then, just before sunrise, it's gone.
+
 ---
 
-## ФИНАЛ (17:30–20:00)
+## ФИНАЛ (18:15–20:00)
 
 [КАДР: утро, солнце, ветер. Плашка **DAY 101 — 7:00 AM**. Пляж пустой, весь в обломках.]
 
@@ -599,6 +719,14 @@ Then you give her back her ring. It fits.
 
 You give Captain Hale back his wings.
 
+[КАДР: капитан качает головой и прикалывает значок обратно на худи героя.]
+
+He pins them right back on your hoodie. "Keep 'em. You landed us."
+
+[КАДР: мистер Ортис на палубе смотрит, как остров уменьшается.]
+
+Mr. Ortiz watches the island get smaller from the back of the ship. "Two thousand kilometers," he says. "I'd still be paddling."
+
 [КАДР: Ния садится рядом на палубе.]
 
 Nia sits down next to you. "You still a machine?"
@@ -610,6 +738,10 @@ Nia sits down next to you. "You still a machine?"
 [КАДР: ночь, палуба. Герой и Пип запускают змея с корабля.]
 
 That night you fly the kite with Pip off the back of the ship. First time in months.
+
+[КАДР: в воде рядом с кораблём плывут маленькие черепашки.]
+
+Somewhere below you, 112 little turtles are swimming the same way you are.
 
 [КАДР: аэропорт. Мама бежит к ним.]
 
@@ -639,7 +771,7 @@ So — would you want infinite IQ on a desert island?
 - **Подписка:** около 2:15 (после горки на трапе) и в финале.
 - **Музыка:**
   - Акт 1: лёгкая, «отпускная».
-  - С 7:45 (середина): тихая тревога.
+  - С 9:30 (середина): тихая тревога.
   - Акт 2б: одинокое пианино.
   - Кульминация: ветер, тишина, потом нарастание.
   - Финал: тёплая тема.
