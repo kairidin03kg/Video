@@ -41,13 +41,13 @@ def head(i, x, y, hood, hair, emo, caption, collar=True, blush=False):
     g.append(f'<ellipse cx="{-R*0.42}" cy="{-R*0.6}" rx="7" ry="3.5" transform="rotate(-28 {-R*0.42} {-R*0.6})" fill="#fff" opacity=".7"/>')
     # ---------- лицо ----------
     E = EMO[emo]
-    L = (-25, -4, 20, 24); Rr = (25, -6, 19, 23)  # cx, cy, rx, ry (чуть разные — живость)
+    L = (-25, -8, 16, 15); Rr = (24, -9, 15.5, 14.5)  # cx, cy, rx, ry (чуть разные — живость)
     for k, (cx, cy, rx, ry) in enumerate([L, Rr]):
         cid = f"{i}_{k}"
         d.append(eye_clip(cid, cx, cy, rx, ry))
-        px, py = E.get("look", (0, 2))
-        g.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#fbf8f5" stroke="#d9cfc9" stroke-width="1.5"/>')
-        pr = E.get("pupil", 9)
+        px, py = E.get("look", (0, 2)); px, py = px * 0.6, py * 0.6
+        g.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#fbf8f5" stroke="#a7a9b3" stroke-width="3"/>')
+        pr = E.get("pupil", 9) * 0.72
         if E.get("heart"):
             hx, hy = cx + px, cy + py
             g.append(f'<path transform="translate({hx},{hy}) scale(1.1)" d="M0,8 C-14,-2 -9,-14 0,-6 C9,-14 14,-2 0,8 Z" fill="#ff3d7f"/>')
@@ -70,13 +70,13 @@ def head(i, x, y, hood, hair, emo, caption, collar=True, blush=False):
             g.append(f'<g clip-path="url(#e{cid})"><rect x="{cx-rx-4}" y="{yb}" width="{2*rx+8}" height="{ry*2}" fill="url(#skin)"/></g>')
         # брови (белые штрихи)
         bx = cx + (2 if k == 0 else -2)
-        by = cy - ry - 10 + E.get("browy", 0)
+        by = cy - ry - 9 + E.get("browy", 0)
         ang = E.get("brow", 0) * (1 if k == 0 else -1)  # + = злые (внутренний край вниз)
         curve = E.get("browcurve", -5)
-        g.append(f'<path transform="rotate({ang} {bx} {by})" d="M{bx-13},{by+2} Q{bx},{by+curve} {bx+13},{by+2}" '
+        g.append(f'<path transform="rotate({ang} {bx} {by})" d="M{bx-10},{by+2} Q{bx},{by+curve} {bx+10},{by+2}" '
                  f'stroke="#f4efeb" stroke-width="4.2" fill="none" stroke-linecap="round"/>')
     # рот
-    g.append(MOUTH[E["mouth"]])
+    g.append('<g transform="translate(3,-7)">' + MOUTH[E["mouth"]] + '</g>')
     fxs = list(E.get("fx", []))
     if blush and "blush" not in fxs: fxs.append("blush")
     for extra in fxs:
@@ -214,7 +214,7 @@ MOUTH = {
     "sob": f'<ellipse cx="2" cy="44" rx="18" ry="14" fill="#a8243f"/><ellipse cx="2" cy="52" rx="10" ry="5" fill="{PINK}"/>',
 }
 FX = {
-    "blush": '<g fill="#9a3038" opacity=".6" filter="url(#soft)"><circle cx="-44" cy="22" r="11"/><circle cx="44" cy="20" r="11"/></g>',
+    "blush": '<g fill="#9a3038" opacity=".45" filter="url(#soft)"><circle cx="-44" cy="22" r="11"/><circle cx="44" cy="20" r="11"/></g>',
     "tears": '<g fill="#6cc3ff"><path d="M-40,18 q-6,14 0,22 q6,-8 0,-22 Z"/><path d="M38,16 q-6,14 0,22 q6,-8 0,-22 Z"/><path d="M-44,44 q-5,10 0,16 q5,-6 0,-16 Z" opacity=".8"/></g>',
     "bigtears": '<g fill="#6cc3ff"><path d="M-46,10 q-12,30 -4,52 q10,-22 4,-52 Z"/><path d="M44,8 q12,30 4,52 q-10,-22 -4,-52 Z"/></g>',
     "sweat": '<path d="M58,-34 q-10,16 0,24 q10,-8 0,-24 Z" fill="#8fd3ff"/>',

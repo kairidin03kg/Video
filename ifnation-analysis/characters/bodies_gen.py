@@ -7,7 +7,7 @@
 import heads_gen as H
 from heads_gen import shade
 
-HEAD_R = 34          # радиус головы на листе (px)
+HEAD_R = 46          # радиус головы на листе (px)
 S = HEAD_R / H.R     # масштаб головы из heads_gen
 
 
@@ -24,25 +24,25 @@ def figure(i, x, ground, c):
     """c: dict(top, pants, shoes, outfit, hair, emo, kid, build, label)"""
     kid = c.get("kid", False)
     build = c.get("build", "normal")
-    r = HEAD_R * (1.0 if not kid else 0.92)
-    tw = {"normal": 1.85, "slim": 1.65, "wide": 2.4}[build] * r      # ширина торса
-    th = (2.3 if not kid else 1.6) * r                               # высота торса
-    leg = (3.9 if not kid else 1.9) * r                              # длина ног
-    arm = th * (1.3 if not kid else 1.15)
+    r = HEAD_R * (1.0 if not kid else 0.88)
+    tw = {"normal": 1.18, "slim": 1.05, "wide": 1.55}[build] * r * (1 if not kid else 0.95)      # ширина торса
+    th = (1.85 if not kid else 1.3) * r                               # высота торса
+    leg = (2.1 if not kid else 1.1) * r                              # длина ног
+    arm = th * 0.98
     top, pants, shoes = c["top"], c["pants"], c.get("shoes", "#1d1a22")
     ot = shade(top, 0.62); op = shade(pants, 0.6)
     g = []
-    foot_y = ground - r * 0.22
+    foot_y = ground - r * 0.17
     hip_y = foot_y - leg
-    sh_y = hip_y - th + r * 0.15          # плечи
-    head_y = sh_y - r * 0.88
+    sh_y = hip_y - th + r * 0.12          # верх торса
+    head_y = sh_y - r * 0.9
     # --- ноги (за торсом) ---
-    lx = tw * 0.21
+    lx = r * 0.29 * (tw / (1.18 * r)) ** 0.5
     for sgn in (-1, 1):
-        g.append(capsule(x + sgn * lx, hip_y - r * 0.3, r * 0.52, leg + r * 0.3, pants, op))
+        g.append(capsule(x + sgn * lx, hip_y - r * 0.3, r * (0.38 if not kid else 0.34), leg + r * 0.3, pants, op))
     # обувь
     for sgn in (-1, 1):
-        g.append(f'<ellipse cx="{x + sgn*(lx + r*0.12):.1f}" cy="{foot_y:.1f}" rx="{r*0.48:.1f}" ry="{r*0.24:.1f}" fill="{shoes}" stroke="{shade(shoes,0.6)}" stroke-width="2"/>')
+        g.append(f'<ellipse cx="{x + sgn*(lx + r*0.07):.1f}" cy="{foot_y:.1f}" rx="{r*0.36:.1f}" ry="{r*0.2:.1f}" fill="{shoes}" stroke="{shade(shoes,0.6)}" stroke-width="2"/>')
         g.append(f'<ellipse cx="{x + sgn*(lx + r*0.12) - r*0.12:.1f}" cy="{foot_y - r*0.08:.1f}" rx="{r*0.18:.1f}" ry="{r*0.06:.1f}" fill="#fff" opacity=".25"/>')
     # --- торс ---
     outfit = c.get("outfit", "hoodie")
@@ -56,14 +56,14 @@ def figure(i, x, ground, c):
         g.append(f'<rect x="{x-tw*0.22:.1f}" y="{sh_y+2:.1f}" width="{tw*0.44:.1f}" height="{th*0.95:.1f}" fill="{top}"/>')
         g.append(f'<line x1="{x:.1f}" y1="{sh_y+r*0.3:.1f}" x2="{x:.1f}" y2="{sh_y+th+r*0.45:.1f}" stroke="#b9b4ac" stroke-width="2"/>')
     else:
-        g.append(f'<rect x="{tx0:.1f}" y="{sh_y:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{r*0.38:.1f}" fill="{top}" stroke="{ot}" stroke-width="2.2"/>')
+        g.append(f'<rect x="{tx0:.1f}" y="{sh_y:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{r*0.22:.1f}" fill="{top}" stroke="{ot}" stroke-width="2.2"/>')
     # мягкая тень на торсе
     g.append(f'<rect x="{tx0+tw*0.55:.1f}" y="{sh_y+4:.1f}" width="{tw*0.4:.1f}" height="{th*0.92:.1f}" rx="{r*0.3:.1f}" fill="#000" opacity=".07"/>')
     if outfit == "hoodie":
         g.append(f'<rect x="{x-tw*0.3:.1f}" y="{sh_y+th*0.58:.1f}" width="{tw*0.6:.1f}" height="{th*0.26:.1f}" rx="6" fill="{shade(top,0.86)}"/>')
         for sgn in (-1, 1):
-            g.append(f'<line x1="{x+sgn*r*0.2:.1f}" y1="{sh_y+r*0.1:.1f}" x2="{x+sgn*r*0.22:.1f}" y2="{sh_y+r*0.62:.1f}" stroke="#f3efe9" stroke-width="2.4" stroke-linecap="round"/>'
-                     f'<rect x="{x+sgn*r*0.22-2.5:.1f}" y="{sh_y+r*0.6:.1f}" width="5" height="6" rx="1.5" fill="#f3efe9"/>')
+            g.append(f'<line x1="{x+sgn*r*0.13:.1f}" y1="{sh_y+r*0.1:.1f}" x2="{x+sgn*r*0.14:.1f}" y2="{sh_y+r*0.55:.1f}" stroke="#f3efe9" stroke-width="2.4" stroke-linecap="round"/>'
+                     f'<rect x="{x+sgn*r*0.14-2.5:.1f}" y="{sh_y+r*0.53:.1f}" width="5" height="6" rx="1.5" fill="#f3efe9"/>')
         if c.get("star"):
             g.append(f'<path transform="translate({x+tw*0.25:.1f},{sh_y+th*0.3:.1f}) scale({r/34*0.55:.2f})" d="M0,-10 L3,-3 L10,-3 L4,2 L6,10 L0,5 L-6,10 L-4,2 L-10,-3 L-3,-3 Z" fill="#fff"/>')
     elif outfit in ("suit", "shirt_tie"):
@@ -101,18 +101,18 @@ def figure(i, x, ground, c):
     g_head = f'<g transform="translate({x:.1f},{head_y:.1f}) scale({S*(1 if not kid else 0.92):.4f})">{hg}</g>'
     # капюшон/воротник под головой
     if outfit == "hoodie":
-        g.append(f'<ellipse cx="{x:.1f}" cy="{sh_y+2:.1f}" rx="{r*0.95:.1f}" ry="{r*0.3:.1f}" fill="{shade(top,0.9)}" stroke="{ot}" stroke-width="2"/>')
-    g.append(g_head)
+        g.append(f'<ellipse cx="{x:.1f}" cy="{sh_y+2:.1f}" rx="{r*0.55:.1f}" ry="{r*0.16:.1f}" fill="{shade(top,0.9)}" stroke="{ot}" stroke-width="2"/>')
     # --- руки (отдельные капсулы поверх торса, с манжетой) ---
-    aw = r * 0.46
+    aw = r * (0.38 if not kid else 0.34)
     for sgn in (-1, 1):
-        ax = x + sgn * (tw / 2 + aw * 0.12)
+        ax = x + sgn * (tw / 2 + aw * 0.18)
         sleeve = "#f1efea" if outfit == "labcoat" else top
         so = "#b9b4ac" if outfit == "labcoat" else ot
-        g.append(capsule(ax, sh_y + 2, aw, arm, sleeve, so))
-        cy = sh_y + 2 + arm - aw * 0.55
+        g.append(capsule(ax, sh_y + r * 0.1, aw, arm, sleeve, so))
+        cy = sh_y + r * 0.1 + arm - aw * 0.75
         g.append(f'<line x1="{ax-aw/2+1.5:.1f}" y1="{cy:.1f}" x2="{ax+aw/2-1.5:.1f}" y2="{cy:.1f}" stroke="{so}" stroke-width="2.4"/>')
-        g.append(hand(ax, sh_y + 2 + arm + aw * 0.05, aw * 0.58))
+        g.append(hand(ax + sgn * r * 0.03, sh_y + r * 0.1 + arm + r * 0.08, r * 0.24))
+    g.append(g_head)
     # тень на полу
     shadow = f'<ellipse cx="{x:.1f}" cy="{ground:.1f}" rx="{tw*0.75:.1f}" ry="{r*0.18:.1f}" fill="#000" opacity=".12"/>'
     label = f'<text x="{x:.1f}" y="{ground+34:.1f}" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="15" fill="#3b302b">{c["label"]}</text>'
@@ -157,7 +157,7 @@ CAST = [
 
 
 def build():
-    cols, cw, rowh = 10, 200, 560
+    cols, cw, rowh = 10, 200, 450
     rows = (len(CAST) + cols - 1) // cols
     W, Ht = cols * cw + 40, rows * rowh + 40
     defs = ['<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="-30" cy="-38" r="118"><stop offset="0" stop-color="#4a2a26"/>'
@@ -199,10 +199,10 @@ def export_each(outdir="cast_png"):
     defs = full[full.index("<defs>"):full.index("</defs>") + 7]
     files = []
     for n, c in enumerate(CAST):
-        dd, gg = figure(n, 110, 345, c)
+        dd, gg = figure(n, 110, 330, c)
         gg = re.sub(r'<text.*?</text>', '', gg)
         name = f"{n+1:02d}"
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="220" height="370" viewBox="0 0 220 370">'
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="220" height="350" viewBox="0 0 220 350">'
                f'{defs}{gg}</svg>')
         p = f"{outdir}/{name}.svg"; open(p, "w").write(svg); files.append(p)
     return files
