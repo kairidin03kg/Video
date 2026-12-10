@@ -41,7 +41,7 @@ def head(i, x, y, hood, hair, emo, caption, collar=True, blush=False):
     g.append(f'<ellipse cx="{-R*0.42}" cy="{-R*0.6}" rx="7" ry="3.5" transform="rotate(-28 {-R*0.42} {-R*0.6})" fill="#fff" opacity=".7"/>')
     # ---------- лицо ----------
     E = EMO[emo]
-    L = (-25, -8, 16, 15); Rr = (24, -9, 15.5, 14.5)  # cx, cy, rx, ry (чуть разные — живость)
+    L = (-28, -8, 18.5, 17); Rr = (28, -9, 18, 16.5)  # cx, cy, rx, ry (чуть разные — живость)
     for k, (cx, cy, rx, ry) in enumerate([L, Rr]):
         cid = f"{i}_{k}"
         d.append(eye_clip(cid, cx, cy, rx, ry))

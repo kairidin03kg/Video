@@ -25,7 +25,7 @@ def figure(i, x, ground, c):
     kid = c.get("kid", False)
     build = c.get("build", "normal")
     r = HEAD_R * (1.0 if not kid else 0.88)
-    tw = {"normal": 1.18, "slim": 1.05, "wide": 1.55}[build] * r * (1 if not kid else 0.95)      # ширина торса
+    tw = {"normal": 1.42, "slim": 1.25, "wide": 1.8}[build] * r * (1 if not kid else 0.95)      # ширина торса
     th = (1.85 if not kid else 1.3) * r                               # высота торса
     leg = (2.1 if not kid else 1.1) * r                              # длина ног
     arm = th * 0.98
@@ -37,12 +37,12 @@ def figure(i, x, ground, c):
     sh_y = hip_y - th + r * 0.12          # верх торса
     head_y = sh_y - r * 0.9
     # --- ноги (за торсом) ---
-    lx = r * 0.29 * (tw / (1.18 * r)) ** 0.5
+    lx = r * 0.33 * (tw / (1.42 * r)) ** 0.5
     for sgn in (-1, 1):
-        g.append(capsule(x + sgn * lx, hip_y - r * 0.3, r * (0.38 if not kid else 0.34), leg + r * 0.3, pants, op))
+        g.append(capsule(x + sgn * lx, hip_y - r * 0.3, r * (0.46 if not kid else 0.4), leg + r * 0.3, pants, op))
     # обувь
     for sgn in (-1, 1):
-        g.append(f'<ellipse cx="{x + sgn*(lx + r*0.07):.1f}" cy="{foot_y:.1f}" rx="{r*0.36:.1f}" ry="{r*0.2:.1f}" fill="{shoes}" stroke="{shade(shoes,0.6)}" stroke-width="2"/>')
+        g.append(f'<ellipse cx="{x + sgn*(lx + r*0.07):.1f}" cy="{foot_y:.1f}" rx="{r*0.42:.1f}" ry="{r*0.22:.1f}" fill="{shoes}" stroke="{shade(shoes,0.6)}" stroke-width="2"/>')
         g.append(f'<ellipse cx="{x + sgn*(lx + r*0.12) - r*0.12:.1f}" cy="{foot_y - r*0.08:.1f}" rx="{r*0.18:.1f}" ry="{r*0.06:.1f}" fill="#fff" opacity=".25"/>')
     # --- торс ---
     outfit = c.get("outfit", "hoodie")
@@ -103,15 +103,17 @@ def figure(i, x, ground, c):
     if outfit == "hoodie":
         g.append(f'<ellipse cx="{x:.1f}" cy="{sh_y+2:.1f}" rx="{r*0.55:.1f}" ry="{r*0.16:.1f}" fill="{shade(top,0.9)}" stroke="{ot}" stroke-width="2"/>')
     # --- руки (отдельные капсулы поверх торса, с манжетой) ---
-    aw = r * (0.38 if not kid else 0.34)
+    aw = r * (0.42 if not kid else 0.38)
     for sgn in (-1, 1):
         ax = x + sgn * (tw / 2 + aw * 0.18)
         sleeve = "#f1efea" if outfit == "labcoat" else top
         so = "#b9b4ac" if outfit == "labcoat" else ot
+        g.append(f'<g transform="rotate({-sgn*6} {ax:.1f} {sh_y + r*0.3:.1f})">')
         g.append(capsule(ax, sh_y + r * 0.1, aw, arm, sleeve, so))
         cy = sh_y + r * 0.1 + arm - aw * 0.75
         g.append(f'<line x1="{ax-aw/2+1.5:.1f}" y1="{cy:.1f}" x2="{ax+aw/2-1.5:.1f}" y2="{cy:.1f}" stroke="{so}" stroke-width="2.4"/>')
-        g.append(hand(ax + sgn * r * 0.03, sh_y + r * 0.1 + arm + r * 0.08, r * 0.24))
+        g.append(hand(ax + sgn * r * 0.03, sh_y + r * 0.1 + arm + r * 0.08, r * 0.25))
+        g.append('</g>')
     g.append(g_head)
     # тень на полу
     shadow = f'<ellipse cx="{x:.1f}" cy="{ground:.1f}" rx="{tw*0.75:.1f}" ry="{r*0.18:.1f}" fill="#000" opacity=".12"/>'
