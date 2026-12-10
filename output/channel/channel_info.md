@@ -25,6 +25,6 @@ Perfect for listening while you cook, drive, clean, or fall asleep.
 
 Disclaimer: All stories on this channel are fictional and created for entertainment. Names, characters, places, and events are products of imagination; any resemblance to real people is coincidental.
 
-## Ключевые слова канала (Настройки → Канал → Ключевые слова)
+## Ключевые слова канала (YouTube Studio → Настройки → Канал → Ключевые слова)
 
-family drama stories, revenge stories, betrayal stories, inheritance drama, toxic family, AITA stories, reddit style stories, emotional stories, justice stories, women stories, audio stories, bedtime stories for adults
+"family drama stories" "family revenge stories" "revenge stories" "betrayal stories" "inheritance drama" "toxic family stories" "AITA stories" "reddit stories" "reddit family drama" "emotional stories" "justice stories" "women stories" "audio stories" "storytime" "true to life stories" "entitled parents" "will reading drama" "grandpa inheritance" "bedtime stories for adults" "Quiet Rise Stories"
