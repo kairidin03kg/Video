@@ -37,7 +37,7 @@ def figure(i, x, ground, c):
     r = HEAD_R * (1.0 if not kid else 0.88)
     tw = {"normal": 1.25, "slim": 1.12, "wide": 1.65}[build] * r * (1 if not kid else 0.95)      # ширина торса
     th = (1.85 if not kid else 1.3) * r                               # высота торса
-    leg = (2.3 if not kid else 1.15) * r                              # длина ног
+    leg = (2.55 if not kid else 1.3) * r                              # длина ног
     arm = th * 0.98
     top, pants, shoes = c["top"], c["pants"], c.get("shoes", "#2b2127")
     ot = shade(top, 0.62); op = shade(pants, 0.6)
@@ -47,12 +47,20 @@ def figure(i, x, ground, c):
     sh_y = hip_y - th + r * 0.12          # верх торса
     head_y = sh_y - r * 0.9
     # --- ноги (за торсом) ---
-    lx = r * 0.29 * (tw / (1.25 * r)) ** 0.5
+    lx = r * 0.26 * (tw / (1.25 * r)) ** 0.5
+    lw = r * (0.33 if not kid else 0.3)
+    piv = hip_y - r * 0.3
+    L = foot_y - piv
+    import math
     for sgn in (-1, 1):
-        g.append(capsule(x + sgn * lx, hip_y - r * 0.3, r * (0.3 if not kid else 0.28), leg + r * 0.3, pants, op))
+        ang = (5.0 if sgn < 0 else 3.6)          # ноги врозь, чуть неровно (как у референса)
+        g.append(f'<g transform="rotate({-sgn*ang:.2f} {x + sgn*lx:.1f} {piv:.1f})">'
+                 + capsule(x + sgn * lx, piv, lw, L + r * 0.02, pants, op) + '</g>')
     # обувь
     for sgn in (-1, 1):
-        g.append(boot(x + sgn * (lx + r * 0.04), foot_y + r * 0.14, r * (0.31 if not kid else 0.27), r * (0.44 if not kid else 0.36), sgn, shoes))
+        ang = (5.0 if sgn < 0 else 3.6)
+        fx = x + sgn * (lx + L * math.sin(math.radians(ang)))
+        g.append(boot(fx + sgn * r * 0.05, foot_y + r * 0.14, r * (0.33 if not kid else 0.28), r * (0.44 if not kid else 0.36), sgn, shoes))
     # --- торс ---
     outfit = c.get("outfit", "hoodie")
     tx0, tx1 = x - tw / 2, x + tw / 2
@@ -168,7 +176,7 @@ CAST = [
 
 
 def build():
-    cols, cw, rowh = 10, 200, 460
+    cols, cw, rowh = 10, 200, 475
     rows = (len(CAST) + cols - 1) // cols
     W, Ht = cols * cw + 40, rows * rowh + 40
     defs = ['<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="-30" cy="-38" r="118"><stop offset="0" stop-color="#4a2a26"/>'
@@ -210,10 +218,10 @@ def export_each(outdir="cast_png"):
     defs = full[full.index("<defs>"):full.index("</defs>") + 7]
     files = []
     for n, c in enumerate(CAST):
-        dd, gg = figure(n, 110, 340, c)
+        dd, gg = figure(n, 110, 355, c)
         gg = re.sub(r'<text.*?</text>', '', gg)
         name = f"{n+1:02d}"
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="220" height="360" viewBox="0 0 220 360">'
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="220" height="375" viewBox="0 0 220 375">'
                f'{defs}{gg}</svg>')
         p = f"{outdir}/{name}.svg"; open(p, "w").write(svg); files.append(p)
     return files
