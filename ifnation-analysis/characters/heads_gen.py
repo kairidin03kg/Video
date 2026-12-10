@@ -8,7 +8,7 @@ SKIN = "#241515"
 def eye_clip(i, cx, cy, rx, ry):
     return f'<clipPath id="e{i}"><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/></clipPath>'
 
-def head(i, x, y, hood, hair, emo, caption):
+def head(i, x, y, hood, hair, emo, caption, collar=True, blush=False):
     """i — индекс, (x,y) — центр головы."""
     d = []  # defs
     g = []  # элементы
@@ -22,13 +22,15 @@ def head(i, x, y, hood, hair, emo, caption):
         "buns": f'<g fill="#5a3320"><circle cx="{-R*0.62}" cy="{-R*0.78}" r="24"/><circle cx="{R*0.62}" cy="{-R*0.78}" r="24"/></g>',
         "topknot": f'<circle cx="0" cy="{-R-14}" r="26" fill="#2a1610"/>',
         "granbun": f'<circle cx="0" cy="{-R-12}" r="24" fill="#b9b2ad"/>',
+        "ponytail": f'<path d="M{R*0.5},{-R*0.7} Q{R*1.5},{-R*0.6} {R*1.15},{R*0.6} Q{R*0.95},{-R*0.1} {R*0.4},{-R*0.45} Z" fill="#6e3a1c"/>',
+        "bob_red": f'<path d="M{-R-10},-20 Q{-R-14},{R*0.75} {-R*0.6},{R*0.8} L{R*0.6},{R*0.8} Q{R+14},{R*0.75} {R+10},-20 Z" fill="#b5532a"/>',
     }.get(hair, "")
     # ---------- капюшон ----------
     dark = shade(hood, 0.78)
-    g.append(f'<path d="M{-R*0.95},{R*0.95} Q{-R*1.05},{R*0.55} {-R*0.55},{R*0.7} Q0,{R*1.02} {R*0.55},{R*0.7} '
+    if collar: g.append(f'<path d="M{-R*0.95},{R*0.95} Q{-R*1.05},{R*0.55} {-R*0.55},{R*0.7} Q0,{R*1.02} {R*0.55},{R*0.7} '
              f'Q{R*1.05},{R*0.55} {R*0.95},{R*0.95} L{R*1.05},{R*1.35} L{-R*1.05},{R*1.35} Z" fill="{hood}"/>')
-    g.append(f'<path d="M{-R*0.55},{R*0.78} Q0,{R*1.08} {R*0.55},{R*0.78} Q0,{R*1.18} {-R*0.55},{R*0.78} Z" fill="{dark}"/>')
-    if hair not in ("suit",):
+    if collar: g.append(f'<path d="M{-R*0.55},{R*0.78} Q0,{R*1.08} {R*0.55},{R*0.78} Q0,{R*1.18} {-R*0.55},{R*0.78} Z" fill="{dark}"/>')
+    if collar and hair not in ("suit",):
         g.append(f'<g stroke="#f4f1ee" stroke-width="3.5" stroke-linecap="round"><line x1="-14" y1="{R*0.98}" x2="-16" y2="{R*1.3}"/>'
                  f'<line x1="14" y1="{R*0.98}" x2="16" y2="{R*1.3}"/></g>')
     g.append(back)
@@ -39,7 +41,7 @@ def head(i, x, y, hood, hair, emo, caption):
     g.append(f'<ellipse cx="{-R*0.42}" cy="{-R*0.6}" rx="7" ry="3.5" transform="rotate(-28 {-R*0.42} {-R*0.6})" fill="#fff" opacity=".7"/>')
     # ---------- лицо ----------
     E = EMO[emo]
-    L = (-27, -6, 23, 28); Rr = (27, -8, 21, 26)  # cx, cy, rx, ry (чуть разные — живость)
+    L = (-25, -4, 20, 24); Rr = (25, -6, 19, 23)  # cx, cy, rx, ry (чуть разные — живость)
     for k, (cx, cy, rx, ry) in enumerate([L, Rr]):
         cid = f"{i}_{k}"
         d.append(eye_clip(cid, cx, cy, rx, ry))
@@ -75,7 +77,9 @@ def head(i, x, y, hood, hair, emo, caption):
                  f'stroke="#f4efeb" stroke-width="4.2" fill="none" stroke-linecap="round"/>')
     # рот
     g.append(MOUTH[E["mouth"]])
-    for extra in E.get("fx", []):
+    fxs = list(E.get("fx", []))
+    if blush and "blush" not in fxs: fxs.append("blush")
+    for extra in fxs:
         g.append(FX[extra])
     # ---------- волосы/шапки СПЕРЕДИ ----------
     g.append(front_hair(i, hair, d))
@@ -149,7 +153,31 @@ def front_hair(i, hair, d):
         pts = " ".join(f"{-R-10+k*((2*R+20)/12):.1f},{(-R*0.7 if k%2==0 else -R*0.86):.1f}" for k in range(13))
         sp = f'<polygon fill="#7a4a26" points="{-R+6},{-R*0.55} {-R*0.6},{-R-26} {-R*0.25},{-R*0.92} 0,{-R-34} {R*0.25},{-R*0.92} {R*0.6},{-R-26} {R-6},{-R*0.55}"/>'
         return sp + cap(i, d, f"M{-R-10},{-26} L{pts.split(' ')[0]} " + " ".join("L"+p for p in pts.split(" ")[1:]) + f" L{R+10},-26 L{R+10},{T} L{-R-10},{T} Z", "#7a4a26")
+    if hair == "janitor":
+        return (f'<path d="M{-R*0.92},{-R*0.38} A{R+3} {R+3} 0 0 1 {R*0.92},{-R*0.38} Q0,{-R*0.55} {-R*0.92},{-R*0.38} Z" fill="#2c3550"/>'
+                f'<path d="M{-R*1.02},{-R*0.42} Q0,{-R*0.6} {R*1.02},{-R*0.42} L{R*0.98},{-R*0.33} Q0,{-R*0.48} {-R*0.98},{-R*0.33} Z" fill="#232a40"/>'
+                f'<circle cx="0" cy="{-R*0.86}" r="5" fill="#a9d68c"/>' + BEARD)
+    if hair == "beard":
+        return cap(i, d, f"M{-R-10},{-28} Q0,{-R*0.92} {R+10},{-28} L{R+10},{T} L{-R-10},{T} Z", "#1c1210") + BEARD.replace("#8e8e93", "#2a1a14")
+    if hair == "short":
+        return cap(i, d, f"M{-R-10},{-34} Q{-R*0.5},{-R*0.86} 0,{-R*0.9} Q{R*0.5},{-R*0.86} {R+10},{-34} L{R+10},{T} L{-R-10},{T} Z", "#120a08")
+    if hair == "ponytail":
+        return cap(i, d, f"M{-R-10},{-28} Q0,{-R*0.9} {R+10},{-28} L{R+10},{T} L{-R-10},{T} Z", "#6e3a1c")
+    if hair == "bob_red":
+        return cap(i, d, f"M{-R-10},{10} L{-R*0.8},{-R*0.6} Q0,{-R*0.82} {R*0.8},{-R*0.6} L{R+10},10 L{R+10},{T} L{-R-10},{T} Z", "#b5532a")
+    if hair == "police":
+        return (f'<path d="M{-R*0.9},{-R*0.45} L{-R*1.05},{-R*1.1} Q0,{-R*1.35} {R*1.05},{-R*1.1} L{R*0.9},{-R*0.45} Z" fill="#1f2b4a"/>'
+                f'<rect x="{-R*0.95}" y="{-R*0.6}" width="{R*1.9}" height="14" rx="5" fill="#141c33"/>'
+                f'<path d="M{-R*0.6},{-R*0.48} Q0,{-R*0.3} {R*0.6},{-R*0.48} Z" fill="#0d1222"/>'
+                f'<circle cx="0" cy="{-R*0.85}" r="9" fill="#e2b93b"/>')
+    if hair == "chef":
+        return (f'<rect x="{-R*0.75}" y="{-R*1.05}" width="{R*1.5}" height="{R*0.45}" rx="6" fill="#f3f1ee"/>'
+                f'<g fill="#fbfaf8"><circle cx="{-R*0.45}" cy="{-R*1.25}" r="{R*0.38}"/><circle cx="0" cy="{-R*1.42}" r="{R*0.45}"/><circle cx="{R*0.45}" cy="{-R*1.25}" r="{R*0.38}"/></g>')
     return ""
+
+
+BEARD = (f'<path d="M{-R*0.84},{R*0.52} Q{-R*0.5},{R*0.6} 0,{R*0.6} Q{R*0.5},{R*0.6} {R*0.84},{R*0.52} '
+         f'Q{R*0.6},{R*0.95} 0,{R} Q{-R*0.6},{R*0.95} {-R*0.86},{R*0.42} Z" fill="#8e8e93"/>')
 
 
 def beanie(edge, color):
@@ -186,7 +214,7 @@ MOUTH = {
     "sob": f'<ellipse cx="2" cy="44" rx="18" ry="14" fill="#a8243f"/><ellipse cx="2" cy="52" rx="10" ry="5" fill="{PINK}"/>',
 }
 FX = {
-    "blush": '<g fill="#ff7b9a" opacity=".55"><ellipse cx="-46" cy="22" rx="13" ry="7"/><ellipse cx="48" cy="20" rx="13" ry="7"/></g>',
+    "blush": '<g fill="#9a3038" opacity=".6" filter="url(#soft)"><circle cx="-44" cy="22" r="11"/><circle cx="44" cy="20" r="11"/></g>',
     "tears": '<g fill="#6cc3ff"><path d="M-40,18 q-6,14 0,22 q6,-8 0,-22 Z"/><path d="M38,16 q-6,14 0,22 q6,-8 0,-22 Z"/><path d="M-44,44 q-5,10 0,16 q5,-6 0,-16 Z" opacity=".8"/></g>',
     "bigtears": '<g fill="#6cc3ff"><path d="M-46,10 q-12,30 -4,52 q10,-22 4,-52 Z"/><path d="M44,8 q12,30 4,52 q-10,-22 -4,-52 Z"/></g>',
     "sweat": '<path d="M58,-34 q-10,16 0,24 q10,-8 0,-24 Z" fill="#8fd3ff"/>',
