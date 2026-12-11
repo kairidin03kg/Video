@@ -346,7 +346,7 @@ def radio_close(lt, dur, p):
 
 def aerial(lt, dur, p):
     t = NOW[0]
-    z0, z1 = p.get("z", (0.6, 0.75)); cx0, cx1 = p.get("cx", (0, 0)); cy0, cy1 = p.get("cy", (0, 0))
+    z0, z1 = p.get("z", (0.6, 0.75)); cx0, cx1 = p.get("acx", (0, 0)); cy0, cy1 = p.get("acy", (0, 0))
     q = ease(clamp(lt / dur))
     world = I.island_real(t, plane=p.get("plane", False), plane_sink=p.get("sink", 0.0), people=p.get("people", True),
                           wing=p.get("wing", False), smoke=p.get("smoke", False), sos=p.get("sos", False), storm=p.get("storm", 0.0),
@@ -394,7 +394,8 @@ def closeup(lt, dur, p):
     w = [f'<g filter="url(#blur8)">{bgsvg}</g>', f'<rect x="-600" y="-600" width="3120" height="2280" fill="#000" opacity=".08"/>']
     chars = [dict(ch) for ch in p.get("chars", [])]
     for ch in chars:
-        ch.setdefault("s", 210); ch.setdefault("y", 1560)
+        kid = (CHAR.get(ch["c"], {}) if isinstance(ch["c"], str) else ch["c"]).get("kid")
+        ch.setdefault("s", 210); ch.setdefault("y", 1060 if kid else 1560)
     d, g = draw_chars(chars, lt, dur); defs += d; w.append(g)
     return defs, "".join(w)
 
