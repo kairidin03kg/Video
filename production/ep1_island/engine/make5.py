@@ -90,7 +90,7 @@ S("hallway is full", "hallway", zombies=[Z(14, 760, 980, 2, s0=40, s1=95)], push
 S("the wrong way", "hallway", zombies=[Z(6, 900, 1020, 3, s0=110, s1=150, xs=(300, 1600))], ov=[HT("slowly...", 1250, 260, 0.3, 90)], push=0.12)
 S("with their arms", "close", bg="hallway", chars=[C(S5.ZCROWD[2], 800, act="zombie", emo="zombie"), C(S5.ZCROWD[5], 1450, y=1500, s=180, act="zombie", emo="zombie")],
   ov=[HT("arms out.", 1250, 940, 0.2, 80)])
-S("mr dale", "hallway", chars=[C("dale", 960, 1020, 150, "zstand", "zombie", flip=True)], ov=[PK("MR. DALE, GYM TEACHER", 960, 150, 0.2)], push=0.15)
+S("mr dale", "hallway", chars=[C("dale", 960, 1020, 150, "zstand", "zombie", flip=True)], ov=[PK("MR. DALE, GYM TEACHER", 960, 960, 0.2)], push=0.15)
 close("his eyes are", "dale", "zombie", "zstand", bg="hallway", x=960, s=290, y=1700, shk=1, ov=[BURST("!!", 1450, 300, 0.1, 120, "#ff6b6b")])
 close("he doesnt say", "dale", "zombie2", "zstand", bg="hallway", ov=[HT("\"no running in the hall\"?", 1100, 940, 0.2, 64)])
 close("it just groans", "dale", "zombie", "zombie", bg="hallway", ov=[BURST("UUUURGH", 1420, 320, 0.0, 100, "#7be07b")], shk=1)
