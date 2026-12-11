@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 production/ep1_island/audio/*.f32
+production/ep1_island/v4/audio/*.wav
