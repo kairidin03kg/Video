@@ -3,3 +3,5 @@ __pycache__/
 production/ep1_island/audio/*.f32
 production/ep1_island/v4/audio/*.wav
 production/ep1_island/ep1_island_full_v4.mp4
+production/ep2_zombie/audio/*.wav
+production/ep2_zombie/*.mp4
