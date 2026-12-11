@@ -1,18 +1,16 @@
 # Эпизод 1 — данные для загрузки на YouTube
 
-## Название (выбрать одно)
-1. My Dad Sold Grandpa's Farm While I Was Deployed — At The Closing, The Title Officer Said "It Isn't Yours"
-2. My Family Hid Grandpa's Death So They Could Sell His Farm — They Didn't Know Who The Trustee Was
-3. "You Weren't Even Here," Dad Said At The Closing — Then The Title Officer Turned Her Laptop Around
+## Название (стиль конкурента — от первого лица, цитата, обрыв «The Next...»)
+ГЛАВНОЕ (рекомендую):
+My Family Hid Grandpa's Death While I Was Deployed — Then Dad Tried To Sell His Farm. He Didn't Know Who The Trustee Was
 
-## Текст для превью (слева, крупно, жёлтый/белый/красный)
-MY FAMILY DIDN'T TELL ME GRANDPA DIED.
-WHILE I WAS DEPLOYED, THEY SOLD HIS FARM.
-AT THE CLOSING, DAD LAUGHED...
-UNTIL THE TITLE OFFICER SAID:
-"THE TRUSTEE IS IN THIS ROOM."
+Запасные:
+2. "You Weren't Even Here," Dad Laughed At The Closing — Then The Title Officer Turned Her Laptop Around
+3. I Came Home From The Navy To A "For Sale" Sign On Grandpa's Farm — At The Closing, Dad Went Pale
 
-Картинка справа: героиня (около 34 лет, тёмно-синее пальто, спокойная лёгкая улыбка), на фоне злой отец в спортивном пиджаке и плачущая мать.
+## Текст на превью (слева, жирный курсив, цветные слова)
+WHILE I SERVED ON A NAVY HOSPITAL SHIP, MY FAMILY HID THAT GRANDPA HAD DIED. I CAME HOME TO A "FOR SALE" SIGN ON HIS FARM. AT THE CLOSING, DAD LAUGHED: "YOU WEREN'T EVEN HERE." THEN THE TITLE OFFICER SAID...
+Красная плашка: "THE TRUSTEE IS IN THIS ROOM."
 
 ## Описание
 My name is Claire Donovan. I'm a Navy nurse. While I was deployed on a hospital ship in the Pacific, my grandfather died, and my family didn't tell me. By the time I got home, his 212-acre farm had a "For Sale" sign at the end of the driveway, and my father's name on it.
