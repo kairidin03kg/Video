@@ -1,34 +1,38 @@
 # Эпизод 1 — данные для загрузки на YouTube
 
-## Название (стиль конкурента — от первого лица, цитата, обрыв «The Next...»)
-ГЛАВНОЕ (рекомендую):
-My Family Hid Grandpa's Death While I Was Deployed — Then Dad Tried To Sell His Farm. He Didn't Know Who The Trustee Was
+## Название
+My Family Hid Grandpa's Death While I Was At Sea — Then Dad Tried To Sell His Farm. He Didn't Know Who The Trustee Was...
 
 Запасные:
-2. "You Weren't Even Here," Dad Laughed At The Closing — Then The Title Officer Turned Her Laptop Around
-3. I Came Home From The Navy To A "For Sale" Sign On Grandpa's Farm — At The Closing, Dad Went Pale
+- "You Weren't Even Here," Dad Laughed At The Closing — Then The Title Officer Said "The Trustee Is In This Room"
+- I Came Home From The Navy To A "For Sale" Sign On Grandpa's Farm — At The Closing, Dad Went Pale
 
-## Текст на превью (слева, жирный курсив, цветные слова)
-WHILE I SERVED ON A NAVY HOSPITAL SHIP, MY FAMILY HID THAT GRANDPA HAD DIED. I CAME HOME TO A "FOR SALE" SIGN ON HIS FARM. AT THE CLOSING, DAD LAUGHED: "YOU WEREN'T EVEN HERE." THEN THE TITLE OFFICER SAID...
-Красная плашка: "THE TRUSTEE IS IN THIS ROOM."
+Превью: thumbnail_v1.jpg
 
 ## Описание
-My name is Claire Donovan. I'm a Navy nurse. While I was deployed on a hospital ship in the Pacific, my grandfather died, and my family didn't tell me. By the time I got home, his 212-acre farm had a "For Sale" sign at the end of the driveway, and my father's name on it.
+"You can't sell this farm. It isn't yours." My father laughed when the title officer said it. Then she turned her laptop around... and every face in that room went white.
 
-They thought I'd never find out what Grandpa did in 2017. They were wrong.
+My name is Claire Donovan. I'm a Navy nurse. While I was deployed on a hospital ship in the Pacific, my grandfather died, and my family didn't even call me. By the time I got home, his 212-acre farm had a "For Sale" sign at the end of the driveway, and my father's name on it.
 
-Stay until the end for the letter my grandfather left me.
+They thought I'd never find out what Grandpa did in 2017.
+They didn't know about the old candy tin.
+And they had no idea who the trustee really was.
+
+⏳ Stay until the end for the letter my grandfather left me.
 
 👉 Tell me in the comments: who was the one person in your family who always saw you?
-🔔 Subscribe for more family drama stories every week.
+👍 If this story kept you listening, please like the video. It really helps the channel.
+🔔 Subscribe to Her Last Word Stories for new family drama stories every week.
 
 Disclaimer: This story is fiction, created for entertainment. Names, places and events are invented. Any resemblance to real people is coincidental.
 
 Stock footage: Pexels (Serg Alesenko, Yaroslav Shuraev, Florian Delée, AdLib Mishiko, Jesse R, Александр Костров, CESAR CASANOVA, Andrew Mulleady, Declan Conor, wowi allinsky, Piotr Wojnowski, James Owen, Taryn Elliott, Septimiu Lupea, Aleksei Bitarov, Brandon Morrison, Juan Camilo Trujillo Botero, K, Jason Liquori, Chris Flaten, Igor Kira).
 Narration voice: Kokoro TTS (Apache 2.0).
 
+#familydrama #revengestories #redditstories
+
 ## Теги
-family drama stories, reddit family stories, inheritance revenge, grandpa farm story, military daughter story, family betrayal, entitled parents, golden child, will reading, audio story, storytime
+family drama, revenge stories, inheritance drama, grandpa farm, military daughter, navy nurse, family betrayal, entitled parents, reddit stories, AITA, storytime, audio story
 
 ## Структура удержания (для себя)
 - 0:00 — сразу кульминация: «Это не ваша ферма… доверительный управляющий в этой комнате»
