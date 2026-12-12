@@ -1,11 +1,12 @@
 # Эпизод 1 — данные для загрузки на YouTube
 
-## Название
-My Family Hid Grandpa's Death While I Was At Sea — Then Dad Tried To Sell His Farm. He Didn't Know Who The Trustee Was...
+## Название (до 100 символов)
+Dad Sold Grandpa's Farm While I Was In The Navy — He Didn't Know Who The Trustee Was
 
 Запасные:
-- "You Weren't Even Here," Dad Laughed At The Closing — Then The Title Officer Said "The Trustee Is In This Room"
-- I Came Home From The Navy To A "For Sale" Sign On Grandpa's Farm — At The Closing, Dad Went Pale
+- My Family Hid Grandpa's Death While I Was At Sea — Then Dad Tried To Sell His Farm...
+- "You Weren't Even Here," Dad Laughed At The Closing — Then The Title Officer Said...
+- I Came Home From The Navy To A "For Sale" Sign On Grandpa's Farm — Then Dad Went Pale
 
 Превью: thumbnail_v1.jpg
 
