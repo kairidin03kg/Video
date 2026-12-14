@@ -110,7 +110,9 @@ for sc in meta:
             d = end - t
         c = next_clip(mood)
         d = min(d, end - t)
-        shots.append({"n": len(shots), "start": t, "dur": d, "clip": c})
+        # snap shot boundaries to whole frames so video never drifts from the narration
+        f0, f1 = round(t * FPS), round((t + d) * FPS)
+        shots.append({"n": len(shots), "start": f0 / FPS, "dur": (f1 - f0) / FPS, "clip": c})
         t += d
 
 
@@ -129,8 +131,8 @@ def render(s):
     loop = ["-stream_loop", "-1"] if cd < s["dur"] + 0.5 else []
     ss = random.uniform(0, max(cd - s["dur"] - 0.5, 0)) if not loop else 0
     vf = f"setpts=PTS-STARTPTS,eq=saturation=0.92:contrast=1.03,subtitles={ass},format=yuv420p"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *loop, "-ss", f"{ss:.2f}", "-i", s["clip"], "-t", f"{s['dur']:.3f}",
-                    "-vf", vf, "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *loop, "-ss", f"{ss:.2f}", "-i", s["clip"], "-frames:v", str(round(s["dur"] * FPS)),
+                    "-vf", vf, "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "29",
                     "-threads", "1", out + ".tmp.mp4"], check=True)
     os.rename(out + ".tmp.mp4", out)
     return out
