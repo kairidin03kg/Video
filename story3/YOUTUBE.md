@@ -97,3 +97,25 @@ Negative prompt (если есть поле): `text, letters, watermark, logo, c
 - Зелёный #3BE03B: "SHE'LL FIND HER WAY HOME."
 - Голубой #19D3F5: DIDN'T TURN AROUND FOR 6 HOURS.
 - Плашка: красная #E01010, скругление, белая рамка, текст "ALL THEY FOUND WAS..."
+
+### Вариант C — точная копия стиля Calm Drama Stories (ChatGPT / Ideogram / Nano Banana)
+```
+Create a YouTube thumbnail, 16:9, 1280x720, in the exact style of family-revenge-story channels.
+
+LAYOUT: text block on the LEFT 62% of the image, people on the RIGHT 38%.
+
+LEFT TEXT BLOCK: very dense, 11 lines of BOLD ITALIC heavy condensed sans-serif text (Impact Italic / Arial Black Italic style), ALL CAPS, left-aligned, small tight line spacing, every letter white with a thick black outline and a subtle black drop shadow, placed over a dark blurred version of the background (no solid box). Exact text:
+"I WOKE UP AT A GAS STATION AT 2 AM IN MY SLIPPERS — MY SON'S CAR WAS GONE. NO PHONE, NO PURSE, NO MEDICATION. MY DAUGHTER-IN-LAW LAUGHED: "SHE'LL FIND HER WAY HOME." MY SON DIDN'T TURN AROUND FOR 6 HOURS. WHEN THEY FINALLY CAME BACK, ALL THEY FOUND WAS A NOTE ON THE DOOR..."
+Keyword colors (rest stays white): "GAS STATION AT 2 AM" = bright green, "MY SON'S CAR WAS GONE" = hot pink/magenta, "NO PHONE, NO PURSE, NO MEDICATION" = bright cyan, "SHE'LL FIND HER WAY HOME." = bright yellow, "6 HOURS" = bright red, "A NOTE ON THE DOOR" = bright green.
+
+BOTTOM-LEFT BANNER: a bright red rounded rectangle with a thin white border, slightly overlapping the bottom edge, containing white bold italic caps text with black outline: "THAT NIGHT I STOPPED BEING THEIR VICTIM..."
+
+RIGHT SIDE PEOPLE (photorealistic, sharp, well lit, waist-up):
+- Foreground, largest, facing camera: a beautiful elegant 70-year-old American grandmother with neat short silver hair, soft makeup, pearl earrings, cream cardigan over a pink nightgown, warm confident smile, kind eyes — she looks proud and calm, like she already won.
+- Behind her on the left, smaller: a blonde woman in her late 30s in a designer top, shocked, eyes wide, mouth open, hand on her chest.
+- Behind her on the right, smaller: a man in his 40s with short dark hair in a polo shirt, shocked and guilty, mouth open.
+
+BACKGROUND: a rural American gas station at night with glowing canopy lights and an empty highway, softly blurred, warm and slightly bright (not pitch black), cinematic.
+
+STYLE: photorealistic faces, high contrast, saturated keyword colors, crisp text that is perfectly readable on a phone, spelled exactly as written, clean professional YouTube thumbnail, no watermark, no logo.
+```
