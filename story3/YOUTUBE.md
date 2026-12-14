@@ -62,3 +62,38 @@ family drama stories, grandma left at gas station, revenge story, family revenge
 ## Важно перед публикацией
 - Таймкоды точные, посчитаны по озвучке.
 - В YouTube Studio отметь «Altered or synthetic content → Yes» (AI-голос), это требование YouTube для реалистичного AI-контента.
+
+## ПРОМТ ДЛЯ ПРЕВЬЮ
+
+### Вариант A — превью целиком с текстом (ChatGPT / GPT-Image, Ideogram, Nano Banana)
+```
+YouTube thumbnail, 16:9, 1280x720, ultra-sharp, high contrast, family drama story style.
+
+LEFT 60% of the frame: solid black background fading softly to the right. On it, big bold UPPERCASE condensed sans-serif text (Anton / Impact style), white with a thick black outline, left-aligned, 8 lines, tightly spaced:
+"MY FAMILY LEFT ME AT A GAS STATION AT 2 AM IN MY SLIPPERS — NO PHONE, NO PURSE. MY DAUGHTER-IN-LAW LAUGHED: "SHE'LL FIND HER WAY HOME." MY SON DIDN'T TURN AROUND FOR 6 HOURS. WHEN THEY FINALLY CAME BACK,"
+Color these words: "GAS STATION AT 2 AM" in bright yellow, "NO PHONE, NO PURSE." in bright red, "SHE'LL FIND HER WAY HOME." in bright green, "DIDN'T TURN AROUND FOR 6 HOURS." in bright cyan. All other words white.
+Below the text: a bright red rounded rectangle with a white border and the white text "ALL THEY FOUND WAS..." in big bold letters.
+
+RIGHT 40% of the frame: photorealistic people, waist-up, crisp lighting, slight rim light.
+Foreground: a 71-year-old American grandmother with short silver-white hair, kind wrinkled face, light-blue eyes, wearing a soft pink bathrobe, smiling calmly and confidently straight at the camera — a quiet "I won" smile.
+Behind her, left and slightly blurred: a blonde woman in her late 30s, shocked, eyes wide, hand over her open mouth.
+Behind her, right: a man in his 40s with short dark hair, shocked and guilty expression, mouth open.
+
+Background behind the people: a lonely rural gas station at night, glowing neon canopy lights, empty dark highway, red car taillights disappearing in the distance, cinematic teal-and-orange color grading, soft bokeh.
+
+Style: photorealistic, cinematic, emotional, sharp faces, high saturation on text colors, clean composition, readable on a phone screen. Text must be spelled exactly as written.
+```
+
+### Вариант B — только картинка без текста (Midjourney, Leonardo, Flux), текст потом добавить в Canva
+```
+Photorealistic cinematic YouTube thumbnail, 16:9. Right side of the frame: a 71-year-old American grandmother with short silver-white hair and a kind wrinkled face, wearing a soft pink bathrobe, smiling calmly and confidently at the camera. Behind her: a shocked blonde woman in her late 30s covering her open mouth with her hand, and a shocked guilty man in his 40s with short dark hair. Background: lonely rural gas station at night, glowing neon canopy lights, empty highway, red taillights fading in the distance, teal and orange color grade, soft bokeh. Left 55% of the frame is empty deep black negative space for text. Sharp faces, dramatic rim light, emotional family drama, ultra detailed, 8k --ar 16:9 --style raw --v 7
+```
+Negative prompt (если есть поле): `text, letters, watermark, logo, cartoon, anime, illustration, extra fingers, deformed hands, distorted face, blurry face, lowres, oversaturated skin`
+
+### Текст для Canva (если делаешь вариант B)
+- Шрифт: Anton (или Bebas Neue), заглавные, белый, обводка чёрная 6–8 px
+- Жёлтый #FFE100: GAS STATION AT 2 AM
+- Красный #FF2A2A: NO PHONE, NO PURSE.
+- Зелёный #3BE03B: "SHE'LL FIND HER WAY HOME."
+- Голубой #19D3F5: DIDN'T TURN AROUND FOR 6 HOURS.
+- Плашка: красная #E01010, скругление, белая рамка, текст "ALL THEY FOUND WAS..."
