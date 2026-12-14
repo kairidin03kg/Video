@@ -55,13 +55,13 @@ def make_ass(seg):
     for hs, he, txt in HOOK:
         if hs < b and he > a:
             lines.append(f"Dialogue: 1,{ts(hs-a)},{ts(he-a)},Hook,,0,0,0,,{{\\fad(300,300)}}{txt}\n")
-    p = f"{WK}/seg{seg['n']:03d}.ass"
+    p = f"{os.path.abspath(WK)}/seg{seg['n']:03d}.ass"
     open(p, "w").write("".join(lines))
     return p
 
 
 def render(seg):
-    out = f"{WK}/seg{seg['n']:03d}.mp4"
+    out = f"{os.path.abspath(WK)}/seg{seg['n']:03d}.mp4"
     if os.path.exists(out):
         return out
     ass = make_ass(seg)
