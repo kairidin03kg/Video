@@ -1,0 +1,1980 @@
+{
+"lang": "en",
+"T": [
+{
+"s": 0.0,
+"e": 3.0,
+"t": "You just woke up from a hundred year simulation."
+},
+{
+"s": 5.0,
+"e": 7.0,
+"t": "You are 15 years old."
+},
+{
+"s": 15.0,
+"e": 18.0,
+"t": "Yesterday morning, you had never been in a fight."
+},
+{
+"s": 18.0,
+"e": 31.0,
+"t": "None of this is new to you."
+},
+{
+"s": 31.0,
+"e": 35.0,
+"t": "The clock on the wall says you have been here for one day."
+},
+{
+"s": 35.0,
+"e": 37.0,
+"t": "You remember a hundred years."
+},
+{
+"s": 41.0,
+"e": 43.0,
+"t": "And you are not the one you are crying for."
+},
+{
+"s": 43.0,
+"e": 47.0,
+"t": "Eleven thousand. I saw the envelope. What did yours get?"
+},
+{
+"s": 47.0,
+"e": 51.0,
+"t": "Yesterday morning, you were in the back of a truck with 20 kids your age."
+},
+{
+"s": 51.0,
+"e": 54.0,
+"t": "And the girl opposite wants to know what your parents sold you for."
+},
+{
+"s": 54.0,
+"e": 57.0,
+"t": "The big one next to her has just given his jacket away."
+},
+{
+"s": 57.0,
+"e": 59.0,
+"t": "Nobody is crying. They have done that already."
+},
+{
+"s": 59.0,
+"e": 62.0,
+"t": "You can't answer her. You don't remember who put you in this truck."
+},
+{
+"s": 62.0,
+"e": 64.0,
+"t": "You don't remember anything before it."
+},
+{
+"s": 64.0,
+"e": 67.0,
+"t": "Sorry. Do I know you?"
+},
+{
+"s": 67.0,
+"e": 70.0,
+"t": "No. I'm Teo."
+},
+{
+"s": 70.0,
+"e": 72.0,
+"t": "It takes him a second too long."
+},
+{
+"s": 72.0,
+"e": 74.0,
+"t": "Then a haul with a thousand beds."
+},
+{
+"s": 74.0,
+"e": 76.0,
+"t": "Cold enough to see your breath."
+},
+{
+"s": 76.0,
+"e": 78.0,
+"t": "They count you in like boxes."
+},
+{
+"s": 78.0,
+"e": 81.0,
+"t": "You are the last one, number 1,000."
+},
+{
+"s": 81.0,
+"e": 83.0,
+"t": "Run length, 24 hours."
+},
+{
+"s": 83.0,
+"e": 86.0,
+"t": "Experience length, 100 years."
+},
+{
+"s": 86.0,
+"e": 87.0,
+"t": "Lie still."
+},
+{
+"s": 87.0,
+"e": 89.0,
+"t": "One day out here is 100 years in there."
+},
+{
+"s": 89.0,
+"e": 93.0,
+"t": "And from every batch before yours, nobody has ever woken up."
+},
+{
+"s": 93.0,
+"e": 95.0,
+"t": "You look for the faces you know."
+},
+{
+"s": 95.0,
+"e": 98.0,
+"t": "Teo is in the next bed, close enough to touch."
+},
+{
+"s": 98.0,
+"e": 101.0,
+"t": "You open your eyes in a meadow, all thousand of you."
+},
+{
+"s": 101.0,
+"e": 104.0,
+"t": "Warm wind, grass to your knees, and it smells real."
+},
+{
+"s": 104.0,
+"e": 106.0,
+"t": "Somebody laughs."
+},
+{
+"s": 106.0,
+"e": 109.0,
+"t": "For a few minutes, a thousand kids think they have been let go."
+},
+{
+"s": 109.0,
+"e": 111.0,
+"t": "Only the sky is wrong."
+},
+{
+"s": 111.0,
+"e": 113.0,
+"t": "The stars stand in straight rows."
+},
+{
+"s": 113.0,
+"e": 115.0,
+"t": "40 across, 25 down."
+},
+{
+"s": 115.0,
+"e": 118.0,
+"t": "Then out of the empty sky, a bell."
+},
+{
+"s": 120.0,
+"e": 122.0,
+"t": "Everybody runs for the cliffs."
+},
+{
+"s": 122.0,
+"e": 125.0,
+"t": "You are slow, and then you are on the ground."
+},
+{
+"s": 126.0,
+"e": 128.0,
+"t": "A hand takes your wrist."
+},
+{
+"s": 128.0,
+"e": 130.0,
+"t": "The boy from the truck came back for you."
+},
+{
+"s": 130.0,
+"e": 132.0,
+"t": "The fog stays low."
+},
+{
+"s": 132.0,
+"e": 134.0,
+"t": "When you walk, you watch it pass."
+},
+{
+"s": 134.0,
+"e": 137.0,
+"t": "And when it is gone, so is everyone who was still in the grass."
+},
+{
+"s": 137.0,
+"e": 139.0,
+"t": "That night, the sky has holes in it."
+},
+{
+"s": 139.0,
+"e": 142.0,
+"t": "Teo counts what is left, 712."
+},
+{
+"s": 145.0,
+"e": 148.0,
+"t": "What the meadow does to you, the bed does to your body."
+},
+{
+"s": 148.0,
+"e": 152.0,
+"t": "A year later, to the day, the bell rings again with something worse."
+},
+{
+"s": 152.0,
+"e": 155.0,
+"t": "One bell a year and a year to get ready."
+},
+{
+"s": 155.0,
+"e": 158.0,
+"t": "Out here, your whole first year took 14 minutes."
+},
+{
+"s": 158.0,
+"e": 160.0,
+"t": "Coffee's cold already."
+},
+{
+"s": 160.0,
+"e": 161.0,
+"t": "It would be."
+},
+{
+"s": 161.0,
+"e": 165.0,
+"t": "Every brain down there is running 36,000 times too fast."
+},
+{
+"s": 165.0,
+"e": 167.0,
+"t": "Normally, a brain burns about 20 watts."
+},
+{
+"s": 167.0,
+"e": 171.0,
+"t": "At that speed, each head gives off a thousand horsepower of heat."
+},
+{
+"s": 171.0,
+"e": 174.0,
+"t": "So the hall is a freezer, and the hoods are ice."
+},
+{
+"s": 174.0,
+"e": 176.0,
+"t": "First cycle, 288."
+},
+{
+"s": 176.0,
+"e": 177.0,
+"t": "That's low."
+},
+{
+"s": 177.0,
+"e": 178.0,
+"t": "It's material."
+},
+{
+"s": 178.0,
+"e": 179.0,
+"t": "Turn it up."
+},
+{
+"s": 179.0,
+"e": 181.0,
+"t": "Nobody looks down at the beds."
+},
+{
+"s": 181.0,
+"e": 183.0,
+"t": "Nobody here knows how to fight."
+},
+{
+"s": 183.0,
+"e": 188.0,
+"t": "So four kids nobody came for teach each other the one thing each of them can do."
+},
+{
+"s": 188.0,
+"e": 190.0,
+"t": "Mara, who knows her own price."
+},
+{
+"s": 190.0,
+"e": 192.0,
+"t": "Ox, who gave his jacket away."
+},
+{
+"s": 192.0,
+"e": 193.0,
+"t": "Teo, who came back."
+},
+{
+"s": 193.0,
+"e": 195.0,
+"t": "And you, who can't do anything yet."
+},
+{
+"s": 195.0,
+"e": 196.0,
+"t": "Which hand?"
+},
+{
+"s": 196.0,
+"e": 198.0,
+"t": "Don't watch the stone."
+},
+{
+"s": 198.0,
+"e": 199.0,
+"t": "Watch me."
+},
+{
+"s": 199.0,
+"e": 200.0,
+"t": "You don't stop a bull."
+},
+{
+"s": 200.0,
+"e": 202.0,
+"t": "You agree with it."
+},
+{
+"s": 202.0,
+"e": 203.0,
+"t": "Sideways."
+},
+{
+"s": 203.0,
+"e": 204.0,
+"t": "Eyes shut."
+},
+{
+"s": 204.0,
+"e": 205.0,
+"t": "Where's everybody?"
+},
+{
+"s": 205.0,
+"e": 208.0,
+"t": "You point the wrong way every time."
+},
+{
+"s": 208.0,
+"e": 210.0,
+"t": "So who sold you?"
+},
+{
+"s": 210.0,
+"e": 211.0,
+"t": "I don't know."
+},
+{
+"s": 211.0,
+"e": 214.0,
+"t": "Teo pokes the fire and says nothing."
+},
+{
+"s": 214.0,
+"e": 215.0,
+"t": "Year two."
+},
+{
+"s": 215.0,
+"e": 216.0,
+"t": "Year three."
+},
+{
+"s": 216.0,
+"e": 218.0,
+"t": "There's still the one in the stream."
+},
+{
+"s": 218.0,
+"e": 220.0,
+"t": "Every bell, one of them drags you through."
+},
+{
+"s": 220.0,
+"e": 222.0,
+"t": "And every bell, the sky gets darker."
+},
+{
+"s": 222.0,
+"e": 224.0,
+"t": "Not for lack of practice."
+},
+{
+"s": 224.0,
+"e": 228.0,
+"t": "By 20, the best young violinist in one famous study had 10,000 hours of it."
+},
+{
+"s": 228.0,
+"e": 230.0,
+"t": "You passed that in year three."
+},
+{
+"s": 230.0,
+"e": 232.0,
+"t": "43 minutes on the clock outside."
+},
+{
+"s": 232.0,
+"e": 234.0,
+"t": "So does everybody else in here."
+},
+{
+"s": 234.0,
+"e": 235.0,
+"t": "Year eight."
+},
+{
+"s": 235.0,
+"e": 237.0,
+"t": "Wasps as big as dogs."
+},
+{
+"s": 237.0,
+"e": 240.0,
+"t": "One takes aim at Teo's back, and you are already moving."
+},
+{
+"s": 240.0,
+"e": 242.0,
+"t": "You weren't watching the dart."
+},
+{
+"s": 242.0,
+"e": 245.0,
+"t": "You were watching the wasp."
+},
+{
+"s": 245.0,
+"e": 248.0,
+"t": "Once, the hand on somebody's wrist is yours."
+},
+{
+"s": 248.0,
+"e": 249.0,
+"t": "Year 13."
+},
+{
+"s": 249.0,
+"e": 252.0,
+"t": "A rain of thorns as long as swords."
+},
+{
+"s": 252.0,
+"e": 254.0,
+"t": "You walk four people out between them."
+},
+{
+"s": 254.0,
+"e": 256.0,
+"t": "Outside, it is almost noon,"
+},
+{
+"s": 256.0,
+"e": 259.0,
+"t": "and somebody wants to see how much the batch can take before lunch."
+},
+{
+"s": 259.0,
+"e": 261.0,
+"t": "He loads the heaviest thing on the list."
+},
+{
+"s": 261.0,
+"e": 262.0,
+"t": "Year 20."
+},
+{
+"s": 262.0,
+"e": 264.0,
+"t": "The bell brings a giant."
+},
+{
+"s": 266.0,
+"e": 268.0,
+"t": "166 of you are left,"
+},
+{
+"s": 268.0,
+"e": 270.0,
+"t": "and everyone runs for the caves."
+},
+{
+"s": 270.0,
+"e": 272.0,
+"t": "At the cave mouth, Teo counts heads,"
+},
+{
+"s": 272.0,
+"e": 274.0,
+"t": "and comes up one short."
+},
+{
+"s": 274.0,
+"e": 276.0,
+"t": "You are walking towards it."
+},
+{
+"s": 276.0,
+"e": 278.0,
+"t": "It plants its left foot before every blow."
+},
+{
+"s": 278.0,
+"e": 279.0,
+"t": "Mara's game."
+},
+{
+"s": 279.0,
+"e": 281.0,
+"t": "You know where every one of them is without turning around."
+},
+{
+"s": 281.0,
+"e": 282.0,
+"t": "Teo's."
+},
+{
+"s": 282.0,
+"e": 284.0,
+"t": "And when the fist comes down,"
+},
+{
+"s": 288.0,
+"e": 290.0,
+"t": "Ox's."
+},
+{
+"s": 292.0,
+"e": 294.0,
+"t": "That night, for the first time in 20 years,"
+},
+{
+"s": 294.0,
+"e": 297.0,
+"t": "the sky doesn't lose a single star."
+},
+{
+"s": 297.0,
+"e": 299.0,
+"t": "They come back from lunch."
+},
+{
+"s": 299.0,
+"e": 301.0,
+"t": "Nobody died while they ate."
+},
+{
+"s": 301.0,
+"e": 303.0,
+"t": "Force doesn't thin them anymore."
+},
+{
+"s": 304.0,
+"e": 305.0,
+"t": "Year 26."
+},
+{
+"s": 305.0,
+"e": 307.0,
+"t": "The bell brings nothing you can hit."
+},
+{
+"s": 307.0,
+"e": 309.0,
+"t": "In the fog, just past the cliff's edge"
+},
+{
+"s": 309.0,
+"e": 312.0,
+"t": "stand everybody's parents saying sorry."
+},
+{
+"s": 312.0,
+"e": 314.0,
+"t": "40 people walk out to them, smiling."
+},
+{
+"s": 314.0,
+"e": 316.0,
+"t": "Yours has no face."
+},
+{
+"s": 316.0,
+"e": 318.0,
+"t": "You are one step from its hand"
+},
+{
+"s": 318.0,
+"e": 320.0,
+"t": "when Mara's fist closes on your sleeve."
+},
+{
+"s": 320.0,
+"e": 322.0,
+"t": "Nothing alive stands that still."
+},
+{
+"s": 326.0,
+"e": 328.0,
+"t": "You were watching the wrong hand."
+},
+{
+"s": 328.0,
+"e": 330.0,
+"t": "For the first time in 27 years,"
+},
+{
+"s": 330.0,
+"e": 331.0,
+"t": "you don't train."
+},
+{
+"s": 331.0,
+"e": 332.0,
+"t": "What for?"
+},
+{
+"s": 332.0,
+"e": 334.0,
+"t": "It takes us one by one."
+},
+{
+"s": 334.0,
+"e": 335.0,
+"t": "Which hand?"
+},
+{
+"s": 335.0,
+"e": 337.0,
+"t": "I never worked out how she did it."
+},
+{
+"s": 337.0,
+"e": 339.0,
+"t": "So, I put one in both."
+},
+{
+"s": 341.0,
+"e": 342.0,
+"t": "You get up."
+},
+{
+"s": 342.0,
+"e": 344.0,
+"t": "Not because you think anyone wins this."
+},
+{
+"s": 344.0,
+"e": 346.0,
+"t": "Because there are still people at the fire."
+},
+{
+"s": 346.0,
+"e": 348.0,
+"t": "Subscribing takes one second."
+},
+{
+"s": 348.0,
+"e": 351.0,
+"t": "In there, that's 10 hours."
+},
+{
+"s": 352.0,
+"e": 354.0,
+"t": "Is that a trial?"
+},
+{
+"s": 354.0,
+"e": 356.0,
+"t": "They'll wait."
+},
+{
+"s": 356.0,
+"e": 357.0,
+"t": "Then the years run."
+},
+{
+"s": 357.0,
+"e": 358.0,
+"t": "Year 31."
+},
+{
+"s": 358.0,
+"e": 360.0,
+"t": "40 pale nights."
+},
+{
+"s": 360.0,
+"e": 362.0,
+"t": "And you never stop walking."
+},
+{
+"s": 363.0,
+"e": 365.0,
+"t": "The bell can't touch you now."
+},
+{
+"s": 365.0,
+"e": 367.0,
+"t": "So it takes the people beside you."
+},
+{
+"s": 367.0,
+"e": 368.0,
+"t": "Still nine?"
+},
+{
+"s": 368.0,
+"e": 369.0,
+"t": "Stubborn batch."
+},
+{
+"s": 369.0,
+"e": 371.0,
+"t": "Leave it running."
+},
+{
+"s": 371.0,
+"e": 372.0,
+"t": "It'll be dark by morning."
+},
+{
+"s": 372.0,
+"e": 374.0,
+"t": "Out there, one working day."
+},
+{
+"s": 374.0,
+"e": 376.0,
+"t": "In here, your hair is white."
+},
+{
+"s": 376.0,
+"e": 378.0,
+"t": "And under the ice, your face is still 15."
+},
+{
+"s": 378.0,
+"e": 380.0,
+"t": "Year 61."
+},
+{
+"s": 380.0,
+"e": 381.0,
+"t": "The mountain comes down."
+},
+{
+"s": 381.0,
+"e": 384.0,
+"t": "And ox holds the pass until the last of you is through."
+},
+{
+"s": 384.0,
+"e": 386.0,
+"t": "I'm agreeing with it."
+},
+{
+"s": 387.0,
+"e": 390.0,
+"t": "Nobody says when we get out anymore."
+},
+{
+"s": 390.0,
+"e": 392.0,
+"t": "Nobody remembers there is an out."
+},
+{
+"s": 392.0,
+"e": 394.0,
+"t": "Year 78."
+},
+{
+"s": 394.0,
+"e": 395.0,
+"t": "Two stars."
+},
+{
+"s": 395.0,
+"e": 396.0,
+"t": "Two old men."
+},
+{
+"s": 396.0,
+"e": 397.0,
+"t": "One fire."
+},
+{
+"s": 397.0,
+"e": 399.0,
+"t": "Today's trial was aimed at you."
+},
+{
+"s": 399.0,
+"e": 400.0,
+"t": "Teo stepped in front of it."
+},
+{
+"s": 400.0,
+"e": 402.0,
+"t": "I should have told you."
+},
+{
+"s": 402.0,
+"e": 403.0,
+"t": "In the truck."
+},
+{
+"s": 403.0,
+"e": 405.0,
+"t": "You have to search for the word, truck."
+},
+{
+"s": 405.0,
+"e": 407.0,
+"t": "You were on the other side of the glass."
+},
+{
+"s": 407.0,
+"e": 409.0,
+"t": "Shouting at him."
+},
+{
+"s": 409.0,
+"e": 410.0,
+"t": "For me."
+},
+{
+"s": 410.0,
+"e": 411.0,
+"t": "At who?"
+},
+{
+"s": 416.0,
+"e": 418.0,
+"t": "A thousand came."
+},
+{
+"s": 418.0,
+"e": 420.0,
+"t": "Now there is one star and it is yours."
+},
+{
+"s": 420.0,
+"e": 424.0,
+"t": "The bell keeps ringing because nobody is there to switch it off."
+},
+{
+"s": 424.0,
+"e": 425.0,
+"t": "Year 99."
+},
+{
+"s": 425.0,
+"e": 427.0,
+"t": "It sends everything it has all at once."
+},
+{
+"s": 427.0,
+"e": 429.0,
+"t": "You don't get up from the fire."
+},
+{
+"s": 431.0,
+"e": 433.0,
+"t": "Nothing in this world ever beat you."
+},
+{
+"s": 433.0,
+"e": 434.0,
+"t": "Only time can."
+},
+{
+"s": 434.0,
+"e": 437.0,
+"t": "You have built a pile of stones for every star that went out."
+},
+{
+"s": 437.0,
+"e": 440.0,
+"t": "And you still don't know why any of you were brought here."
+},
+{
+"s": 440.0,
+"e": 441.0,
+"t": "I'm sorry."
+},
+{
+"s": 441.0,
+"e": 443.0,
+"t": "I should have saved more of you."
+},
+{
+"s": 447.0,
+"e": 452.0,
+"t": "You breathe in."
+},
+{
+"s": 452.0,
+"e": 455.0,
+"t": "You lift an old man's hands and they are 15."
+},
+{
+"s": 455.0,
+"e": 458.0,
+"t": "It comes back slowly like a street from childhood."
+},
+{
+"s": 458.0,
+"e": 459.0,
+"t": "A truck."
+},
+{
+"s": 459.0,
+"e": 460.0,
+"t": "A hall."
+},
+{
+"s": 460.0,
+"e": 461.0,
+"t": "A man reading out numbers."
+},
+{
+"s": 461.0,
+"e": 464.0,
+"t": "The machine copied a hundred years onto this body."
+},
+{
+"s": 464.0,
+"e": 465.0,
+"t": "Every fall."
+},
+{
+"s": 465.0,
+"e": 466.0,
+"t": "Every fight."
+},
+{
+"s": 466.0,
+"e": 467.0,
+"t": "Every hour of training."
+},
+{
+"s": 467.0,
+"e": 468.0,
+"t": "Everything but age."
+},
+{
+"s": 468.0,
+"e": 471.0,
+"t": "So when you died of age, there was nothing to copy."
+},
+{
+"s": 471.0,
+"e": 472.0,
+"t": "None of it was real."
+},
+{
+"s": 472.0,
+"e": 473.0,
+"t": "All of it happened."
+},
+{
+"s": 473.0,
+"e": 475.0,
+"t": "Nobody wrote a code for this."
+},
+{
+"s": 475.0,
+"e": 477.0,
+"t": "Nobody ever lived a whole life in there."
+},
+{
+"s": 477.0,
+"e": 480.0,
+"t": "The night shift sends three guards to look at bed 1,000."
+},
+{
+"s": 480.0,
+"e": 483.0,
+"t": "You sit up and you know this sky."
+},
+{
+"s": 483.0,
+"e": 484.0,
+"t": "40 across."
+},
+{
+"s": 484.0,
+"e": 485.0,
+"t": "25 down."
+},
+{
+"s": 485.0,
+"e": 486.0,
+"t": "You don't have to search."
+},
+{
+"s": 486.0,
+"e": 488.0,
+"t": "You know exactly where three stars went out."
+},
+{
+"s": 488.0,
+"e": 490.0,
+"t": "Mara is 15."
+},
+{
+"s": 490.0,
+"e": 492.0,
+"t": "Ox's feet still hang over the end of the bed."
+},
+{
+"s": 492.0,
+"e": 494.0,
+"t": "And Teo is where he always was."
+},
+{
+"s": 494.0,
+"e": 496.0,
+"t": "And arms length away."
+},
+{
+"s": 499.0,
+"e": 502.0,
+"t": "We've disposals at eight."
+},
+{
+"s": 506.0,
+"e": 508.0,
+"t": "You don't look at the machine."
+},
+{
+"s": 508.0,
+"e": 510.0,
+"t": "You haven't needed to for 70 years."
+},
+{
+"s": 513.0,
+"e": 515.0,
+"t": "You don't stop a bull."
+},
+{
+"s": 515.0,
+"e": 516.0,
+"t": "You agree with it."
+},
+{
+"s": 516.0,
+"e": 517.0,
+"t": "Sideways."
+},
+{
+"s": 517.0,
+"e": 518.0,
+"t": "You could step out of the way."
+},
+{
+"s": 518.0,
+"e": 520.0,
+"t": "The beds behind you can't."
+},
+{
+"s": 520.0,
+"e": 521.0,
+"t": "Don't watch the stone."
+},
+{
+"s": 521.0,
+"e": 522.0,
+"t": "Watch me."
+},
+{
+"s": 524.0,
+"e": 525.0,
+"t": "Eyes shut."
+},
+{
+"s": 525.0,
+"e": 526.0,
+"t": "Where's everybody?"
+},
+{
+"s": 527.0,
+"e": 530.0,
+"t": "It is over before the first of them understands it."
+},
+{
+"s": 530.0,
+"e": 532.0,
+"t": "Then the alarm."
+},
+{
+"s": 532.0,
+"e": 533.0,
+"t": "You know that sound."
+},
+{
+"s": 533.0,
+"e": 535.0,
+"t": "You have heard it a hundred times."
+},
+{
+"s": 535.0,
+"e": 537.0,
+"t": "And it always means the same thing."
+},
+{
+"s": 537.0,
+"e": 538.0,
+"t": "Something is coming."
+},
+{
+"s": 538.0,
+"e": 540.0,
+"t": "And here is the building's mistake."
+},
+{
+"s": 540.0,
+"e": 543.0,
+"t": "To test you, it used its own security."
+},
+{
+"s": 543.0,
+"e": 545.0,
+"t": "For a hundred years it showed you everything it has."
+},
+{
+"s": 545.0,
+"e": 547.0,
+"t": "And only changed the costumes."
+},
+{
+"s": 547.0,
+"e": 549.0,
+"t": "Nobody dodges a bullet."
+},
+{
+"s": 549.0,
+"e": 551.0,
+"t": "A body needs a fifth of a second just to start moving."
+},
+{
+"s": 551.0,
+"e": 554.0,
+"t": "And a bullet crosses this floor in a quarter of that."
+},
+{
+"s": 554.0,
+"e": 557.0,
+"t": "So, like every trained fighter, you watch the body."
+},
+{
+"s": 557.0,
+"e": 558.0,
+"t": "Never the bullet."
+},
+{
+"s": 559.0,
+"e": 561.0,
+"t": "Gas stays low."
+},
+{
+"s": 561.0,
+"e": 562.0,
+"t": "It did on your first day."
+},
+{
+"s": 562.0,
+"e": 565.0,
+"t": "And 40 of these once wore pale armor."
+},
+{
+"s": 567.0,
+"e": 569.0,
+"t": "Stop shooting at it."
+},
+{
+"s": 569.0,
+"e": 571.0,
+"t": "For the first time since yesterday,"
+},
+{
+"s": 571.0,
+"e": 573.0,
+"t": "everyone behind the glass is looking down."
+},
+{
+"s": 573.0,
+"e": 576.0,
+"t": "So the voice sends the last thing on the list."
+},
+{
+"s": 576.0,
+"e": 578.0,
+"t": "Two stories of steel."
+},
+{
+"s": 578.0,
+"e": 580.0,
+"t": "The last time you met it, it was made of stone."
+},
+{
+"s": 580.0,
+"e": 581.0,
+"t": "And you were 35."
+},
+{
+"s": 581.0,
+"e": 584.0,
+"t": "It planted its left foot before every blow."
+},
+{
+"s": 584.0,
+"e": 585.0,
+"t": "It still does."
+},
+{
+"s": 585.0,
+"e": 588.0,
+"t": "80 years ago, this took everything you had."
+},
+{
+"s": 591.0,
+"e": 593.0,
+"t": "The bell stops."
+},
+{
+"s": 593.0,
+"e": 595.0,
+"t": "For the first time in a hundred years,"
+},
+{
+"s": 595.0,
+"e": 597.0,
+"t": "nothing is coming."
+},
+{
+"s": 597.0,
+"e": 600.0,
+"t": "The room behind the glass is empty when you get there."
+},
+{
+"s": 600.0,
+"e": 603.0,
+"t": "You sit down the way you have sat down for 40 years."
+},
+{
+"s": 603.0,
+"e": 604.0,
+"t": "Carefully."
+},
+{
+"s": 604.0,
+"e": 606.0,
+"t": "This is your sky, from the other side."
+},
+{
+"s": 606.0,
+"e": 608.0,
+"t": "Under every star you see,"
+},
+{
+"s": 608.0,
+"e": 609.0,
+"t": "you see the sky."
+},
+{
+"s": 609.0,
+"e": 610.0,
+"t": "You see the sky,"
+},
+{
+"s": 610.0,
+"e": 611.0,
+"t": "you see the sky,"
+},
+{
+"s": 611.0,
+"e": 612.0,
+"t": "you see the sky,"
+},
+{
+"s": 612.0,
+"e": 613.0,
+"t": "you see the sky,"
+},
+{
+"s": 613.0,
+"e": 614.0,
+"t": "you see the sky,"
+},
+{
+"s": 614.0,
+"e": 615.0,
+"t": "you see the sky,"
+},
+{
+"s": 615.0,
+"e": 616.0,
+"t": "you see the sky,"
+},
+{
+"s": 616.0,
+"e": 617.0,
+"t": "you see the sky,"
+},
+{
+"s": 617.0,
+"e": 618.0,
+"t": "you see the sky,"
+},
+{
+"s": 618.0,
+"e": 619.0,
+"t": "you see the sky,"
+},
+{
+"s": 619.0,
+"e": 620.0,
+"t": "you see the sky,"
+},
+{
+"s": 620.0,
+"e": 622.0,
+"t": "under every star there is a tag."
+},
+{
+"s": 622.0,
+"e": 623.0,
+"t": "A number, a price,"
+},
+{
+"s": 623.0,
+"e": 626.0,
+"t": "and the signature of whoever took the money."
+},
+{
+"s": 628.0,
+"e": 630.0,
+"t": "999 children."
+},
+{
+"s": 630.0,
+"e": 632.0,
+"t": "999 prices."
+},
+{
+"s": 632.0,
+"e": 634.0,
+"t": "Under the last light, yours,"
+},
+{
+"s": 634.0,
+"e": 635.0,
+"t": "the tag is blank."
+},
+{
+"s": 635.0,
+"e": 637.0,
+"t": "Nobody sold you."
+},
+{
+"s": 637.0,
+"e": 639.0,
+"t": "Then every screen comes on by itself."
+},
+{
+"s": 639.0,
+"e": 641.0,
+"t": "Yesterday, 12 minutes past 6."
+},
+{
+"s": 641.0,
+"e": 643.0,
+"t": "You, on the free side of the glass,"
+},
+{
+"s": 643.0,
+"e": 644.0,
+"t": "and your own clothes,"
+},
+{
+"s": 644.0,
+"e": 647.0,
+"t": "shouting at somebody the camera doesn't show."
+},
+{
+"s": 647.0,
+"e": 649.52,
+"t": "and down in the line looking up at you, Theo."
+},
+{
+"s": 650.48,
+"e": 652.84,
+"t": "He didn't come back in the fog for a stranger."
+},
+{
+"s": 652.84,
+"e": 654.96,
+"t": "He came back for the friend who was in that truck"
+},
+{
+"s": 654.96,
+"e": 659.04,
+"t": "because of him and he could not say so for 78 years."
+},
+{
+"s": 659.04,
+"e": 659.88,
+"t": "Come up."
+},
+{
+"s": 662.56,
+"e": 665.56,
+"t": "Somebody has been watching you since you woke."
+},
+{
+"s": 665.56,
+"e": 666.84,
+"t": "You look well."
+},
+{
+"s": 666.84,
+"e": 668.44,
+"t": "You haven't aged a day."
+},
+{
+"s": 668.44,
+"e": 670.16,
+"t": "Dad, that's Theo."
+},
+{
+"s": 670.16,
+"e": 671.0,
+"t": "Dad."
+},
+{
+"s": 672.44,
+"e": 674.68,
+"t": "The man with no face has one after all."
+},
+{
+"s": 674.68,
+"e": 677.36,
+"t": "It is in a photograph on his desk beside yours."
+},
+{
+"s": 677.36,
+"e": 679.28,
+"t": "I showed you my life's work."
+},
+{
+"s": 679.28,
+"e": 682.72,
+"t": "You called it horrible and you said you would tell everyone."
+},
+{
+"s": 682.72,
+"e": 686.76,
+"t": "I had 999 subjects and one empty bed."
+},
+{
+"s": 686.76,
+"e": 689.36,
+"t": "So I took your memory and I filled the bed."
+},
+{
+"s": 689.36,
+"e": 691.68,
+"t": "He says it the way he would read out a result."
+},
+{
+"s": 691.68,
+"e": 693.28,
+"t": "I didn't single you out."
+},
+{
+"s": 693.28,
+"e": 695.32,
+"t": "Nobody was expected to live."
+},
+{
+"s": 695.32,
+"e": 697.52,
+"t": "A soldier takes 20 years to make"
+},
+{
+"s": 697.52,
+"e": 699.48,
+"t": "and he has one war in him."
+},
+{
+"s": 699.48,
+"e": 701.04,
+"t": "You took one day."
+},
+{
+"s": 701.04,
+"e": 703.68,
+"t": "You have 100 years of war in you."
+},
+{
+"s": 703.68,
+"e": 707.6,
+"t": "You are the first who ever came out and you are my proof."
+},
+{
+"s": 707.6,
+"e": 709.0,
+"t": "Stand with me."
+},
+{
+"s": 709.0,
+"e": 710.36,
+"t": "Before you say no,"
+},
+{
+"s": 710.36,
+"e": 713.0,
+"t": "count the men lying on the floors below us."
+},
+{
+"s": 713.0,
+"e": 714.92,
+"t": "You didn't ask their names either."
+},
+{
+"s": 714.92,
+"e": 716.88,
+"t": "So what makes you better than me?"
+},
+{
+"s": 716.88,
+"e": 719.16,
+"t": "Don't let your friends have died for nothing."
+},
+{
+"s": 720.76,
+"e": 721.8,
+"t": "You're right."
+},
+{
+"s": 721.8,
+"e": 723.32,
+"t": "I'm no better than you."
+},
+{
+"s": 723.32,
+"e": 724.16,
+"t": "They were."
+},
+{
+"s": 725.76,
+"e": 727.84,
+"t": "I did not think we would quarrel this badly"
+},
+{
+"s": 727.84,
+"e": 729.28,
+"t": "twice in one day."
+},
+{
+"s": 729.28,
+"e": 731.36,
+"t": "In his hand is what it was all for."
+},
+{
+"s": 731.36,
+"e": 734.12,
+"t": "A hundred years of training without the hundred years."
+},
+{
+"s": 734.12,
+"e": 735.48,
+"t": "It has never been tried."
+},
+{
+"s": 745.32,
+"e": 747.36,
+"t": "One blow and a pillar is gone."
+},
+{
+"s": 747.36,
+"e": 749.92,
+"t": "If one of those touches you, it is over."
+},
+{
+"s": 749.92,
+"e": 751.84,
+"t": "And he is the one thing in this building"
+},
+{
+"s": 751.84,
+"e": 753.16,
+"t": "you have never met."
+},
+{
+"s": 753.16,
+"e": 754.36,
+"t": "He was never in there."
+},
+{
+"s": 754.36,
+"e": 756.36,
+"t": "So you do what dropped a giant."
+},
+{
+"s": 756.36,
+"e": 758.72,
+"t": "A palm, a turn and his own blow"
+},
+{
+"s": 758.72,
+"e": 760.44,
+"t": "takes him through two walls."
+},
+{
+"s": 762.2,
+"e": 763.04,
+"t": "It works."
+},
+{
+"s": 763.04,
+"e": 764.08,
+"t": "It just doesn't matter."
+},
+{
+"s": 764.08,
+"e": 765.52,
+"t": "You can throw him all morning."
+},
+{
+"s": 765.52,
+"e": 766.92,
+"t": "You can't hurt him."
+},
+{
+"s": 766.92,
+"e": 768.0,
+"t": "He stamps."
+},
+{
+"s": 768.0,
+"e": 770.44,
+"t": "The window goes and the floor goes with it."
+},
+{
+"s": 775.92,
+"e": 778.32,
+"t": "The hall, a thousand beds behind you"
+},
+{
+"s": 778.32,
+"e": 780.08,
+"t": "and nowhere further back to go."
+},
+{
+"s": 780.08,
+"e": 781.68,
+"t": "You are breathing like a boy."
+},
+{
+"s": 781.68,
+"e": 783.4,
+"t": "These are a boy's lungs."
+},
+{
+"s": 783.4,
+"e": 785.16,
+"t": "He sees it and he is sure."
+},
+{
+"s": 786.96,
+"e": 788.96,
+"t": "Strength is all on his side."
+},
+{
+"s": 788.96,
+"e": 790.96,
+"t": "All you have is a hundred years."
+},
+{
+"s": 791.36,
+"e": 792.4,
+"t": "Which hand?"
+},
+{
+"s": 792.4,
+"e": 793.24,
+"t": "Left."
+},
+{
+"s": 793.24,
+"e": 795.44,
+"t": "You are gone before his shoulder finishes telling you."
+},
+{
+"s": 795.44,
+"e": 796.28,
+"t": "Right."
+},
+{
+"s": 796.28,
+"e": 797.12,
+"t": "Left."
+},
+{
+"s": 797.12,
+"e": 797.96,
+"t": "He hits air."
+},
+{
+"s": 797.96,
+"e": 800.88,
+"t": "You're watching my shoulders."
+},
+{
+"s": 800.88,
+"e": 802.44,
+"t": "He is still a scientist."
+},
+{
+"s": 802.44,
+"e": 803.92,
+"t": "He changes the variable."
+},
+{
+"s": 806.84,
+"e": 808.8,
+"t": "Then stand still."
+},
+{
+"s": 808.8,
+"e": 809.64,
+"t": "Eyes shut."
+},
+{
+"s": 809.64,
+"e": 811.28,
+"t": "You know where everybody is."
+},
+{
+"s": 811.28,
+"e": 813.12,
+"t": "Now he knows where you will be."
+},
+{
+"s": 814.96,
+"e": 816.36,
+"t": "You don't stop a bull."
+},
+{
+"s": 816.36,
+"e": 817.36,
+"t": "You agree with it."
+},
+{
+"s": 817.36,
+"e": 819.44,
+"t": "And this once, not sideways."
+},
+{
+"s": 819.44,
+"e": 820.28,
+"t": "Down."
+},
+{
+"s": 821.36,
+"e": 822.2,
+"t": "Down."
+},
+{
+"s": 827.96,
+"e": 829.2,
+"t": "Mara saw it coming."
+},
+{
+"s": 829.2,
+"e": 830.6,
+"t": "Teo knew where to stand."
+},
+{
+"s": 830.6,
+"e": 831.96,
+"t": "Ox put it in the floor."
+},
+{
+"s": 831.96,
+"e": 833.64,
+"t": "He called them material."
+},
+{
+"s": 833.64,
+"e": 835.84,
+"t": "The dose burns out as fast as it came."
+},
+{
+"s": 835.84,
+"e": 837.08,
+"t": "Half a minute flat out"
+},
+{
+"s": 837.08,
+"e": 839.84,
+"t": "and a muscle's fastest fuel is four fifths gone."
+},
+{
+"s": 839.84,
+"e": 841.8,
+"t": "He has been flat out since the top floor"
+},
+{
+"s": 841.8,
+"e": 843.96,
+"t": "and nothing ever taught him to last."
+},
+{
+"s": 843.96,
+"e": 846.24,
+"t": "You wouldn't kill your own father."
+},
+{
+"s": 846.24,
+"e": 848.16,
+"t": "Father, in one whole day"
+},
+{
+"s": 848.16,
+"e": 850.44,
+"t": "it is the first time he has used the word."
+},
+{
+"s": 850.44,
+"e": 851.28,
+"t": "No."
+},
+{
+"s": 854.0,
+"e": 855.72,
+"t": "There is one empty bed in the hall."
+},
+{
+"s": 855.72,
+"e": 856.92,
+"t": "It was yours."
+},
+{
+"s": 856.92,
+"e": 858.2,
+"t": "How long?"
+},
+{
+"s": 858.2,
+"e": 859.12,
+"t": "One day."
+},
+{
+"s": 861.96,
+"e": 863.12,
+"t": "One day out here."
+},
+{
+"s": 863.12,
+"e": 864.6,
+"t": "He knows what that makes in there."
+},
+{
+"s": 864.6,
+"e": 866.48,
+"t": "He wrote the sum himself."
+},
+{
+"s": 866.48,
+"e": 868.16,
+"t": "He opens his eyes in a meadow."
+},
+{
+"s": 868.16,
+"e": 869.16,
+"t": "Warm wind."
+},
+{
+"s": 869.16,
+"e": 870.24,
+"t": "It smells real."
+},
+{
+"s": 875.0,
+"e": 877.88,
+"t": "On your first day, somebody came back for you."
+},
+{
+"s": 877.88,
+"e": 879.96,
+"t": "Ox gave his jacket away in the truck."
+},
+{
+"s": 880.0,
+"e": 881.16,
+"t": "You cover his feet."
+},
+{
+"s": 881.16,
+"e": 883.12,
+"t": "At the door, you close your eyes."
+},
+{
+"s": 883.12,
+"e": 884.12,
+"t": "Where's everybody?"
+},
+{
+"s": 886.92,
+"e": 889.24,
+"t": "Outside, it is only the next morning."
+},
+{
+"s": 889.24,
+"e": 891.0,
+"t": "The sky has no rows in it."
+},
+{
+"s": 891.0,
+"e": 892.56,
+"t": "Nobody has counted this one."
+},
+{
+"s": 894.36,
+"e": 895.52,
+"t": "A thousand went in."
+},
+{
+"s": 895.52,
+"e": 897.08,
+"t": "How long would you have lasted?"
+}
+]
+}

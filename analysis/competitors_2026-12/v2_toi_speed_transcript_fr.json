@@ -1,0 +1,2390 @@
+{
+"lang": "fr",
+"T": [
+{
+"s": 0.0,
+"e": 2.6,
+"t": "Et si tu pouvais choisir ta vitesse chaque matin ?"
+},
+{
+"s": 2.6,
+"e": 5.4,
+"t": "Aujourd'hui, t'as choisi 500 km à l'heure !"
+},
+{
+"s": 5.4,
+"e": 8.0,
+"t": "Le prof de sport donne le départ du 400 mètres."
+},
+{
+"s": 8.0,
+"e": 9.4,
+"t": "Lucas fait trois pas."
+},
+{
+"s": 9.4,
+"e": 11.6,
+"t": "Toi, t'as déjà fini le tour du stade."
+},
+{
+"s": 11.6,
+"e": 14.2,
+"t": "À l'arrivée, le prof galère a déroulé son ruban."
+},
+{
+"s": 14.2,
+"e": 15.2,
+"t": "Tu lui donnes un coup de main."
+},
+{
+"s": 15.2,
+"e": 19.2,
+"t": "52 secondes plus tard, Lucas traverse le ruban les deux bras en l'air."
+},
+{
+"s": 19.2,
+"e": 21.0,
+"t": "Il te voit sur le côté de la piste."
+},
+{
+"s": 21.0,
+"e": 22.2,
+"t": "Bah alors les scargos !"
+},
+{
+"s": 22.2,
+"e": 23.6,
+"t": "T'as même pas pris le départ ?"
+},
+{
+"s": 23.6,
+"e": 25.2,
+"t": "Le prof regarde son chrono."
+},
+{
+"s": 25.2,
+"e": 27.8,
+"t": "Lucas, tu viens de finir deuxième."
+},
+{
+"s": 27.8,
+"e": 28.8,
+"t": "Derrière qui ?"
+},
+{
+"s": 28.8,
+"e": 31.0,
+"t": "Le garçon qui te tient l'autre bout du ruban."
+},
+{
+"s": 31.0,
+"e": 33.4,
+"t": "Lucas suit le ruban des yeux jusqu'à ta main."
+},
+{
+"s": 33.4,
+"e": 35.2,
+"t": "Tu lui fais un petit coucou avec les doigts."
+},
+{
+"s": 35.2,
+"e": 38.4,
+"t": "Depuis le cross de primaire, ce mec t'appelle les scargos."
+},
+{
+"s": 38.4,
+"e": 41.6,
+"t": "Ce jour-là, il a eu le temps de finir sa course, de prendre son goûter"
+},
+{
+"s": 41.6,
+"e": 44.0,
+"t": "et de revenir t'encourager sur le vélo de sa mère."
+},
+{
+"s": 44.0,
+"e": 46.8,
+"t": "Et jusqu'à ce matin, franchement, le surnom t'allait bien."
+},
+{
+"s": 46.8,
+"e": 51.2,
+"t": "Hier, à la brocante, ta petite soeur Zoé t'a acheté une montre orange à 2 euros."
+},
+{
+"s": 51.2,
+"e": 53.2,
+"t": "Dans la boîte, elle a glissé un petit mot."
+},
+{
+"s": 53.2,
+"e": 55.8,
+"t": "Comme ça, la prochaine fois que tu me dis que t'arrives dans 5 minutes,"
+},
+{
+"s": 55.8,
+"e": 57.2,
+"t": "tu sauras combien ça fait."
+},
+{
+"s": 57.2,
+"e": 58.2,
+"t": "Elle a 7 ans."
+},
+{
+"s": 58.2,
+"e": 60.2,
+"t": "Elle commence à avoir le caractère de ta mère."
+},
+{
+"s": 60.2,
+"e": 62.6,
+"t": "Ce matin, t'as tourné la molette pour régler l'heure."
+},
+{
+"s": 62.6,
+"e": 65.8,
+"t": "A la place des minutes, t'as vu défiler des kilomètres à l'heure."
+},
+{
+"s": 65.8,
+"e": 67.8,
+"t": "Au minimum, un kilomètre à l'heure."
+},
+{
+"s": 67.8,
+"e": 69.8,
+"t": "Au maximum, 20 000."
+},
+{
+"s": 69.8,
+"e": 71.6,
+"t": "T'as mis 500, juste pour voir."
+},
+{
+"s": 71.6,
+"e": 72.2,
+"t": "Clique !"
+},
+{
+"s": 72.2,
+"e": 73.8,
+"t": "Un petit cadenas est fermé."
+},
+{
+"s": 73.8,
+"e": 75.6,
+"t": "Prochain réglage à minuit."
+},
+{
+"s": 75.6,
+"e": 77.2,
+"t": "Et quand t'as voulu aller te brosser les dents,"
+},
+{
+"s": 77.2,
+"e": 79.0,
+"t": "t'étais déjà dans la salle de bain."
+},
+{
+"s": 79.0,
+"e": 80.8,
+"t": "Avec la poignée de ta chambre dans la main."
+},
+{
+"s": 80.8,
+"e": 82.0,
+"t": "Tu peux t'arrêter."
+},
+{
+"s": 82.0,
+"e": 82.8,
+"t": "Heureusement."
+},
+{
+"s": 82.8,
+"e": 84.8,
+"t": "Mais dès que tu bouges, même pour marcher,"
+},
+{
+"s": 84.8,
+"e": 87.0,
+"t": "tu repars à la vitesse que t'as choisi le matin."
+},
+{
+"s": 87.0,
+"e": 88.0,
+"t": "Et plus tu vas vite,"
+},
+{
+"s": 88.0,
+"e": 90.4,
+"t": "plus le monde autour de toi a l'air de ralentir."
+},
+{
+"s": 90.4,
+"e": 92.8,
+"t": "Le temps que ta mère te dise de bien brosser les dents du fond,"
+},
+{
+"s": 92.8,
+"e": 94.0,
+"t": "t'avais fini l'étienne."
+},
+{
+"s": 94.0,
+"e": 95.6,
+"t": "T'avais même fait celle du chien."
+},
+{
+"s": 95.6,
+"e": 97.2,
+"t": "Il a une haleine incroyable."
+},
+{
+"s": 97.2,
+"e": 98.4,
+"t": "Il veut plus que tu le touches."
+},
+{
+"s": 98.4,
+"e": 101.0,
+"t": "Et toi, tu choisiras quelle vitesse pour toute une journée ?"
+},
+{
+"s": 101.0,
+"e": 102.2,
+"t": "Dis-le en commentaire."
+},
+{
+"s": 102.2,
+"e": 103.6,
+"t": "Pense quand même aux escaliers."
+},
+{
+"s": 103.6,
+"e": 104.8,
+"t": "A la sortie du collège,"
+},
+{
+"s": 104.8,
+"e": 106.8,
+"t": "tu refais ton lacet quand le quart démarre."
+},
+{
+"s": 106.8,
+"e": 108.4,
+"t": "Lucas, collé à la vitre du fond,"
+},
+{
+"s": 108.4,
+"e": 110.4,
+"t": "te rend ton petit coucou de ce matin."
+},
+{
+"s": 110.4,
+"e": 111.8,
+"t": "Tu le laisses prendre un peu d'avance."
+},
+{
+"s": 111.8,
+"e": 114.4,
+"t": "A l'arrêt suivant, t'es déjà assis sous l'abribus."
+},
+{
+"s": 114.4,
+"e": 115.6,
+"t": "Tu lui rend son coucou."
+},
+{
+"s": 115.6,
+"e": 117.8,
+"t": "Au deuxième arrêt, t'es en train de promener le chien."
+},
+{
+"s": 117.8,
+"e": 120.2,
+"t": "Au troisième, t'es sur un banc avec ta grand-mère."
+},
+{
+"s": 120.2,
+"e": 121.4,
+"t": "Elle lui fait coucou aussi."
+},
+{
+"s": 121.4,
+"e": 123.8,
+"t": "Là, même Lucas commence à rigoler."
+},
+{
+"s": 123.8,
+"e": 126.8,
+"t": "Tu rentres, t'enfiles ton pyjama et tu prépares des crêpes."
+},
+{
+"s": 126.8,
+"e": 127.6,
+"t": "Plus de lait."
+},
+{
+"s": 127.6,
+"e": 129.8,
+"t": "Attrape une tartine, tu files à l'épicerie,"
+},
+{
+"s": 129.8,
+"e": 131.4,
+"t": "et sur le chemin du retour,"
+},
+{
+"s": 131.4,
+"e": 133.8,
+"t": "un grand flash blanc t'éclate à la figure."
+},
+{
+"s": 133.8,
+"e": 135.0,
+"t": "Dans une voiture de police,"
+},
+{
+"s": 135.0,
+"e": 137.0,
+"t": "un monsieur à moustaches enlève cellulettes."
+},
+{
+"s": 137.0,
+"e": 139.0,
+"t": "Il les essuie, il les remet."
+},
+{
+"s": 139.0,
+"e": 142.2,
+"t": "Gérard, t'as déjà vu un véhicule à 500 en zone 30, toi ?"
+},
+{
+"s": 142.2,
+"e": 144.0,
+"t": "Son collègue a grandi la photo."
+},
+{
+"s": 144.0,
+"e": 145.4,
+"t": "C'est quoi, ça, sous son bras ?"
+},
+{
+"s": 145.4,
+"e": 146.8,
+"t": "Du lait demi-écrémé."
+},
+{
+"s": 146.8,
+"e": 149.2,
+"t": "Le soir, les deux policiers sonnent chez toi."
+},
+{
+"s": 149.2,
+"e": 150.6,
+"t": "Gérard regarde la photo,"
+},
+{
+"s": 150.6,
+"e": 152.4,
+"t": "puis ton pyjama à petit canard."
+},
+{
+"s": 152.4,
+"e": 155.0,
+"t": "Bon, au moins on a retrouvé le conducteur."
+},
+{
+"s": 155.0,
+"e": 157.6,
+"t": "Ton grand-père récupère la photo et l'accroche au frigo."
+},
+{
+"s": 157.6,
+"e": 159.0,
+"t": "Il te montre ta tartine."
+},
+{
+"s": 159.0,
+"e": 161.4,
+"t": "Tu vois, là, t'as perdu un bout de beurre."
+},
+{
+"s": 161.4,
+"e": 163.6,
+"t": "Zoé, elle te tire par la manche."
+},
+{
+"s": 163.6,
+"e": 164.8,
+"t": "Maintenant que tu cours vite,"
+},
+{
+"s": 164.8,
+"e": 166.8,
+"t": "tu peux tenir ma salle jusqu'au bout de la promenade ?"
+},
+{
+"s": 166.8,
+"e": 168.4,
+"t": "Depuis qu'on lui a enlevé les petits trous,"
+},
+{
+"s": 168.4,
+"e": 171.8,
+"t": "Zoé rêve d'aller à vélo jusqu'au marchand de glace au bord du lac."
+},
+{
+"s": 171.8,
+"e": 173.4,
+"t": "Vous avez même inventé un code."
+},
+{
+"s": 173.4,
+"e": 174.8,
+"t": "Quand elle donne deux coups de sonnette,"
+},
+{
+"s": 174.8,
+"e": 176.8,
+"t": "tu réponds en tapant deux fois sous sa salle."
+},
+{
+"s": 176.8,
+"e": 179.0,
+"t": "Comme ça, elle sait que t'es là sans se retourner."
+},
+{
+"s": 179.0,
+"e": 181.4,
+"t": "Tu regardes la poignée de porte qu'il te reste à recoler."
+},
+{
+"s": 181.4,
+"e": 182.6,
+"t": "On essaie demain ?"
+},
+{
+"s": 182.6,
+"e": 185.0,
+"t": "Le lendemain matin, ton père t'appelle du train."
+},
+{
+"s": 185.0,
+"e": 188.2,
+"t": "Il passe un entretien pour devenir chef de cuisine dans un grand hôtel."
+},
+{
+"s": 188.2,
+"e": 191.4,
+"t": "Son dossier avec les photos de tous ses plats est resté sur la table."
+},
+{
+"s": 191.4,
+"e": 193.0,
+"t": "Tu peux me prendre les pages en photo ?"
+},
+{
+"s": 193.0,
+"e": 194.8,
+"t": "Le train arrive à Lyon dans 20 minutes."
+},
+{
+"s": 194.8,
+"e": 196.4,
+"t": "Tu lui envoies la première photo."
+},
+{
+"s": 196.4,
+"e": 197.2,
+"t": "C'est flou."
+},
+{
+"s": 197.2,
+"e": 198.6,
+"t": "On voit surtout ton pouce."
+},
+{
+"s": 198.6,
+"e": 200.4,
+"t": "Papa, t'es assis de quel côté ?"
+},
+{
+"s": 200.4,
+"e": 203.0,
+"t": "Tu règles la molette sur 1500 km à l'heure."
+},
+{
+"s": 203.0,
+"e": 204.6,
+"t": "T'attrapes le dossier et tu pars."
+},
+{
+"s": 204.8,
+"e": 206.8,
+"t": "Les champs deviennent des bombes de couleurs."
+},
+{
+"s": 206.8,
+"e": 209.2,
+"t": "Au loin, un trait gris traverse la campagne."
+},
+{
+"s": 209.2,
+"e": 211.4,
+"t": "Bientôt, tu distingues chaque fenêtre."
+},
+{
+"s": 211.4,
+"e": 213.8,
+"t": "Et ton père en train de zoomer sur ton pouce."
+},
+{
+"s": 213.8,
+"e": 215.8,
+"t": "Tu le dépasses sur le chemin qui longe la voie,"
+},
+{
+"s": 215.8,
+"e": 217.2,
+"t": "le dossier au-dessus de la tête."
+},
+{
+"s": 217.2,
+"e": 219.0,
+"t": "Ton père se retourne vers sa voisine."
+},
+{
+"s": 219.0,
+"e": 221.2,
+"t": "Vous aussi, vous avez vu un petit en suic bleu ?"
+},
+{
+"s": 221.2,
+"e": 221.8,
+"t": "Oui !"
+},
+{
+"s": 221.8,
+"e": 223.4,
+"t": "Il vous disait bonjour, je crois."
+},
+{
+"s": 223.4,
+"e": 226.6,
+"t": "À Lyon, tu l'attends sur le quai avec son dossier et deux cafés."
+},
+{
+"s": 226.6,
+"e": 228.2,
+"t": "Le deuxième, c'est pour la dame."
+},
+{
+"s": 228.2,
+"e": 230.0,
+"t": "À midi, il t'envoie une photo."
+},
+{
+"s": 230.0,
+"e": 231.0,
+"t": "Il a eu le poste."
+},
+{
+"s": 231.0,
+"e": 232.4,
+"t": "Sur sa nouvelle veste blanche,"
+},
+{
+"s": 232.4,
+"e": 233.6,
+"t": "ils ont brodé son nom."
+},
+{
+"s": 233.6,
+"e": 235.4,
+"t": "Et puis tu vois le message juste en dessous."
+},
+{
+"s": 235.4,
+"e": 237.8,
+"t": "Au fait, ta mère demande comment t'es allé à Lyon."
+},
+{
+"s": 237.8,
+"e": 238.8,
+"t": "On dit quoi ?"
+},
+{
+"s": 238.8,
+"e": 241.2,
+"t": "Le soir, Zoë t'attend devant le garage."
+},
+{
+"s": 241.2,
+"e": 243.2,
+"t": "Casces attachées, gourdes remplies,"
+},
+{
+"s": 243.2,
+"e": 245.0,
+"t": "monnaies pour les glaces dans la chaussette."
+},
+{
+"s": 245.0,
+"e": 247.0,
+"t": "Tu lui montres les 1500 sur le cadran."
+},
+{
+"s": 247.0,
+"e": 249.0,
+"t": "Ah ! Elle enlève son casque."
+},
+{
+"s": 249.0,
+"e": 250.2,
+"t": "T'avais dit demain."
+},
+{
+"s": 250.2,
+"e": 251.8,
+"t": "Mercredi, elle a piscine."
+},
+{
+"s": 251.8,
+"e": 254.2,
+"t": "Elle voudrait bien réussir à traverser le petit bassin"
+},
+{
+"s": 254.2,
+"e": 255.2,
+"t": "sans ses brassards."
+},
+{
+"s": 255.2,
+"e": 257.2,
+"t": "Jeudi, c'est le concert du collège."
+},
+{
+"s": 257.2,
+"e": 260.0,
+"t": "Alors elle entoure vendredi sur le calendrier de la cuisine."
+},
+{
+"s": 260.0,
+"e": 261.6,
+"t": "Puis elle te fait signer dans la case."
+},
+{
+"s": 261.6,
+"e": 264.2,
+"t": "Mercredi, tu choisis 200 km à l'heure."
+},
+{
+"s": 264.2,
+"e": 265.6,
+"t": "T'as une revanche à prendre."
+},
+{
+"s": 265.6,
+"e": 266.8,
+"t": "Ball au prisonnier."
+},
+{
+"s": 266.8,
+"e": 268.4,
+"t": "L'année dernière, t'as été éliminé"
+},
+{
+"s": 268.4,
+"e": 270.4,
+"t": "pendant que t'expliquais les règles à un nouveau."
+},
+{
+"s": 270.4,
+"e": 273.6,
+"t": "Lucas distribue 2 ballons à chacun des 20 joueurs de son équipe."
+},
+{
+"s": 273.6,
+"e": 275.6,
+"t": "Toi, t'es le dernier encore en jeu."
+},
+{
+"s": 275.6,
+"e": 277.2,
+"t": "Au premier lancé, il esquive."
+},
+{
+"s": 277.2,
+"e": 278.6,
+"t": "Au deuxième, on l'a."
+},
+{
+"s": 278.6,
+"e": 280.8,
+"t": "40 ballons partent dans ta direction."
+},
+{
+"s": 280.8,
+"e": 282.2,
+"t": "T'es en train d'esquiver le troisième"
+},
+{
+"s": 282.2,
+"e": 284.8,
+"t": "quand tu reconnais un truc que t'as pas vu depuis septembre."
+},
+{
+"s": 284.8,
+"e": 286.8,
+"t": "Ta gourde, sous les gradins."
+},
+{
+"s": 286.8,
+"e": 288.0,
+"t": "Tu vas la chercher."
+},
+{
+"s": 288.0,
+"e": 289.4,
+"t": "Tu sens ce qu'il y a dedans."
+},
+{
+"s": 289.4,
+"e": 291.2,
+"t": "Tu retournes la mettre sous les gradins."
+},
+{
+"s": 291.2,
+"e": 292.8,
+"t": "Tu rattrapes le dernier ballon."
+},
+{
+"s": 292.8,
+"e": 295.0,
+"t": "Le temps que Lucas crie, écartez-vous !"
+},
+{
+"s": 295.0,
+"e": 296.6,
+"t": "T'en as déjà renvoyé 20."
+},
+{
+"s": 296.6,
+"e": 297.6,
+"t": "Un par joueur."
+},
+{
+"s": 297.6,
+"e": 299.0,
+"t": "Toute son équipe est en prison."
+},
+{
+"s": 299.0,
+"e": 300.4,
+"t": "Le prof te prend à part."
+},
+{
+"s": 300.4,
+"e": 301.8,
+"t": "Depuis ton chrono de lundi,"
+},
+{
+"s": 301.8,
+"e": 305.0,
+"t": "il veut t'envoyer au championnat de France du 400 mètres, dimanche."
+},
+{
+"s": 305.0,
+"e": 307.0,
+"t": "Le collège a droit à une seule place."
+},
+{
+"s": 307.0,
+"e": 310.2,
+"t": "Tu vois ton nom écrit au crayon juste au-dessus de celui de Lucas."
+},
+{
+"s": 310.2,
+"e": 311.6,
+"t": "Je peux vous dire demain ?"
+},
+{
+"s": 311.6,
+"e": 314.0,
+"t": "À la récré, tu proposes un ping-pong à Lucas."
+},
+{
+"s": 314.0,
+"e": 315.4,
+"t": "Il te tend sa raquette."
+},
+{
+"s": 315.4,
+"e": 316.8,
+"t": "Tiens, débrouille-toi."
+},
+{
+"s": 316.8,
+"e": 317.8,
+"t": "Il s'éloigne."
+},
+{
+"s": 317.8,
+"e": 319.8,
+"t": "Derrière lui, la balle rebondit."
+},
+{
+"s": 319.8,
+"e": 322.2,
+"t": "Une fois, deux fois, trois fois."
+},
+{
+"s": 322.2,
+"e": 323.2,
+"t": "Il se retourne."
+},
+{
+"s": 323.2,
+"e": 325.0,
+"t": "Tu viens de te faire un service."
+},
+{
+"s": 325.0,
+"e": 326.8,
+"t": "Tu files en face pour le renvoyer."
+},
+{
+"s": 326.8,
+"e": 329.4,
+"t": "Et là, tu te fais un petit amorti derrière le filet."
+},
+{
+"s": 329.4,
+"e": 332.4,
+"t": "T'es tellement fier du coup que t'as failli oublier d'aller le chercher."
+},
+{
+"s": 332.4,
+"e": 334.2,
+"t": "La moitié de la cour t'encourage."
+},
+{
+"s": 334.2,
+"e": 335.4,
+"t": "L'autre moitié aussi."
+},
+{
+"s": 335.4,
+"e": 338.4,
+"t": "À 10 partout, tu frappes une balle qui touche le bord de la table."
+},
+{
+"s": 338.4,
+"e": 339.4,
+"t": "DOR !"
+},
+{
+"s": 339.4,
+"e": 340.4,
+"t": "Tu changes de côté."
+},
+{
+"s": 340.4,
+"e": 342.2,
+"t": "Ah non ! Elle touche le bord !"
+},
+{
+"s": 342.2,
+"e": 343.2,
+"t": "Tu repasses en face."
+},
+{
+"s": 343.2,
+"e": 344.8,
+"t": "Mais t'es un tricheur en fait !"
+},
+{
+"s": 344.8,
+"e": 346.8,
+"t": "Et là, Lucas attrape la balle au vol."
+},
+{
+"s": 347.0,
+"e": 350.0,
+"t": "Ça fait un quart d'heure que je regarde un mec s'embrouiller avec lui-même."
+},
+{
+"s": 350.0,
+"e": 351.6,
+"t": "Et je suis d'accord avec celui de gauche."
+},
+{
+"s": 351.6,
+"e": 352.6,
+"t": "Tu rigoles."
+},
+{
+"s": 352.6,
+"e": 353.6,
+"t": "Lui aussi."
+},
+{
+"s": 353.6,
+"e": 355.4,
+"t": "Avant de partir, il te rend la balle."
+},
+{
+"s": 355.4,
+"e": 358.2,
+"t": "Au championnat, il montre l'arrivée sur un écran géant."
+},
+{
+"s": 358.2,
+"e": 360.4,
+"t": "J'ai toujours rêvé de voir ma tête dessus."
+},
+{
+"s": 360.4,
+"e": 361.4,
+"t": "Profites-en."
+},
+{
+"s": 361.4,
+"e": 364.6,
+"t": "Ce soir-là, de ta fenêtre, tu le vois courir autour du quartier."
+},
+{
+"s": 364.6,
+"e": 366.6,
+"t": "Quand tu te couches, il court encore."
+},
+{
+"s": 366.6,
+"e": 370.0,
+"t": "Jeudi midi, à la cantine, tu soulèves le fromage de ta pizza."
+},
+{
+"s": 370.0,
+"e": 371.8,
+"t": "Toute la garniture vient avec."
+},
+{
+"s": 371.8,
+"e": 373.4,
+"t": "En dessous, il y a un bout de papier."
+},
+{
+"s": 373.4,
+"e": 374.6,
+"t": "C'est le menu de lundi."
+},
+{
+"s": 374.6,
+"e": 378.6,
+"t": "La 5000 km à l'heure au poignet et 50 minutes avant le cours d'histoire."
+},
+{
+"s": 378.6,
+"e": 381.0,
+"t": "Tu demandes à ton pote Nassim ce qu'il veut sur sa pizza."
+},
+{
+"s": 381.0,
+"e": 382.2,
+"t": "Une vraie tomate, déjà."
+},
+{
+"s": 382.2,
+"e": 385.8,
+"t": "Pour éviter les rues du centre, tu coupes par la terrasse du restaurant de ton oncle."
+},
+{
+"s": 385.8,
+"e": 390.4,
+"t": "Tu passes sous le store jaune et, au fond de la cour des cuisines, tu découvres une porte."
+},
+{
+"s": 390.4,
+"e": 392.8,
+"t": "Elle donne directement sur le ponton du lac."
+},
+{
+"s": 392.8,
+"e": 396.4,
+"t": "D'habitude, pour arriver là, tu dois faire tout le tour de la colline."
+},
+{
+"s": 396.4,
+"e": 397.8,
+"t": "Tu télances sur l'eau."
+},
+{
+"s": 397.8,
+"e": 400.0,
+"t": "Un pêcheur te voit traverser le lac en courant."
+},
+{
+"s": 400.0,
+"e": 403.4,
+"t": "Il regarde sa canne, il remonte sa ligne, il rentre chez lui."
+},
+{
+"s": 403.4,
+"e": 408.2,
+"t": "Tu franchis les alpes et t'arrives à Naples pile quand un pizza yolo sort de pizza du four."
+},
+{
+"s": 408.2,
+"e": 409.4,
+"t": "Il te demande si t'es pressé."
+},
+{
+"s": 409.4,
+"e": 410.8,
+"t": "Il me reste 32 minutes."
+},
+{
+"s": 410.8,
+"e": 411.8,
+"t": "Ah, ça va."
+},
+{
+"s": 411.8,
+"e": 413.6,
+"t": "T'habites où ? A côté de Grenoble."
+},
+{
+"s": 413.6,
+"e": 417.8,
+"t": "Au retour, t'as tes deux cartons sous le bras quand tu vois, sur la terrasse de ton oncle,"
+},
+{
+"s": 417.8,
+"e": 420.4,
+"t": "un serveur se prend les pieds dans la laisse d'un petit chien."
+},
+{
+"s": 420.4,
+"e": 423.0,
+"t": "Deux plateaux bascule, douze assiettes d'école."
+},
+{
+"s": 423.0,
+"e": 426.6,
+"t": "Une grosse part de lasagne fonce droit sur le brushing de ta preuve d'histoire."
+},
+{
+"s": 426.6,
+"e": 429.0,
+"t": "Ah, bah si elle est encore là, t'es large."
+},
+{
+"s": 429.0,
+"e": 431.6,
+"t": "Tu poses les pizzas, tu récupères les assiettes au vol."
+},
+{
+"s": 431.6,
+"e": 433.6,
+"t": "Sur chacune, y a le numéro de la table."
+},
+{
+"s": 433.6,
+"e": 435.6,
+"t": "Alors tant que tu y es, tu fais le service."
+},
+{
+"s": 435.6,
+"e": 438.4,
+"t": "Tu remets le serveur debout et tu redresse son e-papillon."
+},
+{
+"s": 438.4,
+"e": 442.4,
+"t": "Il reprend ses esprits avec deux plateaux vides et douze personnes qui l'applaudissent."
+},
+{
+"s": 442.4,
+"e": 444.4,
+"t": "Au fond de la terrasse, un monsieur lève la main."
+},
+{
+"s": 444.4,
+"e": 446.8,
+"t": "Ça fait quand même trois fois que je demande du pain !"
+},
+{
+"s": 446.8,
+"e": 450.0,
+"t": "Tu ressors la tête par la porte, tu lui poses une corbeille devant le nez."
+},
+{
+"s": 450.0,
+"e": 450.8,
+"t": "Pardon monsieur."
+},
+{
+"s": 450.8,
+"e": 453.2,
+"t": "A la sonnerie, Nassim ouvre son carton."
+},
+{
+"s": 453.2,
+"e": 454.6,
+"t": "Il a sa vraie tomate."
+},
+{
+"s": 454.6,
+"e": 455.6,
+"t": "Encore chaude."
+},
+{
+"s": 455.6,
+"e": 459.8,
+"t": "Le soir, cinq minutes avant le concert, le minibus des musiciens tombe en panne."
+},
+{
+"s": 459.8,
+"e": 462.0,
+"t": "Dans la salle, deux cents parents attendent."
+},
+{
+"s": 462.0,
+"e": 464.4,
+"t": "Sur scène, Nassim sert son micro."
+},
+{
+"s": 464.4,
+"e": 467.8,
+"t": "Il doit chanter pour la première fois de sa vie devant sa mère."
+},
+{
+"s": 467.8,
+"e": 468.8,
+"t": "Tu regardes la batterie."
+},
+{
+"s": 468.8,
+"e": 469.8,
+"t": "Le piano."
+},
+{
+"s": 469.8,
+"e": 470.8,
+"t": "La basse."
+},
+{
+"s": 470.8,
+"e": 471.6,
+"t": "La guitare."
+},
+{
+"s": 471.6,
+"e": 474.0,
+"t": "Lassim, dès que je te fais singe, tu commences."
+},
+{
+"s": 474.0,
+"e": 475.6,
+"t": "Tu sais jouer de tout ça, toi ?"
+},
+{
+"s": 475.6,
+"e": 477.4,
+"t": "Je connais les quatre premières mesures."
+},
+{
+"s": 477.4,
+"e": 479.4,
+"t": "Après, va falloir que tu chantes fort."
+},
+{
+"s": 479.4,
+"e": 482.8,
+"t": "Un coup de grosse caisse, un accord au piano, deux notes de basse,"
+},
+{
+"s": 482.8,
+"e": 484.8,
+"t": "un aller-retour sur les cordes de la guitare."
+},
+{
+"s": 484.8,
+"e": 487.8,
+"t": "Tu reviens juste à temps pour rattraper ta baguette en l'air."
+},
+{
+"s": 487.8,
+"e": 491.2,
+"t": "Sur les vidéos des parents, quatre garçons en suite bleu jouent ensemble."
+},
+{
+"s": 491.2,
+"e": 494.4,
+"t": "De temps en temps, il y en a même un cinquième qui passe tourner les pages."
+},
+{
+"s": 494.4,
+"e": 496.2,
+"t": "Nassim attaque le refrain."
+},
+{
+"s": 496.2,
+"e": 498.0,
+"t": "Toute la salle chante avec lui."
+},
+{
+"s": 498.0,
+"e": 501.4,
+"t": "Heureusement, ça fait trois minutes que tu joues les quatre premières mesures."
+},
+{
+"s": 501.4,
+"e": 504.4,
+"t": "Au premier rang, Zoé agit une feuille au-dessus de sa tête."
+},
+{
+"s": 504.4,
+"e": 505.4,
+"t": "C'est le calendrier."
+},
+{
+"s": 505.4,
+"e": 507.0,
+"t": "Elle a souligné ta signature."
+},
+{
+"s": 507.0,
+"e": 509.4,
+"t": "Vendredi matin, tu tentes en poignée à Zoé."
+},
+{
+"s": 509.4,
+"e": 511.4,
+"t": "Cette fois, c'est elle qui choisit."
+},
+{
+"s": 511.4,
+"e": 513.6,
+"t": "Elle tourne la molette jusqu'à 25."
+},
+{
+"s": 513.6,
+"e": 515.8,
+"t": "C'est la vitesse du vélo électrique de Mamie."
+},
+{
+"s": 515.8,
+"e": 517.6,
+"t": "Et Mamie, tout le monde la double."
+},
+{
+"s": 517.6,
+"e": 518.6,
+"t": "Ça se tient."
+},
+{
+"s": 518.6,
+"e": 521.6,
+"t": "Après l'école, Zoé s'installe sur son petit vélo rose."
+},
+{
+"s": 521.6,
+"e": 522.8,
+"t": "Tu lui tiens la salle."
+},
+{
+"s": 522.8,
+"e": 524.0,
+"t": "Deux coups de sonnette."
+},
+{
+"s": 524.0,
+"e": 526.0,
+"t": "Tu réponds en tapant deux fois dessous."
+},
+{
+"s": 526.0,
+"e": 526.8,
+"t": "Je suis là."
+},
+{
+"s": 526.8,
+"e": 527.6,
+"t": "Tu fais un pas."
+},
+{
+"s": 527.6,
+"e": 528.4,
+"t": "Frene !"
+},
+{
+"s": 528.4,
+"e": 532.4,
+"t": "En trois secondes, vous avez traversé l'allée et plongé dans la haie des voisins."
+},
+{
+"s": 532.4,
+"e": 533.8,
+"t": "Tu recraches une branche."
+},
+{
+"s": 533.8,
+"e": 536.2,
+"t": "À côté, une petite main dépasse des feuilles."
+},
+{
+"s": 536.2,
+"e": 537.6,
+"t": "J'aimerais bien descendre."
+},
+{
+"s": 537.6,
+"e": 538.8,
+"t": "Tu l'aides à se relever."
+},
+{
+"s": 538.8,
+"e": 540.4,
+"t": "Elle a le genou écorché."
+},
+{
+"s": 540.4,
+"e": 542.4,
+"t": "Tu lui proposes de recommencer sur la pelouse."
+},
+{
+"s": 542.4,
+"e": 544.0,
+"t": "Mais pourquoi t'as poussé ?"
+},
+{
+"s": 544.0,
+"e": 545.6,
+"t": "Je voulais juste que tu me tiennes."
+},
+{
+"s": 545.6,
+"e": 547.6,
+"t": "Et là, t'as rien à répondre."
+},
+{
+"s": 547.6,
+"e": 549.6,
+"t": "Sur le frigo, il y a ta convocation."
+},
+{
+"s": 549.6,
+"e": 552.8,
+"t": "T'as accepté de courir dimanche à 16h, à Paris."
+},
+{
+"s": 552.8,
+"e": 556.2,
+"t": "Juste à côté, Zoé a dessiné 8 bougies sur le calendrier."
+},
+{
+"s": 556.2,
+"e": 557.4,
+"t": "Son anniversaire."
+},
+{
+"s": 557.4,
+"e": 559.8,
+"t": "Dimanche, 16h30, à la maison."
+},
+{
+"s": 559.8,
+"e": 563.2,
+"t": "En dessous, avec son feutre rose, elle a écrit « Calte-en ? »"
+},
+{
+"s": 563.2,
+"e": 565.2,
+"t": "T'envoies la photo du calendrier à Lucas."
+},
+{
+"s": 565.2,
+"e": 568.2,
+"t": "Il te répond avec un emoji d'escargot et un petit gâteau."
+},
+{
+"s": 568.2,
+"e": 572.4,
+"t": "samedi, tu décides de lui préparer un cadeau que personne d'autre pourrait lui faire."
+},
+{
+"s": 572.4,
+"e": 576.2,
+"t": "Sur sa carte du monde, 4 punaises marquent les endroits où elle rêve d'aller."
+},
+{
+"s": 576.2,
+"e": 580.6,
+"t": "Tu lui empruntes son lapin en peluche et tu règles la montre sur 15 000 km à l'heure."
+},
+{
+"s": 580.6,
+"e": 583.6,
+"t": "Première photo, le lapin et toi devant les pyramides."
+},
+{
+"s": 583.6,
+"e": 586.6,
+"t": "Deuxième photo, tous les deux sur la grande muraille de Chine."
+},
+{
+"s": 586.6,
+"e": 588.6,
+"t": "À New York, devant la Statue de la Liberté,"
+},
+{
+"s": 588.6,
+"e": 590.8,
+"t": "tu lui fais tenir une glace en guise de torches."
+},
+{
+"s": 590.8,
+"e": 593.8,
+"t": "À Paris, tu coince la tour Eiffel entre ses deux oreilles."
+},
+{
+"s": 593.8,
+"e": 596.2,
+"t": "T'envoies les 4 selfies à ton prof de Géot."
+},
+{
+"s": 596.2,
+"e": 598.0,
+"t": "Il te félicite pour tes montages."
+},
+{
+"s": 598.0,
+"e": 602.2,
+"t": "Il te conseille quand même d'effacer le touriste qui mange un sandwich derrière toi en Égypte."
+},
+{
+"s": 602.2,
+"e": 603.4,
+"t": "Tu retournes en Égypte."
+},
+{
+"s": 603.4,
+"e": 604.8,
+"t": "Le monsieur est toujours là."
+},
+{
+"s": 604.8,
+"e": 607.0,
+"t": "Maintenant, il donne des miettes au pigeon."
+},
+{
+"s": 607.0,
+"e": 609.2,
+"t": "T'attends qu'il s'en aille et tu refais la photo."
+},
+{
+"s": 609.2,
+"e": 611.0,
+"t": "Mon prof te répond dans la minute."
+},
+{
+"s": 611.0,
+"e": 613.0,
+"t": "Bah pourquoi t'as rajouté 40 pigeons ?"
+},
+{
+"s": 613.0,
+"e": 615.8,
+"t": "Dimanche matin, tu colles les selfies dans un album."
+},
+{
+"s": 615.8,
+"e": 618.4,
+"t": "Tu laisses la dernière page vide avec juste une légende."
+},
+{
+"s": 618.4,
+"e": 621.2,
+"t": "Zoé et son grand frère chez le marchand de glace."
+},
+{
+"s": 621.2,
+"e": 624.2,
+"t": "Pour gagner ta course à Paris et rentrer à temps pour l'anniversaire,"
+},
+{
+"s": 624.2,
+"e": 626.0,
+"t": "tu pousses la molette jusqu'au bout."
+},
+{
+"s": 626.0,
+"e": 627.6,
+"t": "20 000 km à l'heure."
+},
+{
+"s": 627.6,
+"e": 630.4,
+"t": "Au stade, tout en haut des tribunes, t'aperçois Lucas."
+},
+{
+"s": 630.6,
+"e": 631.8,
+"t": "Il brandit une pancarte."
+},
+{
+"s": 631.8,
+"e": 633.2,
+"t": "Allez les scargos !"
+},
+{
+"s": 633.2,
+"e": 635.6,
+"t": "Et pour la première fois, ça te fait plaisir."
+},
+{
+"s": 635.6,
+"e": 637.2,
+"t": "Tu poses les mains sur la piste."
+},
+{
+"s": 637.2,
+"e": 638.3,
+"t": "Le départ est donné."
+},
+{
+"s": 638.3,
+"e": 640.9,
+"t": "Ton voisin a décollé son pied de 2 mm."
+},
+{
+"s": 640.9,
+"e": 643.6,
+"t": "Dans les tribunes, un monsieur vient de renverser son popcorn."
+},
+{
+"s": 643.6,
+"e": 645.3,
+"t": "Les grains flottent au-dessus de sa tête."
+},
+{
+"s": 645.3,
+"e": 646.4,
+"t": "Tu pourrais les compter."
+},
+{
+"s": 646.4,
+"e": 649.7,
+"t": "Alors, par curiosité, tu fais le tour de la piste en marchant."
+},
+{
+"s": 649.7,
+"e": 652.6,
+"t": "Quand tu franchis la ligne, les autres ont encore les mains par terre."
+},
+{
+"s": 652.6,
+"e": 655.5,
+"t": "Sur l'écran du stade, à côté de ton nom, ça y est."
+},
+{
+"s": 655.5,
+"e": 656.8,
+"t": "Champion de France."
+},
+{
+"s": 656.8,
+"e": 658.3,
+"t": "Ton visage apparaît en gros."
+},
+{
+"s": 658.3,
+"e": 660.6,
+"t": "T'as imaginé toute la semaine ce que ça te ferait."
+},
+{
+"s": 660.6,
+"e": 663.9,
+"t": "Et là, tu repenses à Lucas qui courait tout seul sous les lampadaires."
+},
+{
+"s": 663.9,
+"e": 665.1,
+"t": "Tu retires ta montre."
+},
+{
+"s": 665.1,
+"e": 666.6,
+"t": "Le petit cadenas reste allumé."
+},
+{
+"s": 666.6,
+"e": 669.5,
+"t": "Même sans elle, t'es coincé à 20 000 jusqu'à minuit."
+},
+{
+"s": 669.5,
+"e": 670.6,
+"t": "Tu la montres au prof."
+},
+{
+"s": 670.6,
+"e": 673.7,
+"t": "Au dos de ton dossard, tu lui expliques par écrit comment t'as gagné."
+},
+{
+"s": 673.7,
+"e": 675.9,
+"t": "Tu lui demandes de retirer ton nom du classement."
+},
+{
+"s": 675.9,
+"e": 678.3,
+"t": "En repartant, tu lèves les yeux vers les tribunes."
+},
+{
+"s": 678.3,
+"e": 679.9,
+"t": "Lucas retourne sa pancarte."
+},
+{
+"s": 679.9,
+"e": 681.3,
+"t": "Au dos, il a écrit,"
+},
+{
+"s": 681.3,
+"e": 683.4,
+"t": "« Phil, c'est l'anniversaire de ta sœur ! »"
+},
+{
+"s": 683.4,
+"e": 685.5,
+"t": "À 16h29, t'es à la maison."
+},
+{
+"s": 685.5,
+"e": 688.0,
+"t": "Assi à côté de Zoé, l'album sur les genoux."
+},
+{
+"s": 688.0,
+"e": 689.0,
+"t": "T'as réussi."
+},
+{
+"s": 689.0,
+"e": 690.9,
+"t": "Enfin, c'est ce que tu crois."
+},
+{
+"s": 690.9,
+"e": 692.9,
+"t": "Ta mère arrive de la cuisine avec le gâteau."
+},
+{
+"s": 692.9,
+"e": 694.7,
+"t": "Tu te lèves pour lui dégager le passage."
+},
+{
+"s": 694.7,
+"e": 697.3,
+"t": "Quand tu te reçois, elle a avancé d'un centimètre."
+},
+{
+"s": 697.3,
+"e": 699.0,
+"t": "Tu regardes la trottoise de l'horloge."
+},
+{
+"s": 699.0,
+"e": 700.1,
+"t": "Elle bouge à peine."
+},
+{
+"s": 700.1,
+"e": 702.2,
+"t": "Pour les autres, la fête dure une heure."
+},
+{
+"s": 702.2,
+"e": 704.3,
+"t": "Pour toi, elle va durer des semaines."
+},
+{
+"s": 704.3,
+"e": 705.9,
+"t": "Tu lis toutes tes bandes dessinées."
+},
+{
+"s": 705.9,
+"e": 708.3,
+"t": "Tu termines le puzzle de 3000 pièces de ton père."
+},
+{
+"s": 708.3,
+"e": 710.9,
+"t": "Tu démonques le canapé pour trouver la dernière pièce."
+},
+{
+"s": 710.9,
+"e": 712.4,
+"t": "Tu remonques le canapé."
+},
+{
+"s": 712.4,
+"e": 713.5,
+"t": "Elle était sous ton pied."
+},
+{
+"s": 713.5,
+"e": 715.7,
+"t": "Et ta mère arrive enfin au bout de la table."
+},
+{
+"s": 715.7,
+"e": 718.0,
+"t": "Tu te penches pour être sur la photo avec Zoé."
+},
+{
+"s": 718.0,
+"e": 721.4,
+"t": "Tu souffles tout doucement sur une mèche de cheveux qui lui tombe dans les yeux."
+},
+{
+"s": 721.4,
+"e": 723.1,
+"t": "Les vies bougies s'éteignent d'un coup."
+},
+{
+"s": 723.1,
+"e": 725.9,
+"t": "Sur la vidéo de maman, on entend un grand courant d'air."
+},
+{
+"s": 725.9,
+"e": 727.1,
+"t": "Tu es la voix de Zoé."
+},
+{
+"s": 727.1,
+"e": 728.5,
+"t": "Vous pouvez les rallumer ?"
+},
+{
+"s": 728.5,
+"e": 730.2,
+"t": "J'ai même pas eu le temps de faire mon vœu."
+},
+{
+"s": 730.2,
+"e": 732.0,
+"t": "Assi à 20 centimètres d'elle,"
+},
+{
+"s": 732.0,
+"e": 734.6,
+"t": "t'as attendu des heures pour entendre cette phrase en entier."
+},
+{
+"s": 734.6,
+"e": 737.6,
+"t": "Quand elle ouvre ton album, elle s'arrête sur la page vide."
+},
+{
+"s": 737.6,
+"e": 739.9,
+"t": "Elle dessine une petite glace au feutre rose."
+},
+{
+"s": 739.9,
+"e": 742.1,
+"t": "À côté, elle écrit un seul mot."
+},
+{
+"s": 742.1,
+"e": 742.8,
+"t": "Quand ?"
+},
+{
+"s": 742.8,
+"e": 744.5,
+"t": "Le lendemain matin, tu remets la montre"
+},
+{
+"s": 744.5,
+"e": 746.6,
+"t": "et tu tournes la molette jusqu'à ta vitesse d'avant."
+},
+{
+"s": 746.6,
+"e": 747.9,
+"t": "10 km à l'heure."
+},
+{
+"s": 747.9,
+"e": 750.1,
+"t": "Aujourd'hui, t'as un seul endroit où aller."
+},
+{
+"s": 750.1,
+"e": 752.3,
+"t": "Après le collège, tu prends la monnaie pour les glaces"
+},
+{
+"s": 752.3,
+"e": 754.0,
+"t": "et tu frappes à la porte de sa chambre."
+},
+{
+"s": 754.0,
+"e": 754.8,
+"t": "Personne."
+},
+{
+"s": 754.8,
+"e": 756.6,
+"t": "En bas, le garage est ouvert."
+},
+{
+"s": 756.6,
+"e": 759.5,
+"t": "Et de l'autre côté de la rue, t'entends deux petits coups de sonnette."
+},
+{
+"s": 759.5,
+"e": 760.7,
+"t": "Tu cours jusqu'au coin."
+},
+{
+"s": 760.7,
+"e": 762.8,
+"t": "Zoé s'entraînait toute seule sur le parking."
+},
+{
+"s": 762.8,
+"e": 765.4,
+"t": "Tu vois les bouteilles d'eau qu'elle a disposées pour faire un slalom."
+},
+{
+"s": 765.4,
+"e": 767.1,
+"t": "La dernière roule encore par terre."
+},
+{
+"s": 767.1,
+"e": 769.6,
+"t": "Et maintenant, elle descend la grande côte du lac."
+},
+{
+"s": 769.6,
+"e": 771.2,
+"t": "Ses pieds ont quitté les pédales."
+},
+{
+"s": 771.2,
+"e": 773.5,
+"t": "En bas, la rue se termine par le ponton."
+},
+{
+"s": 773.5,
+"e": 774.8,
+"t": "Et Zoé, c'est pas nager."
+},
+{
+"s": 774.8,
+"e": 775.9,
+"t": "Tu tombes la molette."
+},
+{
+"s": 775.9,
+"e": 777.1,
+"t": "Le cadena est fermé."
+},
+{
+"s": 777.1,
+"e": 779.0,
+"t": "Tu tires dessus de toutes tes forces."
+},
+{
+"s": 779.0,
+"e": 779.7,
+"t": "Rien."
+},
+{
+"s": 779.7,
+"e": 780.9,
+"t": "Lucas sort de chez lui."
+},
+{
+"s": 780.9,
+"e": 783.1,
+"t": "Il voit passer Zoé et se lance derrière elle."
+},
+{
+"s": 783.1,
+"e": 784.8,
+"t": "Il court deux fois plus vite que toi."
+},
+{
+"s": 784.8,
+"e": 786.4,
+"t": "Pourtant, l'écart se creuse."
+},
+{
+"s": 786.4,
+"e": 789.0,
+"t": "Et devant lui, la route fait tout le tour de la colline."
+},
+{
+"s": 789.0,
+"e": 790.1,
+"t": "T'arrives au virage."
+},
+{
+"s": 790.1,
+"e": 791.8,
+"t": "En contrebas, entre deux maisons,"
+},
+{
+"s": 791.8,
+"e": 793.7,
+"t": "tu vois dépasser un bout de toile jaune."
+},
+{
+"s": 793.7,
+"e": 795.1,
+"t": "Le restaurant de ton oncle."
+},
+{
+"s": 795.1,
+"e": 796.7,
+"t": "Jeudi, avec les pizzas,"
+},
+{
+"s": 796.7,
+"e": 799.3,
+"t": "t'as juste eu à traverser la cour pour arriver au ponton."
+},
+{
+"s": 799.3,
+"e": 800.5,
+"t": "Tu changes de direction."
+},
+{
+"s": 800.5,
+"e": 801.8,
+"t": "Tu plonges sous le store."
+},
+{
+"s": 801.8,
+"e": 804.0,
+"t": "Tu sautes par-dessus la laisse du même petit chien."
+},
+{
+"s": 804.0,
+"e": 806.6,
+"t": "Tu traverses la cour et tu pousses la porte avec l'épaule."
+},
+{
+"s": 806.6,
+"e": 807.8,
+"t": "Tes jambes te brûlent."
+},
+{
+"s": 807.8,
+"e": 810.2,
+"t": "T'avais oublié à quel point ça faisait mal de courir."
+},
+{
+"s": 810.2,
+"e": 811.6,
+"t": "Le vélo passe devant toi."
+},
+{
+"s": 811.6,
+"e": 812.8,
+"t": "Une roue sur le ponton."
+},
+{
+"s": 812.8,
+"e": 813.7,
+"t": "Puis la deuxième."
+},
+{
+"s": 813.7,
+"e": 815.0,
+"t": "Deux petits coups de sonnette."
+},
+{
+"s": 815.0,
+"e": 816.1,
+"t": "Tu te jettes en avant."
+},
+{
+"s": 816.1,
+"e": 817.5,
+"t": "Tes doigts accrochent la selle."
+},
+{
+"s": 817.5,
+"e": 819.1,
+"t": "Tu passes l'autre bras autour de Zoé"
+},
+{
+"s": 819.1,
+"e": 821.0,
+"t": "et vous tombez tous les deux sur les planches."
+},
+{
+"s": 821.0,
+"e": 823.0,
+"t": "Le vélo, lui, continue tout droit."
+},
+{
+"s": 823.0,
+"e": 824.2,
+"t": "Un grand plouf."
+},
+{
+"s": 824.2,
+"e": 825.6,
+"t": "Et plus rien."
+},
+{
+"s": 825.6,
+"e": 827.2,
+"t": "Zoé a les yeux fermés."
+},
+{
+"s": 827.2,
+"e": 829.1,
+"t": "Elle sert tellement fort le cordon de ta capuche"
+},
+{
+"s": 829.1,
+"e": 830.9,
+"t": "que t'as plus qu'un œil qui dépasse."
+},
+{
+"s": 830.9,
+"e": 832.9,
+"t": "Tu sens deux petits coups contre ton poignet."
+},
+{
+"s": 832.9,
+"e": 834.9,
+"t": "Alors tu tapes deux fois dans le creux de sa main."
+},
+{
+"s": 834.9,
+"e": 835.8,
+"t": "Je suis là."
+},
+{
+"s": 835.8,
+"e": 838.1,
+"t": "Cette fois, elle te sert avec les deux bras."
+},
+{
+"s": 838.1,
+"e": 839.0,
+"t": "Lucas arrive."
+},
+{
+"s": 839.0,
+"e": 839.9,
+"t": "Plié en deux."
+},
+{
+"s": 839.9,
+"e": 841.2,
+"t": "T'avais ni combien là ?"
+},
+{
+"s": 841.2,
+"e": 841.9,
+"t": "10."
+},
+{
+"s": 841.9,
+"e": 842.8,
+"t": "10 000 ?"
+},
+{
+"s": 842.8,
+"e": 843.5,
+"t": "10."
+},
+{
+"s": 843.5,
+"e": 844.8,
+"t": "J'ai coupé par les cuisines."
+},
+{
+"s": 844.8,
+"e": 847.5,
+"t": "Un peu plus tard, papa repêche le vélo avec un râteau."
+},
+{
+"s": 847.5,
+"e": 850.3,
+"t": "T'es persuadé que Zoé voudra plus jamais monter dessus."
+},
+{
+"s": 850.3,
+"e": 852.2,
+"t": "Elle, elle vérifie juste un truc."
+},
+{
+"s": 852.2,
+"e": 853.3,
+"t": "Deux petits coups de sonnette."
+},
+{
+"s": 853.3,
+"e": 854.6,
+"t": "Bon, elle marche."
+},
+{
+"s": 854.6,
+"e": 855.4,
+"t": "On réessaie ?"
+},
+{
+"s": 855.4,
+"e": 856.9,
+"t": "Vous retournez sur le parking."
+},
+{
+"s": 856.9,
+"e": 858.7,
+"t": "Zoé remet ses bouteilles en place."
+},
+{
+"s": 858.7,
+"e": 859.7,
+"t": "Tu tiens la selle."
+},
+{
+"s": 859.7,
+"e": 862.1,
+"t": "Au dixième passage, elle te dit que tu peux lâcher."
+},
+{
+"s": 862.1,
+"e": 864.5,
+"t": "Tu cours à côté d'elle et tu lèves les deux mains."
+},
+{
+"s": 864.5,
+"e": 866.8,
+"t": "Ça fait déjà deux tours qu'elle roule toute seule."
+},
+{
+"s": 866.8,
+"e": 869.7,
+"t": "Ce soir-là, vous remplissez la dernière page de l'album."
+},
+{
+"s": 869.7,
+"e": 871.8,
+"t": "Sur la photo, devant le marchand de glace,"
+},
+{
+"s": 871.8,
+"e": 873.5,
+"t": "Zoé a du chocolat plein le nez."
+},
+{
+"s": 873.5,
+"e": 875.8,
+"t": "Toi, t'as une boule de fraise collée sur la joue."
+},
+{
+"s": 875.8,
+"e": 878.3,
+"t": "La semaine suivante, pour le 400 mètres du collège,"
+},
+{
+"s": 878.3,
+"e": 879.7,
+"t": "tu laisses la montrer à la maison."
+},
+{
+"s": 879.7,
+"e": 882.0,
+"t": "Dans le dernier virage, t'as les jambes qui brûlent."
+},
+{
+"s": 882.0,
+"e": 883.2,
+"t": "Tu dépasses un garçon."
+},
+{
+"s": 883.2,
+"e": 884.4,
+"t": "T'en passes un deuxième."
+},
+{
+"s": 884.4,
+"e": 885.6,
+"t": "À 3 mètres de la ligne,"
+},
+{
+"s": 885.6,
+"e": 887.4,
+"t": "il y en a encore un que tu peux aller chercher."
+},
+{
+"s": 887.4,
+"e": 888.7,
+"t": "Tu vas le chercher."
+},
+{
+"s": 888.7,
+"e": 889.6,
+"t": "Lucas gagne."
+},
+{
+"s": 889.6,
+"e": 891.6,
+"t": "Toi, tu finis cinquième sur trente."
+},
+{
+"s": 891.6,
+"e": 892.7,
+"t": "Cinquième !"
+},
+{
+"s": 892.7,
+"e": 895.7,
+"t": "C'est la première fois que tu termines une course à la force de tes jambes"
+},
+{
+"s": 895.7,
+"e": 898.1,
+"t": "et qu'il reste encore 25 personnes derrière toi."
+},
+{
+"s": 898.1,
+"e": 899.6,
+"t": "Lucas te saute dessus."
+},
+{
+"s": 899.6,
+"e": 901.1,
+"t": "Sa mère vous prend en photo."
+},
+{
+"s": 901.1,
+"e": 904.6,
+"t": "Le lendemain, le prof l'a fait afficher sur l'écran géant à l'entrée du collège."
+},
+{
+"s": 904.6,
+"e": 906.8,
+"t": "Lucas a enfin sa tête en géant."
+},
+{
+"s": 906.8,
+"e": 908.8,
+"t": "Bon, il a aussi ton nacelle sur le nez."
+},
+{
+"s": 908.8,
+"e": 910.8,
+"t": "Mais il a demandé qu'on laisse la photo toute l'année."
+},
+{
+"s": 910.8,
+"e": 912.9,
+"t": "Quelques jours plus tard, ça sonne à la porte."
+},
+{
+"s": 912.9,
+"e": 914.4,
+"t": "C'est Gérard, le policier."
+},
+{
+"s": 914.4,
+"e": 915.6,
+"t": "Il te tend une photo."
+},
+{
+"s": 915.6,
+"e": 917.9,
+"t": "Dis-moi, vous êtes combien dans ta famille ?"
+},
+{
+"s": 917.9,
+"e": 922.2,
+"t": "Même rue, même radar, limitation à trente, vitesse enregistrée."
+},
+{
+"s": 922.2,
+"e": 924.0,
+"t": "20 000 km à l'heure."
+},
+{
+"s": 924.0,
+"e": 925.4,
+"t": "Tu cours voir dans ta chambre."
+},
+{
+"s": 925.4,
+"e": 926.6,
+"t": "La montre a disparu."
+},
+{
+"s": 926.6,
+"e": 927.8,
+"t": "Ta mère met ses lunettes."
+},
+{
+"s": 927.8,
+"e": 931.3,
+"t": "Sur la photo, on distingue une robe de chambre à carreau, des chaussons"
+},
+{
+"s": 931.3,
+"e": 934.2,
+"t": "et sous le bras du conducteur, une baguette tradition."
+},
+{
+"s": 934.2,
+"e": 936.5,
+"t": "À ce moment-là, la porte de la cuisine s'ouvre."
+},
+{
+"s": 936.5,
+"e": 937.6,
+"t": "Qui veut du pain ?"
+},
+{
+"s": 937.6,
+"e": 938.4,
+"t": "Papi ?"
+},
+{
+"s": 938.4,
+"e": 941.2,
+"t": "Il regarde la photo puis la montre orange à son poignet."
+},
+{
+"s": 941.2,
+"e": 942.6,
+"t": "Il hausse les épaules."
+},
+{
+"s": 942.6,
+"e": 944.9,
+"t": "Bah quoi ? La boulangerie allait fermer ?"
+}
+]
+}
