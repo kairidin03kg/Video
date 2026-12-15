@@ -12,7 +12,7 @@ python3 - $O/cuts.txt $DUR > $O/stats.txt <<'PY'
 import sys, numpy as np
 c = np.loadtxt(sys.argv[1]); D = float(sys.argv[2]); d = np.diff(np.r_[0, c, D])
 print(f"duration {D:.0f}s  shots {len(d)}  mean {d.mean():.2f}s  median {np.median(d):.2f}s  max {d.max():.1f}s")
-for a, b in [(0, 30), (30, 60), (60, 180), (180, D)]:
+for a, b in [(a, b) for a, b in [(0, 30), (30, 60), (60, 180), (180, D)] if b <= D + 1 and b > a]:
     m = ((c >= a) & (c < b)).sum(); print(f"{a:>4.0f}-{b:<5.0f}s: {m} cuts, {m/(b-a):.2f}/s")
 PY
 cat $O/stats.txt
