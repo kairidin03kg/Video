@@ -3,7 +3,7 @@
 Длительность: 55:49. Формула конкурента: цитата обидчика → тире → поворот.
 
 ## НАЗВАНИЕ (главное)
-"Mom, Don't Come — You'll Embarrass Us," My Daughter Said Before Her Wedding. She Didn't Know I Owned The Venue
+"You'll Embarrass Us," My Daughter Said Before Her Wedding — She Didn't Know I Owned The Venue
 
 ## Запасные
 1. My Daughter Uninvited Me From Her Wedding To Please Her Rich Mother-In-Law — She Didn't Know Who Owned The Estate
