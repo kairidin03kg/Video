@@ -1,0 +1,178 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Luckiest Guy,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,8,5,8,50,50,1395,1
+Style: Title,Luckiest Guy,122,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,9,6,8,40,40,215,1
+Style: End,Luckiest Guy,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,9,6,8,40,40,1390,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:01:03.10,Title,,0,0,0,,{\fad(0,200)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}90 SECONDS\N{\c&H003FD2FF}TO SAVE HIM
+Dialogue: 0,0:00:00.15,0:00:00.45,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}LEO{\c&H00FFFFFF\fscx100\fscy100} IS STILL
+Dialogue: 0,0:00:00.45,0:00:00.69,Cap,,0,0,0,,LEO {\c&H003FD2FF\fscx114\fscy114}IS{\c&H00FFFFFF\fscx100\fscy100} STILL
+Dialogue: 0,0:00:00.69,0:00:01.11,Cap,,0,0,0,,LEO IS {\c&H003FD2FF\fscx114\fscy114}STILL{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:01.11,0:00:01.84,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}INSIDE.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:02.31,0:00:02.54,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}AND{\c&H00FFFFFF\fscx100\fscy100} THE SMOKE
+Dialogue: 0,0:00:02.54,0:00:02.77,Cap,,0,0,0,,AND {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} SMOKE
+Dialogue: 0,0:00:02.77,0:00:03.09,Cap,,0,0,0,,AND THE {\c&H003FD2FF\fscx114\fscy114}SMOKE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:03.09,0:00:03.60,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}TRIGGERED{\c&H00FFFFFF\fscx100\fscy100} THE
+Dialogue: 0,0:00:03.60,0:00:03.83,Cap,,0,0,0,,TRIGGERED {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:03.83,0:00:04.24,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}SCHOOL'S{\c&H00FFFFFF\fscx100\fscy100} EMERGENCY
+Dialogue: 0,0:00:04.24,0:00:04.75,Cap,,0,0,0,,SCHOOL'S {\c&H003FD2FF\fscx114\fscy114}EMERGENCY{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:04.75,0:00:05.36,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}SYSTEM.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:05.36,0:00:05.61,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} LAB DOOR
+Dialogue: 0,0:00:05.61,0:00:05.87,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}LAB{\c&H00FFFFFF\fscx100\fscy100} DOOR
+Dialogue: 0,0:00:05.87,0:00:06.18,Cap,,0,0,0,,THE LAB {\c&H003FD2FF\fscx114\fscy114}DOOR{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:06.18,0:00:06.39,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}IS{\c&H00FFFFFF\fscx100\fscy100} LOCKED.
+Dialogue: 0,0:00:06.39,0:00:07.04,Cap,,0,0,0,,IS {\c&H003FD2FF\fscx114\fscy114}LOCKED.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:07.04,0:00:08.22,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}ELECTRONIC.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:08.22,0:00:08.69,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}NOBODY{\c&H00FFFFFF\fscx100\fscy100} HAS THE
+Dialogue: 0,0:00:08.69,0:00:08.98,Cap,,0,0,0,,NOBODY {\c&H003FD2FF\fscx114\fscy114}HAS{\c&H00FFFFFF\fscx100\fscy100} THE
+Dialogue: 0,0:00:08.98,0:00:09.27,Cap,,0,0,0,,NOBODY HAS {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:09.27,0:00:09.87,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}CODE.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:09.87,0:00:10.14,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} FIRE DEPARTMENT
+Dialogue: 0,0:00:10.14,0:00:10.48,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}FIRE{\c&H00FFFFFF\fscx100\fscy100} DEPARTMENT
+Dialogue: 0,0:00:10.48,0:00:11.14,Cap,,0,0,0,,THE FIRE {\c&H003FD2FF\fscx114\fscy114}DEPARTMENT{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:11.14,0:00:11.37,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}IS{\c&H00FFFFFF\fscx100\fscy100} NINE MINUTES
+Dialogue: 0,0:00:11.37,0:00:11.70,Cap,,0,0,0,,IS {\c&H003FD2FF\fscx114\fscy114}NINE{\c&H00FFFFFF\fscx100\fscy100} MINUTES
+Dialogue: 0,0:00:11.70,0:00:12.20,Cap,,0,0,0,,IS NINE {\c&H003FD2FF\fscx114\fscy114}MINUTES{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:12.20,0:00:12.77,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}AWAY.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:12.77,0:00:13.05,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}LEO{\c&H00FFFFFF\fscx100\fscy100} HAS MAYBE
+Dialogue: 0,0:00:13.05,0:00:13.33,Cap,,0,0,0,,LEO {\c&H003FD2FF\fscx114\fscy114}HAS{\c&H00FFFFFF\fscx100\fscy100} MAYBE
+Dialogue: 0,0:00:13.33,0:00:13.72,Cap,,0,0,0,,LEO HAS {\c&H003FD2FF\fscx114\fscy114}MAYBE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:13.72,0:00:14.16,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}NINETY{\c&H00FFFFFF\fscx100\fscy100} SECONDS.
+Dialogue: 0,0:00:14.16,0:00:14.91,Cap,,0,0,0,,NINETY {\c&H003FD2FF\fscx114\fscy114}SECONDS.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:15.38,0:00:15.60,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}AND{\c&H00FFFFFF\fscx100\fscy100} THERE'S A
+Dialogue: 0,0:00:15.60,0:00:15.95,Cap,,0,0,0,,AND {\c&H003FD2FF\fscx114\fscy114}THERE'S{\c&H00FFFFFF\fscx100\fscy100} A
+Dialogue: 0,0:00:15.95,0:00:16.08,Cap,,0,0,0,,AND THERE'S {\c&H003FD2FF\fscx114\fscy114}A{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:16.08,0:00:16.42,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}CAMERA{\c&H00FFFFFF\fscx100\fscy100} IN EVERY
+Dialogue: 0,0:00:16.42,0:00:16.60,Cap,,0,0,0,,CAMERA {\c&H003FD2FF\fscx114\fscy114}IN{\c&H00FFFFFF\fscx100\fscy100} EVERY
+Dialogue: 0,0:00:16.60,0:00:16.90,Cap,,0,0,0,,CAMERA IN {\c&H003FD2FF\fscx114\fscy114}EVERY{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:16.90,0:00:17.54,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}HALLWAY.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:18.01,0:00:18.23,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}IF{\c&H00FFFFFF\fscx100\fscy100} YOU DO
+Dialogue: 0,0:00:18.23,0:00:18.51,Cap,,0,0,0,,IF {\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} DO
+Dialogue: 0,0:00:18.51,0:00:18.73,Cap,,0,0,0,,IF YOU {\c&H003FD2FF\fscx114\fscy114}DO{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:18.73,0:00:19.27,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}ANYTHING,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:19.27,0:00:19.82,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}EVERYONE{\c&H00FFFFFF\fscx100\fscy100} SEES.
+Dialogue: 0,0:00:19.82,0:00:20.39,Cap,,0,0,0,,EVERYONE {\c&H003FD2FF\fscx114\fscy114}SEES.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:20.39,0:00:20.66,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} CAMERAS SEE.
+Dialogue: 0,0:00:20.66,0:00:21.15,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}CAMERAS{\c&H00FFFFFF\fscx100\fscy100} SEE.
+Dialogue: 0,0:00:21.15,0:00:21.67,Cap,,0,0,0,,THE CAMERAS {\c&H003FD2FF\fscx114\fscy114}SEE.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:21.67,0:00:21.96,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} GRAY CAR
+Dialogue: 0,0:00:21.96,0:00:22.31,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}GRAY{\c&H00FFFFFF\fscx100\fscy100} CAR
+Dialogue: 0,0:00:22.31,0:00:22.61,Cap,,0,0,0,,THE GRAY {\c&H003FD2FF\fscx114\fscy114}CAR{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:22.61,0:00:23.21,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}SEES.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:23.68,0:00:23.90,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} THINK ABOUT
+Dialogue: 0,0:00:23.90,0:00:24.21,Cap,,0,0,0,,YOU {\c&H003FD2FF\fscx114\fscy114}THINK{\c&H00FFFFFF\fscx100\fscy100} ABOUT
+Dialogue: 0,0:00:24.21,0:00:24.53,Cap,,0,0,0,,YOU THINK {\c&H003FD2FF\fscx114\fscy114}ABOUT{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:24.53,0:00:24.70,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}IT{\c&H00FFFFFF\fscx100\fscy100} FOR ONE
+Dialogue: 0,0:00:24.70,0:00:24.93,Cap,,0,0,0,,IT {\c&H003FD2FF\fscx114\fscy114}FOR{\c&H00FFFFFF\fscx100\fscy100} ONE
+Dialogue: 0,0:00:24.93,0:00:25.15,Cap,,0,0,0,,IT FOR {\c&H003FD2FF\fscx114\fscy114}ONE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:25.15,0:00:25.75,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}SECOND.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:25.75,0:00:26.07,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THEN{\c&H00FFFFFF\fscx100\fscy100} YOU RUN.
+Dialogue: 0,0:00:26.07,0:00:26.34,Cap,,0,0,0,,THEN {\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} RUN.
+Dialogue: 0,0:00:26.34,0:00:26.87,Cap,,0,0,0,,THEN YOU {\c&H003FD2FF\fscx114\fscy114}RUN.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:27.34,0:00:27.60,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} KEYPAD ON
+Dialogue: 0,0:00:27.60,0:00:28.01,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}KEYPAD{\c&H00FFFFFF\fscx100\fscy100} ON
+Dialogue: 0,0:00:28.01,0:00:28.22,Cap,,0,0,0,,THE KEYPAD {\c&H003FD2FF\fscx114\fscy114}ON{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:28.22,0:00:28.48,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} DOOR IS
+Dialogue: 0,0:00:28.48,0:00:28.79,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}DOOR{\c&H00FFFFFF\fscx100\fscy100} IS
+Dialogue: 0,0:00:28.79,0:00:29.00,Cap,,0,0,0,,THE DOOR {\c&H003FD2FF\fscx114\fscy114}IS{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:29.00,0:00:29.26,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} SAME BRAND
+Dialogue: 0,0:00:29.26,0:00:29.57,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}SAME{\c&H00FFFFFF\fscx100\fscy100} BRAND
+Dialogue: 0,0:00:29.57,0:00:29.93,Cap,,0,0,0,,THE SAME {\c&H003FD2FF\fscx114\fscy114}BRAND{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:29.93,0:00:30.14,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}AS{\c&H00FFFFFF\fscx100\fscy100} THE VENDING
+Dialogue: 0,0:00:30.14,0:00:30.40,Cap,,0,0,0,,AS {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} VENDING
+Dialogue: 0,0:00:30.40,0:00:30.86,Cap,,0,0,0,,AS THE {\c&H003FD2FF\fscx114\fscy114}VENDING{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:30.86,0:00:31.57,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}MACHINE.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:31.57,0:00:31.82,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} KNOW EXACTLY
+Dialogue: 0,0:00:31.82,0:00:32.12,Cap,,0,0,0,,YOU {\c&H003FD2FF\fscx114\fscy114}KNOW{\c&H00FFFFFF\fscx100\fscy100} EXACTLY
+Dialogue: 0,0:00:32.12,0:00:32.56,Cap,,0,0,0,,YOU KNOW {\c&H003FD2FF\fscx114\fscy114}EXACTLY{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:32.56,0:00:32.91,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}WHICH{\c&H00FFFFFF\fscx100\fscy100} WIRE TO
+Dialogue: 0,0:00:32.91,0:00:33.21,Cap,,0,0,0,,WHICH {\c&H003FD2FF\fscx114\fscy114}WIRE{\c&H00FFFFFF\fscx100\fscy100} TO
+Dialogue: 0,0:00:33.21,0:00:33.41,Cap,,0,0,0,,WHICH WIRE {\c&H003FD2FF\fscx114\fscy114}TO{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:33.41,0:00:33.95,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}MOVE.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:33.95,0:00:34.99,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}PAPERCLIP.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:34.99,0:00:35.81,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}CLICK.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:35.81,0:00:36.12,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} DOOR OPENS.
+Dialogue: 0,0:00:36.12,0:00:36.49,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}DOOR{\c&H00FFFFFF\fscx100\fscy100} OPENS.
+Dialogue: 0,0:00:36.49,0:00:37.17,Cap,,0,0,0,,THE DOOR {\c&H003FD2FF\fscx114\fscy114}OPENS.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:37.17,0:00:37.44,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} SMOKE IS
+Dialogue: 0,0:00:37.44,0:00:37.81,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}SMOKE{\c&H00FFFFFF\fscx100\fscy100} IS
+Dialogue: 0,0:00:37.81,0:00:38.03,Cap,,0,0,0,,THE SMOKE {\c&H003FD2FF\fscx114\fscy114}IS{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:38.03,0:00:38.41,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}HEAVY,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:38.41,0:00:38.62,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}SO{\c&H00FFFFFF\fscx100\fscy100} YOU GET
+Dialogue: 0,0:00:38.62,0:00:38.89,Cap,,0,0,0,,SO {\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} GET
+Dialogue: 0,0:00:38.89,0:00:39.16,Cap,,0,0,0,,SO YOU {\c&H003FD2FF\fscx114\fscy114}GET{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:39.16,0:00:39.43,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}LOW,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:39.43,0:00:39.91,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}BECAUSE{\c&H00FFFFFF\fscx100\fscy100} SMOKE
+Dialogue: 0,0:00:39.91,0:00:40.29,Cap,,0,0,0,,BECAUSE {\c&H003FD2FF\fscx114\fscy114}SMOKE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:40.29,0:00:40.66,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}RISES{\c&H00FFFFFF\fscx100\fscy100} AND THE
+Dialogue: 0,0:00:40.66,0:00:40.93,Cap,,0,0,0,,RISES {\c&H003FD2FF\fscx114\fscy114}AND{\c&H00FFFFFF\fscx100\fscy100} THE
+Dialogue: 0,0:00:40.93,0:00:41.20,Cap,,0,0,0,,RISES AND {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:41.20,0:00:41.58,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}CLEAN{\c&H00FFFFFF\fscx100\fscy100} AIR STAYS
+Dialogue: 0,0:00:41.58,0:00:41.84,Cap,,0,0,0,,CLEAN {\c&H003FD2FF\fscx114\fscy114}AIR{\c&H00FFFFFF\fscx100\fscy100} STAYS
+Dialogue: 0,0:00:41.84,0:00:42.22,Cap,,0,0,0,,CLEAN AIR {\c&H003FD2FF\fscx114\fscy114}STAYS{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:42.22,0:00:42.54,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}NEAR{\c&H00FFFFFF\fscx100\fscy100} THE FLOOR.
+Dialogue: 0,0:00:42.54,0:00:42.81,Cap,,0,0,0,,NEAR {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} FLOOR.
+Dialogue: 0,0:00:42.81,0:00:43.43,Cap,,0,0,0,,NEAR THE {\c&H003FD2FF\fscx114\fscy114}FLOOR.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:43.43,0:00:43.66,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} HOLD YOUR
+Dialogue: 0,0:00:43.66,0:00:43.93,Cap,,0,0,0,,YOU {\c&H003FD2FF\fscx114\fscy114}HOLD{\c&H00FFFFFF\fscx100\fscy100} YOUR
+Dialogue: 0,0:00:43.93,0:00:44.21,Cap,,0,0,0,,YOU HOLD {\c&H003FD2FF\fscx114\fscy114}YOUR{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:44.21,0:00:44.82,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}BREATH.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:44.82,0:00:45.04,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} COUNT THE
+Dialogue: 0,0:00:45.04,0:00:45.34,Cap,,0,0,0,,YOU {\c&H003FD2FF\fscx114\fscy114}COUNT{\c&H00FFFFFF\fscx100\fscy100} THE
+Dialogue: 0,0:00:45.34,0:00:45.56,Cap,,0,0,0,,YOU COUNT {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:45.56,0:00:45.86,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}STEPS{\c&H00FFFFFF\fscx100\fscy100} YOU SAW
+Dialogue: 0,0:00:45.86,0:00:46.08,Cap,,0,0,0,,STEPS {\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} SAW
+Dialogue: 0,0:00:46.08,0:00:46.30,Cap,,0,0,0,,STEPS YOU {\c&H003FD2FF\fscx114\fscy114}SAW{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:46.30,0:00:46.52,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}LEO{\c&H00FFFFFF\fscx100\fscy100} TAKE.
+Dialogue: 0,0:00:46.52,0:00:47.02,Cap,,0,0,0,,LEO {\c&H003FD2FF\fscx114\fscy114}TAKE.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:47.02,0:00:47.44,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}SEVEN{\c&H00FFFFFF\fscx100\fscy100} STEPS LEFT.
+Dialogue: 0,0:00:47.44,0:00:47.87,Cap,,0,0,0,,SEVEN {\c&H003FD2FF\fscx114\fscy114}STEPS{\c&H00FFFFFF\fscx100\fscy100} LEFT.
+Dialogue: 0,0:00:47.87,0:00:48.48,Cap,,0,0,0,,SEVEN STEPS {\c&H003FD2FF\fscx114\fscy114}LEFT.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:48.48,0:00:48.85,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THREE{\c&H00FFFFFF\fscx100\fscy100} STEPS FORWARD.
+Dialogue: 0,0:00:48.85,0:00:49.22,Cap,,0,0,0,,THREE {\c&H003FD2FF\fscx114\fscy114}STEPS{\c&H00FFFFFF\fscx100\fscy100} FORWARD.
+Dialogue: 0,0:00:49.22,0:00:49.94,Cap,,0,0,0,,THREE STEPS {\c&H003FD2FF\fscx114\fscy114}FORWARD.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:49.94,0:00:50.18,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}HE'S{\c&H00FFFFFF\fscx100\fscy100} UNDER THE
+Dialogue: 0,0:00:50.18,0:00:50.51,Cap,,0,0,0,,HE'S {\c&H003FD2FF\fscx114\fscy114}UNDER{\c&H00FFFFFF\fscx100\fscy100} THE
+Dialogue: 0,0:00:50.51,0:00:50.75,Cap,,0,0,0,,HE'S UNDER {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:50.75,0:00:51.08,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}TABLE,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:51.08,0:00:51.80,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}COUGHING.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:51.80,0:00:52.07,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} GRAB THE
+Dialogue: 0,0:00:52.07,0:00:52.41,Cap,,0,0,0,,YOU {\c&H003FD2FF\fscx114\fscy114}GRAB{\c&H00FFFFFF\fscx100\fscy100} THE
+Dialogue: 0,0:00:52.41,0:00:52.69,Cap,,0,0,0,,YOU GRAB {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:52.69,0:00:53.02,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}FIRE{\c&H00FFFFFF\fscx100\fscy100} EXTINGUISHER,
+Dialogue: 0,0:00:53.02,0:00:53.80,Cap,,0,0,0,,FIRE {\c&H003FD2FF\fscx114\fscy114}EXTINGUISHER,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:53.80,0:00:54.08,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}AIM{\c&H00FFFFFF\fscx100\fscy100} IT AT
+Dialogue: 0,0:00:54.08,0:00:54.30,Cap,,0,0,0,,AIM {\c&H003FD2FF\fscx114\fscy114}IT{\c&H00FFFFFF\fscx100\fscy100} AT
+Dialogue: 0,0:00:54.30,0:00:54.53,Cap,,0,0,0,,AIM IT {\c&H003FD2FF\fscx114\fscy114}AT{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:54.53,0:00:54.81,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} BASE OF
+Dialogue: 0,0:00:54.81,0:00:55.14,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}BASE{\c&H00FFFFFF\fscx100\fscy100} OF
+Dialogue: 0,0:00:55.14,0:00:55.36,Cap,,0,0,0,,THE BASE {\c&H003FD2FF\fscx114\fscy114}OF{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:55.36,0:00:55.64,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} BOTTLES,
+Dialogue: 0,0:00:55.64,0:00:56.14,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}BOTTLES,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:56.14,0:00:56.42,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}NOT{\c&H00FFFFFF\fscx100\fscy100} THE SMOKE,
+Dialogue: 0,0:00:56.42,0:00:56.70,Cap,,0,0,0,,NOT {\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} SMOKE,
+Dialogue: 0,0:00:56.70,0:00:57.09,Cap,,0,0,0,,NOT THE {\c&H003FD2FF\fscx114\fscy114}SMOKE,{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:57.09,0:00:57.37,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}AND{\c&H00FFFFFF\fscx100\fscy100} IT'S OUT
+Dialogue: 0,0:00:57.37,0:00:57.65,Cap,,0,0,0,,AND {\c&H003FD2FF\fscx114\fscy114}IT'S{\c&H00FFFFFF\fscx100\fscy100} OUT
+Dialogue: 0,0:00:57.65,0:00:57.93,Cap,,0,0,0,,AND IT'S {\c&H003FD2FF\fscx114\fscy114}OUT{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:57.93,0:00:58.15,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}IN{\c&H00FFFFFF\fscx100\fscy100} FOUR SECONDS.
+Dialogue: 0,0:00:58.15,0:00:58.48,Cap,,0,0,0,,IN {\c&H003FD2FF\fscx114\fscy114}FOUR{\c&H00FFFFFF\fscx100\fscy100} SECONDS.
+Dialogue: 0,0:00:58.48,0:00:59.23,Cap,,0,0,0,,IN FOUR {\c&H003FD2FF\fscx114\fscy114}SECONDS.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:59.23,0:00:59.49,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THEN{\c&H00FFFFFF\fscx100\fscy100} YOU DRAG
+Dialogue: 0,0:00:59.49,0:00:59.71,Cap,,0,0,0,,THEN {\c&H003FD2FF\fscx114\fscy114}YOU{\c&H00FFFFFF\fscx100\fscy100} DRAG
+Dialogue: 0,0:00:59.71,0:00:59.98,Cap,,0,0,0,,THEN YOU {\c&H003FD2FF\fscx114\fscy114}DRAG{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:00:59.98,0:01:00.20,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}LEO{\c&H00FFFFFF\fscx100\fscy100} OUT INTO
+Dialogue: 0,0:01:00.20,0:01:00.42,Cap,,0,0,0,,LEO {\c&H003FD2FF\fscx114\fscy114}OUT{\c&H00FFFFFF\fscx100\fscy100} INTO
+Dialogue: 0,0:01:00.42,0:01:00.68,Cap,,0,0,0,,LEO OUT {\c&H003FD2FF\fscx114\fscy114}INTO{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:01:00.68,0:01:00.90,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}THE{\c&H00FFFFFF\fscx100\fscy100} HALLWAY.
+Dialogue: 0,0:01:00.90,0:01:01.55,Cap,,0,0,0,,THE {\c&H003FD2FF\fscx114\fscy114}HALLWAY.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 0,0:01:02.02,0:01:03.10,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF\fscx114\fscy114}TWENTY-FOUR.{\c&H00FFFFFF\fscx100\fscy100}
+Dialogue: 2,0:01:03.10,0:01:05.40,End,,0,0,0,,{\fad(150,0)\t(0,200,\fscx110\fscy110)\t(200,350,\fscx100\fscy100)}FULL STORY\N{\c&H003FD2FF}ON MY CHANNEL
