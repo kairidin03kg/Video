@@ -1,0 +1,21 @@
+<html><body style="margin:0"><script type="module">
+import * as THREE from './three.js';
+import { makeCharacter, pose, setFace, EXPR, stage, walk } from './rig.js';
+import { CAST } from './cast.js';
+const q = new URLSearchParams(location.search), id = q.get('c') || 'B', mode = q.get('m') || 'turn';
+const W = +(q.get('w') || 1280), H = +(q.get('h') || 720);
+const { r, s, cam } = stage(W, H, '#e9e4f7');
+const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshToonMaterial({ color: '#d6cfee' })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+const st = CAST[id];
+if (mode === 'turn') { // три ракурса + поза действия
+  [[-2.1, 0, 'neutral', {}], [-.7, -.6, 'smug', { armL: [.1, .25, 0, .3], armR: [-.2, .9, -.3, 1.9], tilt: .12 }], [.7, -Math.PI / 2, 'neutral', {}],
+   [2.1, -.35, 'happy', walk(.18, 2)]].forEach(([x, ry, e, p]) => {
+    const c = makeCharacter(st); c.position.x = x; c.rotation.y = ry; pose(c, p); setFace(c, EXPR[e]); s.add(c); });
+  cam.fov = 30; cam.position.set(0, 1.25, 9.2); cam.lookAt(0, .95, 0);
+} else { // эмоции: крупный план 1 героя
+  const c = makeCharacter(st); setFace(c, EXPR[mode]); pose(c, { tilt: mode === 'think' ? .15 : mode === 'sad' ? -.1 : 0, nod: mode === 'sad' ? .15 : 0 }); s.add(c); c.rotation.y = -.25;
+  cam.fov = 26; cam.position.set(.35, 1.55, 3.3); cam.lookAt(0, 1.38, 0);
+}
+cam.updateProjectionMatrix();
+setTimeout(() => { r.render(s, cam); window.done = true; }, 50);
+</script></body></html>

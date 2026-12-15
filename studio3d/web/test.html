@@ -1,0 +1,14 @@
+<html><body style="margin:0"><script type="module">
+import * as THREE from './three.js';
+const W=1280,H=720, r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color('#8fd0ff');
+const cam=new THREE.PerspectiveCamera(35,W/H,.1,200); cam.position.set(0,1.4,6); cam.lookAt(0,1.1,0);
+s.add(new THREE.HemisphereLight('#ffffff','#6a7a5a',1.2));
+const sun=new THREE.DirectionalLight('#fff4e0',2.2); sun.position.set(4,8,5); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; s.add(sun);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshToonMaterial({color:'#d9573b'})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; s.add(g);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshToonMaterial({color:'#f4f1ff'})); head.position.y=1.6; head.castShadow=true; s.add(head);
+const out=new THREE.Mesh(head.geometry,new THREE.MeshBasicMaterial({color:'#2a1f5c',side:THREE.BackSide})); out.scale.setScalar(1.04); head.add(out);
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.5,8,24),new THREE.MeshToonMaterial({color:'#7b3cf0'})); body.position.y=.8; body.castShadow=true; s.add(body);
+r.render(s,cam); window.done=true;
+</script></body></html>

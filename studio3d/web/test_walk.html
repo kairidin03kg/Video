@@ -1,0 +1,25 @@
+<html><body style="margin:0"><script type="module">
+import * as THREE from './three.js';
+import { makeCharacter, pose, setFace, EXPR, stage, walk } from './rig.js';
+import { CAST } from './cast.js';
+import { street } from './world.js';
+const q = new URLSearchParams(location.search), id = q.get('c') || 'B';
+const W = 1280, H = 720, { r, s, cam, sun } = stage(W, H, '#8fd3ff');
+street(s);
+const hero = makeCharacter(CAST[id]); s.add(hero);
+const other = makeCharacter({ ...CAST.C, name: 'x', top: '#e8452f', skin: '#fff4ea', iris: '#7a3a2a', hat: CAST.A.hat, logo: null }); other.position.set(-1.0, 0, 1.2); s.add(other);
+sun.position.set(-5, 8, 6);
+window.frame = t => { // t — секунды
+  const z = 4 - t * 1.15; hero.position.set(.3, 0, z); hero.rotation.y = 0;
+  pose(hero, { ...walk(t * 1.05, 1.15), turn: t > 2 ? -.5 * Math.min(1, (t - 2) * 3) : 0 });
+  setFace(hero, { ...(t > 2.2 ? EXPR.smug : EXPR.happy), lid: (t % 3.1) < .12 ? 1 : (t > 2.2 ? .5 : .1), talk: t > 2.6 ? Math.abs(Math.sin(t * 13)) * .7 : 0 });
+  pose(other, { turn: Math.max(-.9, Math.min(.5, (hero.position.z - other.position.z) * .5)), armL: [0, .2, 0, .2], armR: [0, .2, 0, .2], bob: Math.sin(t * 2) * .006 });
+  setFace(other, { ...EXPR.shock, lid: 0, look: [.6, 0] });
+  // камера: низкий ракурс, едет назад перед героем и плавно облетает
+  const a = -.25 + t * .07; cam.position.set(.3 + Math.sin(a) * 4.2, .8 + t * .05, z + Math.cos(a) * 4.2);
+  cam.lookAt(.3, 1.2, z - .3); cam.fov = 38; cam.updateProjectionMatrix();
+  sun.target.position.set(0, 0, z); sun.position.set(-5, 8, z + 6);
+  r.render(s, cam);
+};
+window.done = true;
+</script></body></html>
