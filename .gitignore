@@ -30,3 +30,4 @@ blender7/scenes/
 **/__pycache__/
 production/ep8_marathon/audio/*.wav
 production/ep8_marathon/*.mp4
+production/ep8_marathon/marathon-2d/out/
