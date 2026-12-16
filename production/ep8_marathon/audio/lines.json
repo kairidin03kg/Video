@@ -1,0 +1,100 @@
+[
+{
+"start": 0.5,
+"end": 4.301,
+"text": "Day three hundred sixty five. The whole stadium is on its feet.",
+"vis": "img=1",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 4.601,
+"end": 7.603,
+"text": "You have run a full marathon. Every single day.",
+"vis": "img=2",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 8.403,
+"end": 12.577,
+"text": "Rewind. Day one. Kilometer five. Your legs just quit.",
+"vis": "img=3",
+"sec": "\u0414\u0415\u041d\u042c 1"
+},
+{
+"start": 12.877,
+"end": 16.2,
+"text": "Your coach doesn't even look up. \"Again tomorrow.\"",
+"vis": "img=4 who=coach",
+"sec": "\u0414\u0415\u041d\u042c 1"
+},
+{
+"start": 16.5,
+"end": 21.897,
+"text": "One marathon burns about two thousand six hundred calories. A whole day of food.",
+"vis": "img=5",
+"sec": "\u0414\u0415\u041d\u042c 1"
+},
+{
+"start": 22.697,
+"end": 25.917,
+"text": "Day thirty. It's pouring rain. You run anyway.",
+"vis": "img=6",
+"sec": "\u0414\u0415\u041d\u042c 30"
+},
+{
+"start": 26.217,
+"end": 31.226,
+"text": "Your heart grows stronger. Your resting heart rate drops from seventy to fifty five.",
+"vis": "img=7",
+"sec": "\u0414\u0415\u041d\u042c 30"
+},
+{
+"start": 32.026,
+"end": 36.636,
+"text": "Day one hundred. The sprinters still pass you. But they stop. You don't.",
+"vis": "img=8",
+"sec": "\u0414\u0415\u041d\u042c 100-200"
+},
+{
+"start": 36.936,
+"end": 41.298,
+"text": "Your body grows millions of tiny new blood vessels to feed your legs.",
+"vis": "img=9",
+"sec": "\u0414\u0415\u041d\u042c 100-200"
+},
+{
+"start": 41.598,
+"end": 43.91,
+"text": "Day two hundred. Now you pass them.",
+"vis": "img=10",
+"sec": "\u0414\u0415\u041d\u042c 100-200"
+},
+{
+"start": 44.21,
+"end": 48.169,
+"text": "It's not free. Your knees ache. You're on your eighteenth pair of shoes.",
+"vis": "img=11",
+"sec": "\u0414\u0415\u041d\u042c 100-200"
+},
+{
+"start": 48.969,
+"end": 53.945,
+"text": "Fifteen thousand kilometers. New York to Los Angeles, almost four times.",
+"vis": "img=12",
+"sec": "\u0414\u0415\u041d\u042c 365"
+},
+{
+"start": 54.245,
+"end": 56.812,
+"text": "You cross the line. And you're not even tired.",
+"vis": "img=13",
+"sec": "\u0414\u0415\u041d\u042c 365"
+},
+{
+"start": 57.112,
+"end": 59.385,
+"text": "Would you run it? Tell me in the comments.",
+"vis": "img=14",
+"sec": "\u0414\u0415\u041d\u042c 365"
+}
+]

@@ -23,3 +23,10 @@ production/ep7_miko/audio/*.wav
 production/ep7_miko/*.mp4
 production/ep7_miko/*.log
 production/ep7_miko/*.list
+
+blender7/renders/
+blender7/previews/
+blender7/scenes/
+**/__pycache__/
+production/ep8_marathon/audio/*.wav
+production/ep8_marathon/*.mp4

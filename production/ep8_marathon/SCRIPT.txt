@@ -1,0 +1,20 @@
+# EP8 «What If You Ran a Marathon Every Day for a Year?» — 3D Blender (скилл), 1 минута
+## ХОЛОДНОЕ НАЧАЛО
+img=1 | Day three hundred sixty five. The whole stadium is on its feet.
+img=2 | You have run a full marathon. Every single day.
+## ДЕНЬ 1
+img=3 | Rewind. Day one. Kilometer five. Your legs just quit.
+img=4 who=coach | Your coach doesn't even look up. "Again tomorrow."
+img=5 | One marathon burns about two thousand six hundred calories. A whole day of food.
+## ДЕНЬ 30
+img=6 | Day thirty. It's pouring rain. You run anyway.
+img=7 | Your heart grows stronger. Your resting heart rate drops from seventy to fifty five.
+## ДЕНЬ 100-200
+img=8 | Day one hundred. The sprinters still pass you. But they stop. You don't.
+img=9 | Your body grows millions of tiny new blood vessels to feed your legs.
+img=10 | Day two hundred. Now you pass them.
+img=11 | It's not free. Your knees ache. You're on your eighteenth pair of shoes.
+## ДЕНЬ 365
+img=12 | Fifteen thousand kilometers. New York to Los Angeles, almost four times.
+img=13 | You cross the line. And you're not even tired.
+img=14 | Would you run it? Tell me in the comments.

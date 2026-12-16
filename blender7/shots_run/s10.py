@@ -1,0 +1,17 @@
+# s10 41.6-44.21: DAY 200 - now Pip passes the sprinters (surprised)
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from run_util import *
+S = begin(10)
+stadium("DAY 200", crowd="dense")
+h = pip(loc=(-7.0, 7.4, 0.0), rz=math.radians(90))
+run(h, 1, S.n24, speed=3.2, direction=(1, 0))
+H.set_expression(h, "angry")
+a = person("sprinter_blonde", (-4.0, 8.4, 0.0), 90.0, expression="surprised")
+b = person("sprinter_dark", (-3.2, 6.4, 0.0), 90.0, expression="surprised")
+P.walk_cycle(a, 1, S.n24, speed_m_s=1.4, direction=(1, 0))
+P.walk_cycle(b, 1, S.n24, speed_m_s=1.3, direction=(1, 0))
+hp = lambda f: Vector((-7.0 + 3.2 * (f - 1) / 24.0, 7.4, 0.0))
+cam = make_camera()
+key_camera(cam, lambda u, f: hp(f) + Vector((4.5, -3.0, 1.2)),
+           lambda u, f: hp(f) + Vector((1.5, 0.3, 1.0)), lambda u, f: 30.0, fstop=4.0)
+finish(cam, mood="sunny")
