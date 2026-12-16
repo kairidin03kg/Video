@@ -21,3 +21,5 @@ production/ep6_train/*.txt.list
 production/ep6_train/audio/*.wav
 production/ep7_miko/audio/*.wav
 production/ep7_miko/*.mp4
+production/ep7_miko/*.log
+production/ep7_miko/*.list

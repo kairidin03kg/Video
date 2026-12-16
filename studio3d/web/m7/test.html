@@ -1,0 +1,15 @@
+<html><body style="margin:0"><canvas id=c width=1920 height=1080></canvas><script type="module">
+import {rex,person,giant} from './chars.js';
+const x=document.getElementById('c').getContext('2d');
+x.fillStyle='#b9b2a8';x.fillRect(0,0,1920,1080);
+const P=(X,Y,s,f)=>{x.save();x.translate(X,Y);x.scale(s,s);f();x.restore();};
+P(180,980,1,()=>rex(x,{pose:'stand',ex:'neutral'}));
+P(430,980,1,()=>rex(x,{pose:'fight',ex:'angry',turn:.5}));
+P(700,980,1,()=>rex(x,{pose:'catch',ex:'determined',turn:.3}));
+P(960,980,1,()=>person(x,'hana',{pose:'stand',ex:'smile'}));
+P(1180,980,1,()=>person(x,'bo',{pose:'shrug',ex:'happy'}));
+P(1450,980,1,()=>person(x,'vale',{pose:'stand',ex:'smirk',turn:-.3}));
+P(1750,980,.5,()=>giant(x,{crack:.5}));
+P(300,330,2.2,()=>{});
+window.done=1;
+</script></body></html>

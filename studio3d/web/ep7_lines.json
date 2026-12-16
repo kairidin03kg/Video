@@ -1,0 +1,940 @@
+[
+{
+"start": 0.5,
+"end": 3.1,
+"text": "",
+"vis": "img=01 cam=in len=2.6",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 3.1,
+"end": 4.191,
+"text": "Year ninety-nine.",
+"vis": "img=02 cam=up y=99 clock=7:52_AM",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 4.671,
+"end": 9.576,
+"text": "The giant is made of the same stone as the mountain. It is the size of a house.",
+"vis": "img=03 cam=in",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 10.056,
+"end": 14.784,
+"text": "It swings. And for the first time in a hundred years, you don't move faster.",
+"vis": "img=04 cam=r",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 15.264,
+"end": 16.387,
+"text": "You move earlier.",
+"vis": "img=05 cam=face who=rex",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 16.867,
+"end": 19.267,
+"text": "",
+"vis": "img=06 cam=in len=2.4",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 19.267,
+"end": 22.972,
+"text": "The fist stops in your open hand. The whole valley goes silent.",
+"vis": "img=07 cam=out",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 23.452,
+"end": 25.294,
+"text": "And then everything turns white.",
+"vis": "img=08 cam=in",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 25.774,
+"end": 28.549,
+"text": "You just woke up from a hundred year simulation.",
+"vis": "img=09 cam=face",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 29.029,
+"end": 32.862,
+"text": "You are fifteen years old. You remember every single day of it.",
+"vis": "img=10 cam=in",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 33.342,
+"end": 36.278,
+"text": "And eight hours ago, you couldn't do one push-up.",
+"vis": "img=11 cam=out",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e"
+},
+{
+"start": 37.258,
+"end": 40.905,
+"text": "Rewind. It's the night before. Your name is Rex.",
+"vis": "img=12 cam=l clock=11:52_PM",
+"sec": "\u0425\u0423\u041a: 8 \u0427\u0410\u0421\u041e\u0412 \u041d\u0410\u0417\u0410\u0414"
+},
+{
+"start": 41.385,
+"end": 44.918,
+"text": "You are the weakest kid in your school, and everybody knows it.",
+"vis": "img=13 cam=in",
+"sec": "\u0425\u0423\u041a: 8 \u0427\u0410\u0421\u041e\u0412 \u041d\u0410\u0417\u0410\u0414"
+},
+{
+"start": 45.398,
+"end": 50.79,
+"text": "Today, in gym class, you did zero push-ups. Zero. In front of everyone.",
+"vis": "img=14 cam=face",
+"sec": "\u0425\u0423\u041a: 8 \u0427\u0410\u0421\u041e\u0412 \u041d\u0410\u0417\u0410\u0414"
+},
+{
+"start": 51.27,
+"end": 54.331,
+"text": "On the way home, a flyer is taped to a lamp post.",
+"vis": "img=15 cam=r",
+"sec": "\u0425\u0423\u041a: 8 \u0427\u0410\u0421\u041e\u0412 \u041d\u0410\u0417\u0410\u0414"
+},
+{
+"start": 54.811,
+"end": 60.674,
+"text": "Chronos Labs. One night of sleep. One hundred years of training. Volunteers wanted.",
+"vis": "img=16 cam=in",
+"sec": "\u0425\u0423\u041a: 8 \u0427\u0410\u0421\u041e\u0412 \u041d\u0410\u0417\u0410\u0414"
+},
+{
+"start": 61.154,
+"end": 64.766,
+"text": "Any normal kid would walk past it. You tear it off the pole.",
+"vis": "img=17 cam=face",
+"sec": "\u0425\u0423\u041a: 8 \u0427\u0410\u0421\u041e\u0412 \u041d\u0410\u0417\u0410\u0414"
+},
+{
+"start": 65.746,
+"end": 71.566,
+"text": "The lab is underground. Cold air. Blue lights. Rows of glass pods, all humming.",
+"vis": "img=18 cam=in",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 72.046,
+"end": 75.584,
+"text": "A tall woman in a white coat shakes your hand. Doctor Vale.",
+"vis": "img=19 cam=r who=vale",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 76.064,
+"end": 80.736,
+"text": "\"Your brain can run much faster than your body,\" she says. \"We just let it.\"",
+"vis": "img=20 cam=face who=vale",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 81.216,
+"end": 86.644,
+"text": "Here's the science part. Your brain runs on about twenty watts. Less than a light bulb.",
+"vis": "img=21 cam=in",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 87.124,
+"end": 91.826,
+"text": "But in a dream, time already stretches. Five minutes can feel like an hour.",
+"vis": "img=22 cam=out",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 92.306,
+"end": 97.309,
+"text": "\"We stretch it more,\" says Vale. \"Eight hours out here. One hundred years in there.\"",
+"vis": "img=23 cam=in who=vale",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 97.789,
+"end": 101.399,
+"text": "You ask the only question that matters. Can I leave early?",
+"vis": "img=24 cam=face",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 102.019,
+"end": 104.924,
+"text": "She smiles. \"Nobody has ever wanted to.\"",
+"vis": "img=25 cam=in who=vale",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 105.404,
+"end": 109.09,
+"text": "You lie down. The lid closes. The glass fogs over.",
+"vis": "img=26 cam=down",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 109.57,
+"end": 111.434,
+"text": "The clock on the wall says midnight.",
+"vis": "img=27 cam=in clock=12:00_AM",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 111.914,
+"end": 114.114,
+"text": "",
+"vis": "img=28 cam=in len=2.2",
+"sec": "\u0410\u041a\u0422 1: \u041b\u0410\u0411\u041e\u0420\u0410\u0422\u041e\u0420\u0418\u042f"
+},
+{
+"start": 114.614,
+"end": 120.792,
+"text": "You open your eyes in a field of tall golden grass. Wind. Birds. Sun on your face.",
+"vis": "img=29 cam=out y=1 clock=12:00_AM",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 121.272,
+"end": 126.748,
+"text": "It feels real. It smells real. You pinch your arm. It hurts. Real.",
+"vis": "img=30 cam=in",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 127.228,
+"end": 133.167,
+"text": "At the edge of the field, there's a tiny wooden house, and a tiny old woman on the porch.",
+"vis": "img=31 cam=r",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 133.647,
+"end": 139.063,
+"text": "\"You're late,\" she says. \"Your first lesson started forty years ago.\"",
+"vis": "img=32 cam=face who=hana",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 139.543,
+"end": 144.352,
+"text": "Her name is Hana. She's barely taller than your shoulder. She walks with a cane.",
+"vis": "img=33 cam=in",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 144.832,
+"end": 149.906,
+"text": "She points at a wooden bucket and a well at the bottom of the hill. \"Fill the barrel.\"",
+"vis": "img=34 cam=out who=hana",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 150.386,
+"end": 154.75,
+"text": "You carry one bucket up the hill. Your arms shake. You spill half of it.",
+"vis": "img=35 cam=in",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 155.23,
+"end": 158.852,
+"text": "The barrel holds two hundred buckets. It takes you the whole day.",
+"vis": "img=36 cam=face",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 159.332,
+"end": 163.701,
+"text": "That night, Hana pours it all out. \"Again tomorrow,\" she says.",
+"vis": "img=37 cam=in who=hana",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 164.181,
+"end": 167.41,
+"text": "You want to scream. But here's the thing about muscles.",
+"vis": "img=38 cam=l",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 167.89,
+"end": 172.968,
+"text": "When you lift something heavy, you tear tiny holes in the fibers. Microtears.",
+"vis": "img=39 cam=in",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 173.448,
+"end": 177.616,
+"text": "While you sleep, your body patches them, a little thicker than before.",
+"vis": "img=40 cam=out",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 178.096,
+"end": 181.892,
+"text": "Every day you get torn. Every night you get rebuilt. Bigger.",
+"vis": "img=41 cam=in",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 182.372,
+"end": 186.044,
+"text": "And in here, you have thirty six thousand five hundred nights.",
+"vis": "img=42 cam=face",
+"sec": "\u0413\u041e\u0414 1"
+},
+{
+"start": 187.024,
+"end": 190.442,
+"text": "In year three, you meet the only other kid in this world.",
+"vis": "img=43 cam=r y=3 clock=12:14_AM",
+"sec": "\u0413\u041e\u0414 3 \u2014 \u0411\u041e"
+},
+{
+"start": 190.922,
+"end": 195.462,
+"text": "His name is Bo. He's huge, he's loud, and he laughs at everything.",
+"vis": "img=44 cam=in who=bo",
+"sec": "\u0413\u041e\u0414 3 \u2014 \u0411\u041e"
+},
+{
+"start": 195.942,
+"end": 199.524,
+"text": "\"Volunteer number two,\" he grins. \"Welcome to the farm.\"",
+"vis": "img=45 cam=face who=bo",
+"sec": "\u0413\u041e\u0414 3 \u2014 \u0411\u041e"
+},
+{
+"start": 200.004,
+"end": 204.543,
+"text": "Bo has been here a year longer than you. He can carry two barrels at once.",
+"vis": "img=46 cam=out",
+"sec": "\u0413\u041e\u0414 3 \u2014 \u0411\u041e"
+},
+{
+"start": 205.023,
+"end": 209.88,
+"text": "You race him up the hill every morning. You lose every morning. For two years.",
+"vis": "img=47 cam=in",
+"sec": "\u0413\u041e\u0414 3 \u2014 \u0411\u041e"
+},
+{
+"start": 210.36,
+"end": 213.297,
+"text": "And then one morning in year five, you don't lose.",
+"vis": "img=48 cam=face",
+"sec": "\u0413\u041e\u0414 3 \u2014 \u0411\u041e"
+},
+{
+"start": 214.277,
+"end": 218.804,
+"text": "Year ten. The barrels are easy now. So Hana gives you something else.",
+"vis": "img=49 cam=out y=10 clock=12:47_AM",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 219.284,
+"end": 223.589,
+"text": "She throws a pebble at your face. You flinch. It hits you anyway.",
+"vis": "img=50 cam=in who=hana",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 224.069,
+"end": 227.361,
+"text": "\"Don't be faster,\" she says. \"Be earlier.\"",
+"vis": "img=51 cam=face who=hana",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 227.841,
+"end": 230.815,
+"text": "You don't understand it. Not for a long, long time.",
+"vis": "img=52 cam=in",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 231.295,
+"end": 236.865,
+"text": "She throws a thousand pebbles a day. Then ten thousand. You get hit by most of them.",
+"vis": "img=53 cam=r",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 237.345,
+"end": 243.392,
+"text": "But scientists say about ten thousand hours of practice can make you an expert at anything.",
+"vis": "img=54 cam=in",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 243.872,
+"end": 248.089,
+"text": "A hundred years is eight hundred and seventy six thousand hours.",
+"vis": "img=55 cam=out",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 248.569,
+"end": 252.127,
+"text": "You're not going to be an expert. You're going to be something else.",
+"vis": "img=56 cam=face",
+"sec": "\u0413\u041e\u0414 10 \u2014 \u041b\u0415\u041a\u0426\u0418\u042f HANA"
+},
+{
+"start": 253.107,
+"end": 256.897,
+"text": "Year twenty. Hana takes you up the mountain to a stone circle.",
+"vis": "img=57 cam=in y=20 clock=1:36_AM",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 257.377,
+"end": 263.191,
+"text": "\"Inside the circle, you weigh ten times more,\" she says. \"Walk.\"",
+"vis": "img=58 cam=out who=hana",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 263.671,
+"end": 268.364,
+"text": "You step in. Your knees slam into the ground. You can't even lift your head.",
+"vis": "img=59 cam=in",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 268.844,
+"end": 272.451,
+"text": "It takes you a month to stand up. A year to walk across.",
+"vis": "img=60 cam=face",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 272.931,
+"end": 277.244,
+"text": "Then Hana makes it twenty times. Then fifty. Then a hundred.",
+"vis": "img=61 cam=r",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 277.724,
+"end": 283.03,
+"text": "At a hundred times gravity, a normal person would weigh as much as a small car.",
+"vis": "img=62 cam=in",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 283.51,
+"end": 288.394,
+"text": "Your bones get denser. Your heart gets stronger. Every step sounds like a drum.",
+"vis": "img=63 cam=out",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 288.874,
+"end": 291.274,
+"text": "",
+"vis": "img=64 cam=in len=2.4",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 291.274,
+"end": 294.856,
+"text": "When you step out of the circle, you feel like you're made of air.",
+"vis": "img=65 cam=face",
+"sec": "\u0413\u041e\u0414 20 \u2014 \u0413\u0420\u0410\u0412\u0418\u0422\u0410\u0426\u0418\u042f"
+},
+{
+"start": 295.836,
+"end": 301.02,
+"text": "Year thirty. Bo finds a boulder in the river. He calls it the thousand pounder.",
+"vis": "img=66 cam=in y=30 clock=2:24_AM",
+"sec": "\u0413\u041e\u0414 30 \u2014 1000 \u0424\u0423\u041d\u0422\u041e\u0412"
+},
+{
+"start": 301.5,
+"end": 305.687,
+"text": "The world record deadlift is a little over one thousand pounds.",
+"vis": "img=67 cam=out",
+"sec": "\u0413\u041e\u0414 30 \u2014 1000 \u0424\u0423\u041d\u0422\u041e\u0412"
+},
+{
+"start": 306.167,
+"end": 310.997,
+"text": "Bo can't move it. You can't move it. For six years, neither of you can move it.",
+"vis": "img=68 cam=in",
+"sec": "\u0413\u041e\u0414 30 \u2014 1000 \u0424\u0423\u041d\u0422\u041e\u0412"
+},
+{
+"start": 311.477,
+"end": 315.951,
+"text": "Then, on a Tuesday morning in year thirty six, you lift it over your head.",
+"vis": "img=69 cam=face",
+"sec": "\u0413\u041e\u0414 30 \u2014 1000 \u0424\u0423\u041d\u0422\u041e\u0412"
+},
+{
+"start": 316.431,
+"end": 320.456,
+"text": "Bo just stares. \"Okay,\" he says. \"That's not normal.\"",
+"vis": "img=70 cam=out who=bo",
+"sec": "\u0413\u041e\u0414 30 \u2014 1000 \u0424\u0423\u041d\u0422\u041e\u0412"
+},
+{
+"start": 320.936,
+"end": 325.776,
+"text": "You laugh so hard you drop it in the river. It makes a wave that knocks him over.",
+"vis": "img=71 cam=in",
+"sec": "\u0413\u041e\u0414 30 \u2014 1000 \u0424\u0423\u041d\u0422\u041e\u0412"
+},
+{
+"start": 326.756,
+"end": 331.443,
+"text": "But a hundred years does something else to you. Something nobody warns you about.",
+"vis": "img=72 cam=r y=40 clock=3:12_AM",
+"sec": "\u0413\u041e\u0414 40 \u2014 \u0426\u0415\u041d\u0410"
+},
+{
+"start": 331.923,
+"end": 336.161,
+"text": "Year forty. You try to remember your mom's voice. You can't.",
+"vis": "img=73 cam=in",
+"sec": "\u0413\u041e\u0414 40 \u2014 \u0426\u0415\u041d\u0410"
+},
+{
+"start": 336.641,
+"end": 340.533,
+"text": "You remember her laugh. Kind of. You don't remember her face.",
+"vis": "img=74 cam=face",
+"sec": "\u0413\u041e\u0414 40 \u2014 \u0426\u0415\u041d\u0410"
+},
+{
+"start": 341.013,
+"end": 346.394,
+"text": "Your brain only has so much room. Everything you don't use, it slowly throws away.",
+"vis": "img=75 cam=in",
+"sec": "\u0413\u041e\u0414 40 \u2014 \u0426\u0415\u041d\u0410"
+},
+{
+"start": 346.874,
+"end": 352.188,
+"text": "So you carve her name into the big stone by the river. Every year, you carve it deeper.",
+"vis": "img=76 cam=out",
+"sec": "\u0413\u041e\u0414 40 \u2014 \u0426\u0415\u041d\u0410"
+},
+{
+"start": 352.668,
+"end": 355.068,
+"text": "",
+"vis": "img=77 cam=in len=2.4",
+"sec": "\u0413\u041e\u0414 40 \u2014 \u0426\u0415\u041d\u0410"
+},
+{
+"start": 355.568,
+"end": 360.463,
+"text": "Year fifty. Halfway. You and Bo are sparring on the hill when it happens.",
+"vis": "img=78 cam=in y=50 clock=4:00_AM",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 360.943,
+"end": 364.256,
+"text": "Bo stops in the middle of a punch. He looks at his hand.",
+"vis": "img=79 cam=face who=bo",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 364.736,
+"end": 369.061,
+"text": "It's turning into light. Little white pieces, floating away like dust.",
+"vis": "img=80 cam=in",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 369.541,
+"end": 372.506,
+"text": "\"Rex,\" he says. \"Something's wrong out there.\"",
+"vis": "img=81 cam=out who=bo",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 372.986,
+"end": 377.988,
+"text": "And then he's gone. Just like that. Fifty years of your best friend. Gone.",
+"vis": "img=82 cam=in",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 378.468,
+"end": 382.34,
+"text": "Hana doesn't look surprised. She looks scared. That's worse.",
+"vis": "img=83 cam=face who=hana",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 382.82,
+"end": 388.478,
+"text": "\"Somebody unplugged his pod,\" she says. \"Out there, it's four in the morning.\"",
+"vis": "img=84 cam=in who=hana",
+"sec": "\u0413\u041e\u0414 50 \u2014 \u0411\u041e \u0418\u0421\u0427\u0415\u0417\u0410\u0415\u0422"
+},
+{
+"start": 389.458,
+"end": 391.534,
+"text": "That night, Hana tells you the truth.",
+"vis": "img=85 cam=out",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 392.014,
+"end": 399.361,
+"text": "\"I was volunteer number one,\" she says. \"Forty years ago. Doctor Vale's first test.\"",
+"vis": "img=86 cam=in who=hana",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 399.841,
+"end": 405.343,
+"text": "\"She never woke me up. I've been in here for four thousand years.\"",
+"vis": "img=87 cam=face who=hana",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 405.823,
+"end": 410.992,
+"text": "Four thousand years. Forty years of nights outside. All in this one little valley.",
+"vis": "img=88 cam=in",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 411.472,
+"end": 417.966,
+"text": "\"Vale doesn't train kids,\" Hana says. \"She builds soldiers. And she sells them.\"",
+"vis": "img=89 cam=out who=hana",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 418.446,
+"end": 424.853,
+"text": "\"When your hundred years are done, she won't wake you up either. She'll sell you.\"",
+"vis": "img=90 cam=in who=hana",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 425.333,
+"end": 427.221,
+"text": "You ask why she trained you, then.",
+"vis": "img=91 cam=face",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 427.701,
+"end": 433.074,
+"text": "She smiles. \"Because you're the first one who could wake up on his own.\"",
+"vis": "img=92 cam=in who=hana",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 433.554,
+"end": 435.954,
+"text": "",
+"vis": "img=93 cam=out len=2.4",
+"sec": "\u0422\u0412\u0418\u0421\u0422 \u2014 \u041f\u0420\u0410\u0412\u0414\u0410 \u041e HANA"
+},
+{
+"start": 436.454,
+"end": 440.297,
+"text": "Year seventy five. Hana gets slower. Her cane shakes.",
+"vis": "img=94 cam=in y=75 clock=6:00_AM",
+"sec": "\u0413\u041e\u0414 75 \u2014 HANA \u0421\u0422\u0410\u0420\u0415\u0415\u0422"
+},
+{
+"start": 440.777,
+"end": 445.49,
+"text": "Now you throw the pebbles. She catches every single one. Without looking.",
+"vis": "img=95 cam=face who=hana",
+"sec": "\u0413\u041e\u0414 75 \u2014 HANA \u0421\u0422\u0410\u0420\u0415\u0415\u0422"
+},
+{
+"start": 445.97,
+"end": 449.383,
+"text": "\"Don't be faster,\" she whispers. \"Be earlier.\"",
+"vis": "img=96 cam=in who=hana",
+"sec": "\u0413\u041e\u0414 75 \u2014 HANA \u0421\u0422\u0410\u0420\u0415\u0415\u0422"
+},
+{
+"start": 449.863,
+"end": 454.057,
+"text": "One morning, the porch is empty. Just the cane, leaning on the door.",
+"vis": "img=97 cam=out",
+"sec": "\u0413\u041e\u0414 75 \u2014 HANA \u0421\u0422\u0410\u0420\u0415\u0415\u0422"
+},
+{
+"start": 454.537,
+"end": 460.595,
+"text": "You carve her name under your mom's. Then you go up the mountain and you don't come down for twenty years.",
+"vis": "img=98 cam=in",
+"sec": "\u0413\u041e\u0414 75 \u2014 HANA \u0421\u0422\u0410\u0420\u0415\u0415\u0422"
+},
+{
+"start": 461.575,
+"end": 465.351,
+"text": "Year ninety nine. The sky turns red. The ground shakes.",
+"vis": "img=99 cam=out y=99 clock=7:52_AM",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 465.831,
+"end": 469.691,
+"text": "The mountain stands up. It's not a mountain. It's a giant.",
+"vis": "img=100 cam=in",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 470.171,
+"end": 474.545,
+"text": "Vale's voice comes from everywhere. \"Final test, Rex. Nobody passes it.\"",
+"vis": "img=101 cam=face who=vale",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 475.025,
+"end": 480.923,
+"text": "The giant swings. You dodge. It swings again, faster. Faster than anything you've seen.",
+"vis": "img=102 cam=in",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 481.403,
+"end": 486.711,
+"text": "You're faster than a bullet now. But a bullet only goes one way. The giant doesn't.",
+"vis": "img=103 cam=r",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 487.191,
+"end": 490.908,
+"text": "And for the first time, you get it. Hana wasn't teaching you speed.",
+"vis": "img=104 cam=face",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 491.388,
+"end": 496.878,
+"text": "Your eyes can see a movement before your brain knows what it is. Your body already knows.",
+"vis": "img=105 cam=in",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 497.358,
+"end": 503.309,
+"text": "You stop thinking. You stop watching the fist. You watch the shoulder. The hip. The breath.",
+"vis": "img=106 cam=out",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 503.789,
+"end": 504.459,
+"text": "\"Be earlier.\"",
+"vis": "img=107 cam=face who=rex",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 504.939,
+"end": 507.139,
+"text": "",
+"vis": "img=108 cam=in len=2.2",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 507.139,
+"end": 509.071,
+"text": "The fist stops in your open hand.",
+"vis": "img=07 cam=in",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 509.551,
+"end": 514.172,
+"text": "The giant cracks, from the fist to the shoulder, and falls apart like sand.",
+"vis": "img=109 cam=out",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 514.652,
+"end": 517.985,
+"text": "Behind it, where the mountain used to be, there's a door.",
+"vis": "img=110 cam=in",
+"sec": "\u0413\u041e\u0414 99 \u2014 \u0412\u0415\u041b\u0418\u041a\u0410\u041d"
+},
+{
+"start": 518.965,
+"end": 523.827,
+"text": "You wake up. The pod is screaming alarms. The clock says seven fifty eight.",
+"vis": "img=111 cam=face clock=7:58_AM",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 524.307,
+"end": 528.834,
+"text": "Your legs are weak. Your body is still fifteen. But your brain isn't.",
+"vis": "img=112 cam=in",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 529.314,
+"end": 535.176,
+"text": "Here's the crazy part. Scientists found that just imagining a workout can make you stronger.",
+"vis": "img=113 cam=out",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 535.656,
+"end": 540.807,
+"text": "Your brain learns the movement, so your muscles fire better. Even if they never trained.",
+"vis": "img=114 cam=in",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 541.287,
+"end": 543.504,
+"text": "You just imagined a hundred years.",
+"vis": "img=115 cam=face",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 543.984,
+"end": 547.81,
+"text": "Vale runs in with two guards. \"Put him back,\" she says.",
+"vis": "img=116 cam=out who=vale",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 548.29,
+"end": 552.081,
+"text": "The first guard grabs your arm. You were moving before he started.",
+"vis": "img=117 cam=in",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 552.561,
+"end": 554.961,
+"text": "",
+"vis": "img=118 cam=out len=2.4",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 554.961,
+"end": 560.143,
+"text": "You walk past them to the last pod in the row. Pod number one. It's covered in dust.",
+"vis": "img=119 cam=in",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 560.623,
+"end": 565.713,
+"text": "Inside, there's a tiny old woman, asleep. You pull the plug and open the lid.",
+"vis": "img=120 cam=face",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 566.193,
+"end": 571.31,
+"text": "She opens her eyes. She looks at you, and she laughs. \"You're late,\" she says.",
+"vis": "img=121 cam=in who=hana",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 571.79,
+"end": 577.559,
+"text": "Then you find pod number two. Bo is sitting up, confused, rubbing his eyes. Alive.",
+"vis": "img=122 cam=out",
+"sec": "\u041f\u0420\u041e\u0411\u0423\u0416\u0414\u0415\u041d\u0418\u0415"
+},
+{
+"start": 578.539,
+"end": 582.538,
+"text": "At eight thirty, you walk into school. Gym class. Push-ups.",
+"vis": "img=123 cam=r clock=8:30_AM",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 583.018,
+"end": 588.765,
+"text": "You still can't do many. Your arms are fifteen. But you are not afraid of anything anymore.",
+"vis": "img=124 cam=in",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 589.245,
+"end": 593.999,
+"text": "Someone throws a ball at the back of your head. You catch it without turning around.",
+"vis": "img=125 cam=face",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 594.479,
+"end": 597.437,
+"text": "The whole room goes silent. Just like the valley.",
+"vis": "img=126 cam=out",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 597.917,
+"end": 603.276,
+"text": "After school, you take the bus home. You make it on time. You're always on time now.",
+"vis": "img=127 cam=in",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 603.756,
+"end": 608.916,
+"text": "Your mom is in the kitchen. She says your name, and you finally remember her voice.",
+"vis": "img=128 cam=face",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 609.396,
+"end": 612.291,
+"text": "Warm wind through the window. It smells real.",
+"vis": "img=129 cam=out",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 612.771,
+"end": 615.371,
+"text": "",
+"vis": "img=130 cam=in len=2.6",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u041a\u041e\u041b\u042c\u0426\u041e"
+},
+{
+"start": 615.871,
+"end": 619.358,
+"text": "What would you train for a hundred years? Tell me in the comments.",
+"vis": "img=131 cam=in",
+"sec": "CTA"
+},
+{
+"start": 619.838,
+"end": 625.908,
+"text": "And subscribing takes one second. On Chronos time, that's over an hour of training. Worth it.",
+"vis": "img=132 cam=out",
+"sec": "CTA"
+},
+{
+"start": 626.388,
+"end": 630.388,
+"text": "",
+"vis": "img=133 cam=in len=4",
+"sec": "CTA"
+}
+]
