@@ -1,0 +1,17 @@
+<html><body style="margin:0"><canvas id="c" width="1600" height="900"></canvas><script type="module">
+import { drawHero, EXPR } from './hero4.js'; import { HEROES } from './heroes4.js';
+const q = new URLSearchParams(location.search), st = HEROES[q.get('c') || 'NOVA'], mode = q.get('m') || 'turn';
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const g = x.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, '#8fd0ff'); g.addColorStop(.7, '#d9f0ff'); g.addColorStop(.7, '#e46a3c'); g.addColorStop(1, '#d4582c'); x.fillStyle = g; x.fillRect(0, 0, 1600, 900);
+const sh = (X, Y, s) => { x.save(); x.filter = 'blur(5px)'; x.fillStyle = 'rgba(60,20,40,.3)'; x.beginPath(); x.ellipse(X + 16 * s, Y + 6, 95 * s, 16 * s, 0, 0, 7); x.fill(); x.restore(); };
+const put = (X, Y, s, p) => { sh(X, Y, s); x.save(); x.translate(X, Y); x.scale(s, s); drawHero(x, st, p); x.restore(); };
+if (mode === 'turn') {
+  const P = [['idle', 0, 'neutral'], ['cross', .45, 'smug'], ['hips', -.4, 'smugTalk'], ['point', .3, 'happy'], ['think', -.45, 'nervous']];
+  P.forEach(([pose, turn, e], i) => put(170 + i * 315, 860, 1.35, { pose, turn, face: EXPR[e], tilt: e === 'smug' ? 4 : 0 }));
+} else {
+  const E = Object.keys(EXPR); E.forEach((e, i) => { x.save(); x.beginPath(); x.rect((i % 5) * 320, Math.floor(i / 5) * 450, 320, 450); x.clip();
+    x.translate((i % 5) * 320 + 160, Math.floor(i / 5) * 450 + 860); x.scale(1.45, 1.45);
+    drawHero(x, st, { pose: 'cross', turn: [0, .4, -.3, 0, 0, .2, -.2, -.35, .25, .45][i], tilt: e === 'sad' ? -6 : e === 'smug' ? 5 : 0, face: EXPR[e] }); x.restore(); });
+}
+window.done = true;
+</script></body></html>
