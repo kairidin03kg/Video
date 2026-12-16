@@ -131,7 +131,7 @@ export const POSE = {
 // ---------- персонаж ----------
 export function drawHero(x, st, p = {}) {
   const t = p.turn || 0, f = { ...(p.face || {}), turn: t };
-  const pose = POSE[p.pose || 'idle'] || POSE.idle, Ra = pose.R, La = pose.L || Ra;
+  const pose = p.arms || POSE[p.pose || 'idle'] || POSE.idle, Ra = pose.R, La = pose.L || Ra;
   x.save(); x.translate(0, p.bob || 0);
   const hipY = -232, shY = -388, hw = 66;
   // ---- ноги ----
@@ -183,7 +183,9 @@ export function drawHero(x, st, p = {}) {
   x.fillStyle = G; x.fill(Hp); ink(x, Hp, 5);
   face(x, st, f);
   if (st.hat) st.hat(x, R, t);
+  if (p.headFx) p.headFx(x, R, t);
   x.restore();
   armsFront.forEach(([S, a, mir]) => arm(x, st, S, a[0], a[1], a[2], mir));
+  if (p.after) p.after(x);
   x.restore(); x.restore();
 }
