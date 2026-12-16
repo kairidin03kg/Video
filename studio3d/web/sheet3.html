@@ -1,0 +1,20 @@
+<html><body style="margin:0"><canvas id="c" width="1600" height="900"></canvas><script type="module">
+import { drawHero, EXPR, POSE } from './hero.js'; import { HEROES } from './heroes.js';
+const q = new URLSearchParams(location.search), st = HEROES[q.get('c') || 'NOVA'], mode = q.get('m') || 'turn';
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const g = x.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, '#dff1ff'); g.addColorStop(.72, '#eef6ff'); g.addColorStop(.72, '#e3dcc8'); g.addColorStop(1, '#d6cdb4'); x.fillStyle = g; x.fillRect(0, 0, 1600, 900);
+const sh = (X, Y, s) => { x.save(); x.filter = 'blur(6px)'; x.fillStyle = 'rgba(40,30,80,.28)'; x.beginPath(); x.ellipse(X + 20 * s, Y + 8, 120 * s, 20 * s, 0, 0, 7); x.fill(); x.restore(); };
+const put = (X, Y, s, p) => { sh(X, Y, s); x.save(); x.translate(X, Y); x.scale(s, s); drawHero(x, st, p); x.restore(); };
+if (mode === 'turn') {
+  put(180, 850, 1.05, { ...POSE.idle, face: EXPR.neutral });
+  put(500, 850, 1.05, { ...POSE.hips, turn: .5, face: EXPR.smug });
+  put(810, 850, 1.05, { ...POSE.fingers, turn: -.3, face: EXPR.smugTalk });
+  put(1120, 850, 1.05, { ...POSE.wave, turn: .2, face: EXPR.happy });
+  put(1430, 850, 1.05, { ...POSE.shrug, turn: -.45, face: EXPR.nervous });
+} else {
+  const E = Object.keys(EXPR); E.forEach((e, i) => { x.save(); x.beginPath(); x.rect((i % 5) * 320, Math.floor(i / 5) * 450, 320, 450); x.clip();
+    x.translate((i % 5) * 320 + 160, Math.floor(i / 5) * 450 + 760); x.scale(1.05, 1.05);
+    drawHero(x, st, { ...POSE.idle, turn: [0, .35, -.3, 0, 0, .2, -.2, -.35, .25, .45][i], tilt: e === 'sad' ? -6 : e === 'smug' ? 5 : 0, face: EXPR[e] }); x.restore(); });
+}
+window.done = true;
+</script></body></html>
