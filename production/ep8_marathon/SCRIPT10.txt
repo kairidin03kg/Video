@@ -1,0 +1,146 @@
+# EP8 10 мин (2D): "What If You Ran a Marathon Every Day for a Year?"
+# Строка: <кадр> [|| <кадр> ...] | текст      (кадры делят время строки поровну; текст "-" = пауза len=сек)
+# Кадр: <шаблон> key=val ...   шаблоны: run, stand, sci, phone, stat
+#   run:   cam=side|front|rear|low|top|face|feet|wide|orbit  mood=sunset|dawn|overcast|rain|day|heat|snow|night
+#          crowd=empty|few|half|full  who=<бегуны через запятую: pip,blaze,pack,sprinters,leo,coachbike>
+#          pace=run|jog|walk|sprint|limp  expr=<лицо Пипа>  fx=rain,snow,sweat,speed,heat,flash,shake,slow,tears,confetti,salt,breath,ice
+#   stand: set=school|busstop|door|kitchen|stairs|hall|clinic|stadium|bleachers|street|bedroom|track
+#          cast=имя:поза:лицо,...   cam=wide|mid|close:<имя>|ots:<имя>
+#   sci:   kind=glycogen|muscle|heart|vessels|mito|fat|blood|bones|brain|immune|sweat|shoe|map|burger|steps|clock|hr
+#   phone: kind=views|live|chat     stat: big=... sub=...
+# Реплика персонажа: who=coach|blaze|lin|mom|leo|pip в ПЕРВОМ кадре строки (говорящий).
+# day= / km= — плашки «DAY n» и «n KM» (держатся до следующего изменения).
+
+## COLD OPEN
+run cam=top mood=sunset crowd=full who=pip,blaze pace=run len=2.6 fx=speed day=365 km=15359 || run cam=feet mood=sunset who=pip pace=run fx=speed | -
+run cam=low mood=sunset crowd=full who=pip,blaze pace=run expr=effort fx=speed day=365 km=15359 || run cam=top mood=sunset crowd=full who=pip,blaze | Day three hundred sixty-five. Kilometer forty-one.
+run cam=wide mood=sunset crowd=full who=pip,blaze fx=confetti || stand set=bleachers cast=fans:cheer mood=sunset | Sixty thousand people are on their feet. And every single one of them is screaming one name.
+run cam=face mood=sunset crowd=full who=pip expr=effort fx=sweat,slow | Yours.
+run cam=side mood=sunset crowd=full who=blaze,pip pace=run || run cam=face mood=sunset who=blaze expr=smirk | On your left is Blaze. The fastest runner in the city. He has waited a whole year for this moment.
+run cam=front mood=sunset crowd=full who=blaze pace=sprint fx=speed,shake || run cam=rear mood=sunset crowd=full who=pip,blaze pace=run | He kicks. And he's gone.
+run cam=feet mood=sunset who=pip pace=run fx=slow || run cam=face mood=sunset who=pip expr=effort fx=sweat || stat big=15,360 KM sub=NEW YORK → LA ×4 mood=sunset | Your knee is on fire. Your shoes are falling apart. Your legs have carried you farther than from New York to Los Angeles. Almost four times.
+run cam=orbit mood=sunset crowd=full who=pip pace=run fx=slow | And then you do something nobody in this stadium expects.
+run cam=face mood=sunset who=pip expr=smile fx=slow | You smile.
+run cam=wide mood=sunset crowd=full who=pip,blaze len=1.4 fx=flash | -
+run cam=side mood=sunset crowd=full who=pip pace=run fx=speed || stat big=365 MARATHONS sub=365 DAYS IN A ROW mood=sunset | You have run a full marathon. Every. Single. Day. For a whole year.
+stand set=busstop cast=pip:run:effort,bus:leave cam=wide mood=day day=0 km=0 fx=flash | And three hundred sixty-five days ago, you couldn't even run to the bus stop.
+
+## DAY 0
+stand set=busstop cast=pip:stand:neutral cam=mid mood=day || stand set=busstop cast=pip:stand:neutral cam=close:pip mood=day | Rewind. Your name is Pip. You're seventeen. And the farthest you have ever run is to catch a bus.
+stand set=busstop cast=pip:bent:exhausted,bus:leave cam=wide mood=day | You missed the bus.
+run cam=side set=school mood=day who=pip pace=limp expr=exhausted fx=sweat || stand set=school cast=kids:laugh,pip:bent:exhausted cam=wide mood=day | Today, in gym class, you finished the one kilometer run last. Behind a kid with a broken arm.
+stand set=school cast=blaze:phone:smirk,pip:bent:exhausted cam=ots:blaze mood=day || phone kind=record | Blaze is standing at the finish line, filming you on his phone.
+stand set=school cast=blaze:phone:smirk cam=close:blaze mood=day who=blaze | "Look at him. He couldn't run a marathon if his life depended on it."
+stand set=school cast=pip:stand:angry cam=close:pip mood=day fx=shake | And before you can stop yourself, you say it.
+stand set=school cast=pip:point:angry,blaze:stand:surprised cam=mid mood=day who=pip | "Not one marathon. Every day. For a whole year."
+stand set=school cast=kids:shock cam=wide mood=day || stand set=school cast=kids:laugh,blaze:laugh:smirk cam=wide mood=day fx=shake | The whole class goes quiet. Then the whole class laughs.
+stand set=school cast=blaze:point:smirk cam=close:blaze mood=day who=blaze || sci kind=chicken | "Deal. If you quit, you wear a chicken suit to school. For a month."
+phone kind=views || stand set=bedroom cast=pip:phone:surprised cam=close:pip mood=night | By the evening, the video has two million views. Now you can't quit.
+stand set=door cast=coach:stand:neutral cam=wide mood=night || stand set=door cast=coach:stand:neutral cam=close:coach mood=night || stand set=door cast=coach:whistle:neutral,pip:stand:surprised cam=mid mood=night | That night, an old man knocks on your door. Gray beard. A whistle around his neck. Coach Hart. He trained Olympic runners thirty years ago.
+stand set=door cast=coach:talk:neutral,pip:stand:surprised cam=close:coach mood=night who=coach || stand set=door cast=coach:point:neutral cam=close:coach mood=night | "I saw the video. I'll train you. Two rules. Rule one: you never miss a day. Rule two: see rule one."
+
+## DAY 1
+run cam=wide mood=dawn crowd=empty who=pip pace=jog fx=rain day=1 km=0 || run cam=low mood=dawn crowd=empty who=pip pace=jog fx=rain | Day one. Six in the morning. An empty stadium. Cold, gray rain.
+stat big=42.2 KM sub=ONE MARATHON mood=dawn || run cam=feet mood=dawn who=pip pace=jog fx=rain || stat big=50,000 sub=STEPS mood=dawn | A marathon is forty-two point two kilometers. For your short legs, that's about fifty thousand steps.
+run cam=side mood=overcast crowd=empty who=pip pace=limp expr=exhausted fx=sweat km=5 || sci kind=hr | At kilometer five, your legs just quit. Your lungs are burning. Your heart is pounding at one hundred ninety beats per minute.
+run cam=rear mood=overcast crowd=empty who=pip pace=jog km=30 || run cam=front mood=overcast crowd=empty who=pip pace=walk expr=exhausted fx=shake | At kilometer thirty, something strange happens. You hit the wall.
+stand set=track cast=lin:talk:neutral cam=close:lin mood=overcast who=lin || sci kind=glycogen | "Your muscles run on a fast fuel called glycogen. Your body can only store about two thousand calories of it. Around kilometer thirty, the tank is empty."
+stand set=track cast=lin:clipboard:smile,coach:tablet:neutral cam=mid mood=overcast || stand set=clinic cast=lin:clipboard:neutral cam=close:lin mood=day | That's Doctor Lin. Coach Hart's old friend. She will check your body every week for a year.
+sci kind=brain || run cam=feet mood=overcast who=pip pace=walk || run cam=side mood=overcast crowd=empty who=pip pace=walk expr=exhausted | Without fuel, your brain panics. Your legs feel like they're made of wet sand. You start walking.
+run cam=wide mood=night crowd=empty who=pip pace=walk expr=exhausted km=42 || stat big=6:40:00 sub=FINISH TIME mood=night | You cross the finish line after six hours and forty minutes. It's dark.
+stand set=track cast=coach:tablet:neutral,pip:bent:exhausted cam=mid mood=night | Your coach doesn't even look up from his tablet.
+stand set=track cast=coach:tablet:neutral cam=close:coach mood=night who=coach | "Again tomorrow."
+
+## DAYS 2-7
+stand set=bedroom cast=pip:lie:surprised cam=top mood=dawn day=2 || stand set=bedroom cast=pip:lie:exhausted cam=close:pip mood=dawn fx=shake | Day two. You wake up, and you can't feel your legs. Then you can. That's worse.
+sci kind=muscle || sci kind=muscle | Running a marathon tears thousands of tiny holes in your muscle fibers. The pain peaks two to three days later. And you're about to run again, on top of it.
+stand set=stairs cast=pip:backwards:exhausted cam=wide mood=day || stand set=hall cast=pip:wall:exhausted cam=mid mood=day | You walk down the stairs backwards. You can't sit down on the toilet without holding the wall.
+sci kind=calories || sci kind=burger | One marathon burns about two thousand six hundred calories. That's a whole day of food. So now you need to eat about five thousand calories every single day.
+stand set=kitchen cast=mom:talk:surprised,pip:eat:neutral cam=mid mood=day who=mom | "Pip, that's your fourth plate of pasta."
+sci kind=toenail | You lose a toenail. It turns black first. Then it just falls off.
+run cam=wide mood=overcast crowd=few who=pip pace=walk day=7 || stand set=track cast=pip:sit:tears cam=close:pip mood=overcast fx=tears || stand set=bleachers cast=blaze:phone:smirk mood=overcast cam=mid | On day seven, you almost quit. You're sitting on the track, crying. Blaze is livestreaming from the stands.
+phone kind=live who=blaze || stand set=bleachers cast=blaze:phone:laugh cam=close:blaze mood=overcast | "Day seven, and he's crying. Chicken suit is coming, guys."
+stand set=bleachers cast=leo:sign:smile cam=wide mood=overcast || stand set=bleachers cast=leo:sign:smile cam=close:leo mood=overcast fx=slow | And then you see it. A little kid in the front row, holding a sign. GO PIP.
+stand set=bleachers cast=leo:sign:smile cam=mid mood=overcast || stand set=bleachers cast=leo:bike:smile cam=wide mood=overcast | His name is Leo. He is eight. He came by himself, on a bicycle.
+stand set=track cast=leo:sign:determined,pip:sit:tears cam=close:leo mood=overcast who=leo | "You can't quit. I told everyone at my school about you."
+stand set=track cast=pip:stand:angry cam=low mood=overcast fx=slow || run cam=front mood=night crowd=few who=pip pace=jog expr=angry || stat big=9:00:00 sub=BUT YOU FINISH mood=night | You stand up. You finish. Nine hours. But you finish.
+
+## DAYS 8-30
+run cam=low mood=rain crowd=few who=pip pace=jog fx=rain day=30 km=1266 || run cam=front mood=rain crowd=few who=pip pace=jog expr=angry fx=rain | Day thirty. It's pouring rain. You run anyway.
+run cam=feet mood=rain who=pip pace=jog fx=rain || sci kind=blister | Wet socks are the enemy. Every step rubs your skin. By kilometer twenty, your feet are covered in blisters.
+run cam=feet mood=day who=pip pace=jog || sci kind=skin | Your feet start to fight back. The skin on your soles gets thicker and tougher, like leather.
+sci kind=immune | Here's something weird. Right after a long run, your immune system gets weaker for a few hours.
+stand set=bedroom cast=pip:lie:exhausted cam=close:pip mood=night day=23 fx=sweat || sci kind=thermo | On day twenty-three, you catch a cold. Then a fever.
+stand set=clinic cast=lin:talk:neutral,pip:sit:exhausted cam=close:lin mood=day who=lin || stand set=clinic cast=lin:point:neutral cam=mid mood=day | "With a fever, you do not run. Running with a fever can damage your heart. You walk. Slowly."
+run cam=side mood=rain crowd=empty who=pip pace=walk expr=tired fx=rain || run cam=side mood=night who=pip,leo pace=walk fx=rain || stat big=10:00:00 sub=WALKING mood=night | So you walk the whole marathon. Ten hours. In a raincoat. Leo walks the last kilometer next to you, holding an umbrella that's way too big for him.
+run cam=low mood=rain who=pip pace=walk expr=angry fx=rain,slow | Rule one. You never miss a day.
+
+## DAYS 31-100
+run cam=side mood=day crowd=few who=pip pace=jog day=45 km=1899 || sci kind=heart | And then something starts to change. Slowly. Quietly. Inside your body.
+sci kind=heart || sci kind=heart | Your heart grows stronger. Its walls get thicker. With every beat, it pushes more blood than before.
+sci kind=hr | Your resting heart rate drops from seventy, to sixty, to fifty-five.
+stand set=clinic cast=lin:talk:smile,pip:sit:neutral cam=close:lin mood=day who=lin | "Your heart doesn't need to work as hard anymore. Every beat does more."
+sci kind=vessels | Your body grows millions of tiny new blood vessels, just to feed your legs.
+stand set=clinic cast=lin:clipboard:neutral,pip:treadmill:effort cam=mid mood=day day=60 km=2532 || sci kind=lungs | On day sixty, Doctor Lin puts you on a treadmill with a mask on your face. Your body can now use about a quarter more oxygen than on day one.
+sci kind=mito || sci kind=mito | Inside every muscle cell are tiny power plants called mitochondria. And now they start to multiply.
+run cam=side mood=day crowd=few who=pip pace=run expr=angry || sci kind=fat | You stop hitting the wall. Your body learns to burn fat. And you carry enough fat to run for days.
+stat big=6:40 sub=DAY 1 mood=day || stat big=5:00 sub=DAY 50 mood=day || stat big=4:30 sub=DAY 90 mood=day | Six hours forty. Five hours. Four hours thirty.
+run cam=side mood=day crowd=half who=sprinters,pip pace=sprint day=100 km=4220 || run cam=wide mood=day crowd=half who=pip pace=run fx=speed | Day one hundred. The sprinters at the track still pass you. But they stop. You don't.
+stand set=bleachers cast=blaze:phone:neutral cam=mid mood=day || stand set=bleachers cast=blaze:stand:surprised cam=close:blaze mood=day | Blaze stops filming. For the first time, he's just watching.
+
+## DAYS 100-200
+run cam=wide mood=day crowd=few who=pip pace=run | Something else is changing. The stands are not empty anymore.
+stand set=bleachers cast=leo:sign:smile,mom:cheer:smile cam=wide mood=day || stand set=bleachers cast=kids:cheer cam=wide mood=day || run cam=wide mood=day crowd=half who=pip pace=run | First, it's Leo and his mom. Then his whole school. Then strangers.
+run cam=side mood=day crowd=half who=grandma,pip pace=jog || run cam=side mood=day who=suit,pip pace=jog || run cam=side mood=day who=firefighter,pip pace=jog || run cam=side mood=day who=stroller,pip pace=jog | A grandma in pink running shoes. A man in a business suit, running before work. A firefighter. A woman pushing a stroller with twins.
+run cam=top mood=day crowd=half who=pip,pack pace=run day=150 km=6330 || run cam=front mood=day crowd=half who=pip,pack pace=run || stat big=300 sub=THE PIP PACK mood=day | People start calling it the Pip Pack. Three hundred people run with you on day one hundred fifty.
+run cam=wide mood=heat crowd=half who=pip,pack pace=jog fx=heat || sci kind=thermo38 | Day one hundred fifty is also the hottest day of the year. Thirty-eight degrees.
+run cam=face mood=heat who=pip expr=effort fx=sweat,heat || sci kind=sweat || run cam=rear mood=heat who=pip pace=jog fx=salt | In heat like this, you can sweat up to six liters in one marathon. White salt crystals appear on your shirt.
+run cam=side mood=heat who=pip,coachbike pace=jog fx=heat,ice | Coach Hart puts ice towels on your neck every five kilometers.
+run cam=side mood=day crowd=half who=pip,sprinters pace=run fx=speed day=200 km=8440 || run cam=front mood=day crowd=half who=pip pace=run expr=angry | Day two hundred. Now you pass them. Every sprinter on the track.
+run cam=side mood=day crowd=half who=pip,blaze pace=run fx=slow,speed || run cam=face mood=day who=blaze expr=surprised | And then, you pass Blaze.
+stand set=track cast=blaze:point:angry,pip:stand:neutral cam=close:blaze mood=sunset who=blaze || stand set=track cast=blaze:point:angry,pip:stand:angry cam=ots:pip mood=sunset fx=shake | "Day three sixty-five. The last lap. You and me. Let's see who's really the runner."
+run cam=wide mood=overcast crowd=half who=pip pace=jog fx=shake len=0 || stat big=DAY 250 sub=EVERYTHING ALMOST ENDS mood=night | But on day two hundred fifty, everything almost ends.
+
+## DAYS 200-300
+run cam=wide mood=overcast crowd=half who=pip pace=jog expr=tired day=230 km=9705 | But it's not free.
+sci kind=knee || sci kind=shoe | Your knees ache every morning. Your shoes only last about eight hundred kilometers. You're on your sixteenth pair.
+run cam=feet mood=overcast who=pip pace=jog fx=slow || sci kind=blood || run cam=face mood=overcast who=pip expr=tired | Every time your foot hits the ground, a few of your red blood cells get crushed. Scientists call it foot-strike hemolysis. You feel tired all the time.
+stand set=clinic cast=lin:clipboard:neutral,pip:sit:tired cam=close:lin mood=day who=lin || sci kind=iron | "Your iron is low. More spinach, more beans, more red meat."
+run cam=wide mood=snow crowd=few who=pip pace=jog fx=snow day=250 km=10549 || run cam=feet mood=snow who=pip pace=jog fx=snow,ice || run cam=side mood=snow who=pip pace=fall expr=surprised fx=snow,shake | Day two hundred fifty. Snow. Ice. You slip.
+sci kind=ankle | Your ankle swells up like a tennis ball.
+stand set=clinic cast=lin:talk:worried,pip:sit:tired cam=close:lin mood=day who=lin || sci kind=bones | "Your bones are getting stronger. But they're also full of tiny cracks. If you push too hard, they break."
+run cam=side mood=night who=pip pace=limp expr=effort fx=snow || run cam=wide mood=night who=pip pace=limp fx=snow || run cam=top mood=night who=pip pace=limp fx=snow | So, for nine days, you don't run. You walk. Every kilometer. Alone, in the snow, at night.
+stand set=street cast=blaze:stand:neutral cam=wide mood=night fx=snow day=271 km=11435 | On the worst night, at kilometer forty, someone is waiting for you under a streetlight.
+stand set=street cast=blaze:stand:neutral cam=close:blaze mood=night fx=snow,slow | Blaze.
+run cam=side mood=night who=pip,blaze pace=walk fx=snow || run cam=rear mood=night who=pip,blaze pace=walk fx=snow | He doesn't say anything. He just walks the last two kilometers next to you.
+
+## DAYS 300-364
+run cam=side mood=day crowd=full who=pip pace=run fx=speed day=300 km=12659 || sci kind=xray | By day three hundred, your body is a completely different machine.
+sci kind=hr44 || run cam=feet mood=day who=pip pace=run fx=speed || run cam=face mood=day who=pip expr=smile | Your resting heart rate is forty-four. Your legs feel light, like springs. You can run a whole marathon and still talk the entire time.
+sci kind=brain || run cam=orbit mood=sunset crowd=half who=pip,pack pace=run expr=smile | Your brain makes its own feel-good chemicals when you run. Runner's high. You actually start to love it.
+stat big=DAY 364 sub=LET'S ADD IT UP mood=sunset day=364 km=15359 | Let's add it up.
+sci kind=burger || stat big=3,000+ sub=CHEESEBURGERS mood=sunset | Almost a million calories burned. That's over three thousand cheeseburgers.
+sci kind=steps | About eighteen million steps.
+sci kind=clock | More than two months of your life spent just running.
+sci kind=map | And fifteen thousand four hundred kilometers.
+
+## DAY 365
+run cam=low mood=sunset crowd=full who=pip,blaze pace=run day=365 km=15400 || run cam=top mood=sunset crowd=full who=pip,blaze pace=run | Day three hundred sixty-five. Kilometer forty-one. Back in the stadium.
+run cam=front mood=sunset crowd=full who=blaze pace=sprint fx=speed,shake || run cam=rear mood=sunset crowd=full who=pip,blaze pace=run | Blaze kicks. And he's gone.
+run cam=face mood=sunset who=blaze expr=effort fx=sweat || run cam=face mood=sunset who=pip expr=smile | But Blaze trained for a year to win one race. You trained for a year to never stop.
+run cam=side mood=sunset crowd=full who=blaze pace=fall fx=shake || run cam=feet mood=sunset who=blaze pace=fall fx=slow | Three hundred meters left. Blaze's leg cramps. He falls to the track.
+stand set=bleachers cast=fans:shock mood=sunset cam=wide fx=slow | Sixty thousand people hold their breath.
+stand set=stadium cast=pip:reach:neutral,blaze:sit:exhausted cam=mid mood=sunset fx=slow || stand set=stadium cast=pip:reach:smile,blaze:stand:surprised cam=close:pip mood=sunset | You stop. You reach down. You pull him up.
+run cam=front mood=sunset crowd=full who=pip,blaze pace=jog fx=slow || run cam=wide mood=sunset crowd=full who=pip,blaze fx=confetti,flash | And you cross the finish line together.
+stand set=bleachers cast=fans:cheer mood=sunset cam=wide fx=confetti || stand set=bleachers cast=leo:sign:tears,mom:cheer:tears cam=mid mood=sunset fx=confetti || stand set=track cast=coach:stand:tears,lin:clipboard:tears cam=mid mood=sunset | Sixty thousand people go completely crazy. Leo is crying. Coach Hart is crying. Even Doctor Lin is crying.
+stand set=stadium cast=blaze:stand:smile,pip:stand:smile cam=close:blaze mood=sunset who=blaze fx=confetti | "Okay. You're the runner."
+run cam=face mood=sunset who=pip expr=smile fx=confetti | You're not even tired.
+
+## DAY 366
+stand set=bedroom cast=pip:lie:neutral cam=top mood=dawn day=366 km=15400 || stand set=door cast=shoes:stand cam=close:shoes mood=dawn | Day three hundred sixty-six. Five in the morning. You wake up. Your shoes are by the door.
+stand set=bedroom cast=pip:sit:tired cam=mid mood=dawn | No marathon today. And your body hates it.
+sci kind=brain || sci kind=hr | After a year, stopping suddenly feels strange. Your mood crashes. In just a few weeks, your fitness starts to fade.
+stand set=door cast=pip:stand:smile cam=mid mood=dawn || run cam=wide mood=dawn crowd=empty who=pip pace=jog expr=smile || stat big=5 KM sub=JUST FOR FUN mood=dawn | So you put on your shoes. And you run five kilometers. Just for fun.
+stand set=door cast=coach:whistle:smile,pip:stand:smile cam=mid mood=dawn who=coach | "Again tomorrow?"
+sci kind=engels | In 2010, a Belgian man named Stefaan Engels actually did this. Three hundred sixty-five marathons in three hundred sixty-five days.
+run cam=face mood=sunset who=pip expr=smile || stat big=WOULD YOU RUN IT? sub=TELL ME IN THE COMMENTS mood=sunset | So would you run it? Would you even last one week? Tell me in the comments. And tell me what Pip should try next.
