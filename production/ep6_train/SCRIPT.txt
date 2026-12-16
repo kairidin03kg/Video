@@ -1,0 +1,182 @@
+# EP6 «What If You Trained for 100 Years on a Train That Never Stops?»
+# Формат: <кадр и параметры> | <текст диктора>. Пустой текст = пауза-кадр (len=сек).
+# Типы: win (вагон с окном), gym (тренировочный вагон), roof (крыша поезда), train (поезд снаружи),
+#       tunnel, platform, card. clock=год/время снаружи (плашка как у Miko).
+
+## ХОЛОДНОЕ НАЧАЛО — кульминация вперёд (как у Miko: финал в первые секунды)
+roof s=winter act=run old=1 storm=1 | Year ninety-nine.
+roof s=winter act=fight old=1 storm=1 foe=1 | The train has never stopped. And neither have you.
+roof s=winter act=throw old=1 storm=1 foe=1 len=2.6 | -
+win s=winter cam=rex old=1 rex=angry dark=.3 | Your hair is white. Your hands are steady.
+tunnel eyes=1 | Then the whistle screams, and every light on the train goes out.
+card kind=black big=BUT_YESTERDAY... | But yesterday, you missed the bus.
+
+## ХУК + ЗАЯВКА
+platform tod=night rain=1 act=wait title=1 | What if you got on a train where one night outside lasts one hundred years inside?
+platform tod=night rain=1 act=phone | It's nine PM. It's raining. Your phone is at two percent.
+platform tod=night rain=1 act=busgone | The last bus is gone. You watched it leave.
+platform tod=night rain=1 act=arrive | Then a train pulls in, on a track that was not there this morning.
+platform tod=night rain=1 act=con | An old man steps out, holding a lantern.
+platform tod=night rain=1 act=conclose | "Ticket's already paid," he says. "One way."
+card kind=ticket | The ticket says: departs nine PM. Arrives six AM. Travel time: one hundred years.
+platform tod=night rain=1 act=board | You laugh. And you get on anyway. At least it's dry in there.
+train s=night night=1 rain=1 len=3.2 | -
+
+## АКТ 1 — правила
+win s=night cam=wide who=rex | Inside, it smells like coffee and old wood.
+win s=night cam=duo who=rex,mia mia=happy | There's one other passenger. A girl from your class. Mia.
+win s=night cam=mia who=mia mia=smugTalk | "You missed the bus too?" she asks.
+win s=night cam=rex who=rex rex=nervous | You nod. Neither of you says what you're both thinking.
+win s=night cam=con who=con con=neutral | The conductor sets down two cups and reads the rules like he has done it a thousand times.
+card kind=rule n=1 big=9_HOURS sub==_100_YEARS | Rule one. Nine hours out there is one hundred years in here.
+card kind=rule n=2 big=1_SEASON sub==_1_YEAR | Rule two. Every season you see through that window is one year.
+card kind=rule n=3 big=BODY:_15 sub=MIND:_KEEPS_EVERYTHING | Rule three. Your body stays fifteen. Your mind keeps everything.
+win s=night cam=con who=con con=smug | "And rule four," he says. "Nobody gets off early."
+win s=winter to=spring cam=window who=rex,mia | The train starts moving. And outside, the snow melts in four seconds.
+win s=spring cam=wide who=rex,mia rex=shock mia=shock clock=1|9:00_PM | Year one.
+win s=spring to=summer cam=window who= len=2.6 | -
+
+## АКТ 2 — слабый старт
+gym s=spring ex=pushup n0=0 n1=0 fail=1 | On the first morning, you try a push-up. You do zero.
+gym s=spring ex=pushup who=mia n0=1 n1=3 | Mia does three. She does not let you forget it.
+win s=spring cam=con who=con con=neutral pose=point | The conductor just points down the train. Ten cars. Each one heavier than the last.
+card kind=cars | Car one: normal gravity. Car ten: one hundred times.
+gym s=spring ex=heavywalk g=2 | You step into car two, and your own arms weigh as much as a backpack.
+gym s=spring ex=heavywalk g=2 fall=1 | You make it four steps.
+card kind=text big=PUSH_PAST sub=THEN_REST | Here's how muscle works. You push it just past what it can do. Then you rest. Then it grows back stronger.
+card kind=text big=NO_EXIT sub=NOWHERE_TO_QUIT | Most people quit at the "just past" part. On this train, there is nowhere to quit to.
+gym s=summer ex=pushup n0=1 n1=2 | So you do one push-up. Then two.
+gym s=summer ex=pushup n0=10 n1=10 clock=2|9:11_PM | Year two. Ten.
+gym s=autumn ex=pushup n0=100 n1=100 fast=1 clock=3|9:16_PM | Year three. One hundred.
+gym s=winter ex=pushup n0=100 n1=500 fast=1 len=3 | -
+card kind=num big=36,500 sub=PUSH-UPS_PER_YEAR | A hundred a day is thirty-six thousand five hundred push-ups a year. Your arms stop being sore sometime in year four.
+card kind=num big=10,000 sub=HOURS_=_MASTER | People say ten thousand hours makes a master. You pass that number before the end of year two.
+win s=autumn cam=cup who=rex clock=3|9:16_PM | Outside, it's sixteen minutes past nine. Your coffee is still warm.
+
+## АКТ 2 — первый урок
+win s=autumn cam=con who=con con=neutral | The conductor teaches you one thing per year. Never two.
+win s=autumn cam=conclose who=con con=smugTalk | "Don't fight the train," he says. "Lean into the curve."
+win s=autumn cam=rex who=rex rex=bored | You have no idea what that means. So he puts you on the roof.
+roof s=summer act=stand wind=1 | At two hundred kilometers an hour, the wind is a wall.
+roof s=summer act=fall | You fight it. It throws you flat on your face.
+roof s=summer act=lean who=mia | Mia doesn't fight it. She leans. She stays up.
+win s=summer cam=con who=con con=smug | "See?"
+roof s=summer act=lean | It takes you two whole years to stand up there.
+train s=autumn clock=5|9:27_PM | Year five.
+roof s=autumn act=run who=mia race=1 | In year seven, Mia challenges you to a race. Front of the train to the back, on the roof.
+roof s=autumn act=run who=mia race=1 | Ten cars. Two hundred kilometers an hour of wind in your face.
+roof s=autumn act=fall who=mia | She wins by four cars. You win nothing, except a bruise shaped like a train.
+roof s=winter act=run who=mia race=1 | So you race her every single day. For three years.
+roof s=winter act=run who=mia race=1 lead=1 | And on day one thousand and ninety-five, you win by half a step.
+win s=winter cam=mia who=mia mia=angry | She demands a rematch. Obviously.
+
+## АКТ 2 — тоннели
+tunnel | Every year, the train goes through exactly one tunnel.
+tunnel eyes=1 | And in every tunnel, something is waiting in the dark.
+tunnel eyes=1 big=1 | Year six. Something with far too many eyes.
+tunnel eyes=1 big=1 len=2 | -
+roof s=night act=run | You run. Mia grabs your sleeve and drags you back.
+card kind=text big=FEAR sub==_TUNNEL_VISION | Fear pumps your heart faster, but it narrows your eyes. You literally stop seeing the exits.
+win s=night cam=mia who=mia mia=angry lamp=1 | "Eyes on me," she says. "Not on it."
+tunnel eyes=1 light=1 | You walk out of that tunnel backwards, holding her hand.
+win s=night cam=duo who=rex,mia lamp=1 rex=sad mia=sad | That night, you sit by the lamp and make a deal.
+win s=night cam=duo who=rex,mia lamp=1 rex=smug mia=happy | Whoever gets strong first, carries the other one.
+train s=winter night=1 clock=10|9:54_PM | Year ten. Outside, it's not even ten o'clock.
+
+## АКТ 2 — 1000 фунтов
+gym s=spring ex=heavywalk g=10 | By year twelve, you live in car five. Ten times gravity.
+gym s=spring ex=cup g=10 | A glass of water feels like a brick.
+gym s=summer ex=lift w=1000 | And you lift one thousand pounds before breakfast.
+card kind=num big=1,100_LB sub=WORLD_RECORD_DEADLIFT | For comparison, the heaviest deadlift ever done by a human is around eleven hundred pounds.
+card kind=text big=YOU:_15 sub=110_POUNDS | You are fifteen. You weigh a hundred and ten.
+gym s=summer ex=catch who=mia | Mia picks speed instead. In car seven, she catches a falling cup before it leaves the table.
+gym s=summer ex=catch who=mia fast=1 | Then she does it with her eyes closed.
+gym s=autumn ex=punch | You hit the bag so hard the whole car shakes.
+gym s=autumn ex=punch fast=1 len=2.4 | -
+win s=autumn cam=con who=con con=shock | The conductor starts paying for new bags.
+train s=summer clock=20|10:48_PM | Year twenty.
+
+## СЕРЕДИНА — тоннель, который не кончается
+tunnel | In year twenty, the tunnel doesn't end.
+tunnel | Ten seconds. A minute. A whole hour.
+win s=tunnel cam=wide who=rex,mia,con dark=.8 | The lamps go out, one by one.
+win s=tunnel cam=con who=con con=nervous dark=.7 | Even the conductor stops talking.
+roof s=tunnel act=stand storm=1 shake=1 | Then something lands on the roof. Hard.
+roof s=tunnel act=stand foe=1 | It is as big as the train.
+win s=tunnel cam=rex who=rex rex=angry dark=.6 | And you remember. Don't fight the train. Lean into the curve.
+roof s=tunnel act=fight foe=1 | It swings. You don't block. You lean.
+roof s=tunnel act=fight foe=1 | It swings again. You lean again.
+roof s=tunnel act=fight foe=1 curve=1 | On the third swing, the train hits a curve, and you let it carry you.
+roof s=tunnel act=throw foe=1 | A thousand pounds of push meets its own weight, going the wrong way.
+roof s=tunnel act=throw foe=1 off=1 | It goes over the side.
+tunnel light=1 | And the tunnel ends.
+win s=summer cam=wide who=rex,mia mia=laugh rex=laugh | Outside, it's summer. Mia is laughing so hard she can't stand up.
+train s=summer clock=21|10:53_PM | Year twenty-one.
+gym s=summer ex=pushup finger=1 n0=1 n1=50 | By year twenty-five, you do push-ups on one finger. Then you switch fingers, because the other one is bored.
+gym s=summer ex=heavywalk g=100 | And then, you open the door of car ten.
+card kind=num big=100x sub=GRAVITY | One hundred times gravity. Down there, a feather would hit the floor like a bowling ball.
+gym s=summer ex=heavywalk g=100 fall=1 | You last half a second.
+gym s=autumn ex=heavywalk g=100 | The next year, you last a minute.
+gym s=winter ex=heavywalk g=100 | The year after that, you take a nap in there.
+win s=spring cam=window who=rex,mia len=3 | -
+win s=spring cam=duo who=rex,mia rex=happy mia=happy | You write letters home. Hundreds of them. There's no mailbox. You write them anyway.
+
+## ЦЕНА
+win s=autumn cam=window who=rex | Here's what nobody tells you about a hundred years.
+win s=autumn cam=rex who=rex rex=sad | You start forgetting the outside.
+card kind=text big=USE_IT sub=OR_LOSE_IT | Your brain deletes memories you don't use. After enough decades, your old life fades like a dream.
+win s=autumn cam=rex who=rex rex=nervous | You can't remember your mom's voice.
+win s=autumn cam=rex who=rex rex=sad | You can't remember why you were waiting for a bus.
+win s=autumn cam=mia who=mia mia=neutral note=1 | Mia writes everything down in a notebook. Your name. Her name. The bus.
+train s=winter clock=35|12:09_AM | Year thirty-five.
+win s=winter cam=con who=con con=bored conold=1 | The conductor is getting slower.
+win s=winter cam=con who=con con=sad conold=1 | He sits by the window more, and teaches less.
+win s=winter cam=duo2 who=rex,con con=neutral rex=neutral | One night, he says, "I rode this train once. Same seat."
+win s=winter cam=conclose who=con con=sad | "Nobody told me to lean. I worked it out alone. It took me sixty years."
+win s=winter cam=rex who=rex rex=neutral | "Then why are you still here?"
+win s=winter cam=con who=con con=happy | He doesn't answer. He just pours another coffee.
+train s=spring night=1 clock=50|1:30_AM | Year fifty. Half past one, outside.
+win s=spring to=summer cam=window who=rex old=1 len=2.4 | -
+win s=summer to=autumn cam=window who=rex old=1 len=2.4 | -
+win s=autumn to=winter cam=window who=rex,mia old=1 | Springs, summers, autumns, winters. After fifty of each, you stop counting and start just watching.
+
+## АКТ 3 — старость и поворот
+gym s=summer ex=lift w=1000 old=1 | Year sixty. Your hair is turning gray.
+win s=summer cam=rex who=rex old=1 rex=neutral | Under it, your face is still fifteen.
+gym s=autumn ex=catch who=mia old=1 | Mia's notebook is on volume forty.
+win s=winter cam=empty who= | In year seventy-two, the conductor doesn't come to breakfast.
+win s=winter cam=seat who= ticket=1 | On his seat, there is a ticket.
+card kind=ticket2 | Same train. Same seat. Same name as yours.
+win s=winter cam=rex who=rex old=1 rex=shock | You read it three times.
+win s=winter cam=mia who=mia old=1 mia=sad | Mia reads it once, and starts crying before you do.
+card kind=text big=HE_WAS_YOU sub=FROM_THE_LAST_RIDE | He wasn't a stranger. He was you. From the last ride.
+win s=night cam=window who=rex old=1 | He got back on this train, so you would not have to learn it alone.
+win s=night cam=rex who=rex old=1 rex=sad lamp=1 | Sixty years alone, so that you would only need five.
+train s=winter night=1 clock=73|3:34_AM | Year seventy-three. Half past three, outside.
+
+## ФИНАЛ — колечко к началу
+roof s=winter act=lantern old=1 | So you pick up his lantern.
+roof s=winter act=run old=1 | And you keep training. Not because something is coming.
+roof s=winter act=run old=1 who=mia | Because something always is.
+roof s=winter act=run old=1 who=mia race=1 lead=1 | And every morning, you still race Mia to the back of the train. She still demands a rematch.
+train s=winter storm=1 clock=99|5:55_AM | Year ninety-nine. Five minutes to six.
+roof s=winter act=run old=1 storm=1 | The train has never stopped. And neither have you.
+tunnel eyes=1 | The whistle screams. Every light goes out. The last tunnel.
+tunnel eyes=1 big=1 | Everything that ever waited in the dark comes at once.
+roof s=tunnel act=fight foe=1 old=1 | You don't fight. You lean.
+roof s=tunnel act=fight foe=1 old=1 who=mia | Mia doesn't look at them. She looks at you.
+roof s=tunnel act=throw foe=1 old=1 curve=1 off=1 | And when the curve comes, you let it carry every one of them off the track.
+roof s=tunnel act=throw foe=1 old=1 off=1 len=2.8 | -
+tunnel light=1 | Light.
+train s=spring len=3.5 | -
+platform tod=morning act=arrive | Six AM. The doors open on your street.
+platform tod=morning act=step | You step off. Fifteen years old. Phone at two percent.
+card kind=num big=36,525 sub=DAYS_IN_9_HOURS | Nine hours. Thirty-six thousand, five hundred and twenty-five days.
+platform tod=morning act=bus | The bus pulls up. Same driver. Same seat.
+platform tod=morning act=note | Mia steps off behind you and holds up the notebook. Your name. Her name. The bus.
+platform tod=morning act=turn | You turn around to thank the conductor.
+platform tod=morning act=empty | The train is gone. The track is gone.
+platform tod=morning act=lantern | But you are still holding the lantern.
+platform tod=morning act=lantern len=3 | -
+card kind=cta | One night. A hundred years. What would you train for? Tell me in the comments.
+card kind=sub | And if you're new, subscribing takes one second. On that train, that's a whole day.

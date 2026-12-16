@@ -1,0 +1,1094 @@
+[
+{
+"start": 0.5,
+"end": 1.591,
+"text": "Year ninety-nine.",
+"vis": "roof s=winter act=run old=1 storm=1",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e \u2014 \u043a\u0443\u043b\u044c\u043c\u0438\u043d\u0430\u0446\u0438\u044f \u0432\u043f\u0435\u0440\u0451\u0434 (\u043a\u0430\u043a \u0443 Miko: \u0444\u0438\u043d\u0430\u043b \u0432 \u043f\u0435\u0440\u0432\u044b\u0435 \u0441\u0435\u043a\u0443\u043d\u0434\u044b)"
+},
+{
+"start": 2.071,
+"end": 5.026,
+"text": "The train has never stopped. And neither have you.",
+"vis": "roof s=winter act=fight old=1 storm=1 foe=1",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e \u2014 \u043a\u0443\u043b\u044c\u043c\u0438\u043d\u0430\u0446\u0438\u044f \u0432\u043f\u0435\u0440\u0451\u0434 (\u043a\u0430\u043a \u0443 Miko: \u0444\u0438\u043d\u0430\u043b \u0432 \u043f\u0435\u0440\u0432\u044b\u0435 \u0441\u0435\u043a\u0443\u043d\u0434\u044b)"
+},
+{
+"start": 5.506,
+"end": 8.106,
+"text": "",
+"vis": "roof s=winter act=throw old=1 storm=1 foe=1 len=2.6",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e \u2014 \u043a\u0443\u043b\u044c\u043c\u0438\u043d\u0430\u0446\u0438\u044f \u0432\u043f\u0435\u0440\u0451\u0434 (\u043a\u0430\u043a \u0443 Miko: \u0444\u0438\u043d\u0430\u043b \u0432 \u043f\u0435\u0440\u0432\u044b\u0435 \u0441\u0435\u043a\u0443\u043d\u0434\u044b)"
+},
+{
+"start": 8.106,
+"end": 10.718,
+"text": "Your hair is white. Your hands are steady.",
+"vis": "win s=winter cam=rex old=1 rex=angry dark=.3",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e \u2014 \u043a\u0443\u043b\u044c\u043c\u0438\u043d\u0430\u0446\u0438\u044f \u0432\u043f\u0435\u0440\u0451\u0434 (\u043a\u0430\u043a \u0443 Miko: \u0444\u0438\u043d\u0430\u043b \u0432 \u043f\u0435\u0440\u0432\u044b\u0435 \u0441\u0435\u043a\u0443\u043d\u0434\u044b)"
+},
+{
+"start": 11.198,
+"end": 15.107,
+"text": "Then the whistle screams, and every light on the train goes out.",
+"vis": "tunnel eyes=1",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e \u2014 \u043a\u0443\u043b\u044c\u043c\u0438\u043d\u0430\u0446\u0438\u044f \u0432\u043f\u0435\u0440\u0451\u0434 (\u043a\u0430\u043a \u0443 Miko: \u0444\u0438\u043d\u0430\u043b \u0432 \u043f\u0435\u0440\u0432\u044b\u0435 \u0441\u0435\u043a\u0443\u043d\u0434\u044b)"
+},
+{
+"start": 15.587,
+"end": 17.417,
+"text": "But yesterday, you missed the bus.",
+"vis": "card kind=black big=BUT_YESTERDAY...",
+"sec": "\u0425\u041e\u041b\u041e\u0414\u041d\u041e\u0415 \u041d\u0410\u0427\u0410\u041b\u041e \u2014 \u043a\u0443\u043b\u044c\u043c\u0438\u043d\u0430\u0446\u0438\u044f \u0432\u043f\u0435\u0440\u0451\u0434 (\u043a\u0430\u043a \u0443 Miko: \u0444\u0438\u043d\u0430\u043b \u0432 \u043f\u0435\u0440\u0432\u044b\u0435 \u0441\u0435\u043a\u0443\u043d\u0434\u044b)"
+},
+{
+"start": 18.397,
+"end": 23.665,
+"text": "What if you got on a train where one night outside lasts one hundred years inside?",
+"vis": "platform tod=night rain=1 act=wait title=1",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 24.285,
+"end": 28.277,
+"text": "It's nine PM. It's raining. Your phone is at two percent.",
+"vis": "platform tod=night rain=1 act=phone",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 28.757,
+"end": 31.702,
+"text": "The last bus is gone. You watched it leave.",
+"vis": "platform tod=night rain=1 act=busgone",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 32.182,
+"end": 36.139,
+"text": "Then a train pulls in, on a track that was not there this morning.",
+"vis": "platform tod=night rain=1 act=arrive",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 36.619,
+"end": 39.148,
+"text": "An old man steps out, holding a lantern.",
+"vis": "platform tod=night rain=1 act=con",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 39.628,
+"end": 43.359,
+"text": "\"Ticket's already paid,\" he says. \"One way.\"",
+"vis": "platform tod=night rain=1 act=conclose",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 43.839,
+"end": 50.194,
+"text": "The ticket says: departs nine PM. Arrives six AM. Travel time: one hundred years.",
+"vis": "card kind=ticket",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 50.674,
+"end": 54.548,
+"text": "You laugh. And you get on anyway. At least it's dry in there.",
+"vis": "platform tod=night rain=1 act=board",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 55.028,
+"end": 58.228,
+"text": "",
+"vis": "train s=night night=1 rain=1 len=3.2",
+"sec": "\u0425\u0423\u041a + \u0417\u0410\u042f\u0412\u041a\u0410"
+},
+{
+"start": 58.728,
+"end": 61.54,
+"text": "Inside, it smells like coffee and old wood.",
+"vis": "win s=night cam=wide who=rex",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 62.02,
+"end": 65.686,
+"text": "There's one other passenger. A girl from your class. Mia.",
+"vis": "win s=night cam=duo who=rex,mia mia=happy",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 66.166,
+"end": 68.194,
+"text": "\"You missed the bus too?\" she asks.",
+"vis": "win s=night cam=mia who=mia mia=smugTalk",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 68.674,
+"end": 72.005,
+"text": "You nod. Neither of you says what you're both thinking.",
+"vis": "win s=night cam=rex who=rex rex=nervous",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 72.485,
+"end": 78.326,
+"text": "The conductor sets down two cups and reads the rules like he has done it a thousand times.",
+"vis": "win s=night cam=con who=con con=neutral",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 78.806,
+"end": 83.005,
+"text": "Rule one. Nine hours out there is one hundred years in here.",
+"vis": "card kind=rule n=1 big=9_HOURS sub==_100_YEARS",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 83.485,
+"end": 87.593,
+"text": "Rule two. Every season you see through that window is one year.",
+"vis": "card kind=rule n=2 big=1_SEASON sub==_1_YEAR",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 88.073,
+"end": 92.398,
+"text": "Rule three. Your body stays fifteen. Your mind keeps everything.",
+"vis": "card kind=rule n=3 big=BODY:_15 sub=MIND:_KEEPS_EVERYTHING",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 92.878,
+"end": 97.243,
+"text": "\"And rule four,\" he says. \"Nobody gets off early.\"",
+"vis": "win s=night cam=con who=con con=smug",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 97.723,
+"end": 102.217,
+"text": "The train starts moving. And outside, the snow melts in four seconds.",
+"vis": "win s=winter to=spring cam=window who=rex,mia",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 102.697,
+"end": 103.417,
+"text": "Year one.",
+"vis": "win s=spring cam=wide who=rex,mia rex=shock mia=shock clock=1|9:00_PM",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 103.897,
+"end": 106.497,
+"text": "",
+"vis": "win s=spring to=summer cam=window who= len=2.6",
+"sec": "\u0410\u041a\u0422 1 \u2014 \u043f\u0440\u0430\u0432\u0438\u043b\u0430"
+},
+{
+"start": 106.997,
+"end": 110.435,
+"text": "On the first morning, you try a push-up. You do zero.",
+"vis": "gym s=spring ex=pushup n0=0 n1=0 fail=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 110.915,
+"end": 113.829,
+"text": "Mia does three. She does not let you forget it.",
+"vis": "gym s=spring ex=pushup who=mia n0=1 n1=3",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 114.309,
+"end": 119.506,
+"text": "The conductor just points down the train. Ten cars. Each one heavier than the last.",
+"vis": "win s=spring cam=con who=con con=neutral pose=point",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 119.986,
+"end": 124.037,
+"text": "Car one: normal gravity. Car ten: one hundred times.",
+"vis": "card kind=cars",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 124.517,
+"end": 128.779,
+"text": "You step into car two, and your own arms weigh as much as a backpack.",
+"vis": "gym s=spring ex=heavywalk g=2",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 129.259,
+"end": 130.669,
+"text": "You make it four steps.",
+"vis": "gym s=spring ex=heavywalk g=2 fall=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 131.149,
+"end": 137.551,
+"text": "Here's how muscle works. You push it just past what it can do. Then you rest. Then it grows back stronger.",
+"vis": "card kind=text big=PUSH_PAST sub=THEN_REST",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 138.031,
+"end": 143.773,
+"text": "Most people quit at the \"just past\" part. On this train, there is nowhere to quit to.",
+"vis": "card kind=text big=NO_EXIT sub=NOWHERE_TO_QUIT",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 144.253,
+"end": 146.627,
+"text": "So you do one push-up. Then two.",
+"vis": "gym s=summer ex=pushup n0=1 n1=2",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 147.107,
+"end": 148.567,
+"text": "Year two. Ten.",
+"vis": "gym s=summer ex=pushup n0=10 n1=10 clock=2|9:11_PM",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 149.047,
+"end": 150.998,
+"text": "Year three. One hundred.",
+"vis": "gym s=autumn ex=pushup n0=100 n1=100 fast=1 clock=3|9:16_PM",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 151.478,
+"end": 154.478,
+"text": "",
+"vis": "gym s=winter ex=pushup n0=100 n1=500 fast=1 len=3",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 154.478,
+"end": 161.729,
+"text": "A hundred a day is thirty-six thousand five hundred push-ups a year. Your arms stop being sore sometime in year four.",
+"vis": "card kind=num big=36,500 sub=PUSH-UPS_PER_YEAR",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 162.209,
+"end": 167.998,
+"text": "People say ten thousand hours makes a master. You pass that number before the end of year two.",
+"vis": "card kind=num big=10,000 sub=HOURS_=_MASTER",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 168.478,
+"end": 172.65,
+"text": "Outside, it's sixteen minutes past nine. Your coffee is still warm.",
+"vis": "win s=autumn cam=cup who=rex clock=3|9:16_PM",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0441\u043b\u0430\u0431\u044b\u0439 \u0441\u0442\u0430\u0440\u0442"
+},
+{
+"start": 173.63,
+"end": 177.127,
+"text": "The conductor teaches you one thing per year. Never two.",
+"vis": "win s=autumn cam=con who=con con=neutral",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 177.607,
+"end": 181.756,
+"text": "\"Don't fight the train,\" he says. \"Lean into the curve.\"",
+"vis": "win s=autumn cam=conclose who=con con=smugTalk",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 182.236,
+"end": 185.962,
+"text": "You have no idea what that means. So he puts you on the roof.",
+"vis": "win s=autumn cam=rex who=rex rex=bored",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 186.442,
+"end": 190.075,
+"text": "At two hundred kilometers an hour, the wind is a wall.",
+"vis": "roof s=summer act=stand wind=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 190.555,
+"end": 193.421,
+"text": "You fight it. It throws you flat on your face.",
+"vis": "roof s=summer act=fall",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 193.901,
+"end": 197.13,
+"text": "Mia doesn't fight it. She leans. She stays up.",
+"vis": "roof s=summer act=lean who=mia",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 197.61,
+"end": 198.203,
+"text": "\"See?\"",
+"vis": "win s=summer cam=con who=con con=smug",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 198.683,
+"end": 201.266,
+"text": "It takes you two whole years to stand up there.",
+"vis": "roof s=summer act=lean",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 201.746,
+"end": 202.646,
+"text": "Year five.",
+"vis": "train s=autumn clock=5|9:27_PM",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 203.126,
+"end": 208.534,
+"text": "In year seven, Mia challenges you to a race. Front of the train to the back, on the roof.",
+"vis": "roof s=autumn act=run who=mia race=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 209.014,
+"end": 213.436,
+"text": "Ten cars. Two hundred kilometers an hour of wind in your face.",
+"vis": "roof s=autumn act=run who=mia race=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 213.916,
+"end": 219.057,
+"text": "She wins by four cars. You win nothing, except a bruise shaped like a train.",
+"vis": "roof s=autumn act=fall who=mia",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 219.537,
+"end": 222.965,
+"text": "So you race her every single day. For three years.",
+"vis": "roof s=winter act=run who=mia race=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 223.445,
+"end": 227.601,
+"text": "And on day one thousand and ninety-five, you win by half a step.",
+"vis": "roof s=winter act=run who=mia race=1 lead=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 228.081,
+"end": 230.605,
+"text": "She demands a rematch. Obviously.",
+"vis": "win s=winter cam=mia who=mia mia=angry",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u043f\u0435\u0440\u0432\u044b\u0439 \u0443\u0440\u043e\u043a"
+},
+{
+"start": 231.585,
+"end": 234.744,
+"text": "Every year, the train goes through exactly one tunnel.",
+"vis": "tunnel",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 235.224,
+"end": 238.341,
+"text": "And in every tunnel, something is waiting in the dark.",
+"vis": "tunnel eyes=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 238.821,
+"end": 241.768,
+"text": "Year six. Something with far too many eyes.",
+"vis": "tunnel eyes=1 big=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 242.248,
+"end": 244.248,
+"text": "",
+"vis": "tunnel eyes=1 big=1 len=2",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 244.248,
+"end": 247.51,
+"text": "You run. Mia grabs your sleeve and drags you back.",
+"vis": "roof s=night act=run",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 247.99,
+"end": 253.335,
+"text": "Fear pumps your heart faster, but it narrows your eyes. You literally stop seeing the exits.",
+"vis": "card kind=text big=FEAR sub==_TUNNEL_VISION",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 253.815,
+"end": 256.062,
+"text": "\"Eyes on me,\" she says. \"Not on it.\"",
+"vis": "win s=night cam=mia who=mia mia=angry lamp=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 256.542,
+"end": 259.749,
+"text": "You walk out of that tunnel backwards, holding her hand.",
+"vis": "tunnel eyes=1 light=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 260.229,
+"end": 262.931,
+"text": "That night, you sit by the lamp and make a deal.",
+"vis": "win s=night cam=duo who=rex,mia lamp=1 rex=sad mia=sad",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 263.411,
+"end": 266.227,
+"text": "Whoever gets strong first, carries the other one.",
+"vis": "win s=night cam=duo who=rex,mia lamp=1 rex=smug mia=happy",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 266.707,
+"end": 269.924,
+"text": "Year ten. Outside, it's not even ten o'clock.",
+"vis": "train s=winter night=1 clock=10|9:54_PM",
+"sec": "\u0410\u041a\u0422 2 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u0438"
+},
+{
+"start": 270.904,
+"end": 274.733,
+"text": "By year twelve, you live in car five. Ten times gravity.",
+"vis": "gym s=spring ex=heavywalk g=10",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 275.213,
+"end": 277.402,
+"text": "A glass of water feels like a brick.",
+"vis": "gym s=spring ex=cup g=10",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 277.882,
+"end": 280.773,
+"text": "And you lift one thousand pounds before breakfast.",
+"vis": "gym s=summer ex=lift w=1000",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 281.253,
+"end": 287.786,
+"text": "For comparison, the heaviest deadlift ever done by a human is around eleven hundred pounds.",
+"vis": "card kind=num big=1,100_LB sub=WORLD_RECORD_DEADLIFT",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 288.266,
+"end": 291.006,
+"text": "You are fifteen. You weigh a hundred and ten.",
+"vis": "card kind=text big=YOU:_15 sub=110_POUNDS",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 291.486,
+"end": 297.591,
+"text": "Mia picks speed instead. In car seven, she catches a falling cup before it leaves the table.",
+"vis": "gym s=summer ex=catch who=mia",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 298.071,
+"end": 300.169,
+"text": "Then she does it with her eyes closed.",
+"vis": "gym s=summer ex=catch who=mia fast=1",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 300.649,
+"end": 303.315,
+"text": "You hit the bag so hard the whole car shakes.",
+"vis": "gym s=autumn ex=punch",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 303.795,
+"end": 306.195,
+"text": "",
+"vis": "gym s=autumn ex=punch fast=1 len=2.4",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 306.195,
+"end": 308.61,
+"text": "The conductor starts paying for new bags.",
+"vis": "win s=autumn cam=con who=con con=shock",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 309.09,
+"end": 310.0,
+"text": "Year twenty.",
+"vis": "train s=summer clock=20|10:48_PM",
+"sec": "\u0410\u041a\u0422 2 \u2014 1000 \u0444\u0443\u043d\u0442\u043e\u0432"
+},
+{
+"start": 310.98,
+"end": 313.38,
+"text": "In year twenty, the tunnel doesn't end.",
+"vis": "tunnel",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 313.86,
+"end": 316.741,
+"text": "Ten seconds. A minute. A whole hour.",
+"vis": "tunnel",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 317.221,
+"end": 319.251,
+"text": "The lamps go out, one by one.",
+"vis": "win s=tunnel cam=wide who=rex,mia,con dark=.8",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 319.731,
+"end": 321.617,
+"text": "Even the conductor stops talking.",
+"vis": "win s=tunnel cam=con who=con con=nervous dark=.7",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 322.097,
+"end": 324.734,
+"text": "Then something lands on the roof. Hard.",
+"vis": "roof s=tunnel act=stand storm=1 shake=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 325.214,
+"end": 326.842,
+"text": "It is as big as the train.",
+"vis": "roof s=tunnel act=stand foe=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 327.322,
+"end": 331.225,
+"text": "And you remember. Don't fight the train. Lean into the curve.",
+"vis": "win s=tunnel cam=rex who=rex rex=angry dark=.6",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 331.705,
+"end": 334.535,
+"text": "It swings. You don't block. You lean.",
+"vis": "roof s=tunnel act=fight foe=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 335.015,
+"end": 337.236,
+"text": "It swings again. You lean again.",
+"vis": "roof s=tunnel act=fight foe=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 337.716,
+"end": 341.894,
+"text": "On the third swing, the train hits a curve, and you let it carry you.",
+"vis": "roof s=tunnel act=fight foe=1 curve=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 342.374,
+"end": 346.609,
+"text": "A thousand pounds of push meets its own weight, going the wrong way.",
+"vis": "roof s=tunnel act=throw foe=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 347.089,
+"end": 348.507,
+"text": "It goes over the side.",
+"vis": "roof s=tunnel act=throw foe=1 off=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 348.987,
+"end": 350.245,
+"text": "And the tunnel ends.",
+"vis": "tunnel light=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 350.725,
+"end": 354.81,
+"text": "Outside, it's summer. Mia is laughing so hard she can't stand up.",
+"vis": "win s=summer cam=wide who=rex,mia mia=laugh rex=laugh",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 355.29,
+"end": 356.355,
+"text": "Year twenty-one.",
+"vis": "train s=summer clock=21|10:53_PM",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 356.835,
+"end": 363.656,
+"text": "By year twenty-five, you do push-ups on one finger. Then you switch fingers, because the other one is bored.",
+"vis": "gym s=summer ex=pushup finger=1 n0=1 n1=50",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 364.136,
+"end": 366.467,
+"text": "And then, you open the door of car ten.",
+"vis": "gym s=summer ex=heavywalk g=100",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 366.947,
+"end": 372.345,
+"text": "One hundred times gravity. Down there, a feather would hit the floor like a bowling ball.",
+"vis": "card kind=num big=100x sub=GRAVITY",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 372.825,
+"end": 374.234,
+"text": "You last half a second.",
+"vis": "gym s=summer ex=heavywalk g=100 fall=1",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 374.714,
+"end": 376.595,
+"text": "The next year, you last a minute.",
+"vis": "gym s=autumn ex=heavywalk g=100",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 377.075,
+"end": 379.542,
+"text": "The year after that, you take a nap in there.",
+"vis": "gym s=winter ex=heavywalk g=100",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 380.022,
+"end": 383.022,
+"text": "",
+"vis": "win s=spring cam=window who=rex,mia len=3",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 383.022,
+"end": 388.57,
+"text": "You write letters home. Hundreds of them. There's no mailbox. You write them anyway.",
+"vis": "win s=spring cam=duo who=rex,mia rex=happy mia=happy",
+"sec": "\u0421\u0415\u0420\u0415\u0414\u0418\u041d\u0410 \u2014 \u0442\u043e\u043d\u043d\u0435\u043b\u044c, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043d\u0435 \u043a\u043e\u043d\u0447\u0430\u0435\u0442\u0441\u044f"
+},
+{
+"start": 389.55,
+"end": 392.669,
+"text": "Here's what nobody tells you about a hundred years.",
+"vis": "win s=autumn cam=window who=rex",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 393.149,
+"end": 394.955,
+"text": "You start forgetting the outside.",
+"vis": "win s=autumn cam=rex who=rex rex=sad",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 395.435,
+"end": 402.004,
+"text": "Your brain deletes memories you don't use. After enough decades, your old life fades like a dream.",
+"vis": "card kind=text big=USE_IT sub=OR_LOSE_IT",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 402.484,
+"end": 404.555,
+"text": "You can't remember your mom's voice.",
+"vis": "win s=autumn cam=rex who=rex rex=nervous",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 405.035,
+"end": 407.979,
+"text": "You can't remember why you were waiting for a bus.",
+"vis": "win s=autumn cam=rex who=rex rex=sad",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 408.459,
+"end": 413.493,
+"text": "Mia writes everything down in a notebook. Your name. Her name. The bus.",
+"vis": "win s=autumn cam=mia who=mia mia=neutral note=1",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 413.973,
+"end": 415.245,
+"text": "Year thirty-five.",
+"vis": "train s=winter clock=35|12:09_AM",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 415.725,
+"end": 417.513,
+"text": "The conductor is getting slower.",
+"vis": "win s=winter cam=con who=con con=bored conold=1",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 417.993,
+"end": 420.629,
+"text": "He sits by the window more, and teaches less.",
+"vis": "win s=winter cam=con who=con con=sad conold=1",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 421.109,
+"end": 425.116,
+"text": "One night, he says, \"I rode this train once. Same seat.\"",
+"vis": "win s=winter cam=duo2 who=rex,con con=neutral rex=neutral",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 425.596,
+"end": 430.74,
+"text": "\"Nobody told me to lean. I worked it out alone. It took me sixty years.\"",
+"vis": "win s=winter cam=conclose who=con con=sad",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 431.22,
+"end": 432.273,
+"text": "\"Then why are you still here?\"",
+"vis": "win s=winter cam=rex who=rex rex=neutral",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 432.753,
+"end": 435.794,
+"text": "He doesn't answer. He just pours another coffee.",
+"vis": "win s=winter cam=con who=con con=happy",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 436.274,
+"end": 438.943,
+"text": "Year fifty. Half past one, outside.",
+"vis": "train s=spring night=1 clock=50|1:30_AM",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 439.423,
+"end": 441.823,
+"text": "",
+"vis": "win s=spring to=summer cam=window who=rex old=1 len=2.4",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 441.823,
+"end": 444.223,
+"text": "",
+"vis": "win s=summer to=autumn cam=window who=rex old=1 len=2.4",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 444.223,
+"end": 450.639,
+"text": "Springs, summers, autumns, winters. After fifty of each, you stop counting and start just watching.",
+"vis": "win s=autumn to=winter cam=window who=rex,mia old=1",
+"sec": "\u0426\u0415\u041d\u0410"
+},
+{
+"start": 451.619,
+"end": 454.309,
+"text": "Year sixty. Your hair is turning gray.",
+"vis": "gym s=summer ex=lift w=1000 old=1",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 454.789,
+"end": 457.001,
+"text": "Under it, your face is still fifteen.",
+"vis": "win s=summer cam=rex who=rex old=1 rex=neutral",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 457.481,
+"end": 459.969,
+"text": "Mia's notebook is on volume forty.",
+"vis": "gym s=autumn ex=catch who=mia old=1",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 460.449,
+"end": 464.281,
+"text": "In year seventy-two, the conductor doesn't come to breakfast.",
+"vis": "win s=winter cam=empty who=",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 464.761,
+"end": 466.423,
+"text": "On his seat, there is a ticket.",
+"vis": "win s=winter cam=seat who= ticket=1",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 466.903,
+"end": 470.405,
+"text": "Same train. Same seat. Same name as yours.",
+"vis": "card kind=ticket2",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 470.885,
+"end": 472.331,
+"text": "You read it three times.",
+"vis": "win s=winter cam=rex who=rex old=1 rex=shock",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 472.811,
+"end": 475.962,
+"text": "Mia reads it once, and starts crying before you do.",
+"vis": "win s=winter cam=mia who=mia old=1 mia=sad",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 476.442,
+"end": 480.152,
+"text": "He wasn't a stranger. He was you. From the last ride.",
+"vis": "card kind=text big=HE_WAS_YOU sub=FROM_THE_LAST_RIDE",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 480.632,
+"end": 484.626,
+"text": "He got back on this train, so you would not have to learn it alone.",
+"vis": "win s=night cam=window who=rex old=1",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 485.106,
+"end": 488.538,
+"text": "Sixty years alone, so that you would only need five.",
+"vis": "win s=night cam=rex who=rex old=1 rex=sad lamp=1",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 489.018,
+"end": 492.137,
+"text": "Year seventy-three. Half past three, outside.",
+"vis": "train s=winter night=1 clock=73|3:34_AM",
+"sec": "\u0410\u041a\u0422 3 \u2014 \u0441\u0442\u0430\u0440\u043e\u0441\u0442\u044c \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442"
+},
+{
+"start": 493.117,
+"end": 494.688,
+"text": "So you pick up his lantern.",
+"vis": "roof s=winter act=lantern old=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 495.168,
+"end": 498.213,
+"text": "And you keep training. Not because something is coming.",
+"vis": "roof s=winter act=run old=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 498.693,
+"end": 500.386,
+"text": "Because something always is.",
+"vis": "roof s=winter act=run old=1 who=mia",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 500.866,
+"end": 506.425,
+"text": "And every morning, you still race Mia to the back of the train. She still demands a rematch.",
+"vis": "roof s=winter act=run old=1 who=mia race=1 lead=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 506.905,
+"end": 509.431,
+"text": "Year ninety-nine. Five minutes to six.",
+"vis": "train s=winter storm=1 clock=99|5:55_AM",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 509.911,
+"end": 512.866,
+"text": "The train has never stopped. And neither have you.",
+"vis": "roof s=winter act=run old=1 storm=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 513.346,
+"end": 517.141,
+"text": "The whistle screams. Every light goes out. The last tunnel.",
+"vis": "tunnel eyes=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 517.621,
+"end": 520.842,
+"text": "Everything that ever waited in the dark comes at once.",
+"vis": "tunnel eyes=1 big=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 521.322,
+"end": 523.082,
+"text": "You don't fight. You lean.",
+"vis": "roof s=tunnel act=fight foe=1 old=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 523.562,
+"end": 526.178,
+"text": "Mia doesn't look at them. She looks at you.",
+"vis": "roof s=tunnel act=fight foe=1 old=1 who=mia",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 526.658,
+"end": 530.839,
+"text": "And when the curve comes, you let it carry every one of them off the track.",
+"vis": "roof s=tunnel act=throw foe=1 old=1 curve=1 off=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 531.319,
+"end": 534.119,
+"text": "",
+"vis": "roof s=tunnel act=throw foe=1 old=1 off=1 len=2.8",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 534.119,
+"end": 534.705,
+"text": "Light.",
+"vis": "tunnel light=1",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 535.185,
+"end": 538.685,
+"text": "",
+"vis": "train s=spring len=3.5",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 538.685,
+"end": 541.53,
+"text": "Six AM. The doors open on your street.",
+"vis": "platform tod=morning act=arrive",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 542.01,
+"end": 545.78,
+"text": "You step off. Fifteen years old. Phone at two percent.",
+"vis": "platform tod=morning act=step",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 546.26,
+"end": 551.086,
+"text": "Nine hours. Thirty-six thousand, five hundred and twenty-five days.",
+"vis": "card kind=num big=36,525 sub=DAYS_IN_9_HOURS",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 551.566,
+"end": 554.815,
+"text": "The bus pulls up. Same driver. Same seat.",
+"vis": "platform tod=morning act=bus",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 555.295,
+"end": 561.103,
+"text": "Mia steps off behind you and holds up the notebook. Your name. Her name. The bus.",
+"vis": "platform tod=morning act=note",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 561.583,
+"end": 563.602,
+"text": "You turn around to thank the conductor.",
+"vis": "platform tod=morning act=turn",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 564.082,
+"end": 566.62,
+"text": "The train is gone. The track is gone.",
+"vis": "platform tod=morning act=empty",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 567.1,
+"end": 568.986,
+"text": "But you are still holding the lantern.",
+"vis": "platform tod=morning act=lantern",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 569.466,
+"end": 572.466,
+"text": "",
+"vis": "platform tod=morning act=lantern len=3",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 572.466,
+"end": 577.354,
+"text": "One night. A hundred years. What would you train for? Tell me in the comments.",
+"vis": "card kind=cta",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+},
+{
+"start": 577.834,
+"end": 582.764,
+"text": "And if you're new, subscribing takes one second. On that train, that's a whole day.",
+"vis": "card kind=sub",
+"sec": "\u0424\u0418\u041d\u0410\u041b \u2014 \u043a\u043e\u043b\u0435\u0447\u043a\u043e \u043a \u043d\u0430\u0447\u0430\u043b\u0443"
+}
+]
