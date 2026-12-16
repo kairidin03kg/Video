@@ -1,0 +1,169 @@
+# EP7 «What If You Simulated 100 YEARS of Training in One Night?» — формат Miko
+# Строка: img=<кадр> [cam=in|out|l|r|up|down|face] [who=rex|hana|bo|vale] [y=год] [clock=время] | текст
+# Текст "-" = пауза без голоса (len=сек). Цитаты в "" читает голос персонажа who.
+
+## ХОЛОДНОЕ НАЧАЛО
+img=01 cam=in len=2.6 | -
+img=02 cam=up y=99 clock=7:52_AM | Year ninety-nine.
+img=03 cam=in | The giant is made of the same stone as the mountain. It is the size of a house.
+img=04 cam=r | It swings. And for the first time in a hundred years, you don't move faster.
+img=05 cam=face who=rex | You move earlier.
+img=06 cam=in len=2.4 | -
+img=07 cam=out | The fist stops in your open hand. The whole valley goes silent.
+img=08 cam=in | And then everything turns white.
+img=09 cam=face | You just woke up from a hundred year simulation.
+img=10 cam=in | You are fifteen years old. You remember every single day of it.
+img=11 cam=out | And eight hours ago, you couldn't do one push-up.
+
+## ХУК: 8 ЧАСОВ НАЗАД
+img=12 cam=l clock=11:52_PM | Rewind. It's the night before. Your name is Rex.
+img=13 cam=in | You are the weakest kid in your school, and everybody knows it.
+img=14 cam=face | Today, in gym class, you did zero push-ups. Zero. In front of everyone.
+img=15 cam=r | On the way home, a flyer is taped to a lamp post.
+img=16 cam=in | Chronos Labs. One night of sleep. One hundred years of training. Volunteers wanted.
+img=17 cam=face | Any normal kid would walk past it. You tear it off the pole.
+
+## АКТ 1: ЛАБОРАТОРИЯ
+img=18 cam=in | The lab is underground. Cold air. Blue lights. Rows of glass pods, all humming.
+img=19 cam=r who=vale | A tall woman in a white coat shakes your hand. Doctor Vale.
+img=20 cam=face who=vale | "Your brain can run much faster than your body," she says. "We just let it."
+img=21 cam=in | Here's the science part. Your brain runs on about twenty watts. Less than a light bulb.
+img=22 cam=out | But in a dream, time already stretches. Five minutes can feel like an hour.
+img=23 cam=in who=vale | "We stretch it more," says Vale. "Eight hours out here. One hundred years in there."
+img=24 cam=face | You ask the only question that matters. Can I leave early?
+img=25 cam=in who=vale | She smiles. "Nobody has ever wanted to."
+img=26 cam=down | You lie down. The lid closes. The glass fogs over.
+img=27 cam=in clock=12:00_AM | The clock on the wall says midnight.
+img=28 cam=in len=2.2 | -
+
+## ГОД 1
+img=29 cam=out y=1 clock=12:00_AM | You open your eyes in a field of tall golden grass. Wind. Birds. Sun on your face.
+img=30 cam=in | It feels real. It smells real. You pinch your arm. It hurts. Real.
+img=31 cam=r | At the edge of the field, there's a tiny wooden house, and a tiny old woman on the porch.
+img=32 cam=face who=hana | "You're late," she says. "Your first lesson started forty years ago."
+img=33 cam=in | Her name is Hana. She's barely taller than your shoulder. She walks with a cane.
+img=34 cam=out who=hana | She points at a wooden bucket and a well at the bottom of the hill. "Fill the barrel."
+img=35 cam=in | You carry one bucket up the hill. Your arms shake. You spill half of it.
+img=36 cam=face | The barrel holds two hundred buckets. It takes you the whole day.
+img=37 cam=in who=hana | That night, Hana pours it all out. "Again tomorrow," she says.
+img=38 cam=l | You want to scream. But here's the thing about muscles.
+img=39 cam=in | When you lift something heavy, you tear tiny holes in the fibers. Microtears.
+img=40 cam=out | While you sleep, your body patches them, a little thicker than before.
+img=41 cam=in | Every day you get torn. Every night you get rebuilt. Bigger.
+img=42 cam=face | And in here, you have thirty six thousand five hundred nights.
+
+## ГОД 3 — БО
+img=43 cam=r y=3 clock=12:14_AM | In year three, you meet the only other kid in this world.
+img=44 cam=in who=bo | His name is Bo. He's huge, he's loud, and he laughs at everything.
+img=45 cam=face who=bo | "Volunteer number two," he grins. "Welcome to the farm."
+img=46 cam=out | Bo has been here a year longer than you. He can carry two barrels at once.
+img=47 cam=in | You race him up the hill every morning. You lose every morning. For two years.
+img=48 cam=face | And then one morning in year five, you don't lose.
+
+## ГОД 10 — ЛЕКЦИЯ HANA
+img=49 cam=out y=10 clock=12:47_AM | Year ten. The barrels are easy now. So Hana gives you something else.
+img=50 cam=in who=hana | She throws a pebble at your face. You flinch. It hits you anyway.
+img=51 cam=face who=hana | "Don't be faster," she says. "Be earlier."
+img=52 cam=in | You don't understand it. Not for a long, long time.
+img=53 cam=r | She throws a thousand pebbles a day. Then ten thousand. You get hit by most of them.
+img=54 cam=in | But scientists say about ten thousand hours of practice can make you an expert at anything.
+img=55 cam=out | A hundred years is eight hundred and seventy six thousand hours.
+img=56 cam=face | You're not going to be an expert. You're going to be something else.
+
+## ГОД 20 — ГРАВИТАЦИЯ
+img=57 cam=in y=20 clock=1:36_AM | Year twenty. Hana takes you up the mountain to a stone circle.
+img=58 cam=out who=hana | "Inside the circle, you weigh ten times more," she says. "Walk."
+img=59 cam=in | You step in. Your knees slam into the ground. You can't even lift your head.
+img=60 cam=face | It takes you a month to stand up. A year to walk across.
+img=61 cam=r | Then Hana makes it twenty times. Then fifty. Then a hundred.
+img=62 cam=in | At a hundred times gravity, a normal person would weigh as much as a small car.
+img=63 cam=out | Your bones get denser. Your heart gets stronger. Every step sounds like a drum.
+img=64 cam=in len=2.4 | -
+img=65 cam=face | When you step out of the circle, you feel like you're made of air.
+
+## ГОД 30 — 1000 ФУНТОВ
+img=66 cam=in y=30 clock=2:24_AM | Year thirty. Bo finds a boulder in the river. He calls it the thousand pounder.
+img=67 cam=out | The world record deadlift is a little over one thousand pounds.
+img=68 cam=in | Bo can't move it. You can't move it. For six years, neither of you can move it.
+img=69 cam=face | Then, on a Tuesday morning in year thirty six, you lift it over your head.
+img=70 cam=out who=bo | Bo just stares. "Okay," he says. "That's not normal."
+img=71 cam=in | You laugh so hard you drop it in the river. It makes a wave that knocks him over.
+
+## ГОД 40 — ЦЕНА
+img=72 cam=r y=40 clock=3:12_AM | But a hundred years does something else to you. Something nobody warns you about.
+img=73 cam=in | Year forty. You try to remember your mom's voice. You can't.
+img=74 cam=face | You remember her laugh. Kind of. You don't remember her face.
+img=75 cam=in | Your brain only has so much room. Everything you don't use, it slowly throws away.
+img=76 cam=out | So you carve her name into the big stone by the river. Every year, you carve it deeper.
+img=77 cam=in len=2.4 | -
+
+## ГОД 50 — БО ИСЧЕЗАЕТ
+img=78 cam=in y=50 clock=4:00_AM | Year fifty. Halfway. You and Bo are sparring on the hill when it happens.
+img=79 cam=face who=bo | Bo stops in the middle of a punch. He looks at his hand.
+img=80 cam=in | It's turning into light. Little white pieces, floating away like dust.
+img=81 cam=out who=bo | "Rex," he says. "Something's wrong out there."
+img=82 cam=in | And then he's gone. Just like that. Fifty years of your best friend. Gone.
+img=83 cam=face who=hana | Hana doesn't look surprised. She looks scared. That's worse.
+img=84 cam=in who=hana | "Somebody unplugged his pod," she says. "Out there, it's four in the morning."
+
+## ТВИСТ — ПРАВДА О HANA
+img=85 cam=out | That night, Hana tells you the truth.
+img=86 cam=in who=hana | "I was volunteer number one," she says. "Forty years ago. Doctor Vale's first test."
+img=87 cam=face who=hana | "She never woke me up. I've been in here for four thousand years."
+img=88 cam=in | Four thousand years. Forty years of nights outside. All in this one little valley.
+img=89 cam=out who=hana | "Vale doesn't train kids," Hana says. "She builds soldiers. And she sells them."
+img=90 cam=in who=hana | "When your hundred years are done, she won't wake you up either. She'll sell you."
+img=91 cam=face | You ask why she trained you, then.
+img=92 cam=in who=hana | She smiles. "Because you're the first one who could wake up on his own."
+img=93 cam=out len=2.4 | -
+
+## ГОД 75 — HANA СТАРЕЕТ
+img=94 cam=in y=75 clock=6:00_AM | Year seventy five. Hana gets slower. Her cane shakes.
+img=95 cam=face who=hana | Now you throw the pebbles. She catches every single one. Without looking.
+img=96 cam=in who=hana | "Don't be faster," she whispers. "Be earlier."
+img=97 cam=out | One morning, the porch is empty. Just the cane, leaning on the door.
+img=98 cam=in | You carve her name under your mom's. Then you go up the mountain and you don't come down for twenty years.
+
+## ГОД 99 — ВЕЛИКАН
+img=99 cam=out y=99 clock=7:52_AM | Year ninety nine. The sky turns red. The ground shakes.
+img=100 cam=in | The mountain stands up. It's not a mountain. It's a giant.
+img=101 cam=face who=vale | Vale's voice comes from everywhere. "Final test, Rex. Nobody passes it."
+img=102 cam=in | The giant swings. You dodge. It swings again, faster. Faster than anything you've seen.
+img=103 cam=r | You're faster than a bullet now. But a bullet only goes one way. The giant doesn't.
+img=104 cam=face | And for the first time, you get it. Hana wasn't teaching you speed.
+img=105 cam=in | Your eyes can see a movement before your brain knows what it is. Your body already knows.
+img=106 cam=out | You stop thinking. You stop watching the fist. You watch the shoulder. The hip. The breath.
+img=107 cam=face who=rex | "Be earlier."
+img=108 cam=in len=2.2 | -
+img=07 cam=in | The fist stops in your open hand.
+img=109 cam=out | The giant cracks, from the fist to the shoulder, and falls apart like sand.
+img=110 cam=in | Behind it, where the mountain used to be, there's a door.
+
+## ПРОБУЖДЕНИЕ
+img=111 cam=face clock=7:58_AM | You wake up. The pod is screaming alarms. The clock says seven fifty eight.
+img=112 cam=in | Your legs are weak. Your body is still fifteen. But your brain isn't.
+img=113 cam=out | Here's the crazy part. Scientists found that just imagining a workout can make you stronger.
+img=114 cam=in | Your brain learns the movement, so your muscles fire better. Even if they never trained.
+img=115 cam=face | You just imagined a hundred years.
+img=116 cam=out who=vale | Vale runs in with two guards. "Put him back," she says.
+img=117 cam=in | The first guard grabs your arm. You were moving before he started.
+img=118 cam=out len=2.4 | -
+img=119 cam=in | You walk past them to the last pod in the row. Pod number one. It's covered in dust.
+img=120 cam=face | Inside, there's a tiny old woman, asleep. You pull the plug and open the lid.
+img=121 cam=in who=hana | She opens her eyes. She looks at you, and she laughs. "You're late," she says.
+img=122 cam=out | Then you find pod number two. Bo is sitting up, confused, rubbing his eyes. Alive.
+
+## ФИНАЛ — КОЛЬЦО
+img=123 cam=r clock=8:30_AM | At eight thirty, you walk into school. Gym class. Push-ups.
+img=124 cam=in | You still can't do many. Your arms are fifteen. But you are not afraid of anything anymore.
+img=125 cam=face | Someone throws a ball at the back of your head. You catch it without turning around.
+img=126 cam=out | The whole room goes silent. Just like the valley.
+img=127 cam=in | After school, you take the bus home. You make it on time. You're always on time now.
+img=128 cam=face | Your mom is in the kitchen. She says your name, and you finally remember her voice.
+img=129 cam=out | Warm wind through the window. It smells real.
+img=130 cam=in len=2.6 | -
+
+## CTA
+img=131 cam=in | What would you train for a hundred years? Tell me in the comments.
+img=132 cam=out | And subscribing takes one second. On Chronos time, that's over an hour of training. Worth it.
+img=133 cam=in len=4 | -
