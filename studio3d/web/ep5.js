@@ -1,15 +1,14 @@
 // Эпизод 5 «What If You Could Rewind 10 Seconds?» — 3D-фоны + 2D-персонажи v4, кадры по таймкодам голоса.
 import * as THREE from './three.js';
-import { stage } from './rig.js';
-import { drawHero, EXPR, POSE, INK } from './hero4.js';
-import { build, SETS, BLEACH } from './ep5sets.js';
+import { drawHero, drawSide, gait, SIDE_STAND, EXPR, POSE, INK } from './hero4.js';
+import { SETS, BLEACH } from './ep5sets.js';
+import { paintSet } from './flat5.js';
 import { REX, COACH, MIA, crowdKid } from './cast5.js';
 
 const W = 1920, H = 1080;
-const { r, s, cam, sun } = stage(W, H); r.domElement.style.display = 'none';
+const cam = new THREE.PerspectiveCamera(32, W / H, .05, 300);
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.style.margin = 0; document.body.appendChild(cv);
 const x = cv.getContext('2d');
-build(s);
 const L = await (await fetch('ep5_lines.json')).json();
 const T = i => L[i].start, END = L[L.length - 1].end + 2.2;
 window.DUR = END;
@@ -45,7 +44,6 @@ let SETX = 0;
 function setCam(c, sh = 0) {
   const [px, py, pz] = c.pos, [lx, ly, lz] = c.look, j = sh ? [Math.sin(sh * 91) * .04 * sh, Math.cos(sh * 77) * .03 * sh, 0] : [0, 0, 0];
   cam.position.set(SETX + px + j[0], py + j[1], pz); cam.lookAt(SETX + lx + j[0], ly + j[1], lz); cam.fov = c.fov || 38; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-  sun.position.set(SETX + lx - 4, 9, lz + 6); sun.target.position.set(SETX + lx, 0, lz); sun.target.updateMatrixWorld();
 }
 const UNIT = 566; // высота персонажа в единицах рисунка ≈ 1.6 м
 function actorScreen(a) { const g = proj(SETX + a.x, a.y || 0, a.z), h = proj(SETX + a.x, (a.y || 0) + 1.6, a.z); return { g, k: (g[1] - h[1]) / UNIT * (a.sc || 1) }; }
@@ -58,8 +56,9 @@ function drawActor(a, Tm) {
   const seed = a.seed || 0, bl = (Tm + seed * .7) % 3.4;
   if (!f.happyEyes && !(f.open > 1) && bl < .11 && !a.noBlink) f.open = .04;
   p.face = f;
+  if (!p.side && !a.rot) { p.tilt = (p.tilt || 0) + Math.sin(Tm * 1.3 + seed) * 1.6; p.bob = (p.bob || 0) + Math.sin(Tm * 2.4 + seed * 1.7) * 2.5; }
   x.save(); x.translate(g[0], g[1]); if (a.rot) x.rotate(a.rot); x.scale(k * sc[0] * (a.sx || 1), k * sc[1] * (a.sy || 1)); if (a.flip) x.scale(-1, 1);
-  drawHero(x, st, p); x.restore();
+  if (p.side) drawSide(x, st, p); else drawHero(x, st, p); x.restore();
   a._head = [g[0] + Math.sin(a.rot || 0) * 470 * k * sc[1], g[1] - Math.cos(a.rot || 0) * 470 * k * sc[1], k * sc[1]];
 }
 // ---------- 2D-эффекты ----------
@@ -123,7 +122,7 @@ function crowdActors(mood, t) { return crowd.map(c => { const lau = mood === 'la
     face: lau ? EXPR.laugh : mood === 'shock' ? EXPR.shock : (pr < .5 ? EXPR.bored : EXPR.neutral), tilt: lau ? Math.sin(t * 9 + c.seed) * 4 : 0 } }; }); }
 const runnerActors = (t, go = -1) => runners.map((a, i) => { const tt = go >= 0 ? t - go - i * .05 : -1;
   if (tt < 0) return { ...a, p: { pose: i % 2 ? 'hips' : 'cross', turn: .3, face: i % 3 ? EXPR.bored : EXPR.neutral } };
-  const w = walk(tt * 16, 1, 1); return { ...a, x: a.x + tt * tt * 7 + tt * 3, p: { ...w, lean: 8, turn: .6, face: { ...EXPR.angry, brow: .6 } } }; });
+  const dx = tt * tt * 7 + tt * 3; return { ...a, x: a.x + dx, p: sideP(dx, 'run', { ...EXPR.angry, brow: .6 }, Math.min(1, .5 + tt)) }; });
 const coach = (p, x0 = 1.3, z0 = -5.6) => ({ st: COACH, x: x0, z: z0, seed: 9, p });
 const gunAfter = fire => x2 => { x2.save(); x2.translate(128, -560); x2.rotate(-.3); x2.fillStyle = '#3a3f5c'; x2.strokeStyle = INK; x2.lineWidth = 4;
   x2.beginPath(); x2.roundRect(-10, -14, 70, 22, 6); x2.fill(); x2.stroke(); x2.beginPath(); x2.roundRect(-12, -4, 22, 40, 6); x2.fill(); x2.stroke();
@@ -132,7 +131,10 @@ const gunAfter = fire => x2 => { x2.save(); x2.translate(128, -560); x2.rotate(-
 // ---------- кадры ----------
 // каждый: t0, set, cam(lt,d) -> {pos,look,fov,shake}, act(lt,d,Tm) -> actors[], over(lt,d,acts)
 const REXZ = 3.0;
-const rexWalk = (x0, x1, lt, d, face = EXPR.neutral, sp = 1) => { const k = cl(lt / d); const w = walk(lt * 9 * sp); return { st: REX, x: mix(x0, x1, k), z: REXZ, seed: 1, p: { ...w, turn: .5, face } }; };
+// ходьба в ПРОФИЛЬ: фаза шага берётся из пройденного пути → стопы не скользят
+const CYC = { walk: .96, strut: 1.0, sneak: .7, run: 1.64 };
+const sideP = (dist, kind, face, amp = 1, sd = 1) => ({ side: sd, gait: gait(dist / CYC[kind] * Math.PI * 2, kind, amp), face, turn: .85 });
+const rexWalk = (x0, x1, lt, d, face = EXPR.neutral, sp = 1, kind = 'strut', amp = 1) => { const k = cl(lt / d), X = mix(x0, x1, k); return { st: REX, x: X, z: REXZ, seed: 1, p: sideP(X - x0, kind, face, amp) }; };
 const TRACK = (extra = [], mood = 'neutral', t = 0, coachP, go) => [...crowdActors(mood, t), ...runnerActors(t, go), coach(coachP || { pose: 'cross', face: { open: .45, brow: .7, mouth: 'flat' }, turn: .2 }), ...extra];
 const camW = { pos: [0.6, 1.7, 12], look: [0, 1.4, -1], fov: 46 };
 
@@ -141,7 +143,7 @@ const add = (t0, o) => S.push({ t0, ...o });
 // 1 — падение у старта
 add(0, { set: 'track', cam: lt => ({ pos: [mix(-2.4, -1.4, lt / 2), 1.15, 6.4], look: [mix(-2.2, -1.2, lt / 2), .95, 2.5], fov: 36 }),
   act: (lt, d, Tm) => { const tr = lt > 1.05; const k = cl((lt - 1.05) / .45), base = rexWalk(-4.2, -.4, Math.min(lt, 1.05), 1.05, { ...EXPR.smug, look: [.6, 0] });
-    if (tr) { base.x = -.4 + k * .5; base.rot = ease(k) * 1.45; base.p = { pose: 'panic', turn: .6, face: EXPR.shock, legs: [[0, 0], [30, -30]] }; base.noShadow = k > .6; }
+    if (tr) { base.x = -.4 + k * .5; base.rot = ease(k) * 1.45; base.p = { side: 1, turn: .85, gait: { legs: [[-10 - 40 * k, 20], [30, 70]], arms: [[100 + 60 * k, 20], [140 + 30 * k, 30]], lean: 10 }, face: EXPR.shock }; base.noShadow = k > .6; }
     return TRACK([base], 'neutral', Tm); } });
 add(T(1), { set: 'track', cam: lt => ({ pos: [.9, .45, 6.6], look: [.6, .2, 3], fov: 34, shake: lt < .35 ? 1 - lt / .35 : 0 }),
   act: (lt, d, Tm) => [...runnerActors(Tm), { st: REX, x: .1, z: REXZ, rot: 1.55, sy: .9, noShadow: 1, p: { pose: 'panic', turn: .6, face: { ...EXPR.shock, mouth: 'wavy' } } }],
@@ -172,9 +174,9 @@ add(T(8), { set: 'track', cam: lt => ({ pos: [-1.6 + lt * .05, 1.38, 5.2 - lt * 
   act: (lt, d, Tm) => [{ st: REX, x: -1.6, z: REXZ, seed: 1, p: { pose: 'cross', turn: .35, face: { ...EXPR.smug, look: [Math.sin(lt * 5) > 0 ? .8 : -.8, 0] }, tilt: 4 } }] });
 // попытка 2
 add(T(9), { set: 'track', cam: lt => ({ pos: [-4.0, 1.2, 6.2], look: [-4.2, 1.05, 2.5], fov: 38 }),
-  act: (lt, d, Tm) => TRACK([rexWalk(-5, -3.6, lt, d, EXPR.smug)], 'neutral', Tm), over: lt => pill('TRY #2', W / 2, 150, 70, back(lt * 4), '#3e78c8') });
+  act: (lt, d, Tm) => TRACK([rexWalk(-5, -3.6, lt, d, EXPR.smug, 1, 'strut', 1.15)], 'neutral', Tm), over: lt => pill('TRY #2', W / 2, 150, 70, back(lt * 4), '#3e78c8') });
 add(T(10), { set: 'track', cam: lt => ({ pos: [mix(-2.2, .6, lt / 2.4), 1.15, 6.4], look: [mix(-2.2, .6, lt / 2.4), 1.05, 2], fov: 36 }),
-  act: (lt, d, Tm) => { const a = rexWalk(-2.6, .9, lt, d, { ...EXPR.smug, look: [-.4, 0] }, .55); a.p.headFx = shades; a.p.arms = armsMix(a.p.arms, ARMS.explain, .3); return [...runnerActors(Tm), a]; },
+  act: (lt, d, Tm) => { const a = rexWalk(-2.6, .9, lt, d, { ...EXPR.smug, look: [-.4, 0] }, .55); a.p.headFx = shades; return [...runnerActors(Tm), a]; },
   over: lt => label('LEGEND', W * .74, 220, 84, back((lt - .6) * 4), { color: '#ffd23a', rot: -.08 }) });
 add(T(11), { set: 'track', cam: lt => ({ pos: [2.3, 1.2, 6.8], look: [2.2, 1.2, 2.5], fov: 36, shake: lt > .62 && lt < 1.1 ? 1.2 - (lt - .62) * 2.4 : 0 }),
   act: (lt, d, Tm) => { const hit = lt > .62; if (!hit) { const a = rexWalk(.9, 2.42, lt, .62, { ...EXPR.smug, look: [-.4, 0] }, .55); a.p.headFx = shades; return [...runnerActors(Tm), a]; }
@@ -186,9 +188,9 @@ add(T(12), { ...snapShot(.25, { ...EXPR.sad, open: .3 }, { ...EXPR.angry, brow: 
 add(T(13), { rewind: [T(12) - .25, T(10) - .3] });
 // попытка 3
 add(T(14), { set: 'track', cam: lt => ({ pos: [-4.0, 1.2, 6.2], look: [-4.2, 1.05, 2.5], fov: 38 }),
-  act: (lt, d, Tm) => TRACK([rexWalk(-5, -3.8, lt, d, { ...EXPR.nervous, sweat: 0, look: [.6, .4] }, .6)], 'neutral', Tm), over: lt => pill('TRY #3', W / 2, 150, 70, back(lt * 4), '#2f9e44') });
+  act: (lt, d, Tm) => TRACK([rexWalk(-5, -3.8, lt, d, { ...EXPR.nervous, sweat: 0, look: [.6, .4] }, .6, 'sneak')], 'neutral', Tm), over: lt => pill('TRY #3', W / 2, 150, 70, back(lt * 4), '#2f9e44') });
 add(T(15), { set: 'track', cam: lt => ({ pos: [-.4, .6, 5.6], look: [-.3, .4, 2.5], fov: 34 }),
-  act: (lt, d, Tm) => { const a = rexWalk(-1.4, .5, lt, d, { open: .5, look: [0, 1], brow: -.4, mouth: 'flat' }, .5); a.p.legs = [[0, -24 * Math.sin(cl(lt / d) * Math.PI)], [0, 0]]; return [...runnerActors(Tm), a]; },
+  act: (lt, d, Tm) => { const a = rexWalk(-1.4, .5, lt, d, { open: .5, look: [0, 1], brow: -.4, mouth: 'flat' }, .5, 'sneak', 1.5); a.p.tilt = 14; return [...runnerActors(Tm), a]; },
   over: lt => label('NO TRIP', W * .72, 200, 76, back(lt * 5), { color: '#ffffff' }) });
 add(T(16), { set: 'track', cam: lt => ({ pos: [2.4, 1.2, 7.2], look: [2.2, 1.1, 2.6], fov: 36 }),
   act: (lt, d, Tm) => { const k = cl(lt / d), a = rexWalk(1.2, 3.4, lt, d, { ...EXPR.smug, look: [-.8, 0] }, .8); a.z = REXZ + Math.sin(k * Math.PI) * .9; a.p.lean = -Math.sin(k * Math.PI) * 12; return [...runnerActors(Tm), a]; },
@@ -200,7 +202,7 @@ add(T(18), { set: 'track', cam: lt => ({ pos: [mix(1, .4, lt / 1.6), 1.5, 9.5], 
   act: (lt, d, Tm) => TRACK([{ st: REX, x: 3.4, z: REXZ, seed: 1, p: { pose: 'cross', turn: -.4, face: EXPR.smug } }], 'neutral', Tm, { pose: 'gun', arms: ARMS.gun, turn: .1, face: lt > .7 ? { ...EXPR.angry, mouth: 'o' } : { open: .45, brow: .7, mouth: 'flat' }, after: gunAfter(lt - .7) }, T(18) + .75),
   over: lt => { if (lt > .7) { label('BANG!', W * .5, 220, 110, back((lt - .7) * 5), { color: '#ffd23a', rot: -.12 }); flash(.35 - (lt - .7) * 2); } } });
 add(T(18) + 1.6, { set: 'track', cam: lt => ({ pos: [3.4, .95, 6.6], look: [3.4, .8, 2.4], fov: 34 }),
-  act: (lt, d, Tm) => { const rs = runners.map((a, i) => { const ww = walk(Tm * 16 + i, 1, 1); return { ...a, x: -2 + ((lt * 11 + i * 2.3) % 14) - 2, p: { ...ww, lean: 8, turn: .6, face: { ...EXPR.angry, brow: .6 } } }; });
+  act: (lt, d, Tm) => { const rs = runners.map((a, i) => { const dd = lt * 11 + i * 2.3; return { ...a, x: -2 + (dd % 14) - 2, p: sideP(dd + i * .4, 'run', { ...EXPR.angry, brow: .6 }) }; });
     const look = lt > 1.0; return [...rs, { st: REX, x: 3.4, z: REXZ + .6, seed: 1, p: { arms: ARMS.tie, lean: look ? 22 : 38, tilt: look ? 0 : 10, turn: .2, face: look ? { ...EXPR.bored, look: [.8, 0] } : { open: .5, look: [0, 1], mouth: 'flat' }, legs: [[-6, 0], [10, -6]] } }]; },
   over: lt => speedLines(lt, .7) });
 add(T(19), { ...snapShot(.3, { ...EXPR.bored }, EXPR.bored), act: (lt, d, Tm) => [{ st: REX, x: .4, z: REXZ, seed: 1, p: { arms: lt > .3 ? ARMS.snapped : ARMS.snap, turn: -.25, face: EXPR.bored } }] });
@@ -285,9 +287,9 @@ function renderAt(t, depth = 0) {
   const i = shotAt(t), sh = S[i], lt = t - sh.t0, d = (S[i + 1] ? S[i + 1].t0 : END) - sh.t0;
   if (sh.rewind) { const [a, b] = sh.rewind, k = cl(lt / d), tt = mix(a, b, Math.pow(k, .8)); renderAt(tt, depth + 1); vhs(lt); return; }
   if (sh.card) { x.save(); sh.card(lt, t); x.restore(); return; }
-  SETX = SETS[sh.set].x; s.background = new THREE.Color(SETS[sh.set].sky);
+  SETX = SETS[sh.set].x;
   const c = sh.cam(lt, d); setCam(c, c.shake || 0);
-  r.render(s, cam); x.drawImage(r.domElement, 0, 0);
+  paintSet(x, sh.set, cam, t, W, H, SETX);
   const A = sh.act(lt, d, t);
   A.sort((p, q) => { const dp = Math.hypot(cam.position.x - SETX - p.x, cam.position.z - p.z), dq = Math.hypot(cam.position.x - SETX - q.x, cam.position.z - q.z); return dq - dp; });
   for (const a of A) { drawActor(a, t); if (a._desk) desk(a._desk[0], a._desk[1]); }
