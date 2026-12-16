@@ -33,7 +33,7 @@ fc, last = [], "[0:v]"
 for k, (n, a, b) in enumerate(OVS):
     inp += ["-loop", "1", "-t", f"{END:.2f}", "-i", f"{OV}/{n}.png"]
     b = min(b, END)
-    fc.append(f"[{k+1}:v]format=rgba,fade=t=in:st={a}:d=.15:alpha=1,fade=t=out:st={b-.2}:d=.2:alpha=1[o{k}]")
+    fc.append(f"[{k+1}:v]format=rgba,fade=t=in:st={a:.2f}:d=0.15:alpha=1,fade=t=out:st={b-0.2:.2f}:d=0.2:alpha=1[o{k}]")
     fc.append(f"{last}[o{k}]overlay=0:0:shortest=1[v{k}]"); last = f"[v{k}]"
 n = len(OVS) + 1
 if END > 22.7:   # дождь в s06
