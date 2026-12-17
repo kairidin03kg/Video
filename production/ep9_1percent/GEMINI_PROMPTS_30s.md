@@ -11,3 +11,7 @@ Suffix for every prompt: Same character and style, muted colors, 16:9, no text.
 8) Day one: a small dim garage gym, Rex trying to lift an empty barbell from the floor and failing, arms shaking, red face, sweat, one warm hanging light bulb.
 9) Rex sitting on the garage gym floor, exhausted but smiling, chalk on his hands, the empty barbell next to him, warm light bulb.
 10) One year later: Rex deadlifting a huge barbell loaded with many heavy plates, the bar bending, the concrete floor cracking, determined furious face, low angle.
+
+# Canva references (uploaded 2026-12-17)
+- Rex v2 sheet: MAHeA-TSGxg
+- Style scene (everest_v1): MAHeA0eQvho
