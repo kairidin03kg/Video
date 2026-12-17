@@ -31,6 +31,10 @@
     soldier: { kind: 'human', hair: 'helmet', outfit: 'shirt', sleeves: 'long', pants: 'long', feet: 'shoes', bulk: 1.1, brows: 0.25,
       colors: { skin: '#d9ab8a', skinSh: '#b5866a', top: '#4d5a3e', topSh: '#353f2a', topFar: '#424e35', pants: '#46523a', pantsSh: '#303a27', pantsFar: '#3d4833', hair: '#3f4a33', hairSh: '#2a3222', iris1: '#3d3d3d', iris2: '#777777' } },
   };
+  CAST.guy = { kind: 'human', hair: 'buzz', outfit: 'tank', pants: 'long', feet: 'shoes', bulk: 1.15, brows: 0.1,
+    colors: { skin: '#c98e6a', skinSh: '#a06a4c', top: '#2f6b5a', topSh: '#1f4a3e', pants: '#3a3a44', pantsSh: '#26262e', hair: '#1a1210', iris1: '#4a3a2a', iris2: '#8a6a4a' } };
+  CAST.guy2 = { kind: 'human', hair: 'bob', outfit: 'shirt', pants: 'long', feet: 'shoes', bulk: 1.0, brows: 0,
+    colors: { skin: '#f0c2a2', skinSh: '#cf977a', top: '#7a4a8a', topSh: '#56305f', pants: '#2c3446', pantsSh: '#1d2331', hair: '#c8873a', hairSh: '#9a6020' } };
   let C = BASE, CH = CAST.rex;
   let LW = 3.4;
   let LIGHT = [-1, -0.7]; // откуда свет (тень-полумесяц сдвигается к свету)
@@ -379,7 +383,7 @@
     const k = (three ? 0.86 : 1) * B;
     const shL = [neck[0] - 40 * k, neck[1] + 16], shR = [neck[0] + 40 * k, neck[1] + 16];
     const hipL = [-26 * k, 4], hipR = [26 * k, 4];
-    const J = { neck, shL, shR, wristL: wristPos(P, -1), wristR: wristPos(P, 1) };
+    const J = { neck, shL, shR, wristL: wristPos(P, -1), wristR: wristPos(P, 1), ground: groundY(P) };
     if (P.under) P.under(ctx, J);
     if (P.armLBehind || three) arm(ctx, shL, P.armL, true, B);
     if (P.armRBehind) arm(ctx, shR, P.armR, false, B);
