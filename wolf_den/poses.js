@@ -1,24 +1,34 @@
 'use strict';
 // stick poses: a = action, lt = local time in action, k = 0..1 progress, t = global time, o = options
+// legs stride while the digger advances (o.wph = phase from distance, o.wamt = 0..1)
+function strideLegs(P, o) {
+  const w = o.wamt || 0; if (!w) return P;
+  const TAU = Math.PI * 2, ph = TAU * (o.wph || 0), s = Math.sin(ph);
+  P.lu = lerp(P.lu, 12 + 30 * s, w); P.lk = lerp(P.lk, -36 * (.5 + .5 * Math.sin(ph - 1.4)), w);
+  P.ru = lerp(P.ru, 12 - 30 * s, w); P.rk = lerp(P.rk, -36 * (.5 + .5 * Math.sin(ph + Math.PI - 1.4)), w);
+  P.yOff = (P.yOff || 0) - 2.5 * Math.abs(Math.cos(ph)) * w;
+  return P;
+}
 function stickPose(a, lt, k, t, o = {}) {
   const TAU = Math.PI * 2;
   const breathe = Math.sin(t * 3) * 1.5;
   switch (a) {
     case 'dig': case 'chip': case 'shovel': {
-      const r = o.rate || (a === 'chip' ? 1.3 : 1.7);
+      const r = o.rate || (a === 'chip' ? 2.7 : 3.4);
       const ph = lt * r;
       const s = Math.sin(TAU * ph);
       const sw = .5 + .5 * Math.sin(TAU * ph - Math.PI / 2); // 0 = overhead, 1 = strike
       const strike = Math.pow(sw, 2.2);
-      return SP({ lean: lerp(-8, 22, strike), lu: 34 + 3 * s, lk: -34 - 4 * s, ru: -30, rk: 12, aru: lerp(170, 62, strike), are: lerp(-40, -4, strike), alu: lerp(158, 56, strike), ale: lerp(-30, 6, strike), ht: lerp(-6, 10, strike), yOff: strike * 2 });
+      const P = SP({ lean: lerp(-8, 22, strike), lu: 34 + 3 * s, lk: -34 - 4 * s, ru: -30, rk: 12, aru: lerp(170, 62, strike), are: lerp(-40, -4, strike), alu: lerp(158, 56, strike), ale: lerp(-30, 6, strike), ht: lerp(-6, 10, strike), yOff: strike * 2 });
+      return strideLegs(P, o);
     }
     case 'punch': {
-      const r = o.rate || 4.2; const ph = lt * r;
+      const r = o.rate || 6.5; const ph = lt * r;
       const a1 = Math.max(0, Math.sin(TAU * ph)), a2 = Math.max(0, Math.sin(TAU * ph + Math.PI));
-      return SP({ lean: 16 + 4 * Math.sin(TAU * ph * 2), lu: 34, lk: -36, ru: -32, rk: 14, aru: lerp(40, 92, a1), are: lerp(110, -4, a1), alu: lerp(40, 92, a2), ale: lerp(110, -4, a2), ht: 6 });
+      return strideLegs(SP({ lean: 16 + 4 * Math.sin(TAU * ph * 2), lu: 34, lk: -36, ru: -32, rk: 14, aru: lerp(40, 92, a1), are: lerp(110, -4, a1), alu: lerp(40, 92, a2), ale: lerp(110, -4, a2), ht: 6 }), o);
     }
-    case 'headbutt': { const p = Math.max(0, Math.sin(TAU * lt * 2.2)); return SP({ lean: lerp(-12, 40, p), lu: 34, lk: -36, ru: -32, rk: 14, aru: -30, are: 20, alu: -20, ale: 20, ht: lerp(-10, 20, p) }); }
-    case 'spoon': { const s = Math.sin(TAU * lt * 6); return SP({ lean: 34, lu: 74, lk: -118, ru: 20, rk: -80, aru: 78 + 16 * s, are: 14 - 10 * s, alu: 60, ale: 40, ht: 14, yOff: 0 }); }
+    case 'headbutt': { const p = Math.max(0, Math.sin(TAU * lt * 3.4)); return SP({ lean: lerp(-12, 40, p), lu: 34, lk: -36, ru: -32, rk: 14, aru: -30, are: 20, alu: -20, ale: 20, ht: lerp(-10, 20, p) }); }
+    case 'spoon': { const s = Math.sin(TAU * lt * 10); return SP({ lean: 34, lu: 74, lk: -118, ru: 20, rk: -80, aru: 78 + 16 * s, are: 14 - 10 * s, alu: 60, ale: 40, ht: 14, yOff: 0 }); }
     case 'chug': { const j = Math.sin(t * 30) * 1.5; return SP({ lean: -14, lu: 8, ru: -10, aru: 104, are: 84, alu: -30 + j, ale: 20, ht: -40, yOff: -Math.abs(Math.sin(t * 9)) * 3 }); }
     case 'selfie': { const q = Math.floor(lt / .32) % 3, b = Math.abs(Math.sin(lt * 10));
       const P = [{ lean: -8, alu: 150, ale: 16, ht: -14 }, { lean: 10, alu: -150, ale: -40, ht: 12 }, { lean: -2, alu: 100, ale: -90, ht: -4 }][q];
@@ -59,7 +69,7 @@ function wolfPose(a, lt, k, t, base) {
   switch (a) {
     case 'sleep': p.lie = 1; p.eyes = 'closed'; p.jaw = 0; break;
     case 'wake': { const e = clamp(lt / .5); p.lie = 1 - easeOut(e); p.eyes = lt < .15 ? 'shock' : 'angry'; p.jaw = lt > .3 ? .5 + .4 * Math.abs(Math.sin(lt * 18)) : 0; p.pitch = -10 * e; break; }
-    case 'chase': p.jaw = .35 + .3 * Math.abs(Math.sin(t * 5)); break;
+    case 'chase': { const f = (lt * 2.3 + .17) % 1; const open = f < .62 ? easeOut(f / .62) : Math.max(0, 1 - (f - .62) / .07); p.jaw = .12 + 1.2 * open; p.lunge = f > .6 && f < .8 ? .5 * Math.sin((f - .6) / .2 * Math.PI) : 0; p.pitch = -7 * open + 3 * Math.sin(t * 9); p.drool = 1; break; }
     case 'bite': { const e = clamp(lt / .25); p.lunge = Math.sin(e * Math.PI); p.jaw = e < .5 ? 1 : lerp(1, 0, (e - .5) * 2); p.pitch = 6 * Math.sin(e * Math.PI); break; }
     case 'snap': { const s = Math.abs(Math.sin(lt * 9)); p.jaw = s; p.lunge = .4 * s; break; }
     case 'swipe': { const e = clamp(lt / .35); p.swipe = Math.sin(e * Math.PI); p.jaw = .7; p.pitch = -6; break; }

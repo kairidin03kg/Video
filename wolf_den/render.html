@@ -11,6 +11,7 @@ html,body{margin:0;background:#000} canvas{display:block}
 <script src="world.js"></script>
 <script src="poses.js"></script>
 <script src="lanes.js"></script>
+<script src="hook.js"></script>
 <script>
 'use strict';
 const cv = document.getElementById('c');
@@ -32,22 +33,34 @@ function drawRichTyped(c, line, x, y, col, nChars, stroke) {
   }
 }
 function richW(c, line) { return parseRich(line).reduce((w, [s]) => w + c.measureText(s).width, 0); }
-function drawCaption(c, text, anchorX, age, col, size = 21, life = 2.6, top = 26) {
-  if (age < 0 || age > life) return;
+// type in fast, hold ~1 s, backspace out fast, next one comes in
+const CAP_IN = 42, CAP_OUT = 95, CAP_HOLD = .95;
+function capPlan(text, avail) {
+  const total = text.replace(/\*/g, '').replace(/\n/g, '').length;
+  const tIn = total / CAP_IN, tOut = total / CAP_OUT;
+  const hold = Math.max(.35, Math.min(CAP_HOLD, avail - tIn - tOut - .08));
+  return { total, tIn, tOut, hold, life: tIn + hold + tOut };
+}
+function drawCaption(c, text, anchorX, age, col, size, plan, top = 26) {
+  if (age < 0 || age > plan.life) return;
   c.save(); c.font = `${size}px Anton`; c.lineJoin = 'round'; c.textBaseline = 'alphabetic';
   const lines = text.split('\n');
   const w = Math.max(...lines.map(l => richW(c, l)));
   const lh = size * 1.1;
-  let x = anchorX + 34; if (x + w > LW - 10) x = Math.max(110, LW - 10 - w);
-  const total = text.replace(/\*/g, '').replace(/\n/g, '').length;
-  let n = Math.floor(age * 34) + 1; // typewriter
-  c.globalAlpha = age > life - .15 ? (life - age) / .15 : 1;
-  const pop = 1 + .12 * Math.max(0, 1 - age / .12);
+  let x = anchorX + 34; if (x + w > LW - 10) x = Math.max(150, LW - 10 - w);
+  let n = age < plan.tIn ? Math.floor(age * CAP_IN) + 1 : age < plan.tIn + plan.hold ? plan.total : Math.ceil(plan.total - (age - plan.tIn - plan.hold) * CAP_OUT);
+  const pop = 1 + .1 * Math.max(0, 1 - age / .1);
   c.translate(x, top); c.scale(pop, pop); c.translate(-x, -top);
   lines.forEach((l, i) => { const len = l.replace(/\*/g, '').length; drawRichTyped(c, l, x, top + lh * (i + 1) - 2, col, n, 4.6); n -= len; });
   c.restore();
 }
-function currentCap(caps, t) { let cur = null, nxt = null; for (let i = 0; i < caps.length; i++) if (t >= caps[i][0]) { cur = caps[i]; nxt = caps[i + 1]; } if (!cur) return null; const life = nxt ? Math.min(2.8, nxt[0] - cur[0]) : 2.8; return { text: cur[1], age: t - cur[0], life }; }
+function currentCap(caps, t) {
+  let cur = null, nxt = null;
+  for (let i = 0; i < caps.length; i++) if (t >= caps[i][0]) { cur = caps[i]; nxt = caps[i + 1]; }
+  if (!cur) return null;
+  const avail = nxt ? nxt[0] - cur[0] : 3;
+  return { text: cur[1], age: t - cur[0], plan: capPlan(cur[1], avail) };
+}
 
 // ---------- lane fx ----------
 function fxShakeFlash(L, t) {
@@ -84,7 +97,7 @@ function drawLaneContent(c, i, t, camOverride) {
   // wolf
   const vel = wolfVel(i, t);
   const wp = wolfPose(Wf.a, Wf.lt, Wf.k, t, Wf.o);
-  wp.ph = Wf.wx / 150; wp.run = clamp(Math.abs(vel) / 90);
+  wp.ph = Wf.wx / 80; wp.run = clamp(Math.abs(vel) / 70);
   if (Wf.a === 'dig') { wp.swipe = .5 + .5 * Math.sin(t * 16); wp.run = Math.max(wp.run, .6); }
   if (Wf.a === 'carry') wp.run = Math.max(wp.run, .5);
   if (Wf.glow) wp.glow = Wf.glow;
@@ -107,14 +120,19 @@ function drawLaneContent(c, i, t, camOverride) {
     const ice = zoneMix(st.front + 10).ice > .5 || (st.m >= 66 && st.m < 69.5);
     const cols = ice ? ['#e8f8ff', '#a8dcff', '#ffffff'] : [rgb(palAt(st.front + 10, 'strata')), rgb(palAt(st.front + 10, 'solid')), rgb(palAt(st.front + 10, 'solid2'))];
     const meat = zoneMix(st.front).meat > .5 && (i === 2);
-    dirtSpray(c, st.front - camX + 6, GR - 60, t, 1, 1, meat ? ['#b0412a', '#e8a090', '#8a2a18'] : cols, i * 7 + 1, S.act === 'punch' ? 22 : S.act === 'spoon' ? 8 : 14);
+    dirtSpray(c, st.front - camX + 6, GR - 60, t, 1, 1, meat ? ['#b0412a', '#e8a090', '#8a2a18'] : cols, i * 7 + 1, S.act === 'punch' ? 40 : S.act === 'spoon' ? 20 : 30);
+    dirtSpray(c, st.front - camX + 8, GR - 100, t + .13, 1, .9, cols, i * 7 + 4, S.act === 'punch' ? 22 : 16);
   }
   if ((Wf.a === 'dig') && t > LS) dirtSpray(c, st.front - camX + 4, GR - 40, t, 1, 1, ['#d8ffe8', '#7dffb5', rgb(palAt(st.front + 10, 'solid'))], 77, 26);
   if (Wf.a === 'carry' && t > LS && i === 3 && t < 9.4) dirtSpray(c, st.front - camX + 4, GR - 40, t, 1, 1, [rgb(palAt(st.front + 10, 'strata')), rgb(palAt(st.front + 10, 'solid'))], 79, 20);
   // stick
   const ao = S.o || {};
-  const pose = stickPose(S.act, S.lt, S.k, t, Object.assign({ ph: st.walkPh }, ao));
-  const so = { scale: ['ride', 'rideHold', 'rideCheer', 'sitChill'].includes(S.act) ? SS * .9 : SS, dir: S.dir, hat: L.hat, face: L.face, stripes: L.stripes, t, lamp: L.lamp && t < (L.finish || 99) };
+  const vM = (kf(t, L.m) - kf(t - .06, L.m)) / .06 * PXM;
+  const popt = Object.assign({ ph: st.walkPh, wph: S.wx / 52, wamt: clamp(vM / 100) }, ao);
+  const pose = stickPose(S.act, S.lt, S.k, t, popt);
+  const FAST = new Set(['dig', 'chip', 'punch', 'spoon', 'headbutt', 'shovel']);
+  const ghosts = FAST.has(S.act) && t > LS ? [1, 2].map(k => ({ p: stickPose(S.act, S.lt - k / 50, S.k, t - k / 50, Object.assign({}, popt, { wph: popt.wph - k * vM / 52 / 50 })), col: L.stripes ? '#ff5a6a' : '#ffffff', a: k === 1 ? .32 : .15 })) : null;
+  const so = { ghosts, scale: ['ride', 'rideHold', 'rideCheer', 'sitChill'].includes(S.act) ? SS * .9 : SS, dir: S.dir, hat: L.hat, face: L.face, stripes: L.stripes, t, lamp: L.lamp && t < (L.finish || 99) };
   so.prop = ao.prop !== undefined ? ao.prop : (TOOL_ACTS.has(S.act) ? L.prop : null);
   if (S.act === 'scared' || S.act === 'duck') so.face = 'scared';
   if (S.act === 'dragged' || S.act === 'trip') so.face = 'scared';
@@ -160,7 +178,7 @@ function drawLaneContent(c, i, t, camOverride) {
   if (i === 3 && st.riding && t < 9.4) speedLines(c, LW, LH, t, 'rgba(255,255,255,.25)', 8, 800, 5);
   // caption
   const cc = currentCap(L.cap, t);
-  if (cc && t > LS - .01) drawCaption(c, cc.text, sxs, cc.age, alt ? '#3dff9a' : RED, 21, cc.life);
+  if (cc && t > LS - .01) drawCaption(c, cc.text, sxs, cc.age, alt ? '#3dff9a' : RED, 22, cc.plan);
   // finish sparkle
   if (L.finish) burst(c, sxs, S.gy - 70, t - L.finish, 30, 55 + i, ['#ffd36b', '#ffffff', '#7dffb5'], 220, 200, 2.6, 1.1);
   return st;
@@ -275,105 +293,43 @@ function drawLane(c, i, t) {
   c.restore();
 }
 
-// ---------- HOOK ----------
-function hookState(t) {
-  // world coords, same as a lane at m=0
-  const s = {};
-  const stickBase = digFront(0) - 40;
-  // wolf lunge -> bite (0.3) -> hold/shake -> kick (1.58) -> recoil -> roar
-  if (t < .3) { s.wx = lerp(stickBase - 235, stickBase - 172, easeIn(t / .3)); s.wa = 'bite'; s.wlt = t * .25 / .3 * .5; s.jaw = lerp(1, .9, t / .3); }
-  else if (t < 1.58) { s.wx = stickBase - 170 - (t - .3) * 22; s.wa = 'hold'; }
-  else if (t < 1.8) { s.wx = stickBase - 200 - (t - 1.58) * 60; s.wa = 'recoil'; }
-  else { s.wx = stickBase - 213; s.wa = 'roar'; }
-  // stick
-  if (t < .3) { s.sx = stickBase; s.sa = 'dig'; s.rate = 3.4; }
-  else if (t < 1.58) { s.sx = stickBase + 12 - (t - .3) * 22; s.sa = 'dragged'; }
-  else { s.sx = stickBase + 12 - 28 + (t - 1.58) * 40; s.sa = t < 1.72 ? 'getup' : 'dig'; s.rate = 3.6; }
-  return s;
-}
-function drawHook(c, t) {
-  const top = 196, h = 790;
-  const s = hookState(t);
-  c.save(); rr(c, LX, top, LW, h, 10); c.clip();
-  // camera
-  let zoom = lerp(2.85, 3.25, easeOut(clamp(t / .35))) + (t > 1.58 ? (t - 1.58) * .3 : 0);
-  const focusX = digFront(0) - 40 - 70 + (t > 1.58 ? (t - 1.58) * 40 : 0);
-  let shake = 0; if (t > .3 && t < .9) shake = 7 * (1 - (t - .3) / .6); if (t > 1.58 && t < 2.0) shake = 9 * (1 - (t - 1.58) / .42); shake += 1.2;
-  const shx = (hash(t * 91) - .5) * 2 * shake, shy = (hash(t * 37) - .5) * 2 * shake;
-  c.translate(LX + LW / 2 + shx, top + h / 2 + shy);
-  c.scale(zoom, zoom);
-  c.translate(-120, -95);
-  // draw world in world->lane coords: lane x = wx - camX, use camX=0 => coordinates are world.
-  c.save();
-  { const g = c.createLinearGradient(0, -200, 0, 400); g.addColorStop(0, '#2a1b12'); g.addColorStop(.4, rgb(PAL.dirt.solid)); g.addColorStop(1, '#1e140d'); c.fillStyle = g; c.fillRect(-300, -300, 1200, 900);
-    for (let k = 0; k < 40; k++) { c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(hash2(k, 1) * 400 - 60, hash2(k, 2) < .5 ? -10 - hash2(k, 3) * 90 : LH + 10 + hash2(k, 3) * 90, 6 + hash2(k, 4) * 10, 4 + hash2(k, 5) * 6, 0, 0, 7); c.fill(); } }
-  drawWorld(c, focusX - 120, digFront(0), 9, t);
-  c.restore();
-  // red pulse
-  if (t > .3 && t < 1.6) { c.fillStyle = `rgba(255,0,30,${.12 + .1 * Math.sin(t * 22)})`; c.fillRect(focusX - 200, -50, 400, 300); }
-  const camX = focusX - 120;
-  // wolf
-  const wp = { t, eyes: 'angry', jaw: .3 };
-  if (s.wa === 'bite') { wp.lunge = clamp(t / .3); wp.jaw = t < .26 ? 1 : 0; wp.pitch = 10 * t / .3; }
-  if (s.wa === 'hold') { wp.jaw = 0; wp.lunge = .9; wp.pitch = 12 + Math.sin(t * 24) * 9; wp.tilt = Math.sin(t * 24) * 2; }
-  if (s.wa === 'recoil') { const k = (t - 1.58) / .22; wp.jaw = .7; wp.pitch = -30 * Math.sin(k * Math.PI * .8); wp.eyes = 'shock'; wp.earsBack = 1; }
-  if (s.wa === 'roar') { wp.jaw = 1; wp.pitch = -12 + Math.sin(t * 30) * 2; wp.eyes = 'angry'; wp.lunge = .5; }
-  wp.run = t < .3 ? 1 : 0; wp.ph = s.wx / 150;
-  drawWolf(c, s.wx - camX, GR + 2, WS, wp);
-  // stick
-  const pose = stickPose(s.sa, s.sa === 'getup' ? t - 1.58 : t, s.sa === 'getup' ? clamp((t - 1.58) / .14) : 0, t, { rate: s.rate });
-  if (s.sa === 'dragged') { pose.lu = 10 + Math.sin(t * 30) * 30; pose.ru = -20 - Math.sin(t * 30) * 30; pose.rk = -20; }
-  const sxs = s.sx - camX;
-  drawStick(c, sxs, GR, pose, { scale: SS, face: 'scared', wounds: true, prop: s.sa === 'dig' ? 'shovel' : null });
-  if (s.sa === 'dig' || t > 1.6) dirtSpray(c, digFront(0) - camX + 6, GR - 60, t, 1, 1, ['#8c6038', '#6a4426', '#b08050'], 5, 26);
-  // fx: bite impact + blood
-  const biteX = sxs - 52, biteY = GR - 20;
-  impact(c, biteX, biteY, t - .28, .9, '#ffffff', .4);
-  burst(c, biteX, biteY, t - .28, 30, 3, ['#e0102a', '#ff2a40', '#a00818'], 150, 380, 2.2, .9);
-  for (let k = 0; k < 4; k++) burst(c, biteX + 4, biteY - 4, t - (.5 + k * .25), 10, 10 + k, ['#e0102a', '#ff2a40'], 90, 300, 1.8, .6);
-  // kick impact on nose at 1.58
-  const noseX = s.wx - camX + 150 * WS, noseY = GR - 100 * WS;
-  impact(c, noseX, noseY, t - 1.56, 1.0, '#ffffff', .4);
-  claws(c, sxs - 10, GR - 80, t - 1.85, .9);
-  // big caption
-  c.restore();
-  // overlay text in screen space
-  if (t > .42 && t < 1.55) { const k = easeBack(clamp((t - .42) / .15)); c.save(); c.translate(LX + LW * .62, top + 140); c.rotate(-.06); c.scale(k, k); c.font = '70px Anton'; c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#000'; c.textAlign = 'center'; c.strokeText('LET GO!!!', 0, 0); c.fillStyle = '#ff2a3c'; c.fillText('LET GO!!!', 0, 0); c.restore(); }
-  if (t > 1.6) { const k = easeBack(clamp((t - 1.6) / .12)); c.save(); c.translate(LX + LW * .66, top + 140); c.rotate(.05); c.scale(k, k); c.font = '74px Anton'; c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#000'; c.textAlign = 'center'; c.strokeText('DIG!!!', 0, 0); c.fillStyle = '#ffffff'; c.fillText('DIG!!!', 0, 0); c.restore(); }
-  // red vignette
-  const vg = c.createRadialGradient(W / 2, top + h / 2, 200, W / 2, top + h / 2, 520); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(120,0,10,${t > .3 && t < 1.6 ? .55 : .35})`);
-  c.fillStyle = vg; c.fillRect(LX, top, LW, h);
-  c.strokeStyle = 'rgba(255,60,60,.5)'; c.lineWidth = 2; rr(c, LX, top, LW, h, 10); c.stroke();
-}
-
 // ---------- title ----------
 function drawTitle(c, t) {
-  c.save(); c.textAlign = 'center'; c.lineJoin = 'round';
+  c.save(); c.lineJoin = 'round';
   const endK = clamp((t - END) / .2);
   if (endK < 1) {
     c.globalAlpha = 1 - endK;
-    const l1 = 'WHO CAN DIG OUT OF', l2a = 'THE ', l2b = 'WOLF DEN', l2c = '?';
-    const n = Math.floor(t * 90) + 1; // typed in fast
-    c.font = '40px Anton'; c.lineWidth = 7; c.strokeStyle = '#000'; c.fillStyle = '#fff';
-    const s1 = l1.slice(0, n);
-    c.textAlign = 'left';
-    const w1 = c.measureText(l1).width; c.strokeText(s1, W / 2 - w1 / 2, 138); c.fillText(s1, W / 2 - w1 / 2, 138);
+    // big in the hook, shrinks into the header when the lanes start
+    const k = easeInOut(clamp((t - (LS - .06)) / .22));
+    const size = lerp(58, 31, k), y1 = lerp(206, 148, k), y2 = y1 + size * 1.12, sp = lerp(2.5, 1.5, k);
+    const n = Math.floor(t * 95) + 1;
+    c.font = `700 ${size}px Oswald`; c.letterSpacing = `${sp}px`; c.textAlign = 'left';
+    const l1 = 'WHO CAN DIG OUT', l2 = [['OF THE ', '#fff'], ['WOLF DEN?', 'or']];
+    const w1 = c.measureText(l1).width;
+    const sh = (txt, x, y, fill, glow) => { c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 14; c.shadowOffsetY = 4; c.lineWidth = size * .16; c.strokeStyle = '#000'; c.strokeText(txt, x, y); c.shadowBlur = 0; c.shadowOffsetY = 0;
+      if (glow) { c.shadowColor = '#ff6a00'; c.shadowBlur = 16; } c.fillStyle = fill; c.fillText(txt, x, y); c.shadowBlur = 0; };
+    sh(l1.slice(0, n), W / 2 - w1 / 2, y1, '#ffffff');
     let n2 = n - l1.length;
     if (n2 > 0) {
-      const wa = c.measureText(l2a).width, wb = c.measureText(l2b).width, wc = c.measureText(l2c).width; let x = W / 2 - (wa + wb + wc) / 2;
-      for (const [s, col] of [[l2a, '#fff'], [l2b, '#ff7a1a'], [l2c, '#fff']]) { const ss = s.slice(0, Math.max(0, n2)); n2 -= s.length; c.strokeText(ss, x, 182); c.fillStyle = col; if (col !== '#fff') { c.shadowColor = '#ff5a00'; c.shadowBlur = 12; } c.fillText(ss, x, 182); c.shadowBlur = 0; x += c.measureText(s).width; }
+      const w2 = l2.reduce((w, [s]) => w + c.measureText(s).width, 0); let x = W / 2 - w2 / 2;
+      for (const [s0, col] of l2) {
+        const ss = s0.slice(0, Math.max(0, n2)); n2 -= s0.length;
+        let fill = col; if (col === 'or') { const g = c.createLinearGradient(0, y2 - size, 0, y2); g.addColorStop(0, '#ffc04a'); g.addColorStop(1, '#ff7f14'); fill = g; }
+        if (ss) sh(ss, x, y2, fill, col === 'or'); x += c.measureText(s0).width;
+      }
     }
-    c.globalAlpha = 1;
+    c.letterSpacing = '0px'; c.globalAlpha = 1;
   }
   if (t >= END) {
     const k = easeBack(clamp((t - END) / .3));
     c.textAlign = 'center';
-    c.font = '32px Anton'; c.lineWidth = 6; c.strokeStyle = '#000'; c.fillStyle = '#fff';
+    c.font = '700 34px Oswald'; c.letterSpacing = '2px'; c.lineWidth = 6; c.strokeStyle = '#000'; c.fillStyle = '#fff';
     c.globalAlpha = clamp((t - END) / .15);
     c.strokeText('WHICH ONE', W / 2, 120); c.fillText('WHICH ONE', W / 2, 120);
     c.translate(W / 2, 184); c.scale(k, k);
-    c.font = '66px Anton'; c.lineWidth = 10; c.strokeText('ARE YOU?', 0, 0);
+    c.font = '700 68px Oswald'; c.lineWidth = 10; c.strokeText('ARE YOU?', 0, 0);
     c.shadowColor = '#ffb020'; c.shadowBlur = 28; c.fillStyle = '#ffd36b'; c.fillText('ARE YOU?', 0, 0);
+    c.letterSpacing = '0px';
   }
   c.restore();
 }
@@ -384,17 +340,17 @@ function render(t) {
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0;
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   if (t < LS) drawHook(ctx, t);
-  if (t >= LS - .1) {
-    const k = clamp((t - (LS - .1)) / .12);
+  if (t >= LS - .07) {
+    const k = clamp((t - (LS - .07)) / .1);
     ctx.save(); ctx.globalAlpha = k;
-    const z = lerp(1.25, 1, easeOut(k)); ctx.translate(W / 2, 590); ctx.scale(z, z); ctx.translate(-W / 2, -590);
+    const z = lerp(1.18, 1, easeOut(k)); ctx.translate(W / 2, 590); ctx.scale(z, z); ctx.translate(-W / 2, -590);
     for (let i = 0; i < 4; i++) drawLane(ctx, i, Math.max(t, LS));
     ctx.restore();
   }
   if (t >= END) { ctx.fillStyle = `rgba(0,0,0,${.25 * clamp((t - END) / .3)})`; ctx.fillRect(0, 196, W, 800); }
   drawTitle(ctx, t);
   const tf = t - LS;
-  if (tf > -.05 && tf < .12) { ctx.fillStyle = `rgba(255,255,255,${(1 - Math.abs(tf - .0) / .12) * .9})`; ctx.fillRect(0, 0, W, H); }
+  if (tf > -.04 && tf < .08) { ctx.fillStyle = `rgba(255,255,255,${(1 - Math.abs(tf) / .08) * .3})`; ctx.fillRect(LX, 200, LW, 4 * (LH + GAP) - GAP); }
 }
 window.render = render;
 window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => true);

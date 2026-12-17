@@ -43,10 +43,21 @@ def whoosh(d=.7, up=True):
     return (y * np.sin(np.pi * t / d) ** 2).astype(np.float32)
 def flash():  # camera shutter
     return np.concatenate([hp(noise(int(.02 * SR)), .6) * .7, np.zeros(int(.05 * SR), np.float32), hp(noise(int(.03 * SR)), .6) * .5]).astype(np.float32)
-# --- hook ---
-add(0.30, thud(60, .22), .33); add(0.30, crunch(.10), .2)           # bite
-add(1.57, thud(90, .15), .36); add(1.57, crunch(.06), .18)             # kick to the nose
-add(1.95, whoosh(.25, True), .35)                                    # transition into lanes
+# --- hook --- (timeline matches hook.js)
+def growl(d=.3, f0=95):
+    n = int(d * SR); t = np.arange(n) / SR
+    am = .55 + .45 * np.sign(np.sin(2 * np.pi * 26 * t))
+    x = lp(noise(n), .08) * am + np.sin(2 * np.pi * f0 * t * (1 - .2 * t / d)) * .5
+    return (x * env(n, .02, d * .6)).astype(np.float32)
+add(0.27, whoosh(.16, True), .30)                                    # lunge
+add(0.40, thud(60, .22), .36); add(0.40, crunch(.10), .24)           # bite on the leg
+for k in range(6): add(.55 + k * .13, crunch(.04), .08, (-1) ** k * .2)  # shaking the leg
+add(1.28, whoosh(.12, True), .25)                                    # red flash
+add(1.30, crunch(.14), .26); add(1.30, thud(80, .1), .22)            # pulls free
+add(1.47, growl(.32), .38)                                           # roar
+add(1.75, whoosh(.14, True), .26)                                    # second lunge
+add(1.89, thud(95, .15), .38); add(1.89, crunch(.06), .2)            # kick to the nose
+add(1.97, whoosh(.25, True), .32)                                    # transition into lanes
 # --- lanes ---
 add(4.90, flash(), .45, .3)                                          # selfie flash (motivation)
 add(6.00, crunch(.08), .25)                                          # obsession arm bite

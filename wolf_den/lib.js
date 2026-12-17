@@ -162,7 +162,7 @@ function drawWolf(c, x, gy, s, p) {
   c.restore();
 }
 function drawWolfHead(c, p, body) {
-  const t = p.t || 0, jaw = clamp(p.jaw || 0);
+  const t = p.t || 0, jaw = clamp(p.jaw || 0, 0, 1.9);
   const jawA = rad(8 + jaw * 34);
   c.lineJoin = 'round'; c.lineCap = 'round';
   // far ear
@@ -177,6 +177,7 @@ function drawWolfHead(c, p, body) {
   const lj = c.createLinearGradient(0, 0, 0, 18); lj.addColorStop(0, rgb(body.mid)); lj.addColorStop(1, rgb(body.belly));
   c.fillStyle = lj; c.strokeStyle = WOLF.line; c.lineWidth = 3.5;
   c.beginPath(); c.moveTo(-6, -2); c.lineTo(80, -4); c.quadraticCurveTo(86, 2, 78, 10); c.lineTo(10, 18); c.quadraticCurveTo(-10, 16, -6, -2); c.fill(); c.stroke();
+  if (p.blood) { c.fillStyle = `rgba(190,8,28,${.8 * p.blood})`; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(20 + i * 13, -6 + (i % 2) * 2, 6, 3.2, 0, 0, 7); c.fill(); } }
   if (p.tongue) { c.fillStyle = '#e0566a'; c.strokeStyle = WOLF.line; c.lineWidth = 2.5; c.beginPath(); c.moveTo(40, -2); c.quadraticCurveTo(78, -4, 84 + Math.sin(t * 20) * 3, 14 + p.tongue * 16); c.quadraticCurveTo(80, 30 + p.tongue * 10, 68, 20); c.quadraticCurveTo(62, 6, 40, 6); c.fill(); c.stroke(); }
   c.restore();
   // mouth interior behind upper jaw
@@ -198,6 +199,25 @@ function drawWolfHead(c, p, body) {
   for (let i = 0; i < 7; i++) { const tx = 22 + i * 10; const h = i === 5 ? 16 : 7 + (i % 2) * 2; c.beginPath(); c.moveTo(tx, 5 - i * .6); c.lineTo(tx + 4, 5 + h - i * .6); c.lineTo(tx + 8, 5 - i * .6); c.closePath(); c.fill(); c.stroke(); }
   // gum line
   c.strokeStyle = '#9b1a28'; c.lineWidth = 3; c.beginPath(); c.moveTo(18, 7); c.lineTo(92, 3); c.stroke();
+  if (p.blood) {
+    const b = p.blood;
+    c.fillStyle = `rgba(200,10,30,${.85 * b})`;
+    for (let i = 0; i < 7; i++) { c.beginPath(); c.ellipse(26 + i * 10, 8 + (i % 2) * 2, 5.5, 3, 0, 0, 7); c.fill(); }
+    for (let i = 0; i < 6; i++) {
+      const ph = (t * (1.1 + hash(i * 7.3) * .9) + hash(i * 3.1)) % 1, x = 24 + i * 12 + hash(i) * 4;
+      const len = (5 + 22 * ph) * b, r = 2 + 1.8 * ph;
+      c.strokeStyle = `rgba(185,6,26,${.95 * b})`; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x, 9); c.lineTo(x, 9 + len); c.stroke();
+      c.fillStyle = `rgba(205,12,32,${.95 * b})`; c.beginPath(); c.arc(x, 9 + len, r, 0, 7); c.fill();
+    }
+  }
+  if (p.drool && jaw > .4) { c.strokeStyle = 'rgba(235,240,255,.55)'; c.lineWidth = 1.4; for (let i = 0; i < 3; i++) { const x = 34 + i * 18, sag = 10 + jaw * 26 + Math.sin(t * 9 + i) * 4; c.beginPath(); c.moveTo(x, 9); c.quadraticCurveTo(x + 4, 9 + sag, x + 8 + i * 2, 12 + Math.sin(jawA) * (x - 10) * .9); c.stroke(); } }
+  if (p.detail) {
+    c.strokeStyle = 'rgba(18,20,26,.55)'; c.lineWidth = 2;
+    for (let i = 0; i < 9; i++) { const fx = -26 + i * 9, fy = -30 + Math.abs(i - 3) * 2.5; c.beginPath(); c.moveTo(fx, fy); c.quadraticCurveTo(fx + 5, fy + 6, fx + 3, fy + 12); c.stroke(); }
+    for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-30 + i * 6, -2 + i * 3); c.lineTo(-18 + i * 6, 4 + i * 3); c.stroke(); }
+    c.strokeStyle = p.rim || 'rgba(170,195,255,.65)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-28, -24); c.quadraticCurveTo(-18, -44, 10, -39); c.quadraticCurveTo(40, -33, 62, -17); c.quadraticCurveTo(84, -11, 95, -7); c.stroke();
+    c.strokeStyle = 'rgba(140,20,30,.8)'; c.lineWidth = 2.4; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(30 + i * 7, -28 + i); c.lineTo(38 + i * 7, -12 + i); c.stroke(); }
+  }
   // nose
   c.fillStyle = '#121318'; c.beginPath(); c.ellipse(96, -6, 9, 7, .2, 0, 7); c.fill();
   c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(94, -9, 3, 1.6, .2, 0, 7); c.fill();
@@ -259,6 +279,16 @@ function drawStick(c, x, gy, p, o = {}) {
   if (o.glow) { c.shadowColor = o.glow; c.shadowBlur = o.glowBlur || 16; }
   const line = (pts, w) => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.lineWidth = w; c.stroke(); };
   const W = o.w || 4.6;
+  if (o.ghosts) {
+    const ga = c.globalAlpha;
+    for (const gh of o.ghosts) {
+      const gg = stickGeom(gh.p); c.strokeStyle = gh.col; c.globalAlpha = ga * gh.a;
+      const segs = [[gg.sh, gg.aL[0], gg.aL[1]], [gg.sh, gg.aR[0], gg.aR[1]]];
+      if (gh.legs) segs.push([gg.hip, gg.lL[0], gg.lL[1]], [gg.hip, gg.lR[0], gg.lR[1]]);
+      for (const sg of segs) line(sg, W * 1.05);
+    }
+    c.globalAlpha = ga;
+  }
   // dark outline pass for readability
   c.strokeStyle = 'rgba(10,8,6,.55)';
   for (const seg of [[g.sh, g.aL[0], g.aL[1]], [g.hip, g.lL[0], g.lL[1]], [g.hip, g.neck], [g.hip, g.lR[0], g.lR[1]], [g.sh, g.aR[0], g.aR[1]]]) line(seg, W + 2.4);
@@ -289,6 +319,8 @@ function drawStick(c, x, gy, p, o = {}) {
   else if (face === 'determined') { c.fillStyle = '#222'; c.beginPath(); c.arc(ex, ey, 1.7, 0, 7); c.fill(); c.strokeStyle = '#222'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ex - 3, ey - 4); c.lineTo(ex + 3, ey - 2.4); c.stroke(); }
   else { c.fillStyle = '#222'; c.beginPath(); c.arc(ex, ey, 1.7, 0, 7); c.fill(); }
   if (o.wounds) { c.strokeStyle = '#d0102a'; c.lineWidth = 1.6; for (const [a, b] of [[g.hip, g.neck], [g.aR[0], g.aR[1]], [g.lL[0], g.lL[1]]]) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; c.beginPath(); c.moveTo(mx - 3, my - 2); c.lineTo(mx + 3, my + 1); c.moveTo(mx - 2, my + 2); c.lineTo(mx + 3, my + 4); c.stroke(); } }
+  if (o.bloodHead) { c.fillStyle = '#c80a20'; c.beginPath(); c.ellipse(g.head[0] + 1, g.head[1] - 4, 2.4, 1.6, .5, 0, 7); c.fill(); c.beginPath(); c.ellipse(g.head[0] - 3, g.head[1] + 2, 1.3, 1, 0, 0, 7); c.fill();
+    const dl = 3 + ((o.t || 0) * 9 % 1) * 7; c.strokeStyle = '#c80a20'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.head[0] + 3, g.head[1]); c.lineTo(g.head[0] + 3, g.head[1] + dl); c.stroke(); }
   if (o.prop) drawProp(c, o.prop, g, 'front', o);
   c.restore();
   return g;
@@ -406,7 +438,7 @@ function dirtSpray(c, x, y, t, dir, strength, cols, seed = 1, rate = 14) {
     const px = x + vx * age, py = y + vy * age + 420 * age * age;
     c.globalAlpha = (1 - age / life) * strength;
     c.fillStyle = cols[Math.floor(h3 * cols.length)];
-    const sz = 2 + h3 * 4;
+    const sz = 2.4 + h3 * 5;
     c.save(); c.translate(px, py); c.rotate(h1 * 6 + age * 10); c.fillRect(-sz, -sz * .7, sz * 2, sz * 1.4); c.restore();
   }
   c.restore();

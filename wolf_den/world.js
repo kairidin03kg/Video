@@ -4,11 +4,11 @@ const W = 720, H = 1280, K = 1080 / 720;
 const LX = 14, LW = 692, LH = 190, GAP = 8, LY0 = 200;
 const laneY = i => LY0 + i * (LH + GAP);
 const GR = 172;            // lane-local floor y
-const PXM = 26;            // world px per meter
+const PXM = 40;            // world px per meter
 const DIG0 = 170;          // world x of the dig face at 0 m
 const digFront = m => DIG0 + m * PXM;
 const STICK_SX = 420;      // stick screen x inside lane
-const SS = 1.78;           // stick scale in lanes
+const SS = 1.88;           // stick scale in lanes
 const WS = 0.8;            // wolf scale in lanes
 const DEN_X = -40;         // where the wolf sleeps (world x of its chest)
 const M = m => DIG0 + m * PXM; // meters -> world x
@@ -62,23 +62,32 @@ function drawWorld(c, camX, front, laneIdx, t, opt = {}) {
     c.strokeStyle = rgb(palAt(camX + LW * .7, 'strata'), .35); c.lineWidth = 3; c.stroke();
   }
   // embedded stones / items (cells)
-  const CELL = 60;
-  for (let ci = Math.floor((x0 - 60) / CELL); ci <= Math.floor((x1 + 60) / CELL); ci++) {
+  const CELL = 50;
+  for (let ci = Math.floor((x0 - 80) / CELL); ci <= Math.floor((x1 + 80) / CELL); ci++) {
     const h1 = hash2(ci, 3), h2 = hash2(ci, 7), h3 = hash2(ci, 11);
-    const wx = ci * CELL + h1 * CELL, sy = 16 + h2 * (LH - 30);
+    const wx = ci * CELL + h1 * CELL, sy = 16 + h2 * (LH - 34);
     const z = zoneMix(wx);
     const sx = wx - camX;
     if (z.ice > .5) {
-      // crystals
       if (h3 < .45) { c.save(); c.translate(sx, sy); c.rotate((h1 - .5) * .8); c.fillStyle = 'rgba(150,230,255,.85)'; c.strokeStyle = 'rgba(230,250,255,.9)'; c.lineWidth = 1.2; for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(-5 + k * 5, 4); c.lineTo(-2 + k * 5, -10 - k * 3 - h2 * 6); c.lineTo(1 + k * 5, 4); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
       else if (h3 < .6) { c.fillStyle = 'rgba(240,250,255,.6)'; c.beginPath(); c.ellipse(sx, sy, 8 + h1 * 10, 3, 0, 0, 7); c.fill(); }
+      else if (h3 < .72) bigBone(c, sx, sy, .55 + h1 * .3, h2 * 3, '#dfeefa');
+      else if (h3 < .8) bigSkull(c, sx, sy, .75, h2 - .5, '#e2f0fb');
     } else {
-      if (h3 < .35) { c.fillStyle = rgb(mix(palAt(wx, 'solid2'), [0, 0, 0], .35), .9); c.beginPath(); c.ellipse(sx, sy, 5 + h1 * 7, 3.5 + h2 * 4, h3 * 3, 0, 7); c.fill(); c.fillStyle = rgb(palAt(wx, 'strata'), .5); c.beginPath(); c.ellipse(sx - 1.5, sy - 1.5, 2.5 + h1 * 3, 1.5, h3 * 3, 0, 7); c.fill(); }
-      else if (h3 < .45) drawBone(c, sx, sy, .9 + h1 * .5, h2 * 3);
-      else if (h3 < .5) drawSkull(c, sx, sy, .9 + h1 * .4);
-      else if (h3 < .6) { c.strokeStyle = rgb(mix(palAt(wx, 'solid2'), [0, 0, 0], .4), .8); c.lineWidth = 2; c.beginPath(); c.moveTo(sx, sy - 20); c.quadraticCurveTo(sx + 10, sy, sx - 4, sy + 18); c.moveTo(sx + 3, sy - 4); c.lineTo(sx + 12, sy + 4); c.stroke(); }
-      if (z.meat > .5 && h3 > .6) drawMeat(c, sx, sy, h1, h2);
+      if (h3 < .28) { c.fillStyle = rgb(mix(palAt(wx, 'solid2'), [0, 0, 0], .4), .95); c.beginPath(); c.ellipse(sx + 1, sy + 1.5, 6 + h1 * 8, 4 + h2 * 4, h3 * 3, 0, 7); c.fill(); c.fillStyle = rgb(mix(palAt(wx, 'solid2'), [0, 0, 0], .25), 1); c.beginPath(); c.ellipse(sx, sy, 5 + h1 * 7, 3.5 + h2 * 4, h3 * 3, 0, 7); c.fill(); c.fillStyle = rgb(palAt(wx, 'strata'), .55); c.beginPath(); c.ellipse(sx - 1.5, sy - 1.5, 2.5 + h1 * 3, 1.5, h3 * 3, 0, 7); c.fill(); }
+      else if (h3 < .47) bigBone(c, sx, sy, .75 + h1 * .4, h2 * 3);
+      else if (h3 < .55) ribcage(c, sx, sy - 8, .8 + h1 * .25, (h2 - .5) * .8);
+      else if (h3 < .63) bigSkull(c, sx, sy, .95 + h1 * .3, (h2 - .5) * .8);
+      else if (h3 < .69) { c.strokeStyle = rgb(mix(palAt(wx, 'solid2'), [0, 0, 0], .45), .85); c.lineWidth = 2.2; c.beginPath(); c.moveTo(sx, sy - 20); c.quadraticCurveTo(sx + 10, sy, sx - 4, sy + 18); c.moveTo(sx + 3, sy - 4); c.lineTo(sx + 12, sy + 4); c.stroke(); }
+      if (z.meat > .5 && h3 > .7) drawMeat(c, sx, sy, h1, h2);
     }
+  }
+  // a full skeleton fossil every few cells
+  for (let ci = Math.floor((x0 - 200) / 230); ci <= Math.floor((x1 + 200) / 230); ci++) {
+    const h1 = hash2(ci, 91), h2 = hash2(ci, 93);
+    if (h1 > .55) continue;
+    const wx = ci * 230 + h2 * 120; if (zoneMix(wx).ice > .5) continue;
+    drawSkeleton(c, wx - camX, 40 + hash2(ci, 95) * 100, 1.0 + h1 * .5, (h2 - .5) * .5, ci % 2 ? 1 : -1);
   }
   // 2) hollow tunnel (dug) — back wall where wx < front
   const fsx = front - camX;
@@ -107,7 +116,13 @@ function drawWorld(c, camX, front, laneIdx, t, opt = {}) {
       c.strokeStyle = rgb(mix(palAt(ci * 40, 'back'), [255, 255, 255], .12), .5); c.lineWidth = 1.6;
       c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + 8, sy + 10); c.moveTo(sx + 5, sy - 2); c.lineTo(sx + 13, sy + 8); c.stroke();
     }
-    // ice back details
+    // faded fossils in the back wall
+    for (let ci = Math.floor(x0 / 140); ci <= Math.floor(Math.min(front, x1) / 140); ci++) {
+      const h1 = hash2(ci, 61), h2 = hash2(ci, 63), sx = ci * 140 + h1 * 80 - camX, sy = 50 + h2 * 70;
+      c.globalAlpha = .55;
+      if (h1 < .35) ribcage(c, sx, sy, .85, (h2 - .5) * .6, '#cdbfa6'); else if (h1 < .6) bigBone(c, sx, sy + 10, .9, h2 * 3, '#cdbfa6'); else if (h1 < .75) bigSkull(c, sx, sy, 1.05, 0, '#d0c4ad');
+      c.globalAlpha = 1;
+    }
     c.restore();
     // rim around tunnel (lighter edge) + shadow
     c.strokeStyle = rgb(palAt(Math.min(front, camX + LW), 'rim'), .8); c.lineWidth = 3; c.stroke();
@@ -123,8 +138,28 @@ function drawWorld(c, camX, front, laneIdx, t, opt = {}) {
   }
   // 3) zone features in the tunnel (back layer)
   drawZoneFeatures(c, camX, front, laneIdx, t, opt);
+  for (let ci = Math.floor(x0 / 70); ci <= Math.floor(Math.min(front - 20, x1) / 70); ci++) {
+    const h1 = hash2(ci, 71), h2 = hash2(ci, 73), wx = ci * 70 + h1 * 40; if (wx > front - 20) continue;
+    const sx = wx - camX, ice = zoneMix(wx).ice > .5;
+    if (h2 < .35) bigBone(c, sx, GR + 3, .8, (h1 - .5) * .6, ice ? '#dfeefa' : '#e9dfcb');
+    else if (h2 < .45) bigSkull(c, sx, GR - 5, .95, (h1 - .5) * .5, ice ? '#e2f0fb' : '#ece3d2');
+    else if (h2 < .52) ribcage(c, sx, GR - 14, .7, .05, ice ? '#dfeefa' : '#e6dccb');
+    else if (h2 < .75) { c.fillStyle = rgb(mix(palAt(wx, 'solid2'), [0, 0, 0], .3)); c.beginPath(); c.ellipse(sx, GR + 3, 4 + h1 * 6, 3 + h1 * 2, 0, 0, 7); c.fill(); }
+  }
   // floor debris line
   c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, GR + 4, LW, LH - GR);
+}
+function drawSkeleton(c, x, y, s, a, dir) {
+  c.save(); c.translate(x, y); c.rotate(a); c.scale(s * dir, s); c.lineCap = 'round';
+  for (const [w, col] of [[6, 'rgba(25,14,6,.75)'], [3.4, '#e3d8c3']]) {
+    c.strokeStyle = col; c.lineWidth = w;
+    c.beginPath(); c.moveTo(-40, 0); c.quadraticCurveTo(-5, -8, 28, -2); c.stroke();
+    for (let k = 0; k < 5; k++) { const rx = -14 + k * 7; c.beginPath(); c.moveTo(rx, -4); c.quadraticCurveTo(rx + 6, 8, rx + 1, 16 - Math.abs(k - 2) * 2); c.stroke(); }
+    c.beginPath(); c.moveTo(-34, 0); c.lineTo(-42, 18); c.lineTo(-36, 30); c.moveTo(-28, 0); c.lineTo(-22, 18); c.lineTo(-30, 30); c.moveTo(14, 4); c.lineTo(18, 20); c.lineTo(12, 30); c.stroke();
+    c.beginPath(); c.moveTo(-40, 0); c.quadraticCurveTo(-52, 4, -58, 14); c.stroke();
+  }
+  c.restore();
+  bigSkull(c, x + 34 * s * dir * Math.cos(a), y + 34 * s * Math.sin(a) - 2 * s, .8 * s, a * .5);
 }
 function drawBone(c, x, y, s, a) {
   c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
