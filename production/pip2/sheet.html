@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="pip2.js"></script>
+<script>
+const ctx = document.getElementById('c').getContext('2d');
+ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1920, 1080);
+Pip2.draw(ctx, 330, 1020, 0.88, { view: 'front' });
+Pip2.draw(ctx, 870, 1020, 0.88, { view: 'three' });
+Pip2.draw(ctx, 1440, 1020, 0.88, { view: 'side' });
+window.DONE = true;
+</script></body></html>
