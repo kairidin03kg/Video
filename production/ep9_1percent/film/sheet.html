@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#888">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="rex.js"></script>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+const g = x.createLinearGradient(0,0,0,1080); g.addColorStop(0,'#2c2f4a'); g.addColorStop(1,'#5a5068'); x.fillStyle=g; x.fillRect(0,0,1920,1080);
+x.fillStyle='#3a3344'; x.fillRect(0,900,1920,180);
+const P = [
+  {}, // стоит
+  { armL:[Math.PI+0.45, Math.PI+0.2,'open'], armR:[Math.PI-0.45, Math.PI-0.2,'open'], legL:[-0.38,-0.12,0], legR:[0.38,0.12,0], expr:'strain', sweat:1 },
+  { view:'three', armL:[-0.5,-0.9,'fist'], armR:[-0.55,-1.0,'fist'], armRBehind:true, expr:'sad', tilt:0.12, look:[-0.4,0.3] },
+  { torsoSq:0.85, armL:[-0.08,-0.02,'fist'], armR:[0.08,0.02,'fist'], legL:[-0.9,-0.05,0], legR:[0.9,0.05,0], expr:'strain', lean:0 },
+  { view:'three', legL:[1.9,0.15,0], legR:[1.75,0.35,0], armL:[0.6,1.2,'fist'], armR:[0.4,1.5,'fist'], expr:'smile', footFront:false },
+  { view:'three', armL:[1.4,2.6,'fist'], armR:[1.6,1.6,'fist'], legL:[-0.5,-0.2,0], legR:[0.45,0.15,0], lean:0.18, expr:'shout' },
+];
+const X=[170,480,800,1120,1450,1760];
+P.forEach((p,i)=>{ const sit=i===4; Rex.draw(x, X[i], sit?820:900-Rex.groundY(p), 1.05, p); });
+window.DONE=true;
+</script></body></html>

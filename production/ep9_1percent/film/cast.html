@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0;background:#888">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="rex.js"></script>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+const g = x.createLinearGradient(0,0,0,1080); g.addColorStop(0,'#2c2f4a'); g.addColorStop(1,'#5a5068'); x.fillStyle=g; x.fillRect(0,0,1920,1080);
+x.fillStyle='#3a3344'; x.fillRect(0,900,1920,180);
+const P = [
+  {who:'rex'}, {who:'brick', expr:'grin', armL:[-0.5,-1.4,'fist'], armR:[0.4,0.2,'fist']},
+  {who:'sam', expr:'smile', view:'three'}, {who:'mom', expr:'smile'}, {who:'vale', expr:'calm', view:'three'},
+  {who:'mina', expr:'surprised'}, {who:'thief', expr:'shout', armR:[1.6,1.6,'fist']}, {who:'soldier', expr:'scared'},
+];
+const X=[130,370,610,840,1070,1300,1540,1780];
+P.forEach((p,i)=>{ const s = p.who==='mina'?0.7:0.82; Toon.draw(x, X[i], 900-Toon.groundY(p)*s, s, p); });
+window.DONE=true;
+</script></body></html>
