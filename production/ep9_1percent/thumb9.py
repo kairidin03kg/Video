@@ -10,7 +10,7 @@ m = Image.open(main_p).convert('RGB')
 w, h = m.size; cw, ch = w / zoom, h / zoom
 x0 = min(max(0, cx * w - cw / 2), w - cw); y0 = min(max(0, cy * h - ch / 2), h - ch)
 m = m.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
-m = ImageEnhance.Contrast(ImageEnhance.Color(m).enhance(1.25)).enhance(1.12)
+m = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(m).enhance(1.25)).enhance(1.12)).enhance(1.3)
 # inset: day 1, bottom right, white frame, slight tilt
 ins = Image.open(inset_p).convert('RGB').resize((400, 225), Image.LANCZOS)
 ins = ImageEnhance.Color(ins).enhance(.55)
