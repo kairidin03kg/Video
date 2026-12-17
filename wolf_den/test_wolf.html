@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1440" height="900"></canvas>
+<script src="lib.js"></script><script>
+const c=document.getElementById('c').getContext('2d');
+c.fillStyle='#3b2a1f';c.fillRect(0,0,1440,900);
+const poses=[{run:0,eyes:'closed',lie:1,jaw:0},{run:1,ph:.1,jaw:.2,eyes:'angry'},{run:1,ph:.55,jaw:.9,eyes:'angry',lunge:1},{run:0,swipe:1,jaw:.6,eyes:'angry'},{run:0,eyes:'confused',jaw:0,pitch:-14},{run:0,eyes:'happy',tongue:1,wag:1,jaw:.5}];
+poses.forEach((p,i)=>{const x=220+(i%3)*470,y=300+Math.floor(i/3)*420;c.strokeStyle='#654';c.beginPath();c.moveTo(x-220,y);c.lineTo(x+220,y);c.stroke();p.t=1.3;drawWolf(c,x,y,1.15,p);});
+drawStick(c,1300,880,SP({}),{scale:3,hat:'hardhat',prop:'pick'});
+drawPup(c,80,880,3,{t:0,eyes:'happy'});
+</script></body></html>

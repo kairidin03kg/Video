@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald.woff2);font-weight:700}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script src="world.js"></script>
+<script src="poses.js"></script>
+<script src="lanes.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const DUR = 35.1, END = 34.0;
+const PUPS = [35, 36.6, 38.2];
+const TOOL_ACTS = new Set(['dig', 'chip', 'duck', 'spoon', 'walk', 'stand']);
+
+// ---------- captions ----------
+function parseRich(line) { const out = []; let hl = false; for (const part of line.split('*')) { if (part) out.push([part, hl]); hl = !hl; } return out; }
+function drawRichTyped(c, line, x, y, col, nChars, stroke) {
+  let cx = x, left = nChars;
+  for (const [s0, hl] of parseRich(line)) {
+    if (left <= 0) break;
+    const s = s0.slice(0, left); left -= s0.length;
+    c.lineWidth = stroke; c.strokeStyle = '#0b0705'; c.strokeText(s, cx, y);
+    c.fillStyle = hl ? col : '#ffffff'; c.fillText(s, cx, y);
+    cx += c.measureText(s0).width;
+  }
+}
+function richW(c, line) { return parseRich(line).reduce((w, [s]) => w + c.measureText(s).width, 0); }
+function drawCaption(c, text, anchorX, age, col, size = 21, life = 2.6, top = 26) {
+  if (age < 0 || age > life) return;
+  c.save(); c.font = `${size}px Anton`; c.lineJoin = 'round'; c.textBaseline = 'alphabetic';
+  const lines = text.split('\n');
+  const w = Math.max(...lines.map(l => richW(c, l)));
+  const lh = size * 1.1;
+  let x = anchorX + 34; if (x + w > LW - 10) x = Math.max(110, LW - 10 - w);
+  const total = text.replace(/\*/g, '').replace(/\n/g, '').length;
+  let n = Math.floor(age * 34) + 1; // typewriter
+  c.globalAlpha = age > life - .15 ? (life - age) / .15 : 1;
+  const pop = 1 + .12 * Math.max(0, 1 - age / .12);
+  c.translate(x, top); c.scale(pop, pop); c.translate(-x, -top);
+  lines.forEach((l, i) => { const len = l.replace(/\*/g, '').length; drawRichTyped(c, l, x, top + lh * (i + 1) - 2, col, n, 4.6); n -= len; });
+  c.restore();
+}
+function currentCap(caps, t) { let cur = null, nxt = null; for (let i = 0; i < caps.length; i++) if (t >= caps[i][0]) { cur = caps[i]; nxt = caps[i + 1]; } if (!cur) return null; const life = nxt ? Math.min(2.8, nxt[0] - cur[0]) : 2.8; return { text: cur[1], age: t - cur[0], life }; }
+
+// ---------- lane fx ----------
+function fxShakeFlash(L, t) {
+  let shake = 0, flash = null;
+  for (const f of L.fx || []) {
+    const age = t - f[0];
+    if (f[1] === 'shake' && age >= 0 && age < f[3]) shake += f[2] * (1 - age / f[3]);
+    if (f[1] === 'flash' && age >= 0 && age < f[3]) flash = [f[2], (1 - age / f[3]) * .75];
+  }
+  return { shake, flash };
+}
+
+// ---------- draw one lane ----------
+function drawLaneContent(c, i, t, camOverride) {
+  const st = laneState(i, t), L = st.L;
+  const S = st.stick, Wf = st.wolf;
+  const camX = camOverride !== undefined ? camOverride : S.wx - STICK_SX;
+  const sxs = S.wx - camX, wxs = Wf.wx - camX;
+  const alt = L.altAt && t >= L.altAt;
+  const outA = L.finish ? clamp((t - L.finish) / .4) : 0;
+  // world
+  drawWorld(c, camX, st.front, i, t);
+  drawAmbient(c, camX, i, t);
+  // ice wall
+  if (st.m < 66.4 || (L.ice && t < L.ice.broke)) {
+    const cr = L.ice ? kf(t, L.ice.cracks) : 0;
+    drawIceWall(c, camX, 66.4, 69, st.m >= 66 ? cr : 0, t);
+  }
+  if (L.ice) burst(c, M(66.4) - camX + 10, 90, t - L.ice.broke, 40, 9 + i, ['#e8f8ff', '#9fdcff', '#ffffff'], 320, 500, 5, .9, 'shard');
+  // pups
+  drawPups(c, i, t, camX, st);
+  // finish outdoor
+  if (outA > 0) { c.save(); c.globalAlpha = outA; drawOutside(c, t, 7 + i); c.restore(); }
+  // wolf
+  const vel = wolfVel(i, t);
+  const wp = wolfPose(Wf.a, Wf.lt, Wf.k, t, Wf.o);
+  wp.ph = Wf.wx / 150; wp.run = clamp(Math.abs(vel) / 90);
+  if (Wf.a === 'dig') { wp.swipe = .5 + .5 * Math.sin(t * 16); wp.run = Math.max(wp.run, .6); }
+  if (Wf.a === 'carry') wp.run = Math.max(wp.run, .5);
+  if (Wf.glow) wp.glow = Wf.glow;
+  if (Wf.tint) wp.tint = Wf.tint;
+  wp.dir = Wf.dir;
+  const wA = st.riding ? 1 : (1 - outA); c.save(); c.globalAlpha *= wA;
+  if (Wf.glow) { const ag = c.createRadialGradient(wxs + 20, GR - 70, 10, wxs + 20, GR - 70, 170); ag.addColorStop(0, 'rgba(60,255,150,.35)'); ag.addColorStop(1, 'rgba(60,255,150,0)'); c.fillStyle = ag; c.fillRect(wxs - 200, 0, 400, LH); }
+  if (Wf.a === 'sleep') { c.save(); c.translate(wxs, GR + 2); c.scale(1, 1 + .035 * Math.sin(t * 2.6)); c.translate(-wxs, -(GR + 2)); drawWolf(c, wxs, GR + 2, WS, wp); c.restore(); }
+  else drawWolf(c, wxs, GR + 2, WS, wp);
+  if (Wf.a === 'sleep') { c.font = '18px Anton'; for (let k = 0; k < 3; k++) { const a = (t * .55 + k / 3) % 1; c.globalAlpha = (1 - a) * wA; c.fillStyle = '#d8e0ff'; c.fillText('Z', wxs + 70 + a * 26, GR - 70 - a * 40); } c.globalAlpha = wA; }
+  if (Wf.a === 'confused' || (Wf.a === 'sniff' && i === 0)) { c.font = '26px Anton'; c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 4; const qy = GR - 150 + Math.sin(t * 4) * 3; c.strokeText('?', wxs + 90, qy); c.fillText('?', wxs + 90, qy); }
+  if (Wf.a === 'happy' || (i === 3 && Wf.a === 'lick') || (i === 3 && Wf.a === 'sit')) drawHearts(c, wxs + 110, GR - 140, t);
+  if (Wf.a === 'wake' && Wf.lt < .8) { c.font = '34px Anton'; c.fillStyle = '#ff2a3c'; c.strokeStyle = '#000'; c.lineWidth = 5; const b = easeBack(clamp(Wf.lt / .15)); c.save(); c.translate(wxs + 110, GR - 150); c.scale(b, b); c.strokeText('!', -6, 0); c.fillText('!', -6, 0); c.restore(); }
+  // sausage in wolf mouth when returning (luck)
+  if (i === 3 && t >= 18.6 && t < 23.0) { const hx = wxs + (Wf.dir === -1 ? -1 : 1) * 150 * WS, hy = GR - 100; c.save(); c.translate(hx, hy); c.rotate(.2); c.fillStyle = '#b0412a'; c.strokeStyle = '#3e0e06'; c.lineWidth = 1.4; for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(-12 + k * 12, 6 + Math.sin(k + t * 8) * 2, 6.5, 4, 0, 0, 7); c.fill(); c.stroke(); } c.restore(); }
+  c.restore();
+  // dig particles
+  const digging = ['dig', 'chip', 'punch', 'spoon', 'headbutt'].includes(S.act) && t > LS;
+  if (digging) {
+    const ice = zoneMix(st.front + 10).ice > .5 || (st.m >= 66 && st.m < 69.5);
+    const cols = ice ? ['#e8f8ff', '#a8dcff', '#ffffff'] : [rgb(palAt(st.front + 10, 'strata')), rgb(palAt(st.front + 10, 'solid')), rgb(palAt(st.front + 10, 'solid2'))];
+    const meat = zoneMix(st.front).meat > .5 && (i === 2);
+    dirtSpray(c, st.front - camX + 6, GR - 60, t, 1, 1, meat ? ['#b0412a', '#e8a090', '#8a2a18'] : cols, i * 7 + 1, S.act === 'punch' ? 22 : S.act === 'spoon' ? 8 : 14);
+  }
+  if ((Wf.a === 'dig') && t > LS) dirtSpray(c, st.front - camX + 4, GR - 40, t, 1, 1, ['#d8ffe8', '#7dffb5', rgb(palAt(st.front + 10, 'solid'))], 77, 26);
+  if (Wf.a === 'carry' && t > LS && i === 3 && t < 9.4) dirtSpray(c, st.front - camX + 4, GR - 40, t, 1, 1, [rgb(palAt(st.front + 10, 'strata')), rgb(palAt(st.front + 10, 'solid'))], 79, 20);
+  // stick
+  const ao = S.o || {};
+  const pose = stickPose(S.act, S.lt, S.k, t, Object.assign({ ph: st.walkPh }, ao));
+  const so = { scale: ['ride', 'rideHold', 'rideCheer', 'sitChill'].includes(S.act) ? SS * .9 : SS, dir: S.dir, hat: L.hat, face: L.face, stripes: L.stripes, t, lamp: L.lamp && t < (L.finish || 99) };
+  so.prop = ao.prop !== undefined ? ao.prop : (TOOL_ACTS.has(S.act) ? L.prop : null);
+  if (S.act === 'scared' || S.act === 'duck') so.face = 'scared';
+  if (S.act === 'dragged' || S.act === 'trip') so.face = 'scared';
+  if (S.act === 'lieSad' || S.act === 'nap') so.face = 'sleep';
+  if (alt) { so.glow = '#3dff9a'; so.glowBlur = 18; so.color = '#eafff2'; so.face = 'glow'; so.hat = 'crown'; }
+  if (S.act === 'howl' || S.act === 'power') { const kk = S.act === 'power' ? 1 : clamp(S.lt / .4); so.glow = '#3dff9a'; so.glowBlur = 30 * kk; so.face = 'glow'; }
+  if (i === 1 && S.act === 'hug') so.pupEyes = t > 16.3 ? 'angry' : 'happy';
+  if (L.finish && t >= L.finish) { so.face = i === 1 ? 'glow' : 'happy'; }
+  if (S.act === 'howl' || S.act === 'power' || (alt && t < 24.2)) drawAura(c, sxs, S.gy - 60, t, S.act === 'howl' ? clamp(S.lt / .4) : 1);
+  // monday pages
+  if (i === 1 && t >= 20.4 && t < 22.7) drawMondays(c, sxs, t);
+  const gpos = drawStick(c, sxs, S.gy, pose, so);
+  // obsession: pup biting leg
+  if (i === 2 && t >= 14.0 && t < 20.8) drawPup(c, sxs - 26, S.gy - 4 + Math.sin(t * 20) * 2, 1.25, { t, eyes: 'angry', bite: 1, wag: 1 });
+  // obsession: frozen block
+  if (L.frozenAt && t >= L.frozenAt) drawIceBlock(c, sxs, S.gy, t - L.frozenAt);
+  // motivation selfie flash
+  if (i === 1 && t >= 4.85 && t < 5.2) { const a = 1 - (t - 4.85) / .35; c.save(); c.globalCompositeOperation = 'lighter'; const fg = c.createRadialGradient(sxs + 34, S.gy - 110, 2, sxs + 34, S.gy - 110, 160); fg.addColorStop(0, `rgba(255,255,255,${a})`); fg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = fg; c.fillRect(0, 0, LW, LH); c.restore(); }
+  // energy can sparkles
+  if (i === 1 && t < 3.5 && t > LS) burst(c, sxs + 20, S.gy - 120, (t - LS) % .5, 6, Math.floor((t - LS) / .5) + 3, '#c6ff2a', 60, 0, 2, .5);
+  // fx
+  const L2 = L;
+  const headX = wxs + (Wf.dir === -1 ? -1 : 1) * 120 * WS, headY = GR - 112 * WS;
+  for (const f of L2.fx || []) {
+    const age = t - f[0]; if (age < 0 || age > 1.2) continue;
+    const tgt = f[2];
+    let px = sxs, py = S.gy - 60;
+    if (tgt === 'overStick') { px = sxs - 10; py = S.gy - 120; }
+    if (tgt === 'onStick') { px = sxs; py = S.gy - 70; }
+    if (tgt === 'behindStick') { px = sxs - 40; py = S.gy - 50; }
+    if (tgt === 'stickArm') { px = sxs + 14; py = S.gy - 80; }
+    if (tgt === 'stickHand') { px = sxs + 30; py = S.gy - 80; }
+    if (tgt === 'wolfHead') { px = headX; py = headY; }
+    if (f[1] === 'claws') claws(c, px, py, age, 1.1);
+    if (f[1] === 'impact') impact(c, px, py, age, 1.1);
+    if (f[1] === 'blood') burst(c, px, py, age, 18, Math.round(f[0] * 13) + i, ['#e0102a', '#ff2a40', '#a00818'], 160, 420, 2.6, .7);
+    if (f[1] === 'chunks') burst(c, px, py, age, 14, Math.round(f[0] * 7) + i, ['#b0412a', '#e8a090'], 150, 380, 3.4, .7, 'chunk');
+    if (f[1] === 'dust') burst(c, px, py, age, 16, Math.round(f[0] * 5) + i, ['#c8a070', '#8a6040'], 90, 260, 2.6, .8, 'chunk');
+    if (f[1] === 'ring') { const k = clamp(age / .6); c.save(); c.strokeStyle = `rgba(120,255,180,${1 - k})`; c.lineWidth = 6 * (1 - k) + 1; c.beginPath(); c.arc(px, py - 10, 20 + k * 220, 0, 7); c.stroke(); c.restore(); }
+  }
+  // speed lines in alpha mode / ride
+  if (alt && !(L.finish && t >= L.finish)) speedLines(c, LW, LH, t, 'rgba(190,255,220,.45)', 14, 1100, 3);
+  if (i === 3 && st.riding && t < 9.4) speedLines(c, LW, LH, t, 'rgba(255,255,255,.25)', 8, 800, 5);
+  // caption
+  const cc = currentCap(L.cap, t);
+  if (cc && t > LS - .01) drawCaption(c, cc.text, sxs, cc.age, alt ? '#3dff9a' : RED, 21, cc.life);
+  // finish sparkle
+  if (L.finish) burst(c, sxs, S.gy - 70, t - L.finish, 30, 55 + i, ['#ffd36b', '#ffffff', '#7dffb5'], 220, 200, 2.6, 1.1);
+  return st;
+}
+function drawHearts(c, x, y, t) { c.save(); c.fillStyle = '#ff5a8a'; for (let k = 0; k < 3; k++) { const a = (t * .8 + k / 3) % 1; c.globalAlpha = (1 - a); const hx = x + Math.sin(a * 6 + k) * 10, hy = y - a * 40; c.beginPath(); c.arc(hx - 3.5, hy, 3.8, 0, 7); c.arc(hx + 3.5, hy, 3.8, 0, 7); c.moveTo(hx - 7.2, hy + 1); c.lineTo(hx, hy + 9); c.lineTo(hx + 7.2, hy + 1); c.fill(); } c.restore(); }
+function drawAura(c, x, y, t, k) {
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const r = 70 + 20 * Math.sin(t * 18);
+  const g = c.createRadialGradient(x, y, 4, x, y, r); g.addColorStop(0, `rgba(80,255,160,${.55 * k})`); g.addColorStop(1, 'rgba(80,255,160,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.strokeStyle = `rgba(160,255,210,${.7 * k})`; c.lineWidth = 2;
+  for (let b = 0; b < 4; b++) { c.beginPath(); let px = x, py = y + 60; c.moveTo(px, py); for (let s = 0; s < 6; s++) { px += (hash2(b, s + Math.floor(t * 20)) - .5) * 30; py -= 22; c.lineTo(px, py); } c.stroke(); }
+  c.restore();
+}
+function drawMondays(c, x, t) {
+  c.save();
+  for (let k = 0; k < 5; k++) {
+    const a = ((t - 20.4) * .55 + k / 5) % 1;
+    const px = x - 200 + k * 44 + Math.sin(t * 2 + k) * 6, py = 150 - a * 120;
+    c.globalAlpha = Math.sin(a * Math.PI) * .95;
+    c.save(); c.translate(px, py); c.rotate(Math.sin(t * 3 + k * 2) * .25);
+    c.fillStyle = '#f4f4f0'; c.strokeStyle = '#111'; c.lineWidth = 2; rr(c, -17, -20, 34, 38, 4); c.fill(); c.stroke();
+    c.fillStyle = '#e8283a'; rr(c, -17, -20, 34, 11, 3); c.fill();
+    c.fillStyle = '#111'; c.font = '11px Anton'; c.textAlign = 'center'; c.fillText('MON', 0, 8);
+    c.font = '9px Anton'; c.fillStyle = '#fff'; c.fillText('DAY 1', 0, -12);
+    c.strokeStyle = '#e8283a'; c.lineWidth = 3; c.beginPath(); c.moveTo(-12, -2); c.lineTo(12, 14); c.moveTo(12, -2); c.lineTo(-12, 14); c.stroke();
+    c.restore();
+  }
+  c.restore();
+}
+function drawAmbient(c, camX, i, t) {
+  const ice = zoneMix(camX + 380).ice;
+  c.save();
+  for (let k = 0; k < 16; k++) {
+    const sp = 18 + hash2(k, i + 11) * 26, ph = hash2(k, i + 3);
+    const y = ((ph * LH + t * sp) % (LH + 20)) - 10;
+    const x = ((hash2(k, i + 7) * (LW + 80) - camX * (.25 + .2 * hash2(k, 9)) + Math.sin(t * 1.3 + k) * 14) % (LW + 80) + LW + 80) % (LW + 80) - 40;
+    const r = 1.2 + hash2(k, i + 5) * 1.8;
+    c.fillStyle = ice > .5 ? `rgba(255,255,255,${.55 + .3 * hash2(k, 2)})` : `rgba(255,214,160,${.18 + .2 * hash2(k, 2)})`;
+    c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  }
+  c.restore();
+}
+function drawIceBlock(c, x, gy, age) {
+  const k = easeOut(clamp(age / .35));
+  c.save();
+  if (age > .4) c.translate(Math.sin(age * 47) * 1.3, 0);
+  for (let b = 0; b < 3; b++) { const a = ((age * .8) + b / 3) % 1; c.fillStyle = `rgba(235,248,255,${.55 * (1 - a) * k})`; c.beginPath(); c.arc(x + 12 + a * 22, gy - 150 - a * 26, 5 + a * 10, 0, 7); c.fill(); }
+  c.globalAlpha = .82 * k;
+  const g = c.createLinearGradient(x - 50, 0, x + 60, 0); g.addColorStop(0, 'rgba(160,220,255,.9)'); g.addColorStop(1, 'rgba(220,245,255,.9)');
+  c.fillStyle = g; c.strokeStyle = '#ffffff'; c.lineWidth = 2;
+  const h = 150 * k;
+  c.beginPath(); c.moveTo(x - 48, gy); c.lineTo(x - 52, gy - h); c.lineTo(x + 58, gy - h - 6); c.lineTo(x + 62, gy); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x - 36, gy - 20); c.lineTo(x - 20, gy - 60); c.moveTo(x + 40, gy - 100); c.lineTo(x + 50, gy - 120); c.stroke();
+  c.globalAlpha = 1;
+  // frost particles
+  for (let s = 0; s < 8; s++) { const a = (age * .7 + hash2(s, 2)) % 1; c.fillStyle = `rgba(255,255,255,${1 - a})`; c.beginPath(); c.arc(x - 50 + hash2(s, 4) * 110, gy - a * 160, 1.8, 0, 7); c.fill(); }
+  c.restore();
+}
+function drawPups(c, i, t, camX, st) {
+  for (let p = 0; p < 3; p++) {
+    const wx = M(PUPS[p]);
+    if (wx > st.front - 10) continue;
+    if (i === 1 && p === 2 && t >= 15.0) continue; // held
+    if (i === 2 && p === 2 && t >= 14.0) continue; // on leg
+    let x = wx - camX, y = GR + 2, opt = { t, lie: 1, eyes: 'closed' };
+    if (i === 3 && t >= 14.8 && t < 16.6) { const ph = t * 6 + p * 2; opt = { t, eyes: 'happy', wag: 1, run: 1 }; x = st.stick.wx - camX - 40 + p * 34 + Math.sin(ph) * 6; y = GR + 2 - Math.abs(Math.sin(ph)) * 14; }
+    if (i === 1 && t >= 16.5 && t < 20.4) opt = { t, eyes: 'angry' };
+    drawPup(c, x, y, 1.35, opt);
+  }
+}
+
+const BEAT = 60 / 129.2;
+function drawLane(c, i, t) {
+  const L = LANES[i]; const y0 = laneY(i);
+  const intro = clamp((t - LS + .02) / .25);
+  c.save();
+  rr(c, LX, y0, LW, LH, 8); c.save(); c.clip();
+  const { shake, flash } = fxShakeFlash(L, t);
+  const sx = shake ? (hash(t * 97 + i) - .5) * 2 * shake : 0, sy = shake ? (hash(t * 53 + i * 3) - .5) * 2 * shake : 0;
+  c.translate(LX + sx, y0 + sy);
+  { const bp = (((t - .07) % BEAT) + BEAT) % BEAT, pulse = t > LS ? .014 * Math.exp(-bp / .1) : 0, z = 1.022 + pulse;
+    c.translate(LW / 2 + Math.sin(t * 1.7 + i * 1.3) * 2.4, LH / 2 + Math.sin(t * 2.3 + i * .7) * 1.3); c.scale(z, z); c.translate(-LW / 2, -LH / 2);
+    const pz = L.zoom ? kf(t, L.zoom) : 0; if (pz) { c.translate(400, 62); c.scale(1 + pz, 1 + pz); c.translate(-400, -62); } }
+  const st = drawLaneContent(c, i, t);
+  if (flash) { c.fillStyle = flash[0]; c.globalAlpha = flash[1]; c.fillRect(-20, -20, LW + 40, LH + 40); c.globalAlpha = 1; }
+  // vignette
+  const vg = c.createLinearGradient(0, 0, 0, LH); vg.addColorStop(0, 'rgba(0,0,0,.35)'); vg.addColorStop(.25, 'rgba(0,0,0,0)'); vg.addColorStop(.85, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.3)');
+  c.fillStyle = vg; c.fillRect(0, 0, LW, LH);
+  c.restore();
+  // HUD
+  c.save(); c.translate(LX, y0);
+  const alt = L.altAt && t >= L.altAt;
+  const col = alt ? L.altColor : L.color;
+  const nm = alt ? L.altName : L.name;
+  if (L.altAt && t > L.altAt - .2 && t < L.altAt + .4) c.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 40));
+  c.font = '700 12px Oswald'; c.fillStyle = col; c.beginPath(); c.arc(13, 13, 3.6, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 3; c.strokeText(nm, 21, 17.5); c.fillText(nm, 21, 17.5);
+  c.globalAlpha = 1;
+  const v = Math.round(st.m);
+  c.font = '26px Anton'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = '#000';
+  const dropping = i === 1 && t > 19.2 && t < 20.6;
+  c.fillStyle = v >= 100 ? '#ffd36b' : dropping ? '#ff3b4f' : '#fff';
+  c.strokeText(String(v), 9, 46); c.fillText(String(v), 9, 46);
+  const nw = c.measureText(String(v)).width; c.font = '13px Anton'; c.strokeText('M', 12 + nw, 46); c.fillText('M', 12 + nw, 46);
+  c.fillStyle = 'rgba(0,0,0,.6)'; rr(c, 9, 52, 116, 5, 2.5); c.fill();
+  c.fillStyle = dropping ? '#ff3b4f' : col; c.shadowColor = col; c.shadowBlur = 6; rr(c, 9, 52, Math.max(5, 116 * st.m / 100), 5, 2.5); c.fill(); c.shadowBlur = 0;
+  // wolf distance marker on bar (little paw)
+  c.fillStyle = '#cfd6e4'; const wm = clamp(((st.wolf.wx + 150) - DIG0) / PXM / 100); c.beginPath(); c.moveTo(9 + 116 * wm, 49); c.lineTo(9 + 116 * wm - 4, 43); c.lineTo(9 + 116 * wm + 4, 43); c.closePath(); c.fill();
+  c.strokeStyle = alt ? 'rgba(60,255,150,.8)' : 'rgba(255,255,255,.16)'; c.lineWidth = alt ? 2 : 1.2; rr(c, 0, 0, LW, LH, 8); c.stroke();
+  c.restore();
+  c.restore();
+}
+
+// ---------- HOOK ----------
+function hookState(t) {
+  // world coords, same as a lane at m=0
+  const s = {};
+  const stickBase = digFront(0) - 40;
+  // wolf lunge -> bite (0.3) -> hold/shake -> kick (1.58) -> recoil -> roar
+  if (t < .3) { s.wx = lerp(stickBase - 235, stickBase - 172, easeIn(t / .3)); s.wa = 'bite'; s.wlt = t * .25 / .3 * .5; s.jaw = lerp(1, .9, t / .3); }
+  else if (t < 1.58) { s.wx = stickBase - 170 - (t - .3) * 22; s.wa = 'hold'; }
+  else if (t < 1.8) { s.wx = stickBase - 200 - (t - 1.58) * 60; s.wa = 'recoil'; }
+  else { s.wx = stickBase - 213; s.wa = 'roar'; }
+  // stick
+  if (t < .3) { s.sx = stickBase; s.sa = 'dig'; s.rate = 3.4; }
+  else if (t < 1.58) { s.sx = stickBase + 12 - (t - .3) * 22; s.sa = 'dragged'; }
+  else { s.sx = stickBase + 12 - 28 + (t - 1.58) * 40; s.sa = t < 1.72 ? 'getup' : 'dig'; s.rate = 3.6; }
+  return s;
+}
+function drawHook(c, t) {
+  const top = 196, h = 790;
+  const s = hookState(t);
+  c.save(); rr(c, LX, top, LW, h, 10); c.clip();
+  // camera
+  let zoom = lerp(2.85, 3.25, easeOut(clamp(t / .35))) + (t > 1.58 ? (t - 1.58) * .3 : 0);
+  const focusX = digFront(0) - 40 - 70 + (t > 1.58 ? (t - 1.58) * 40 : 0);
+  let shake = 0; if (t > .3 && t < .9) shake = 7 * (1 - (t - .3) / .6); if (t > 1.58 && t < 2.0) shake = 9 * (1 - (t - 1.58) / .42); shake += 1.2;
+  const shx = (hash(t * 91) - .5) * 2 * shake, shy = (hash(t * 37) - .5) * 2 * shake;
+  c.translate(LX + LW / 2 + shx, top + h / 2 + shy);
+  c.scale(zoom, zoom);
+  c.translate(-120, -95);
+  // draw world in world->lane coords: lane x = wx - camX, use camX=0 => coordinates are world.
+  c.save();
+  { const g = c.createLinearGradient(0, -200, 0, 400); g.addColorStop(0, '#2a1b12'); g.addColorStop(.4, rgb(PAL.dirt.solid)); g.addColorStop(1, '#1e140d'); c.fillStyle = g; c.fillRect(-300, -300, 1200, 900);
+    for (let k = 0; k < 40; k++) { c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(hash2(k, 1) * 400 - 60, hash2(k, 2) < .5 ? -10 - hash2(k, 3) * 90 : LH + 10 + hash2(k, 3) * 90, 6 + hash2(k, 4) * 10, 4 + hash2(k, 5) * 6, 0, 0, 7); c.fill(); } }
+  drawWorld(c, focusX - 120, digFront(0), 9, t);
+  c.restore();
+  // red pulse
+  if (t > .3 && t < 1.6) { c.fillStyle = `rgba(255,0,30,${.12 + .1 * Math.sin(t * 22)})`; c.fillRect(focusX - 200, -50, 400, 300); }
+  const camX = focusX - 120;
+  // wolf
+  const wp = { t, eyes: 'angry', jaw: .3 };
+  if (s.wa === 'bite') { wp.lunge = clamp(t / .3); wp.jaw = t < .26 ? 1 : 0; wp.pitch = 10 * t / .3; }
+  if (s.wa === 'hold') { wp.jaw = 0; wp.lunge = .9; wp.pitch = 12 + Math.sin(t * 24) * 9; wp.tilt = Math.sin(t * 24) * 2; }
+  if (s.wa === 'recoil') { const k = (t - 1.58) / .22; wp.jaw = .7; wp.pitch = -30 * Math.sin(k * Math.PI * .8); wp.eyes = 'shock'; wp.earsBack = 1; }
+  if (s.wa === 'roar') { wp.jaw = 1; wp.pitch = -12 + Math.sin(t * 30) * 2; wp.eyes = 'angry'; wp.lunge = .5; }
+  wp.run = t < .3 ? 1 : 0; wp.ph = s.wx / 150;
+  drawWolf(c, s.wx - camX, GR + 2, WS, wp);
+  // stick
+  const pose = stickPose(s.sa, s.sa === 'getup' ? t - 1.58 : t, s.sa === 'getup' ? clamp((t - 1.58) / .14) : 0, t, { rate: s.rate });
+  if (s.sa === 'dragged') { pose.lu = 10 + Math.sin(t * 30) * 30; pose.ru = -20 - Math.sin(t * 30) * 30; pose.rk = -20; }
+  const sxs = s.sx - camX;
+  drawStick(c, sxs, GR, pose, { scale: SS, face: 'scared', wounds: true, prop: s.sa === 'dig' ? 'shovel' : null });
+  if (s.sa === 'dig' || t > 1.6) dirtSpray(c, digFront(0) - camX + 6, GR - 60, t, 1, 1, ['#8c6038', '#6a4426', '#b08050'], 5, 26);
+  // fx: bite impact + blood
+  const biteX = sxs - 52, biteY = GR - 20;
+  impact(c, biteX, biteY, t - .28, .9, '#ffffff', .4);
+  burst(c, biteX, biteY, t - .28, 30, 3, ['#e0102a', '#ff2a40', '#a00818'], 150, 380, 2.2, .9);
+  for (let k = 0; k < 4; k++) burst(c, biteX + 4, biteY - 4, t - (.5 + k * .25), 10, 10 + k, ['#e0102a', '#ff2a40'], 90, 300, 1.8, .6);
+  // kick impact on nose at 1.58
+  const noseX = s.wx - camX + 150 * WS, noseY = GR - 100 * WS;
+  impact(c, noseX, noseY, t - 1.56, 1.0, '#ffffff', .4);
+  claws(c, sxs - 10, GR - 80, t - 1.85, .9);
+  // big caption
+  c.restore();
+  // overlay text in screen space
+  if (t > .42 && t < 1.55) { const k = easeBack(clamp((t - .42) / .15)); c.save(); c.translate(LX + LW * .62, top + 140); c.rotate(-.06); c.scale(k, k); c.font = '70px Anton'; c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#000'; c.textAlign = 'center'; c.strokeText('LET GO!!!', 0, 0); c.fillStyle = '#ff2a3c'; c.fillText('LET GO!!!', 0, 0); c.restore(); }
+  if (t > 1.6) { const k = easeBack(clamp((t - 1.6) / .12)); c.save(); c.translate(LX + LW * .66, top + 140); c.rotate(.05); c.scale(k, k); c.font = '74px Anton'; c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#000'; c.textAlign = 'center'; c.strokeText('DIG!!!', 0, 0); c.fillStyle = '#ffffff'; c.fillText('DIG!!!', 0, 0); c.restore(); }
+  // red vignette
+  const vg = c.createRadialGradient(W / 2, top + h / 2, 200, W / 2, top + h / 2, 520); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(120,0,10,${t > .3 && t < 1.6 ? .55 : .35})`);
+  c.fillStyle = vg; c.fillRect(LX, top, LW, h);
+  c.strokeStyle = 'rgba(255,60,60,.5)'; c.lineWidth = 2; rr(c, LX, top, LW, h, 10); c.stroke();
+}
+
+// ---------- title ----------
+function drawTitle(c, t) {
+  c.save(); c.textAlign = 'center'; c.lineJoin = 'round';
+  const endK = clamp((t - END) / .2);
+  if (endK < 1) {
+    c.globalAlpha = 1 - endK;
+    const l1 = 'WHO CAN DIG OUT OF', l2a = 'THE ', l2b = 'WOLF DEN', l2c = '?';
+    const n = Math.floor(t * 90) + 1; // typed in fast
+    c.font = '40px Anton'; c.lineWidth = 7; c.strokeStyle = '#000'; c.fillStyle = '#fff';
+    const s1 = l1.slice(0, n);
+    c.textAlign = 'left';
+    const w1 = c.measureText(l1).width; c.strokeText(s1, W / 2 - w1 / 2, 138); c.fillText(s1, W / 2 - w1 / 2, 138);
+    let n2 = n - l1.length;
+    if (n2 > 0) {
+      const wa = c.measureText(l2a).width, wb = c.measureText(l2b).width, wc = c.measureText(l2c).width; let x = W / 2 - (wa + wb + wc) / 2;
+      for (const [s, col] of [[l2a, '#fff'], [l2b, '#ff7a1a'], [l2c, '#fff']]) { const ss = s.slice(0, Math.max(0, n2)); n2 -= s.length; c.strokeText(ss, x, 182); c.fillStyle = col; if (col !== '#fff') { c.shadowColor = '#ff5a00'; c.shadowBlur = 12; } c.fillText(ss, x, 182); c.shadowBlur = 0; x += c.measureText(s).width; }
+    }
+    c.globalAlpha = 1;
+  }
+  if (t >= END) {
+    const k = easeBack(clamp((t - END) / .3));
+    c.textAlign = 'center';
+    c.font = '32px Anton'; c.lineWidth = 6; c.strokeStyle = '#000'; c.fillStyle = '#fff';
+    c.globalAlpha = clamp((t - END) / .15);
+    c.strokeText('WHICH ONE', W / 2, 120); c.fillText('WHICH ONE', W / 2, 120);
+    c.translate(W / 2, 184); c.scale(k, k);
+    c.font = '66px Anton'; c.lineWidth = 10; c.strokeText('ARE YOU?', 0, 0);
+    c.shadowColor = '#ffb020'; c.shadowBlur = 28; c.fillStyle = '#ffd36b'; c.fillText('ARE YOU?', 0, 0);
+  }
+  c.restore();
+}
+
+// ---------- frame ----------
+function render(t) {
+  ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (t < LS) drawHook(ctx, t);
+  if (t >= LS - .1) {
+    const k = clamp((t - (LS - .1)) / .12);
+    ctx.save(); ctx.globalAlpha = k;
+    const z = lerp(1.25, 1, easeOut(k)); ctx.translate(W / 2, 590); ctx.scale(z, z); ctx.translate(-W / 2, -590);
+    for (let i = 0; i < 4; i++) drawLane(ctx, i, Math.max(t, LS));
+    ctx.restore();
+  }
+  if (t >= END) { ctx.fillStyle = `rgba(0,0,0,${.25 * clamp((t - END) / .3)})`; ctx.fillRect(0, 196, W, 800); }
+  drawTitle(ctx, t);
+  const tf = t - LS;
+  if (tf > -.05 && tf < .12) { ctx.fillStyle = `rgba(255,255,255,${(1 - Math.abs(tf - .0) / .12) * .9})`; ctx.fillRect(0, 0, W, H); }
+}
+window.render = render;
+window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => true);
+</script>
+</body></html>
