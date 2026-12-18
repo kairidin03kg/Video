@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald.woff2);font-weight:700}
+@font-face{font-family:SansBold;src:url(fonts/sansbold.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script src="world.js"></script>
+<script src="story.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const LW = 720, LH = 1280, CX = 360, CY = 700, ZB = 1.3;
+const KU = 1 + WALK; // Motivation's depth offset factor
+let CAM = null;
+
+function toScreen(wx, wy) { return [(wx - CAM.x) * CAM.z + CX, (wy - CAM.y) * CAM.z + CY]; }
+function inLayer(k, fn) { ctx.save(); ctx.translate(O[0] * k, O[1] * k); fn(); ctx.restore(); }
+function armAng(g, which) { const a = g[which]; return Math.atan2(a[1][1] - a[0][1], a[1][0] - a[0][0]); }
+function rigPt(st, k, pt) { const p = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor, dir: st.dir }, pt); return [p[0] + O[0] * k, p[1] + O[1] * k]; }
+function headWorld(st, k) { return rigPt(st, k, manGeom(st.P).head); }
+function handWorld(st, k, which = 'aR') { return rigPt(st, k, manGeom(st.P)[which][1]); }
+
+const DS_OPT = { col: '#ffffff', far: '#e6e9f0', shade: 'rgba(150,158,180,.55)', glow: 'rgba(200,225,255,.7)', glowBlur: 6 };
+const MT_OPT = { col: '#dcdee6', far: '#b0b5c2', shade: 'rgba(105,112,132,.7)' };
+const LAMPS_U = [[300, -300], [600, -300], [1480, -660], [1800, -660], [2120, -660], [2480, -660], [2920, -660]];
+const POSTS_L = [[420, 0], [680, 0], [1480, -360], [1880, -360], [2280, -360], [3010, -360], [3290, -480], [3700, -820], [4560, -1300], [4730, -1300]];
+
+// ---------- props ----------
+function wallDmg(t) { let n = 0; for (const s of STRIKES) if (t >= s) n++; return n / 8; }
+function drawUpperProps(t) {
+  inLayer(.92, () => { for (const [x, y] of LAMPS_U) if (Math.abs(x - CAM.x) < 800) drawLamp(ctx, x, y, t, [255, 150, 60], 64); });
+  if (Math.abs(WALL.x - CAM.x) < 900) {
+    const cs = t < 10.9 ? 0 : t < 16.37 ? .85 * easeOut(clamp((t - 10.9) / .08)) : .85 + .3 * easeOut(clamp((t - 16.37) / .08));
+    const jig = (t > 10.9 && t < 11.0) || (t > 16.37 && t < 16.43) ? (hash(t * 77) - .5) * 4 : 0;
+    drawBrickWall(ctx, WALL.x + jig, -660, WALL.w, WALL.h, 0, 3, { x: WALL.x + 8, y: -660 - 92, s: cs }, 90);
+  }
+}
+function drawLowerProps(t) {
+  inLayer(.85, () => { for (const [x, y] of POSTS_L) if (Math.abs(x - CAM.x) < 800) drawPost(ctx, x, y, [150, 205, 255], .75, 40); });
+  inLayer(WALK, () => {
+    if (t < 13.82 && Math.abs(2650 - CAM.x) < 800) drawHammer(ctx, 2642, -364, -.08, 1.25);
+    if (Math.abs(3460 - CAM.x) < 800) {
+      drawGantry(ctx, 3292, 3612, -810, -480);
+      for (const cr of CRATES_L) drawArmCrate(ctx, cr.px, cr.py, cr.L, cr.f(t), [150, 205, 255]);
+    }
+  });
+  if (t < 18.16 && Math.abs(WALL.x - CAM.x) < 900) {
+    const jig = STRIKES.some(s => t >= s && t < s + .08) ? (hash(t * 99) - .5) * 4 : 0;
+    drawBrickWall(ctx, WALL.x + jig, -360, WALL.w, WALL.h, wallDmg(t), 7, null, 100);
+  }
+}
+
+// ---------- characters ----------
+function drawMotivation(t) {
+  const st = mtState(t);
+  inLayer(KU, () => {
+    const fire = st.fire * (1 + .06 * Math.sin(t * 31));
+    if (st.ghosts) for (const gh of st.ghosts) { ctx.save(); ctx.globalAlpha = gh.a; drawMan(ctx, st.x + gh.dx, st.y + gh.dy, S_MAN, gh.P, { col: '#ff9a3c', glow: 'rgba(255,120,30,.9)', glowBlur: 9, outline: 'rgba(0,0,0,0)', dir: st.dir }); ctx.restore(); }
+    const o = Object.assign({ anchor: st.anchor, dir: st.dir }, MT_OPT);
+    if (st.soot > 0) { o.col = rgb(mix([220, 222, 230], [92, 94, 104], st.soot)); o.far = rgb(mix([176, 181, 194], [70, 72, 82], st.soot)); }
+    if (fire > .05) { o.glow = `rgba(255,130,40,${Math.min(1, fire)})`; o.glowBlur = 5 + 10 * Math.min(1.4, fire); }
+    o.frontProp = (c, g) => drawFlame(c, g.head[0], g.head[1] - MR.head * .45, fire, t, st.trail);
+    o.handProp = (c, g) => {
+      if (!st.phone) return;
+      const h = g.aR[1], pf = phoneFlash(t);
+      drawPhone(c, h[0] + 1, h[1] + 1, .95, 1);
+      if (pf > 0) { // a motivational video lights up the phone
+        c.save(); c.globalCompositeOperation = 'lighter';
+        const gg = c.createRadialGradient(h[0] + 1, h[1] - 3, 1, h[0] + 1, h[1] - 3, 46); gg.addColorStop(0, `rgba(255,190,90,${.9 * pf})`); gg.addColorStop(1, 'rgba(255,120,30,0)');
+        c.fillStyle = gg; c.beginPath(); c.arc(h[0] + 1, h[1] - 3, 46, 0, 7); c.fill(); c.restore();
+        c.fillStyle = `rgba(255,215,130,${pf})`; c.fillRect(h[0] - .3, h[1] - 6.8, 4.2, 7.6);
+      }
+    };
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, o);
+  });
+  return st;
+}
+function drawDiscipline(t) {
+  const st = dsState(t);
+  inLayer(WALK, () => {
+    const o = Object.assign({ anchor: st.anchor, dir: st.dir }, DS_OPT);
+    if (st.glow > 0) { o.glowBlur = 6 + 14 * st.glow; o.glow = 'rgba(255,248,225,1)'; }
+    if (st.hammer) o.handProp = (c, g) => drawHammer(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .9);
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, o);
+    if (st.glow > 0) {
+      const h = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor }, [0, -14]);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(h[0], h[1], 4, h[0], h[1], 95); g.addColorStop(0, `rgba(255,240,205,${.2 * st.glow})`); g.addColorStop(1, 'rgba(255,240,205,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], 95, 0, 7); ctx.fill(); ctx.restore();
+    }
+  });
+  return st;
+}
+
+// ---------- world FX (world coords, already in camera space) ----------
+function fxWorld(t, ds, mt) {
+  // ignition burst
+  { const p = headWorld(mtState(.1), KU); burst(ctx, p[0], p[1] - 14, t + .04, 22, 3, ['#ffb347', '#ffe08a', '#ff6a1f'], 190, 160, 2.2, .7, 'spark'); starFlash(ctx, p[0], p[1] - 12, t + .02, 1.0, .36, '255,190,110'); }
+  { const p = headWorld(mtState(8.5), KU); burst(ctx, p[0], p[1] - 14, t - 8.47, 30, 4, ['#ffb347', '#ffe08a', '#ff6a1f'], 230, 160, 2.4, .7, 'spark'); starFlash(ctx, p[0], p[1] - 12, t - 8.47, 1.3, .35, '255,190,110'); }
+  // fire trail embers behind him while he dashes
+  for (const [a, b] of [[.6, 2.0], [8.75, 10.9]]) if (t > a && t < b + .5) {
+    for (let ts = Math.floor(t / .06) * .06 - .48; ts <= t; ts += .06) {
+      if (ts < a || ts > b) continue;
+      const s = mtState(ts), f = rigPt(s, KU, [0, 0]);
+      burst(ctx, f[0] - 8, f[1] + 30, t - ts, 4, Math.round(ts * 100), ['#ff7a1f', '#ffcf5a', '#ffe9b0'], 120, -60, 1.8, .45, 'spark');
+    }
+  }
+  // smoke when the fire goes out
+  EXTINGUISH.forEach((t0, i) => { if (t - t0 < 0 || t - t0 > 2.2) return; const p = headWorld(mtState(t0), KU); smokePuff(ctx, p[0], p[1] - 10, t - t0, i === 1 ? 1.4 : 1, 1.7, 20 + i); });
+  // crash into the wall
+  inLayer(KU, () => {
+    starFlash(ctx, WALL.x - 4, -660 - 92, t - 10.9, 1.4, .32, '255,210,160');
+    burst(ctx, WALL.x - 2, -660 - 92, t - 10.9, 14, 31, ['#c97a5e', '#8d4c3a', '#e9b39c'], 180, 500, 2.4, .6, 'chunk');
+    dustPuff(ctx, 2640, -662, t - 11.2, 1.2, .8, 33, '190,170,160');
+    starFlash(ctx, WALL.x - 2, -660 - 95, t - 16.37, .55, .2, '255,220,190');
+  });
+  // dizzy stars
+  if (mt.dizzy > 0) { const p = headWorld(mt, KU); drawDizzy(ctx, p[0], p[1] - 16, t, mt.dizzy); }
+  // Discipline hits the wall
+  inLayer(WALK, () => {
+    STRIKES.forEach((s, i) => {
+      const hx = WALL.x + 6, hy = -460 - (i % 3) * 10;
+      if (i < 7) {
+        const big = i >= 5 ? 1.5 : 1;
+        starFlash(ctx, hx, hy, t - s, .7 * big, .22 * big);
+        burst(ctx, hx, hy, t - s, 10, i + 7, ['#c97a5e', '#8d4c3a', '#e9b39c'], 170, 520, 2.8, .55, 'chunk');
+        burst(ctx, hx, hy, t - s, 12, i + 70, ['#ffffff', '#ffe9a8'], 260, 300, 2, .3, 'spark');
+        dustPuff(ctx, hx + 6, hy + 10, t - s, .7, .5, i + 50, '190,160,150');
+      }
+    });
+  });
+  // wall explodes
+  { const ex = t - 18.16;
+    starFlash(ctx, WALL.x + 35, -500, ex, 2.4, .45, '255,250,235');
+    drawBricksFly(ctx, WALL.x + 35, -500, ex, 40, 21, 1.15);
+    dustPuff(ctx, WALL.x + 35, -380, ex, 2.8, 1.3, 7, '190,170,160'); }
+  inLayer(WALK, () => {
+    // crates hit him
+    starFlash(ctx, 3392, -595, t - 20.27, 1.1, .3);
+    starFlash(ctx, 3452, -585, t - 21.62, 1.1, .3);
+    dustPuff(ctx, 3330, -480, t - 20.5, 1, .7, 8);
+    dustPuff(ctx, 3420, -480, t - 21.88, 1, .7, 9);
+    dustPuff(ctx, 4830, -1840, t - 35.3, .9, .7, 10);
+  });
+  // lightning blows up his phone
+  if (t > 31.1 && t < 33.5) {
+    const p = handWorld(mtState(31.1), KU);
+    starFlash(ctx, p[0], p[1], t - 31.17, 2.2, .45, '230,240,255');
+    burst(ctx, p[0], p[1], t - 31.17, 26, 91, ['#ffffff', '#bfe3ff', '#ffe08a'], 260, 420, 2.2, .6, 'spark');
+    burst(ctx, p[0], p[1], t - 31.17, 10, 92, ['#20232c', '#3a3e4c', '#7fb6ff'], 160, 520, 2.4, .8, 'chunk');
+    const hp = headWorld(mt, KU); smokePuff(ctx, hp[0], hp[1] - 6, t - 31.25, 1.3, 1.8, 93);
+  }
+}
+
+// ---------- screen-space overlays ----------
+function drawLabel(text, x, y, alpha, extra = 0) {
+  ctx.save(); ctx.font = '23px SansBold'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const sp = 1.6, chars = text.split(''), ws = chars.map(ch => ctx.measureText(ch).width);
+  const tot = ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+  if (x > 0 && x < LW) x = clamp(x, tot / 2 + 10, LW - tot / 2 - 10 - extra);
+  let cx = x - tot / 2;
+  chars.forEach((ch, i) => {
+    if (ch !== ' ') {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(cx + ws[i] / 2, y);
+      ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1.5;
+      ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 3; ctx.strokeText(ch, -ws[i] / 2, 0);
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.fillStyle = '#ffffff'; ctx.fillText(ch, -ws[i] / 2, 0);
+      ctx.restore();
+    }
+    cx += ws[i] + sp;
+  });
+  ctx.restore();
+  return [x - tot / 2, x + tot / 2];
+}
+function drawBattery(x, y, t) {
+  const p = batt(t), broken = t > 31.17, charging = CHARGES.some(t0 => t > t0 && t < t0 + .18);
+  const W = 36, H = 18;
+  ctx.save(); ctx.translate(x, y);
+  ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 5;
+  ctx.fillStyle = 'rgba(10,11,16,.85)'; rr(ctx, -2, -2, W + 8, H + 4, 4); ctx.fill(); ctx.shadowBlur = 0;
+  const empty = p <= 0, blink = empty && Math.floor(t * 4) % 2 === 0;
+  const oc = empty ? (blink ? '#ff3b3b' : '#8a2a2a') : '#e9ecf4';
+  ctx.strokeStyle = oc; ctx.lineWidth = 1.8; rr(ctx, 0, 0, W, H, 2.5); ctx.stroke();
+  ctx.fillStyle = oc; ctx.fillRect(W + .8, H * .3, 3, H * .4);
+  const col = p > 55 ? '#56e07a' : p > 25 ? '#ffd23f' : '#ff4545';
+  if (p > 0) { ctx.fillStyle = col; ctx.fillRect(2.2, 2.2, (W - 4.4) * p / 100, H - 4.4); }
+  if (charging) { ctx.fillStyle = '#fff36b'; ctx.strokeStyle = '#2a2100'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(W / 2 + 2, -3); ctx.lineTo(W / 2 - 4, H / 2 + 1); ctx.lineTo(W / 2, H / 2 + 1); ctx.lineTo(W / 2 - 2, H + 3); ctx.lineTo(W / 2 + 4, H / 2 - 1); ctx.lineTo(W / 2, H / 2 - 1); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  if (broken) { ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(4, 2); ctx.lineTo(W - 4, H - 2); ctx.moveTo(W - 4, 2); ctx.lineTo(4, H - 2); ctx.stroke(); }
+  ctx.font = '17px SansBold'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.8)'; const tx = broken ? '' : p + '%';
+  ctx.strokeText(tx, W + 9, H / 2 + .5); ctx.fillStyle = empty ? (blink ? '#ff4b4b' : '#c04040') : col; ctx.fillText(tx, W + 9, H / 2 + .5);
+  ctx.restore();
+}
+function drawBubble(text, x, y, age, life) {
+  if (age < 0 || age > life) return;
+  const k = easeBack(clamp(age / .16)), a = 1 - smooth(life - .15, life, age);
+  ctx.save(); ctx.font = '25px SansBold';
+  const w = ctx.measureText(text).width + 28, h = 40;
+  const bx = clamp(x, w / 2 + 8, LW - w / 2 - 8);
+  ctx.globalAlpha = a; ctx.translate(bx, y); ctx.scale(k, k);
+  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#ffffff'; rr(ctx, -w / 2, -h, w, h, 10); ctx.fill();
+  const tx = clamp(x - bx, -w / 2 + 14, w / 2 - 14);
+  ctx.beginPath(); ctx.moveTo(tx - 7, -1); ctx.lineTo(tx + 7, -1); ctx.lineTo(tx, 10); ctx.closePath(); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = '#111318'; ctx.lineWidth = 2; rr(ctx, -w / 2, -h, w, h, 10); ctx.stroke();
+  ctx.fillStyle = '#111318'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, -h / 2 + 1);
+  ctx.restore();
+}
+function drawDay(t) {
+  const d = dayAt(t), done = t > 35.3;
+  let pop = 0; for (const s of [...STRIKES, 35.3]) { const a = t - s; if (a >= 0 && a < .5) pop = Math.max(pop, Math.exp(-a * 9) * (s === 35.3 ? .45 : .14)); }
+  ctx.save(); ctx.translate(LW / 2, 92); ctx.scale(1 + pop, 1 + pop);
+  ctx.font = '50px Anton'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const txt = 'DAY ' + d, w = Math.max(190, ctx.measureText('DAY 365').width + 44);
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12;
+  ctx.fillStyle = 'rgba(12,13,19,.78)'; rr(ctx, -w / 2, -36, w, 72, 16); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = done ? 'rgba(255,214,110,.95)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 2; rr(ctx, -w / 2, -36, w, 72, 16); ctx.stroke();
+  if (done) { ctx.shadowColor = 'rgba(255,210,100,.9)'; ctx.shadowBlur = 18; }
+  ctx.fillStyle = done ? '#ffd76a' : '#ffffff'; ctx.fillText(txt, 0, 3);
+  ctx.restore();
+}
+function drawRain(t) {
+  const a = smooth(28.6, 29.4, t) * (1 - smooth(35.0, 35.9, t));
+  if (a <= 0) return;
+  ctx.save(); ctx.strokeStyle = `rgba(190,200,225,${.35 * a})`; ctx.lineWidth = 1.2;
+  for (let i = 0; i < 160; i++) {
+    const sx = hash(i * 3.3) * 820 - 50, sp = 1500 + 700 * hash(i * 1.7), ph = hash(i * 5.1);
+    const y = ((t * sp / 1400 + ph) % 1) * 1460 - 90, x = sx - y * .12;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 34); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawBolt(t, t0, tx, ty, seed) {
+  const age = t - t0;
+  if (age < 0 || age > .42) return 0;
+  const fl = age < .08 ? 1 : age < .14 ? .3 : age < .22 ? .9 : clamp(1 - (age - .22) / .2);
+  const R = rng(seed + Math.floor(age / .07));
+  const pts = [[tx + (R() - .5) * 120, -20]];
+  const n = 12;
+  for (let i = 1; i <= n; i++) { const k = i / n; pts.push([lerp(pts[0][0], tx, k) + (i < n ? (R() - .5) * 60 : 0), lerp(-20, ty, k)]); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineJoin = 'round';
+  for (const [w, c] of [[16, `rgba(170,190,255,${.25 * fl})`], [7, `rgba(210,225,255,${.6 * fl})`], [2.6, `rgba(255,255,255,${fl})`]]) {
+    ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts) ctx.lineTo(p[0], p[1]); ctx.stroke();
+  }
+  ctx.strokeStyle = `rgba(230,238,255,${.7 * fl})`; ctx.lineWidth = 1.6; ctx.beginPath();
+  let b = pts[5]; ctx.moveTo(b[0], b[1]); for (let i = 0; i < 4; i++) { b = [b[0] + 18 + R() * 20, b[1] + 22 + R() * 18]; ctx.lineTo(b[0], b[1]); } ctx.stroke();
+  ctx.restore();
+  return fl;
+}
+function speedLines(a, dirX, t, n = 26, warm = false) {
+  if (a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const ph = (t * (1.6 + hash(i * 3.7)) + hash(i)) % 1, y = 120 + hash(i * 9.1) * 1000, L = 30 + 60 * hash(i * 1.3);
+    const x = dirX > 0 ? LW + 60 - ph * (LW + 220) : -160 + ph * (LW + 220);
+    ctx.strokeStyle = warm && i % 3 === 0 ? `rgba(255,170,80,${(.22 + .3 * hash(i * 5.5)) * a})` : `rgba(255,255,255,${(.18 + .3 * hash(i * 5.5)) * a})`;
+    ctx.lineWidth = 1.2 + 1.6 * hash(i * 2.2); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * dirX, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ---------- frame ----------
+function render(t) {
+  ctx.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  const cam = camera(t); CAM = { x: cam.x, y: cam.y, z: cam.z * ZB };
+  drawBackground(ctx, CAM, t);
+  ctx.save();
+  ctx.translate(CX, CY); ctx.scale(CAM.z, CAM.z); ctx.translate(-CAM.x, -CAM.y);
+  const v0 = CAM.x - CX / CAM.z - 60, v1 = CAM.x + (LW - CX) / CAM.z + 60;
+  inLayer(1, () => { drawSurfaces(ctx, SURF_U, t, [v0 - O[0], v1 - O[0]], true); drawUpperProps(t); });
+  const mt = drawMotivation(t);
+  drawSurfaces(ctx, SURF_L, t, [v0, v1], false);
+  drawLowerProps(t);
+  const ds = drawDiscipline(t);
+  fxWorld(t, ds, mt);
+  ctx.restore();
+
+  // labels, battery, speech
+  const dh = toScreen(...headWorld(ds, WALK));
+  drawLabel('DISCIPLINE', dh[0], dh[1] - 24, 1);
+  const mh = toScreen(...headWorld(mt, KU));
+  const lx = drawLabel('MOTIVATION', mh[0], mh[1] - 24 - (mt.fire > .3 ? 22 * Math.min(1, mt.fire) : 0), 1, 92);
+  drawBattery(lx[1] + 8, mh[1] - 24 - (mt.fire > .3 ? 22 * Math.min(1, mt.fire) : 0) - 17, t);
+  for (const [t0, t1, txt] of BUBBLES) drawBubble(txt, mh[0], mh[1] - 66 - (mt.fire > .3 ? 22 * Math.min(1, mt.fire) : 0), t - t0, t1 - t0);
+  drawRain(t);
+  // speed lines: his dashes and the camera whips
+  speedLines(smooth(.58, .75, t) * (1 - smooth(1.8, 2.1, t)) * .7, 1, t, 18, true);
+  speedLines(smooth(8.65, 8.85, t) * (1 - smooth(10.75, 10.95, t)), 1, t, 28, true);
+  { const c0 = camera(t - .03), c1 = camera(t + .03), v = (c1.x - c0.x) / .06 * cam.z;
+    if (Math.abs(v) > 1800) speedLines(clamp((Math.abs(v) - 1800) / 3000) * 1.4, v > 0 ? 1 : -1, t * 3, 40); }
+  // drop flash when the fire comes back
+  { const a = Math.max(smooth(8.45, 8.5, t) * (1 - smooth(8.5, 8.75, t)), (1 - smooth(.02, .3, t)) * .6); if (a > 0) { ctx.fillStyle = `rgba(255,150,60,${.32 * a})`; ctx.fillRect(0, 0, LW, LH); } }
+  // lightning: on his phone, then on the tower
+  let fl = 0;
+  if (t > 31.1 && t < 31.7) { const p = toScreen(...handWorld(mtState(31.1), KU)); fl = Math.max(fl, drawBolt(t, 31.17, p[0], p[1], 5)); }
+  { const p = toScreen(4890, -1840); fl = Math.max(fl, drawBolt(t, 34.08, p[0], p[1], 9)); }
+  if (fl > 0) { ctx.fillStyle = `rgba(225,232,255,${.55 * fl})`; ctx.fillRect(0, 0, LW, LH); }
+  // light from above at the end
+  const gl = smooth(35.2, 36.2, t);
+  if (gl > 0) {
+    const p = toScreen(...headWorld(ds, WALK));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(p[0], p[1] + 30, 10, p[0], p[1] + 30, 260); g.addColorStop(0, `rgba(255,245,220,${.32 * gl})`); g.addColorStop(1, 'rgba(255,245,220,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
+    const lg = ctx.createLinearGradient(0, 0, 0, p[1] + 60);
+    lg.addColorStop(0, `rgba(255,248,225,${.22 * gl})`); lg.addColorStop(1, 'rgba(255,248,225,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(p[0] - 70, 0); ctx.lineTo(p[0] + 70, 0); ctx.lineTo(p[0] + 34, p[1] + 60); ctx.lineTo(p[0] - 34, p[1] + 60); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  // vignette
+  const vg = ctx.createRadialGradient(LW / 2, LH * .48, LH * .3, LW / 2, LH * .5, LH * .78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, LW, LH);
+  drawDay(t);
+}
+window.render = render;
+window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => document.fonts.load('20px SansBold')).then(() => true);
+</script>
+</body></html>
