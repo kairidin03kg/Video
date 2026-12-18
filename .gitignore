@@ -42,3 +42,6 @@ production/ep9_1percent/audio/full/*.wav
 production/ep9_1percent/audio/out/
 production/ep9_1percent/film/out/
 production/ep9_1percent/*.mp4
+
+production/ep9_1percent/**/*.mp4
+production/ep9_1percent/**/*.wav
