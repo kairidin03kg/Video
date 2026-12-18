@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald.woff2);font-weight:700}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script src="world.js"></script>
+<script src="story.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const LW = 720, LH = 1280, CX = 360, CY = 700, ZB = 1.3;
+const KU = 1 + WALK; // Money's depth offset factor
+let CAM = null;
+
+// ---------- helpers ----------
+function toScreen(wx, wy) { return [(wx - CAM.x) * CAM.z + CX, (wy - CAM.y) * CAM.z + CY]; }
+function inLayer(k, fn) { ctx.save(); ctx.translate(O[0] * k, O[1] * k); fn(); ctx.restore(); }
+function armAng(g, which) { const a = g[which]; return Math.atan2(a[1][1] - a[0][1], a[1][0] - a[0][0]); }
+function headWorld(st, k) { const g = manGeom(st.P); const p = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor, dir: st.dir }, g.head); return [p[0] + O[0] * k, p[1] + O[1] * k]; }
+function handWorld(st, k, which = 'aR') { const g = manGeom(st.P); const p = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor, dir: st.dir }, g[which][1]); return [p[0] + O[0] * k, p[1] + O[1] * k]; }
+function arc(p0, p1, k, h) { return [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) - Math.sin(k * Math.PI) * h]; }
+
+const HW_OPT = { col: '#ffffff', far: '#d9dde8', outline: 'rgba(8,9,14,.55)', glow: 'rgba(255,255,255,.9)', glowBlur: 9, w: 3.4 };
+const MONEY_OPT = { col: '#c9cdd8', far: '#979dab', outline: 'rgba(8,9,14,.55)', w: 3.3 };
+const LAMPS_U = [[560, -410], [1120, -410], [2110, -950], [2370, -950], [2640, -950], [3330, -1130], [3660, -1130], [4150, -1550], [4250, -1890], [4470, -1890]];
+const REDS_L = [[414, -70], [3634, -900], [3634, -1060], [4794, -1700], [4794, -1900], [4794, -2080], [1090, -60], [2950, -620]];
+
+// ---------- upper layer props ----------
+function drawUpperProps(t) {
+  // lamps at the back of the walkway
+  inLayer(.92, () => { for (const [x, y] of LAMPS_U) if (Math.abs(x - CAM.x) < 700) drawLamp(ctx, x, y, t, [255, 200, 90], 64); });
+  // first money stairs
+  inLayer(.2, () => { for (const s of STACKS0) drawStack(ctx, s.x, -300, s.w, stackH(s, t), 1); });
+  // coin bridge
+  for (const p of PLANKS) {
+    const k = clamp((t - p.t0) / .12); if (k <= 0) continue;
+    drawGoldPlank(ctx, p.x, -950 - 30 * (1 - easeOut(k)), 25, k);
+  }
+  // upper boulder (workers break it at 15.6)
+  if (t < 15.6) inLayer(WALK, () => drawBoulder(ctx, UB.x, UB.y, UB.r, workerDmg(t), t, 7));
+  // workers
+  for (const w of workers(t)) inLayer(WALK, () => {
+    ctx.save(); ctx.globalAlpha = w.a;
+    drawMan(ctx, w.x, w.y, S_MAN * .95, w.P, { col: '#b6bcc9', far: '#8d93a2', outline: 'rgba(8,9,14,.5)', hat: 'hardhat', w: 3.1, handProp: (c, g) => drawPick(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .85) });
+    ctx.restore();
+  });
+  // upper gantry + crates (swing safely above Money)
+  inLayer(WALK, () => {
+    if (Math.abs(3470 - CAM.x) < 800) {
+      drawGantry(ctx, 3310, 3630, -1520);
+      for (const cr of CRATES_U) { const a = cr.f(t); drawCrate(ctx, cr.px, cr.py, cr.px + Math.sin(a) * cr.L, cr.py + Math.cos(a) * cr.L, a); }
+    }
+  });
+  // glass lift (gold), with rails
+  if (Math.abs(3745 - CAM.x) < 800) {
+    const lit = smooth(22.6, 23.0, t) * (1 - smooth(24.6, 25.0, t)) * .8 + .2;
+    inLayer(.15, () => {
+      ctx.fillStyle = '#e2b24a';
+      for (const x of [LIFT.x - 4, LIFT.x + LIFT.w]) ctx.fillRect(x, -1760, 4, 630);
+      drawGlassLift(ctx, LIFT.x, liftBottom(t), LIFT.w, LIFT.h, lit);
+    });
+  }
+  // VIP doors
+  if (Math.abs(4200 - CAM.x) < 800) {
+    inLayer(.9, () => {
+      drawVipDoor(ctx, 4112, -1550, smooth(25.9, 26.2, t) * (1 - smooth(26.6, 27.0, t)), t);
+      drawVipDoor(ctx, 4300, -1890, smooth(27.3, 27.55, t) * (1 - smooth(27.9, 28.3, t)), t);
+    });
+  }
+  // final money staircase
+  inLayer(.2, () => { for (const s of STACKS1) drawStack(ctx, s.x, -1890, s.w, stackH(s, t, 31.17), 1); });
+}
+function workerDmg(t) { let n = 0; for (let i = 0; i < 6; i++) if (t > 14.42 + i * .21) n++; for (let i = 0; i < 5; i++) if (t > 14.62 + i * .21) n++; return Math.min(1, n / 11) * smooth(14.3, 15.6, t) * 1.1; }
+
+// ---------- elevator ----------
+function drawElevator(t) {
+  if (Math.abs(750 - CAM.x) > 700) return;
+  inLayer(WALK + .55, () => drawShaft(ctx, 690, 812, -110, -760, t));
+  const cb = cabBottom(t);
+  const lit = smooth(2.6, 2.9, t) * (1 - smooth(4.3, 4.7, t));
+  inLayer(WALK + cb.k, () => drawCab(ctx, CAB.x + cb.shake, cb.y, CAB.w, CAB.h, t, lit));
+  // call button panel for Money (upper)
+  inLayer(KU, () => {
+    ctx.fillStyle = '#20222b'; ctx.fillRect(668, -478, 12, 22);
+    const on = smooth(2.62, 2.7, t) * (1 - smooth(4.3, 4.5, t));
+    ctx.fillStyle = on > 0 ? `rgba(255,214,90,${.4 + .6 * on})` : '#5a5040';
+    ctx.beginPath(); ctx.arc(674, -467, 3.4, 0, 7); ctx.fill();
+    if (on > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(674, -467, 1, 674, -467, 22); g.addColorStop(0, `rgba(255,214,90,${.6 * on})`); g.addColorStop(1, 'rgba(255,214,90,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(674, -467, 22, 0, 7); ctx.fill(); ctx.restore(); }
+  });
+}
+
+// ---------- lower props ----------
+function drawLowerProps(t) {
+  // red lights on HW's walls
+  for (const [x, y] of REDS_L) if (Math.abs(x - CAM.x) < 700) drawRedLight(ctx, x, y, t);
+  inLayer(WALK, () => {
+    // hammer lying on the floor
+    if (t < 13.62 && Math.abs(2650 - CAM.x) < 700) drawHammer(ctx, 2640, -674, -.08, 1.1);
+    // boulder
+    if (t < 18.16 && Math.abs(BOULDER_X - CAM.x) < 800) {
+      let n = 0; for (const s of STRIKES) if (t >= s) n++;
+      const jig = STRIKES.some(s => t >= s && t < s + .08) ? (hash(t * 99) - .5) * 4 : 0;
+      drawBoulder(ctx, BOULDER_X + jig, -765, BOULDER_R, n / 8, t, 3);
+    }
+    // gantry + crates
+    if (Math.abs(3460 - CAM.x) < 800) {
+      ctx.fillStyle = '#23262f'; for (const x of [3292, 3612]) ctx.fillRect(x, -1124, 8, 334);
+      drawGantry(ctx, 3290, 3620, -1120);
+      for (const cr of CRATES_L) { const a = cr.f(t); drawCrate(ctx, cr.px, cr.py, cr.px + Math.sin(a) * cr.L, cr.py + Math.cos(a) * cr.L, a); }
+    }
+  });
+}
+
+// ---------- characters ----------
+function drawMoney(t) {
+  const st = moneyState(t);
+  if (st.alpha <= 0) return st;
+  inLayer(KU, () => {
+    ctx.save(); ctx.globalAlpha = st.alpha;
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, Object.assign({ anchor: st.anchor, dir: st.dir, handProp: (c, g) => { if (t < 31.17) drawBriefcase(c, g.aR[1][0], g.aR[1][1] + 4, .8, st.caseGlow, st.caseOpen); } }, MONEY_OPT));
+    ctx.restore();
+  });
+  return st;
+}
+function drawHW(t) {
+  const st = hwState(t);
+  inLayer(WALK, () => {
+    if (st.ghosts) for (const gh of st.ghosts) { ctx.save(); ctx.globalAlpha = gh.a; drawMan(ctx, st.x + gh.dx, st.y + gh.dy, S_MAN, gh.P, { col: '#ffffff', glow: 'rgba(255,255,255,.8)', glowBlur: 8, w: 3.2 }); ctx.restore(); }
+    const o = Object.assign({ anchor: st.anchor, dir: st.dir }, HW_OPT);
+    if (st.glow > 0) { o.glowBlur = 9 + 12 * st.glow; o.glow = `rgba(255,255,255,1)`; }
+    if (st.hammer) o.handProp = (c, g) => drawHammer(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .78);
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, o);
+    if (st.glow > 0) { // aura
+      const h = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor }, [0, -14]);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(h[0], h[1], 4, h[0], h[1], 90); g.addColorStop(0, `rgba(255,255,255,${.16 * st.glow})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], 90, 0, 7); ctx.fill(); ctx.restore();
+    }
+  });
+  return st;
+}
+
+// ---------- world FX ----------
+function fxWorld(t, hw, mo) {
+  // bills thrown into the first stacks
+  inLayer(.2, () => {
+    for (const s of STACKS0) for (let i = 0; i < 3; i++) {
+      const t0 = s.t0 - .2 + i * .04, k = (t - t0) / .2;
+      if (k < 0 || k > 1) continue;
+      const p = arc([96, -326], [s.x + s.w / 2, -300 - s.h], k, 40);
+      drawBill(ctx, p[0], p[1], t * 9 + i, 1.4);
+    }
+    for (const s of STACKS1) for (let i = 0; i < 3; i++) {
+      const t0 = s.t0 - .2 + i * .04, k = (t - t0) / .2;
+      if (k < 0 || k > 1) continue;
+      const p = arc([4540, -1916], [s.x + s.w / 2, -1890 - s.h], k, 50);
+      drawBill(ctx, p[0], p[1], t * 9 + i, 1.4);
+    }
+  });
+  // green sparkle while stacking
+  for (const s of STACKS0) inLayer(.2, () => burst(ctx, s.x + s.w / 2, -300 - s.h, t - s.t0, 6, s.x, ['#9cf5b0', '#e6ffe9'], 90, 120, 1.6, .45));
+  for (const s of STACKS1) inLayer(.2, () => burst(ctx, s.x + s.w / 2, -1890 - s.h, t - s.t0, 5, s.x, ['#9cf5b0', '#e6ffe9'], 90, 120, 1.6, .45));
+  // coins to the bridge
+  inLayer(0, () => {
+    for (const p of PLANKS) {
+      const k = (t - (p.t0 - .22)) / .22;
+      if (k >= 0 && k <= 1) { const q = arc([2378 + O[0] * KU, -982 + O[1] * KU], [p.x + 12, -952], k, 46); drawCoin(ctx, q[0], q[1], t * 20, 1.3); }
+      burst(ctx, p.x + 12, -952, t - p.t0, 6, p.x, ['#ffe08a', '#fff4c8'], 80, 140, 1.6, .4);
+    }
+  });
+  // workers gold puff + bills tossed to them
+  inLayer(WALK, () => {
+    for (const x of [2738, 2774]) { starFlash(ctx, x, -1000, t - 14.05, .7, .35, '255,214,120'); burst(ctx, x, -1000, t - 14.05, 14, x, ['#ffd46a', '#fff1c0'], 150, 80, 2, .6); }
+    for (let i = 0; i < 6; i++) { const t0 = 14.3 + i * .22, k = (t - t0) / .4; if (k >= 0 && k <= 1) { const q = arc([2716, -985], [2742 + (i % 2) * 34, -1010], k, 50); drawBill(ctx, q[0], q[1], t * 7 + i, 1.4); } }
+    // pick hits on the upper boulder
+    for (let i = 0; i < 11; i++) { const th = i < 6 ? 14.42 + i * .21 : 14.62 + (i - 6) * .21; if (th > 15.6) continue; starFlash(ctx, UB.x - UB.r + 4, UB.y - 10 + (i % 3) * 14, t - th, .35, .18); burst(ctx, UB.x - UB.r + 4, UB.y, t - th, 6, i + 40, '#8f96b2', 110, 400, 2.2, .45, 'chunk'); }
+    // upper boulder explodes
+    drawCubes(ctx, UB.x, UB.y, t - 15.6, 26, 11, .9);
+    starFlash(ctx, UB.x, UB.y, t - 15.6, 1.4, .35, '255,230,170');
+    dustPuff(ctx, UB.x, UB.y + 60, t - 15.6, 2.2, 1.1, 5);
+  });
+  // lower FX at HW depth
+  inLayer(WALK, () => {
+    dustPuff(ctx, 380, 0, t - .02, .6, .5, 1);
+    dustPuff(ctx, 712, -110, t - 4.47, 1.2, .8, 2);
+    // cab crash
+    dustPuff(ctx, 750, -110, t - 5.05, 2.6, 1.2, 3);
+    burst(ctx, 750, -112, t - 5.05, 18, 9, ['#bcc2d6', '#ffffff'], 220, 500, 2.4, .6, 'chunk');
+    // long jump landing
+    starFlash(ctx, 2604, -690, t - 12.95, .9, .25);
+    dustPuff(ctx, 2604, -670, t - 12.95, 1.4, .8, 4);
+    // hammer strikes
+    STRIKES.forEach((s, i) => {
+      const hx = BOULDER_X - BOULDER_R + 6, hy = -770 - (i % 3) * 10;
+      if (i < 7) {
+        const big = i >= 5 ? 1.6 : 1;
+        starFlash(ctx, hx, hy, t - s, .7 * big, .22 * big);
+        burst(ctx, hx, hy, t - s, 10, i + 7, ['#9aa1c2', '#dfe4ff'], 170, 500, 2.6, .55, 'chunk');
+        burst(ctx, hx, hy, t - s, 12, i + 70, ['#ffffff', '#ffe9a8'], 260, 300, 2, .3, 'spark');
+      }
+    });
+    // boulder explodes
+    const ex = t - 18.16;
+    starFlash(ctx, BOULDER_X, -765, ex, 2.4, .45, '255,250,235');
+    drawCubes(ctx, BOULDER_X, -765, ex, 34, 21, 1.15);
+    dustPuff(ctx, BOULDER_X, -690, ex, 2.8, 1.3, 7);
+    // crate hits
+    starFlash(ctx, 3392, -905, t - 20.27, 1.1, .3);
+    starFlash(ctx, 3452, -895, t - 21.62, 1.1, .3);
+    dustPuff(ctx, 3330, -790, t - 20.5, 1, .7, 8);
+    dustPuff(ctx, 3420, -790, t - 21.88, 1, .7, 9);
+    // HW top
+    dustPuff(ctx, 4830, -2150, t - 35.3, .9, .7, 10);
+    // sprint sparks
+    if (t > 8.5 && t < 10.95) {
+      for (let ts = Math.floor(t / .07) * .07 - .42; ts <= t; ts += .07) {
+        if (ts < 8.5) continue;
+        const x = lerp(1430, 2000, (ts - 8.5) / 2.4), y = floorL(x);
+        burst(ctx, x - 8, y - 2, t - ts, 5, Math.round(ts * 100), ['#ffffff', '#ffe8a0', '#bfe3ff'], 150, 420, 1.8, .4, 'spark');
+      }
+    }
+  });
+  // money explodes when lightning hits (31.17)
+  if (t > 31.17 && t < 33.5) inLayer(.2, () => {
+    const R = rng(77);
+    for (let i = 0; i < 70; i++) {
+      const s = STACKS1[i % 12], x0 = s.x + s.w / 2, y0 = -1890 - s.h * R();
+      const a = -Math.PI * R(), v = 120 + 340 * R(), age = t - 31.17;
+      const x = x0 + Math.cos(a) * v * age * (R() < .5 ? -1 : 1), y = y0 + Math.sin(a) * v * age + 260 * age * age;
+      ctx.save(); ctx.globalAlpha = clamp((2.3 - age) / .6); drawBill(ctx, x, y, age * (4 + 8 * R()) + i, 1.6); ctx.restore();
+    }
+    starFlash(ctx, 4655, -2040, t - 31.17, 2.6, .5, '255,255,240');
+    dustPuff(ctx, 4600, -1890, t - 31.95, 1.3, .8, 12);
+  });
+}
+
+// ---------- screen-space overlays ----------
+function drawLabel(text, x, y, alpha, crumble) {
+  ctx.save(); ctx.font = '700 21px Oswald'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const sp = 1.4, chars = text.split(''), ws = chars.map(ch => ctx.measureText(ch).width);
+  const tot = ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+  let cx = x - tot / 2;
+  chars.forEach((ch, i) => {
+    let dx = 0, dy = 0, rot = 0, a = alpha;
+    if (crumble > 0) {
+      const d = Math.max(0, crumble - i * .07);
+      dy = 380 * d * d + 30 * d; dx = (hash(i + 3) - .5) * 60 * d; rot = (hash(i + 9) - .5) * 5 * d; a *= clamp(1 - d * 1.1);
+      if (d > 0 && d < .25) dx += (hash(i * 7 + Math.floor(crumble * 40)) - .5) * 3;
+    }
+    if (a > 0 && ch !== ' ') {
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(cx + ws[i] / 2 + dx, y + dy); ctx.rotate(rot);
+      ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 4; ctx.strokeText(ch, -ws[i] / 2, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillText(ch, -ws[i] / 2, 0);
+      ctx.restore();
+    }
+    cx += ws[i] + sp;
+  });
+  ctx.restore();
+}
+function drawRain(t) {
+  const a = smooth(28.6, 29.4, t) * (1 - smooth(35.0, 35.9, t));
+  if (a <= 0) return;
+  ctx.save(); ctx.strokeStyle = `rgba(190,200,225,${.35 * a})`; ctx.lineWidth = 1.2;
+  for (let i = 0; i < 160; i++) {
+    const sx = hash(i * 3.3) * 820 - 50, sp = 1500 + 700 * hash(i * 1.7), ph = hash(i * 5.1);
+    const y = ((t * sp / 1400 + ph) % 1) * 1460 - 90, x = sx - y * .12;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 34); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawBolt(t, t0, tx, ty, seed) {
+  const age = t - t0;
+  if (age < 0 || age > .42) return 0;
+  const fl = age < .08 ? 1 : age < .14 ? .3 : age < .22 ? .9 : clamp(1 - (age - .22) / .2);
+  const R = rng(seed + Math.floor(age / .07));
+  const pts = [[tx + (R() - .5) * 120, -20]];
+  const n = 12;
+  for (let i = 1; i <= n; i++) { const k = i / n; pts.push([lerp(pts[0][0], tx, k) + (i < n ? (R() - .5) * 60 : 0), lerp(-20, ty, k)]); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineJoin = 'round';
+  for (const [w, c] of [[16, `rgba(170,190,255,${.25 * fl})`], [7, `rgba(210,225,255,${.6 * fl})`], [2.6, `rgba(255,255,255,${fl})`]]) {
+    ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts) ctx.lineTo(p[0], p[1]); ctx.stroke();
+  }
+  // a branch
+  ctx.strokeStyle = `rgba(230,238,255,${.7 * fl})`; ctx.lineWidth = 1.6; ctx.beginPath();
+  let b = pts[5]; ctx.moveTo(b[0], b[1]); for (let i = 0; i < 4; i++) { b = [b[0] + 18 + R() * 20, b[1] + 22 + R() * 18]; ctx.lineTo(b[0], b[1]); } ctx.stroke();
+  ctx.restore();
+  return fl;
+}
+
+// ---------- frame ----------
+function render(t) {
+  ctx.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  const cam = camera(t); CAM = { x: cam.x, y: cam.y, z: cam.z * ZB };
+  drawBackground(ctx, CAM, t);
+  ctx.save();
+  ctx.translate(CX, CY); ctx.scale(CAM.z, CAM.z); ctx.translate(-CAM.x, -CAM.y);
+  const v0 = CAM.x - CX / CAM.z - 60, v1 = CAM.x + (LW - CX) / CAM.z + 60;
+  // upper (back) lane
+  inLayer(1, () => { drawSurfaces(ctx, SURF_U, t, [v0 - O[0], v1 - O[0]], true); drawUpperProps(t); });
+  // lower (front) lane
+  drawSurfaces(ctx, SURF_L, t, [v0, v1], false);
+  drawElevator(t);
+  const mo = drawMoney(t);
+  drawLowerProps(t);
+  const hw = drawHW(t);
+  fxWorld(t, hw, mo);
+  ctx.restore();
+
+  // labels (screen space)
+  const hh = toScreen(...headWorld(hw, WALK));
+  drawLabel('HARD WORK', hh[0], hh[1] - 22, 1, 0);
+  if (mo.alpha > 0 || t > 34.2) {
+    const mh = toScreen(...headWorld(mo, KU));
+    const cr = t > 34.25 ? (t - 34.25) / 1.1 : 0;
+    drawLabel('MONEY', mh[0], mh[1] - 22, mo.alpha, cr);
+  }
+  drawRain(t);
+  // lightning
+  let fl = 0;
+  { const p = toScreen(4655 + O[0] * .2, -2040 + O[1] * .2); fl = Math.max(fl, drawBolt(t, 31.17, p[0], p[1], 5)); }
+  { const p = toScreen(4890, -2150); fl = Math.max(fl, drawBolt(t, 34.08, p[0], p[1], 9)); }
+  if (fl > 0) { ctx.fillStyle = `rgba(225,232,255,${.55 * fl})`; ctx.fillRect(0, 0, LW, LH); }
+  // light from above at the end
+  const gl = smooth(35.2, 36.2, t);
+  if (gl > 0) {
+    const p = toScreen(...headWorld(hw, WALK));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(p[0], p[1] + 30, 10, p[0], p[1] + 30, 260); g.addColorStop(0, `rgba(255,245,220,${.32 * gl})`); g.addColorStop(1, 'rgba(255,245,220,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
+    const lg = ctx.createLinearGradient(0, 0, 0, p[1] + 60);
+    lg.addColorStop(0, `rgba(255,248,225,${.22 * gl})`); lg.addColorStop(1, 'rgba(255,248,225,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(p[0] - 70, 0); ctx.lineTo(p[0] + 70, 0); ctx.lineTo(p[0] + 34, p[1] + 60); ctx.lineTo(p[0] - 34, p[1] + 60); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  // vignette
+  const vg = ctx.createRadialGradient(LW / 2, LH * .48, LH * .3, LW / 2, LH * .5, LH * .78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, LW, LH);
+}
+window.render = render;
+window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => true);
+</script>
+</body></html>
