@@ -3,6 +3,7 @@
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton.woff2)}
 @font-face{font-family:Oswald;src:url(fonts/oswald.woff2);font-weight:700}
+@font-face{font-family:SansBold;src:url(fonts/sansbold.ttf)}
 html,body{margin:0;background:#000} canvas{display:block}
 </style></head>
 <body>
@@ -26,10 +27,10 @@ function headWorld(st, k) { const g = manGeom(st.P); const p = manXform(st.x, st
 function handWorld(st, k, which = 'aR') { const g = manGeom(st.P); const p = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor, dir: st.dir }, g[which][1]); return [p[0] + O[0] * k, p[1] + O[1] * k]; }
 function arc(p0, p1, k, h) { return [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) - Math.sin(k * Math.PI) * h]; }
 
-const HW_OPT = { col: '#ffffff', far: '#d9dde8', outline: 'rgba(8,9,14,.55)', glow: 'rgba(255,255,255,.9)', glowBlur: 9, w: 3.4 };
-const MONEY_OPT = { col: '#c9cdd8', far: '#979dab', outline: 'rgba(8,9,14,.55)', w: 3.3 };
-const LAMPS_U = [[560, -410], [1120, -410], [2110, -950], [2370, -950], [2640, -950], [3330, -1130], [3660, -1130], [4150, -1550], [4250, -1890], [4470, -1890]];
-const REDS_L = [[414, -70], [3634, -900], [3634, -1060], [4794, -1700], [4794, -1900], [4794, -2080], [1090, -60], [2950, -620]];
+const HW_OPT = { col: '#ffffff', far: '#e6e9f0', shade: 'rgba(150,158,180,.55)', glow: 'rgba(255,255,255,.75)', glowBlur: 7 };
+const MONEY_OPT = { col: '#d6d9e2', far: '#adb3c1', shade: 'rgba(105,112,132,.7)' };
+const LAMPS_U = [[520, -410], [1120, -410], [2110, -950], [2370, -950], [2640, -950], [3330, -1130], [3660, -1130], [4150, -1550], [4250, -1890], [4470, -1890]];
+const REDS_L = [[600, -110], [1070, -110], [2040, -670], [2300, -670], [2640, -670], [3285, -790], [3700, -1130], [4620, -1610]];
 
 // ---------- upper layer props ----------
 function drawUpperProps(t) {
@@ -47,14 +48,14 @@ function drawUpperProps(t) {
   // workers
   for (const w of workers(t)) inLayer(WALK, () => {
     ctx.save(); ctx.globalAlpha = w.a;
-    drawMan(ctx, w.x, w.y, S_MAN * .95, w.P, { col: '#b6bcc9', far: '#8d93a2', outline: 'rgba(8,9,14,.5)', hat: 'hardhat', w: 3.1, handProp: (c, g) => drawPick(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .85) });
+    drawMan(ctx, w.x, w.y, S_MAN * .95, w.P, { col: '#c4c9d4', far: '#9aa0ae', shade: 'rgba(105,112,132,.7)', hat: 'hardhat', handProp: (c, g) => drawPick(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .85) });
     ctx.restore();
   });
   // upper gantry + crates (swing safely above Money)
   inLayer(WALK, () => {
     if (Math.abs(3470 - CAM.x) < 800) {
-      drawGantry(ctx, 3310, 3630, -1520);
-      for (const cr of CRATES_U) { const a = cr.f(t); drawCrate(ctx, cr.px, cr.py, cr.px + Math.sin(a) * cr.L, cr.py + Math.cos(a) * cr.L, a); }
+      drawGantry(ctx, 3310, 3630, -1520, -1130);
+      for (const cr of CRATES_U) drawArmCrate(ctx, cr.px, cr.py, cr.L, cr.f(t), [255, 205, 90]);
     }
   });
   // glass lift (gold), with rails
@@ -69,8 +70,8 @@ function drawUpperProps(t) {
   // VIP doors
   if (Math.abs(4200 - CAM.x) < 800) {
     inLayer(.9, () => {
-      drawVipDoor(ctx, 4112, -1550, smooth(25.9, 26.2, t) * (1 - smooth(26.6, 27.0, t)), t);
-      drawVipDoor(ctx, 4300, -1890, smooth(27.3, 27.55, t) * (1 - smooth(27.9, 28.3, t)), t);
+      drawVipDoor(ctx, 4112, -1550, smooth(25.9, 26.2, t) * (1 - smooth(26.6, 27.0, t)), t, 'gold');
+      drawVipDoor(ctx, 4300, -1890, smooth(27.3, 27.55, t) * (1 - smooth(27.9, 28.3, t)), t, 'gold');
     });
   }
   // final money staircase
@@ -78,41 +79,49 @@ function drawUpperProps(t) {
 }
 function workerDmg(t) { let n = 0; for (let i = 0; i < 6; i++) if (t > 14.42 + i * .21) n++; for (let i = 0; i < 5; i++) if (t > 14.62 + i * .21) n++; return Math.min(1, n / 11) * smooth(14.3, 15.6, t) * 1.1; }
 
-// ---------- elevator ----------
+// ---------- elevator gates (one per lane, same shaft) ----------
 function drawElevator(t) {
   if (Math.abs(750 - CAM.x) > 700) return;
-  inLayer(WALK + .55, () => drawShaft(ctx, 690, 812, -110, -760, t));
-  const cb = cabBottom(t);
-  const lit = smooth(2.6, 2.9, t) * (1 - smooth(4.3, 4.7, t));
-  inLayer(WALK + cb.k, () => drawCab(ctx, CAB.x + cb.shake, cb.y, CAB.w, CAB.h, t, lit));
-  // call button panel for Money (upper)
-  inLayer(KU, () => {
-    ctx.fillStyle = '#20222b'; ctx.fillRect(668, -478, 12, 22);
-    const on = smooth(2.62, 2.7, t) * (1 - smooth(4.3, 4.5, t));
-    ctx.fillStyle = on > 0 ? `rgba(255,214,90,${.4 + .6 * on})` : '#5a5040';
-    ctx.beginPath(); ctx.arc(674, -467, 3.4, 0, 7); ctx.fill();
-    if (on > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(674, -467, 1, 674, -467, 22); g.addColorStop(0, `rgba(255,214,90,${.6 * on})`); g.addColorStop(1, 'rgba(255,214,90,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(674, -467, 22, 0, 7); ctx.fill(); ctx.restore(); }
+  const gx = GATE.x, gw = GATE.w;
+  // Money's lane: rails go gold when his gate opens
+  const gk = smooth(2.85, 3.05, t);
+  inLayer(KU + .05, () => {
+    drawRails(ctx, gx, gx + gw, -410, -1100, gk > .5 ? 'gold' : 'red', gk > .5 ? gk : 1 - gk);
+    drawCap(ctx, gx, gx + gw, -410 - GATE.h - 8);
+    if (gk > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(gx + gw / 2, -500, 5, gx + gw / 2, -500, 120); g.addColorStop(0, `rgba(255,205,100,${.25 * gk})`); g.addColorStop(1, 'rgba(255,205,100,0)'); ctx.fillStyle = g; ctx.fillRect(gx - 120, -620, gw + 240, 240); ctx.restore(); }
+    drawGate(ctx, gx, gateU(t), gw, GATE.h);
   });
+  inLayer(1.85, () => { const on = smooth(2.68, 2.75, t); drawPost(ctx, BTN_X, -410, on > 0 ? mix([255, 60, 80], [255, 210, 100], on) : [255, 60, 80], .6 + .4 * on, 60); });
+  // Hard Work's lane: stays red
+  const gl = gateL(t);
+  inLayer(WALK + .05, () => {
+    drawRails(ctx, gx, gx + gw, -110, -450, 'red', 1);
+    drawCap(ctx, gx, gx + gw, -110 - GATE.h - 8);
+    drawGate(ctx, gx, gl.y, gw, GATE.h, gl.shake);
+  });
+  inLayer(.85, () => { const blink = t > 2.72 && t < 3.0 ? (Math.floor((t - 2.72) / .07) % 2 ? 1 : .3) : .6; drawPost(ctx, BTN_X, -110, [255, 50, 70], blink, 60); });
 }
 
 // ---------- lower props ----------
 function drawLowerProps(t) {
-  // red lights on HW's walls
-  for (const [x, y] of REDS_L) if (Math.abs(x - CAM.x) < 700) drawRedLight(ctx, x, y, t);
+  // red marker posts along Hard Work's lane
+  inLayer(.85, () => { for (const [x, y] of REDS_L) if (Math.abs(x - CAM.x) < 700) drawPost(ctx, x, y, [255, 50, 70], .7, 40); });
+  // his own glass lift (it never works for him) and red VIP doors he can't use
+  if (Math.abs(3600 - CAM.x) < 800) inLayer(.85, () => drawGlassLift(ctx, 3556, -790, 72, 150, 0));
+  if (Math.abs(4100 - CAM.x) < 900) inLayer(.9, () => { drawVipDoor(ctx, 3830, -1130, 0, t, 'red'); drawVipDoor(ctx, 4560, -1610, 0, t, 'red'); });
   inLayer(WALK, () => {
     // hammer lying on the floor
-    if (t < 13.62 && Math.abs(2650 - CAM.x) < 700) drawHammer(ctx, 2640, -674, -.08, 1.1);
+    if (t < 13.62 && Math.abs(2650 - CAM.x) < 700) drawHammer(ctx, 2640, -674, -.08, 1.25);
     // boulder
     if (t < 18.16 && Math.abs(BOULDER_X - CAM.x) < 800) {
       let n = 0; for (const s of STRIKES) if (t >= s) n++;
       const jig = STRIKES.some(s => t >= s && t < s + .08) ? (hash(t * 99) - .5) * 4 : 0;
       drawBoulder(ctx, BOULDER_X + jig, -765, BOULDER_R, n / 8, t, 3);
     }
-    // gantry + crates
+    // gantry + swinging crates (red edges)
     if (Math.abs(3460 - CAM.x) < 800) {
-      ctx.fillStyle = '#23262f'; for (const x of [3292, 3612]) ctx.fillRect(x, -1124, 8, 334);
-      drawGantry(ctx, 3290, 3620, -1120);
-      for (const cr of CRATES_L) { const a = cr.f(t); drawCrate(ctx, cr.px, cr.py, cr.px + Math.sin(a) * cr.L, cr.py + Math.cos(a) * cr.L, a); }
+      drawGantry(ctx, 3292, 3612, -1120, -790);
+      for (const cr of CRATES_L) drawArmCrate(ctx, cr.px, cr.py, cr.L, cr.f(t), [255, 50, 70]);
     }
   });
 }
@@ -123,7 +132,7 @@ function drawMoney(t) {
   if (st.alpha <= 0) return st;
   inLayer(KU, () => {
     ctx.save(); ctx.globalAlpha = st.alpha;
-    drawMan(ctx, st.x, st.y, S_MAN, st.P, Object.assign({ anchor: st.anchor, dir: st.dir, handProp: (c, g) => { if (t < 31.17) drawBriefcase(c, g.aR[1][0], g.aR[1][1] + 4, .8, st.caseGlow, st.caseOpen); } }, MONEY_OPT));
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, Object.assign({ anchor: st.anchor, dir: st.dir, frontProp: (c, g) => { if (st.phone) drawPhone(c, g.aL[1][0] + 1, g.aL[1][1] + 1, .95); }, handProp: (c, g) => { if (t < 31.17) drawBriefcase(c, g.aR[1][0], g.aR[1][1] + 4, 1.05, st.caseGlow, st.caseOpen); } }, MONEY_OPT));
     ctx.restore();
   });
   return st;
@@ -131,10 +140,10 @@ function drawMoney(t) {
 function drawHW(t) {
   const st = hwState(t);
   inLayer(WALK, () => {
-    if (st.ghosts) for (const gh of st.ghosts) { ctx.save(); ctx.globalAlpha = gh.a; drawMan(ctx, st.x + gh.dx, st.y + gh.dy, S_MAN, gh.P, { col: '#ffffff', glow: 'rgba(255,255,255,.8)', glowBlur: 8, w: 3.2 }); ctx.restore(); }
+    if (st.ghosts) for (const gh of st.ghosts) { ctx.save(); ctx.globalAlpha = gh.a; drawMan(ctx, st.x + gh.dx, st.y + gh.dy, S_MAN, gh.P, { col: '#ffffff', glow: 'rgba(255,255,255,.8)', glowBlur: 8, outline: 'rgba(255,255,255,0)' }); ctx.restore(); }
     const o = Object.assign({ anchor: st.anchor, dir: st.dir }, HW_OPT);
-    if (st.glow > 0) { o.glowBlur = 9 + 12 * st.glow; o.glow = `rgba(255,255,255,1)`; }
-    if (st.hammer) o.handProp = (c, g) => drawHammer(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .78);
+    if (st.glow > 0) { o.glowBlur = 7 + 12 * st.glow; o.glow = `rgba(255,255,255,1)`; }
+    if (st.hammer) o.handProp = (c, g) => drawHammer(c, g.aR[1][0], g.aR[1][1], armAng(g, 'aR'), .9);
     drawMan(ctx, st.x, st.y, S_MAN, st.P, o);
     if (st.glow > 0) { // aura
       const h = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor }, [0, -14]);
@@ -188,10 +197,11 @@ function fxWorld(t, hw, mo) {
   // lower FX at HW depth
   inLayer(WALK, () => {
     dustPuff(ctx, 380, 0, t - .02, .6, .5, 1);
-    dustPuff(ctx, 712, -110, t - 4.47, 1.2, .8, 2);
-    // cab crash
-    dustPuff(ctx, 750, -110, t - 5.05, 2.6, 1.2, 3);
-    burst(ctx, 750, -112, t - 5.05, 18, 9, ['#bcc2d6', '#ffffff'], 220, 500, 2.4, .6, 'chunk');
+    starFlash(ctx, 412, -112, t - 1.13, .8, .25);                 // grabs the ledge
+    dustPuff(ctx, 820, -110, t - 4.66, 1.0, .6, 2);                // dives under the gate
+    starFlash(ctx, GATE.x + GATE.w / 2, -112, t - 4.9, 1.1, .3);   // gate slams shut
+    dustPuff(ctx, GATE.x + GATE.w / 2, -110, t - 4.9, 1.8, 1.0, 3);
+    burst(ctx, GATE.x + GATE.w / 2, -112, t - 4.9, 14, 9, ['#bcc2d6', '#ffffff'], 200, 500, 2.2, .5, 'chunk');
     // long jump landing
     starFlash(ctx, 2604, -690, t - 12.95, .9, .25);
     dustPuff(ctx, 2604, -670, t - 12.95, 1.4, .8, 4);
@@ -242,8 +252,8 @@ function fxWorld(t, hw, mo) {
 
 // ---------- screen-space overlays ----------
 function drawLabel(text, x, y, alpha, crumble) {
-  ctx.save(); ctx.font = '700 21px Oswald'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
-  const sp = 1.4, chars = text.split(''), ws = chars.map(ch => ctx.measureText(ch).width);
+  ctx.save(); ctx.font = '23px SansBold'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const sp = 1.6, chars = text.split(''), ws = chars.map(ch => ctx.measureText(ch).width);
   const tot = ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
   let cx = x - tot / 2;
   chars.forEach((ch, i) => {
@@ -255,7 +265,9 @@ function drawLabel(text, x, y, alpha, crumble) {
     }
     if (a > 0 && ch !== ' ') {
       ctx.save(); ctx.globalAlpha = a; ctx.translate(cx + ws[i] / 2 + dx, y + dy); ctx.rotate(rot);
-      ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 4; ctx.strokeText(ch, -ws[i] / 2, 0);
+      ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1.5;
+      ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 3; ctx.strokeText(ch, -ws[i] / 2, 0);
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       ctx.fillStyle = '#ffffff'; ctx.fillText(ch, -ws[i] / 2, 0);
       ctx.restore();
     }
@@ -314,13 +326,18 @@ function render(t) {
 
   // labels (screen space)
   const hh = toScreen(...headWorld(hw, WALK));
-  drawLabel('HARD WORK', hh[0], hh[1] - 22, 1, 0);
+  drawLabel('HARD WORK', hh[0], hh[1] - 24, 1, 0);
   if (mo.alpha > 0 || t > 34.2) {
     const mh = toScreen(...headWorld(mo, KU));
     const cr = t > 34.25 ? (t - 34.25) / 1.1 : 0;
-    drawLabel('MONEY', mh[0], mh[1] - 22, mo.alpha, cr);
+    drawLabel('MONEY', mh[0], mh[1] - 24, mo.alpha, cr);
   }
   drawRain(t);
+  { const a = smooth(8.55, 8.8, t) * (1 - smooth(10.6, 10.95, t));
+    if (a > 0) { ctx.save(); ctx.lineCap = 'round';
+      for (let i = 0; i < 26; i++) { const ph = (t * (1.6 + hash(i * 3.7)) + hash(i)) % 1, y = 120 + hash(i * 9.1) * 1000, x = LW + 60 - ph * (LW + 220), L = 30 + 50 * hash(i * 1.3);
+        ctx.strokeStyle = `rgba(255,255,255,${(.18 + .3 * hash(i * 5.5)) * a})`; ctx.lineWidth = 1.2 + 1.6 * hash(i * 2.2); ctx.beginPath(); ctx.moveTo(x, y + L * .55); ctx.lineTo(x + L, y); ctx.stroke(); }
+      ctx.restore(); } }
   // lightning
   let fl = 0;
   { const p = toScreen(4655 + O[0] * .2, -2040 + O[1] * .2); fl = Math.max(fl, drawBolt(t, 31.17, p[0], p[1], 5)); }
@@ -344,6 +361,6 @@ function render(t) {
   ctx.fillStyle = vg; ctx.fillRect(0, 0, LW, LH);
 }
 window.render = render;
-window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => true);
+window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => document.fonts.load('20px SansBold')).then(() => true);
 </script>
 </body></html>

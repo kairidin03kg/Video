@@ -42,8 +42,16 @@ function pKneelSad(t) { return PP({ lean: 24, ht: 36, lu: 6, lk: -90, ru: -2, rk
 function pProud(t) { const b = Math.sin(t * 2); return PP({ lean: -3, ht: -20 + b, lu: 12, lk: -2, ru: -12, rk: -2, alu: 22, ale: 6, aru: -18, are: 6 }); }
 function pFall(k, t) { const f = Math.sin(t * 24); return PP({ rot: -k * 115, lean: -10, ht: -20, lu: 30 + 20 * f, lk: -40, ru: -20 - 20 * f, rk: -30, alu: 150 + 30 * f, ale: 20, aru: 120 - 30 * f, are: 30 }); }
 function pShock(t) { const j = Math.sin(t * 50) * 3; return PP({ lean: -14 + j, ht: -20, lu: 14, lk: -10, ru: -12, rk: -6, alu: 150, ale: 20, aru: 140, are: 24 }); }
-function pWalkCase(ph) { const P = pWalk(ph, .85); P.aru = 3 + 4 * Math.sin(TAU * ph); P.are = 2; P.lean = 2; return P; }
-function pStandCase(t) { const P = pStand(t); P.aru = 2; P.are = 2; return P; }
+function pWalkCase(ph) { const P = pWalk(ph, .85); P.aru = 3 + 4 * Math.sin(TAU * ph); P.are = 2; P.alu = 44 + 3 * Math.sin(TAU * ph); P.ale = 76; P.lean = 2; P.ht = 12; return P; }
+function pStandCase(t) { const P = pStand(t); P.aru = 2; P.are = 2; P.alu = 44 + 2 * Math.sin(t * 2); P.ale = 76; P.ht = 12; return P; }
+function pPressCase(t) { const P = pStandCase(t); P.alu = 64; P.ale = 2; P.ht = -2; return P; }
+// Hard Work at the gate
+const P_PRESS_HW = PP({ lean: 2, lu: 5, lk: -3, ru: -5, rk: -3, aru: 64, are: 2, alu: 10, ale: 14 });
+function pPull(t) { const j = Math.sin(t * 38) * 2; return PP({ lean: -16 + j, ht: -14, lu: 40, lk: -56, ru: 6, rk: -40, alu: 94, ale: 12, aru: 88, are: 16 }); }
+const P_HOLD0 = PP({ lean: 8, ht: -12, lu: 94, lk: -132, ru: 80, rk: -124, alu: 168, ale: 10, aru: 174, are: 6 });
+const P_HOLD1 = PP({ lean: 4, ht: -10, lu: 66, lk: -100, ru: 54, rk: -92, alu: 170, ale: 8, aru: 176, are: 4 });
+function pHold(t) { const P = blendP(P_HOLD0, P_HOLD1, smooth(4.12, 4.45, t)); P.lean += Math.sin(t * 44) * 2; return P; }
+function pKneelOne(t) { return PP({ lean: 10, ht: -14, lu: 84, lk: -84, ru: -2, rk: -92, alu: 30, ale: 40, aru: 50, are: 30 }); }
 
 const hipH = P => manGeom(P).footY * S_MAN;
 // hip position that puts a hand (local 'aR' or 'aL') at world (hx, hy)
@@ -55,17 +63,18 @@ const track = (t, keys, ease) => kf(t, keys, ease);
 const UB = { x: 2900, y: -1045, r: 95 };
 const STRIKES = [14.23, 14.77, 15.30, 15.84, 16.37, 17.09, 17.62, 18.16];
 const BOULDER_X = 2855, BOULDER_R = 95;
-const CAB = { x: 700, w: 100, h: 150 };
-function cabBottom(t) { // lower-layer y of the cab floor, and its layer blend (0 = lower walkway, 1 = upper walkway)
-  let y;
-  if (t < 2.85) y = -110;
-  else if (t < 3.6) y = lerp(-110, -410, easeInOut((t - 2.85) / .75));
-  else if (t < 4.85) y = -410;
-  else if (t < 5.05) y = lerp(-410, -110, easeIn((t - 4.85) / .2));
-  else y = -110;
-  const k = (-110 - y) / 300;
-  const shake = (t > 3.6 && t < 4.3) ? Math.sin(t * 70) * 3 : 0;
-  return { y, k, shake };
+const GATE = { x: 740, w: 46, h: 210 };   // same x in both lanes (lane coords)
+const BTN_X = 720;
+// Money's gate slides up on its own after he presses the button
+function gateU(t) { return -410 - 250 * easeInOut(clamp((t - 2.95) / .4)); }
+// Hard Work's gate stays shut: he lifts it with his own hands, slides under, it slams down
+function hwHandY(t) { const st = hwState(t); const g = manGeom(st.P); return manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor }, g.aR[1])[1]; }
+function gateL(t) {
+  if (t < 3.95) return { y: -110, shake: t > 3.25 ? Math.sin(t * 70) * 1.2 : 0 };
+  if (t <= 4.6) return { y: Math.min(-110, lerp(-110, hwHandY(t) + 2, smooth(3.97, 4.2, t))), shake: Math.sin(t * 60) };
+  const y0 = gateL(4.6).y;
+  if (t < 4.8) return { y: y0, shake: 0 };
+  return { y: lerp(y0, -110, easeIn(clamp((t - 4.8) / .1))), shake: 0 };
 }
 // money stacks: start (6) and final (12)
 const STACKS0 = Array.from({ length: 6 }, (_, k) => ({ x: 110 + 32 * k, w: 32, h: 18.4 * (k + 1), t0: .24 + k * .075 }));
@@ -120,41 +129,33 @@ function hwState(t) {
     if (k < .55) { const e = easeInOut(k / .55); P = blendP(Pc, P_CROUCH, e); x = lerp(hb[0], crouchHip[0], e); y = lerp(hb[1], crouchHip[1], e) - Math.sin(e * Math.PI) * 26; }
     else { const e = easeInOut((k - .55) / .45); const Pr = pRun(452 / 150); P = blendP(P_CROUCH, Pr, e); x = lerp(crouchHip[0], 452, e); y = lerp(crouchHip[1], -110 - hipH(Pr), e); }
     st.anchor = 'hip';
-  } else if (t < 2.5) {
-    const k = (t - 1.75) / .75; x = lerp(452, 655, easeOut(k)); y = -110;
-    P = blendP(pRun(x / 150), pStand(t), smooth(.7, 1, k));
-  } else if (t < 2.95) {
-    x = 655; y = -110; P = blendP(pStand(t), PP({ lean: -4, ht: -26, lu: 5, lk: -3, ru: -5, rk: -3, alu: 70, ale: 30, aru: 90, are: 10 }), smooth(2.5, 2.7, t));
-    if (t > 2.85) P = blendP(P, P_CROUCH, smooth(2.85, 2.95, t) * .5);
-  } else if (t < 4.2) {
-    const cb = cabBottom(t);
-    const hx = CAB.x + 10 + O[0] * cb.k + cb.shake, hy = cb.y + O[1] * cb.k - O[1] * WALK * 0;
-    const kick = t > 3.6 ? 1.6 : .6;
-    const Ph = pHang(t, kick);
-    const hb = placeHand(Ph, hx, hy);
-    if (t < 3.2) { // jump up and grab
-      const k = (t - 2.95) / .25, e = easeOut(k);
-      const sh = [655, -110 - hipH(P_CROUCH)];
-      P = blendP(blendP(P_CROUCH, P_JUMP, e), Ph, e); x = lerp(sh[0], hb[0], e); y = lerp(sh[1], hb[1], e);
-    } else { P = Ph; x = hb[0]; y = hb[1]; }
-    st.anchor = 'hip';
-  } else if (t < 4.5) { // shaken off, falls on his back
-    const k = (t - 4.2) / .3;
-    const cb = cabBottom(4.2); const hb = placeHand(pHang(4.2, 1.6), CAB.x + 10 + O[0] * cb.k, cb.y + O[1] * cb.k);
-    P = blendP(pHang(t, 2), pLieBack(t), easeIn(k));
-    x = lerp(hb[0], 712, k); y = lerp(hb[1], -110 - 6, easeIn(k)); st.anchor = 'hip';
-  } else if (t < 4.6) { P = pLieBack(t); x = 712; y = -116; st.anchor = 'hip'; }
-  else if (t < 4.75) {
-    const k = (t - 4.6) / .15;
-    P = blendP(pLieBack(t), P_CROUCH, easeOut(k)); x = lerp(712, 722, k); y = lerp(-116, -110 - hipH(P_CROUCH), easeOut(k)); st.anchor = 'hip';
-  } else if (t < 5.02) { const k = (t - 4.75) / .27; x = lerp(722, 860, easeIn(k) * .4 + k * .6); y = -110; P = blendP(P_CROUCH, pSprint(x / 110), smooth(0, .4, k)); if (P.rot) P.rot = 0; }
-  else if (t < 5.6) { x = lerp(860, 1100, (t - 5.02) / .58); y = floorL(x); P = pRun(x / 150); }
-  else if (t < 8.5) { x = lerp(1100, 1430, (t - 5.6) / 2.9); y = floorL(x); P = pStairs(x / 105); }
-  else if (t < 10.9) {
-    x = lerp(1430, 2000, (t - 8.5) / 2.4); y = floorL(x);
-    P = blendP(pStairs(x / 80), pSprint(x / 80), .45);
+  } else if (t < 2.3) {
+    const k = (t - 1.75) / .55; x = lerp(452, 655, easeOut(k) * .6 + k * .4); y = -110;
+    P = blendP(pRun(x / 150), pWalk(x / 90), smooth(.55, 1, k));
+  } else if (t < 2.6) { x = lerp(655, 676, (t - 2.3) / .3); y = -110; P = pWalk(x / 90); }
+  else if (t < 2.95) { x = 676; y = -110; P = blendP(pStand(t), P_PRESS_HW, Math.sin(clamp((t - 2.6) / .35) * Math.PI)); }
+  else if (t < 3.15) { const k = (t - 2.95) / .2; x = lerp(676, 706, k); y = -110; P = blendP(pWalk(x / 90), pPull(t), easeInOut(k)); }
+  else if (t < 3.95) { x = 706 + Math.sin(t * 60) * .8; y = -110; P = pPull(t); }
+  else if (t < 4.6) {
+    const e = easeInOut(clamp((t - 3.95) / .22));
+    x = lerp(706, GATE.x + GATE.w / 2 - 4, e); y = -110; P = blendP(pPull(t), pHold(t), e);
+  } else if (t < 4.86) { // dives head first and slides under the gate
+    const k = (t - 4.6) / .26, e = easeOut(k), P0 = pHold(4.6);
+    P = blendP(P0, pLieFront(), smooth(0, .4, k)); st.anchor = 'hip';
+    const x0 = GATE.x + GATE.w / 2 - 4, y0 = -110 - hipH(P0);
+    x = lerp(x0, 905, e); y = lerp(y0, -119, smooth(0, .45, k));
+  } else if (t < 5.1) {
+    const k = (t - 4.86) / .24, e = easeInOut(k); st.anchor = 'hip';
+    P = blendP(pLieFront(), P_CROUCH, e); x = lerp(905, 915, k); y = lerp(-119, -110 - hipH(P_CROUCH), e);
+  } else if (t < 5.6) { const k = (t - 5.1) / .5; x = lerp(915, 1100, k); y = floorL(x); P = blendP(P_CROUCH, pRun(x / 150), smooth(0, .3, k)); }
+  else if (t < 8.5) { // walking up an escalator that runs DOWN: barely moving
+    const k = (t - 5.6) / 2.9; x = lerp(1100, 1290, k); y = floorL(x);
+    P = pStairs((x + SURF_L[2].speed * (t - 5.6)) / 125); P.lean += 4;
+  } else if (t < 10.9) {
+    x = lerp(1290, 2000, (t - 8.5) / 2.4); y = floorL(x);
+    P = blendP(pStairs(x / 80), pSprint(x / 80), .5);
     st.glow = smooth(8.5, 8.7, t) * (1 - smooth(10.7, 11.2, t));
-    st.ghosts = [1, 2, 3].map(k => ({ P: blendP(pStairs((x - k * 7) / 80), pSprint((x - k * 7) / 80), .45), a: .22 - k * .06, dx: -k * 9, dy: k * 6 }));
+    st.ghosts = [1, 2, 3].map(k => ({ P: blendP(pStairs((x - k * 9) / 80), pSprint((x - k * 9) / 80), .5), a: .22 - k * .06, dx: -k * 11, dy: k * 7 }));
   } else if (t < 12.15) { x = lerp(2000, 2345, (t - 10.9) / 1.25); y = floorL(x); P = pRun(x / 150); st.glow = 1 - smooth(10.7, 11.2, t); }
   else if (t < 12.95) { const k = (t - 12.15) / .8; x = lerp(2345, 2600, k); y = -670 - 130 * Math.sin(Math.PI * k); P = blendP(pRun(2345 / 150), P_JUMP, smooth(0, .2, k)); if (k > .75) P = blendP(P, P_CROUCH, smooth(.75, 1, k) * .6); }
   else if (t < 13.25) { const k = (t - 12.95) / .3; x = lerp(2600, 2612, k); y = -670; P = blendP(P_CROUCH, pStand(t), smooth(.4, 1, k)); }
@@ -212,7 +213,8 @@ function hwState(t) {
     if (k < .6) { const e = easeInOut(k / .6); P = blendP(pHang(t, .5), Pk, e); x = lerp(hb[0], top[0], e); y = lerp(hb[1], top[1], e) - Math.sin(e * Math.PI) * 18; }
     else { const e = easeInOut((k - .6) / .4); P = blendP(Pk, P_CROUCH, e); x = top[0]; y = top[1]; }
     st.anchor = 'hip';
-  } else if (t < 35.8) { const k = (t - 35.3) / .5, e = easeInOut(k); P = blendP(P_CROUCH, pProud(t), e); x = lerp(4822, 4845, e); y = lerp(-2150 - hipH(P_CROUCH), -2150 - hipH(pProud(t)), e); st.anchor = 'hip'; }
+  } else if (t < 35.75) { const e = easeInOut((t - 35.3) / .45), PK = pKneelOne(t); P = blendP(P_CROUCH, PK, e); x = lerp(4822, 4838, e); y = lerp(-2150 - hipH(P_CROUCH), -2150 - hipH(PK), e); st.anchor = 'hip'; }
+  else if (t < 36.25) { const e = easeInOut((t - 35.75) / .5), PK = pKneelOne(t); P = blendP(PK, pProud(t), e); x = lerp(4838, 4845, e); y = lerp(-2150 - hipH(PK), -2150 - hipH(pProud(t)), e); st.anchor = 'hip'; }
   else { x = 4845; y = -2150; P = pProud(t); }
   if (t > 35.0) st.glow = Math.max(st.glow, smooth(35.2, 36.0, t));
   st.x = x; st.y = y; st.P = P;
@@ -221,16 +223,15 @@ function hwState(t) {
 
 // ================= MONEY =================
 function moneyState(t) {
-  const st = { dir: 1, anchor: 'feet', alpha: 1, caseGlow: 0, caseOpen: 0 };
+  const st = { dir: 1, anchor: 'feet', alpha: 1, caseGlow: 0, caseOpen: 0, phone: 1 };
   let P, x, y;
   if (t < .15) { x = 70; y = -300; P = pStandCase(t); }
   else if (t < .8) { x = 70; y = -300; const k = (t - .15) / .65; P = pStandCase(t); P.aru = lerp(2, 74, smooth(0, .25, k)) - 18 * smooth(.75, 1, k); P.are = lerp(2, -10, smooth(0, .25, k)); P.lean = -4; st.caseGlow = Math.sin(k * Math.PI); st.caseOpen = Math.sin(k * Math.PI); }
   else if (t < 1.5) { x = lerp(80, 300, (t - .8) / .7); y = stackTop(STACKS0, x, -300, t); if (x >= 300) y = -410; P = pWalkCase(x / 70); P.lu += 14; P.ru += 14; }
-  else if (t < 2.5) { x = lerp(300, 645, (t - 1.5)); y = -410; P = pWalkCase(x / 90); }
-  else if (t < 2.85) { x = 645; y = -410; P = blendP(pStandCase(t), PP({ lean: 3, alu: 82, ale: 2, aru: 2, are: 2 }), Math.sin(clamp((t - 2.5) / .35) * Math.PI)); }
-  else if (t < 3.65) { x = 645; y = -410; P = pStandCase(t); st.caseGlow = .5; }
-  else if (t < 4.35) { x = lerp(645, 880, (t - 3.65) / .7); y = -410; P = pWalkCase(x / 90); st.caseGlow = .5 * (1 - (t - 3.65) / .7); }
-  else if (t < 5.7) { x = lerp(880, 1150, (t - 4.35) / 1.35); y = floorU(x); P = pWalkCase(x / 90); }
+  else if (t < 2.45) { x = lerp(300, 674, (t - 1.5) / .95); y = -410; P = pWalkCase(x / 90); }
+  else if (t < 2.95) { x = 674; y = -410; P = blendP(pStandCase(t), pPressCase(t), Math.sin(clamp((t - 2.45) / .5) * Math.PI)); }
+  else if (t < 3.3) { x = 674; y = -410; P = pStandCase(t); st.caseGlow = .4; }
+  else if (t < 5.7) { x = lerp(674, 1150, (t - 3.3) / 2.4); y = -410; P = pWalkCase(x / 90); }
   else if (t < 10.55) { x = lerp(1150, 2050, (t - 5.7) / 4.85); y = floorU(x) - 6; P = pStandCase(t); P.lean = 4; }
   else if (t < 11.15) { x = lerp(2050, 2355, (t - 10.55) / .6); y = -950; P = pWalkCase(x / 90); }
   else if (t < 11.95) { x = 2355; y = -950; const k = ((t - 11.15) / .8 * 3) % 1; P = pThrow(k); P.aru = 2; st.caseGlow = .7; }
@@ -255,6 +256,7 @@ function moneyState(t) {
   else if (t < 33.2) { const k = easeInOut((t - 32.7) / .5); x = lerp(4590, 4600, k); P = blendP(pLieBack(t), pKneel(t), k); y = lerp(-1896, -1890 - hipH(pKneel(t)), k); st.anchor = 'hip'; }
   else if (t < 35.4) { x = 4600; y = -1890; P = blendP(pKneel(t), pKneelReach(t), smooth(33.2, 33.6, t)); }
   else { x = 4600; y = -1890; P = blendP(pKneelReach(t), pKneelSad(t), smooth(35.4, 35.9, t)); }
+  if ((t > .15 && t < .8) || (t > 11.15 && t < 11.95) || (t > 14.3 && t < 15.6) || (t > 28.45 && t < 29.2) || t > 31.12) st.phone = 0;
   st.x = x; st.y = y; st.P = P;
   st.label = 1;
   return st;
@@ -280,17 +282,17 @@ function charPos(st, layerU) {
 }
 function camRaw(t) {
   const h = charPos(hwState(t), false), m = charPos(moneyState(t), true);
-  const w = kf(t, [[0, .5], [8.3, .5], [8.75, .72], [10.6, .72], [11.3, .5], [26.3, .5], [27.0, .62], [27.6, .5], [33.0, .5], [34.6, .66], [37, .66]], easeInOut);
+  const w = kf(t, [[0, .5], [8.3, .5], [8.7, 1], [10.6, 1], [11.3, .5], [26.3, .5], [27.0, .62], [27.6, .5], [33.0, .5], [34.6, .66], [37, .66]], easeInOut);
   return [lerp(m[0], h[0], w), lerp(m[1], h[1], w)];
 }
 function camera(t) {
   let sx = 0, sy = 0, n = 0;
   for (let d = -.36; d <= .361; d += .09) { const p = camRaw(clamp(t + d, 0, 37)); sx += p[0]; sy += p[1]; n++; }
-  const z = kf(t, [[0, 1.0], [8.3, 1.0], [8.75, 1.35], [10.6, 1.35], [11.3, 1.0], [13.4, 1.0], [13.9, .96], [18.3, .96], [18.9, 1.0], [28.3, 1.0], [29.4, .93], [33.6, .93], [35.4, .96], [37, 1.0]], easeInOut);
+  const z = kf(t, [[0, 1.0], [8.3, 1.0], [8.75, 1.6], [10.6, 1.6], [11.3, 1.0], [13.4, 1.0], [13.9, .96], [18.3, .96], [18.9, 1.0], [28.3, 1.0], [29.4, .93], [33.6, .93], [35.4, .96], [37, 1.0]], easeInOut);
   const dy = kf(t, [[0, 0], [8.3, 0], [8.75, -10], [10.6, -10], [11.3, 0], [34.6, 0], [36.2, -40], [37, -50]], easeInOut);
   // camera shake on big hits
   let sh = 0;
-  for (const [t0, a, d] of [[4.6, 5, .25], [5.05, 7, .3], [12.97, 6, .25], [18.16, 12, .5], [20.25, 6, .3], [21.6, 6, .3], [31.17, 10, .45], [34.08, 9, .4], ...STRIKES.slice(0, 7).map(s => [s, 3.5, .18])]) { const age = t - t0; if (age >= 0 && age < d) sh += a * (1 - age / d); }
+  for (const [t0, a, d] of [[4.9, 7, .3], [12.97, 6, .25], [18.16, 12, .5], [20.25, 6, .3], [21.6, 6, .3], [31.17, 10, .45], [34.08, 9, .4], ...STRIKES.slice(0, 7).map(s => [s, 3.5, .18])]) { const age = t - t0; if (age >= 0 && age < d) sh += a * (1 - age / d); }
   const bx = kf(t, [[13.2, 0], [13.9, 75], [18.3, 75], [18.9, 0]], easeInOut);
   return { x: sx / n + bx + (hash(t * 91.7) - .5) * 2 * sh, y: sy / n + dy + (hash(t * 37.3) - .5) * 2 * sh, z };
 }

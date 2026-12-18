@@ -61,13 +61,22 @@ def thunder(d=2.6):
     crack = hp(noise(n), .45) * env(n, .001, .09) * 1.2
     rumble = lp(noise(n), .012) * 3.2 * env(n, .05, .9) * (1 + .5 * np.sin(2 * np.pi * 3.3 * t))
     return (crack + rumble).astype(np.float32)
+def buzz(d=.22):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sign(np.sin(2 * np.pi * 140 * t)) * .5 * env(n, .002, d * .7)).astype(np.float32)
+def creak(d=.22):
+    n = int(d * SR); t = np.arange(n) / SR; f = 180 + 60 * np.sin(2 * np.pi * 4 * t)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) + hp(noise(n), .4) * .15 * np.sin(np.pi * t / d)).astype(np.float32)
 # --- story SFX (timeline matches story.js) ---
 add(1.02, thud(90, .08), .18)                                        # grabs the ledge
-add(2.63, click(), .30, -.2)                                         # elevator call button
-add(2.85, whoosh(.75, True), .16, -.1)                               # cab rises
-add(4.47, thud(60, .16), .30); add(4.47, crunch(.06), .12)           # falls on his back
-add(4.86, whoosh(.2, False), .2)                                     # cab drops
-add(5.05, thud(45, .3), .36); add(5.05, crunch(.16), .3)              # cab crashes down
+add(1.13, thud(95, .06), .14)                                        # star flash on the ledge
+add(2.68, click(), .30, -.2); add(2.70, clink(2600), .10, -.2)       # money presses: ding
+add(2.75, click(), .28, .1); add(2.78, buzz(.22), .12, .1)           # hard work presses: denied buzz
+add(2.95, whoosh(.45, True), .14, -.2)                              # money's gate rises
+for k in range(5): add(3.30 + k * .26, creak(.22), .09, .1)          # hard work strains at the gate
+add(4.62, whoosh(.25, False), .2)                                   # dive under the gate
+add(4.70, thud(70, .1), .14)                                        # belly slide
+add(4.90, thud(45, .3), .38); add(4.90, crunch(.14), .26)            # gate slams shut
 add(8.46, whoosh(.5, True), .3)                                      # drop: glowing sprint
 for k in range(8): add(11.13 + k * .075, clink(2800 + 300 * (k % 3)), .07, -.15)  # coins -> gold bridge
 add(12.15, whoosh(.3, True), .22)                                    # long jump
