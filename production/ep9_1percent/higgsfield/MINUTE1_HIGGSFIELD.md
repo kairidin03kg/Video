@@ -69,25 +69,31 @@ REX = the boy from the reference image: completely bald round peach head with no
 27.5-30s: top-down shot straight down: Rex stands alone in a round crater, glass shards raining down in a circle around him; the camera shoots up into the sky while slowly spinning.
 ```
 
-## Промт B — 0:30–1:00
+## Промт B — 0:30–1:00 (v3, точно под готовое видео A)
+Видео A готово (30 с), всё по промту.
+В видео A:
+- Рекс — маленький лысый мальчик лет 10.
+- Зал — тёмная стальная база с красными мигалками и турелями.
+- За окном день, голубое небо.
+- Последний кадр: камера смотрит прямо вниз сквозь разбитую стеклянную крышу, Рекс внизу в кратере, вокруг летят гильзы.
+
+Режим: **Sequel** (продолжить видео A). Если Sequel не даёт 30 с — **References** + `rex_ref_A.png`.
 ```
-2D cartoon animation in a modern YouTube animated-story style: thick black outlines, flat cel shading with soft glossy highlights. 16:9. 30 seconds, hard cuts. Except for the first shot, the camera always moves. No text, no letters, no numbers, no subtitles.
-REX = the boy from the reference image: completely bald round peach head with no hair and no marks or symbols on it, amber eyes, dark crimson frayed tunic, rope belt, charcoal shorts, white wrist wraps, barefoot.
-YOUNG REX = the same boy ten years younger: small, very skinny, thin noodle arms, same bald head and same clothes.
-MOM = kind woman in her thirties, brown hair in a bun, beige winter coat, green knitted scarf.
-BRICK = huge heavy teenage boy, buzz cut, red tank top. OLD SAM = old bald coach with a big white mustache and a gray hoodie.
-0-6s: the only still shot: medium close-up of Rex standing in a red-lit test hall; behind him on the wall hangs a big black LED panel showing nothing. His face stays calm, but tears slowly fill his eyes and roll down his cheeks; his lip trembles; dust floats in the red light. Very slow push-in.
-6-7s: Rex seen from behind, small, at the start of a long red corridor with an open door at the far end.
-7-10s: FPV camera rushes forward extremely fast down the corridor, out through the door into a snowy night, over the base fence and across an empty road toward a small hospital with one lit window.
-10-12s: the camera flies through the lit window into a quiet hospital room and slows down: MOM, older and tired, asleep in bed, her hand resting on the blanket, a heart monitor glowing green.
-12-14s: back in the red hall: close-up of Rex crying, looking down at his own open hand, fingers trembling; slow push-in.
-14-16s: FLASHBACK, warm golden sunrise: a top-down drone shot high above a tiny snowy street in a small town; MOM walks holding YOUNG REX by the hand; the camera descends toward them.
-16-17.5s: close-up insert: YOUNG REX's small hand inside MOM's hand, warm light; slow push-in.
-17.5-19s: a small old garage gym, warm sun stripes through the slats of the half-open garage door; YOUNG REX grips an empty barbell with no plates and pulls, face red, the bar does not move; handheld shake.
-19-21s: BRICK points at him and laughs loudly, other boys laugh; OLD SAM watches from the corner holding a coffee mug; fast push-in on Brick.
-21-25s: MOM kneels in front of YOUNG REX and holds his hand in both of hers, speaking softly; light stripes over them; the camera slowly orbits around them.
-25-27s: extreme close-up of their hands together.
-27-30s: close-up of YOUNG REX: his sad eyes open wide, determined, looking straight into the camera; push-in, warm lens flare.
+Continue this video. Same 2D anime cartoon style, same characters, same colors and lighting. 16:9, 30 seconds, hard cuts, every shot moving except the first close-up. No text, no letters, no numbers, no subtitles.
+REX = the same small bald boy from the video: round bald head, amber eyes with calm half-closed lids, frayed dark-red short-sleeve tunic, rope tied around the waist, white wrist wraps, charcoal shorts, small brown pouch on the belt, barefoot.
+0-2s: continue the top-down shot: the camera dives fast from high above, down through the broken glass roof, toward Rex standing in the crater; brass bullet casings rain down and bounce around him.
+2-8s: the only still shot: medium close-up of Rex in the same dark steel hall, a red alarm light blinking, daylight and snowflakes falling through the broken roof behind him, a big black LED panel on the wall behind him showing nothing. His face stays calm, but tears slowly fill his eyes and roll down his cheeks; his lip trembles. Very slow push-in.
+8-9s: Rex seen from behind, small, walking toward the open round vault door, red light inside, white daylight outside.
+9-12s: FPV camera rushes forward extremely fast past Rex, through the vault door, out into the snowy military base in daylight, past gray hangars and the broken black robot lying in the snow, over the fence, across an empty snowy road toward a small hospital building.
+12-14s: the camera flies through a hospital window into a quiet room and slows down: his MOM, a tired woman with brown hair, asleep in a hospital bed, her hand resting on the blanket, a heart monitor glowing green.
+14-15.5s: back in the hall: close-up of Rex looking down at his own open hand, fingers trembling, a tear falls on his palm; push-in.
+15.5-17.5s: FLASHBACK, warm golden sunrise, soft orange light: top-down drone shot high above a tiny snowy street in a small town; MOM, younger, brown hair in a bun, beige winter coat, green knitted scarf, walks holding YOUNG REX by the hand; the camera descends toward them.
+17.5-19s: close-up: YOUNG REX's tiny hand inside MOM's hand, warm light; slow push-in.
+19-21s: a small old garage gym, warm sun stripes through the slats of a half-open garage door; YOUNG REX, the same boy but much smaller and skinnier, about six years old, same clothes, grips an empty barbell with no plates and pulls, face red, the bar does not move; handheld shake.
+21-23s: BRICK, a huge heavy teenage boy with a buzz cut and a red tank top, points at him and laughs loudly; OLD SAM, an old bald coach with a big white mustache and a gray hoodie, watches from the corner holding a coffee mug; fast push-in on Brick.
+23-26.5s: MOM kneels in front of YOUNG REX and holds his small hand in both of hers, speaking softly; sun stripes over them; the camera slowly orbits around them.
+26.5-28s: extreme close-up of their hands together.
+28-30s: close-up of YOUNG REX: his wet eyes open wide, determined, looking straight into the camera; push-in, warm lens flare.
 ```
 
 ## Если генерацию заблокировали
