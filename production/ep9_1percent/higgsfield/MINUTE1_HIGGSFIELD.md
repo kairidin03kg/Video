@@ -69,40 +69,43 @@ REX = the boy from the reference image: completely bald round peach head with no
 27.5-30s: top-down shot straight down: Rex stands alone in a round crater, glass shards raining down in a circle around him; the camera shoots up into the sky while slowly spinning.
 ```
 
-## Промт B — 0:30–1:00 (v4: продолжение экшена, эскалация в космос)
-Пользователь хочет не грусть и флешбек, а продолжение экшена: мощнее и уникально.
-Поворот: это была не драка, а ТЕСТ. Армия проверяла, сможет ли Рекс остановить астероид размером с город.
-Режим: **Sequel** (продолжить видео A). Звук выключен, 30 с, 16:9.
+## Промт B — 0:30–1:00 (v5)
+v4 заблокировал фильтр авторских прав Higgsfield («Обнаружен защищённый контент»).
+Скорее всего из-за сходства с известными сценами:
+- лысый спокойный герой одним ударом разбивает метеорит — сцена из One Punch Man;
+- гигантский робот поднимается из-под земли — Pacific Rim / Evangelion.
+
+В v5 убраны удар по астероиду, остановка кулака пальцем и титан. Новое действие: Рекс поднимает целую гору («You can lift a mountain» из EP9) и швыряет её в астероид.
+Режим: **Sequel** (продолжить A). Звук выключен, 30 с, 16:9.
 
 Голос B:
 ```
 0:30 This was never a fight.
 0:32 It was a test.
-0:40 And you just passed.
-0:43 They didn't build this place to stop you.
-0:46 They built it to find out if you could stop that.
-0:50 A rock the size of a city. Nothing on Earth can stop it.
-0:54 Ten years. One percent every day.
-0:57 Today, it's finally enough.
+0:38 You can lift a mountain.
+0:43 And that's exactly why they need you.
+0:46 Three days ago, telescopes found something.
+0:49 A rock the size of a city. Heading straight for Earth.
+0:56 Ten years. One percent every day.
+0:58 Today, it was finally enough.
 ```
 
 ```
-Continue this video with a bigger, more epic escalation. Same 2D anime cartoon style, same characters, same colors. 16:9, 30 seconds, about 15 hard cuts. The camera never stands still: fast dives, crash zooms, tilts, orbits and FPV flights. No text, no letters, no numbers, no subtitles.
-REX = the same small bald boy from the video: round bald head, amber eyes with calm bored half-closed lids, frayed dark-red short-sleeve tunic, rope tied around the waist, white wrist wraps, charcoal shorts, small brown pouch on the belt, barefoot. His face stays calm and bored the whole time.
+Continue this video with a bigger, more epic escalation. Same 2D cartoon style, same characters, same colors. 16:9, 30 seconds, about 14 hard cuts. The camera never stands still: fast dives, crash zooms, tilts, orbits and drone flights. No text, no letters, no numbers, no subtitles.
+REX = the same small bald boy from the video: round bald head, amber eyes, calm face, frayed dark-red short-sleeve tunic, rope tied around the waist, white wrist wraps, charcoal shorts, small brown pouch on the belt, barefoot.
 0-2s: continue the top-down shot: the camera dives fast down through the broken glass roof toward Rex standing in the crater, brass casings bouncing around him.
-2-4s: a dark control room full of glowing monitors; an old general in a gray coat watches Rex on the screens, sweat on his face, then slams his hand on a big red button; fast push-in on his eyes.
-4-7s: the whole floor around Rex splits open and a gigantic black titan robot, a hundred meters tall, rises from underground with steam and red glowing eyes; the camera starts at Rex's bare feet and tilts all the way up the titan into the sky.
-7-9s: the titan smashes its giant fist down onto Rex; top-down shot from very high above: a white shockwave ring blasts across the whole snowy military base, flattening snow and trucks.
-9-10.5s: extreme close-up: Rex's small hand stops the gigantic fist with one finger; cracks race up the titan's arm; crash zoom.
-10.5-12s: Rex flicks; the titan flies straight up into the sky, spinning, through the clouds; the camera whips up after it.
-12-13.5s: Rex crouches and jumps; the ground explodes into a crater; he rockets upward.
-13.5-16.5s: FPV camera flies straight up right behind Rex: through the clouds, above the clouds, the sky turns dark blue, then black, stars appear, the curve of the Earth below.
-16.5-19s: very wide shot in space: tiny Rex floating above the Earth; in front of him a gigantic asteroid with glowing orange cracks, as big as a city, moving toward the Earth and blocking the sun; slow camera push-in.
-19-21s: close-up of Rex's calm bored face lit orange by the asteroid, its reflection in his amber eyes; slow push-in.
-21-23s: back in the control room: generals and soldiers stare in silence at a giant screen showing the asteroid; the old general takes off his cap; the camera slides past them.
-23-25s: Rex pulls back one fist; the camera orbits 180 degrees around him, the Earth and the asteroid behind him.
-25-27s: the punch: a gigantic white shockwave; the asteroid cracks and bursts into thousands of glowing pieces; white flash.
-27-30s: on the snowy base below, soldiers look up as the sky fills with thousands of shooting stars; the camera cranes up fast from their faces into the shining sky.
+2-4s: a dark control room full of glowing monitors; an old general in a gray coat watches Rex on the screens, sweat on his face, and slams his hand on a big red button; fast push-in on his eyes.
+4-6s: the entire steel ceiling of the bunker, as big as a stadium, drops down like a giant press toward Rex; the camera looks straight up from the floor as it falls.
+6-8s: Rex catches the falling giant steel ceiling above his head with both hands; the floor cracks; top-down shot from very high above: a white shockwave ring blasts across the snowy military base.
+8-11s: Rex straightens his legs and pushes up: the whole snowy mountain on top of the bunker cracks loose and rises; he stands holding the entire mountain above his head while tiny trucks and soldiers slide down its slopes; the drone camera circles fast around him.
+11-13s: extreme wide shot from far away: a whole mountain lifting off the ground in a snowy valley, held up by one tiny boy; flocks of birds flee; the camera pulls back fast.
+13-15s: the control room: generals stare at the monitors with open mouths; the old general slowly sits down; the camera slides past them.
+15-17s: the sky above the valley turns orange: through the clouds a gigantic burning asteroid appears, as big as a city; the camera tilts up from Rex's calm face to the sky.
+17-19s: low camera circles around Rex as he bends his knees, mountain above his head, snow swirling around him.
+19-22s: Rex throws the entire mountain straight up into the sky; the camera flies right behind the mountain, up through the clouds, into the black of space with the curve of the Earth below.
+22-25s: in space, the flying mountain slams into the asteroid; a gigantic white flash; both burst into thousands of glowing pieces in slow motion.
+25-27.5s: on the snowy ground, soldiers look up; the sky fills with thousands of shooting stars; Rex's calm face is lit by their glow.
+27.5-30s: top-down drone shot rising fast: tiny Rex standing alone at the edge of a giant hole where the mountain used to be, shooting stars streaking above.
 ```
 
 ## Если генерацию заблокировали
