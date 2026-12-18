@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2)}
+@font-face{font-family:Oswald;src:url(fonts/oswald.woff2);font-weight:700}
+@font-face{font-family:SansBold;src:url(fonts/sansbold.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script src="world.js"></script>
+<script src="story.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const LW = 720, LH = 1280, CX = 360, CY = 700, ZB = 1.3;
+const KU = 1 + WALK; // Talent's depth offset factor
+let CAM = null;
+
+function toScreen(wx, wy) { return [(wx - CAM.x) * CAM.z + CX, (wy - CAM.y) * CAM.z + CY]; }
+function inLayer(k, fn) { ctx.save(); ctx.translate(O[0] * k, O[1] * k); fn(); ctx.restore(); }
+function rigPt(st, k, pt) { const p = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor, dir: st.dir }, pt); return [p[0] + O[0] * k, p[1] + O[1] * k]; }
+function headWorld(st, k) { return rigPt(st, k, manGeom(st.P).head); }
+
+const HW_OPT = { col: '#ffffff', far: '#e6e9f0', shade: 'rgba(150,158,180,.55)', glow: 'rgba(255,255,255,.75)', glowBlur: 7 };
+const TL_OPT = { col: '#fff0c2', far: '#e2c98a', shade: 'rgba(160,130,60,.55)' };
+const LAMPS_U = [[300, -300], [600, -300], [1000, -300], [1250, -300], [1700, -630], [1950, -630], [2250, -630], [2700, -630], [3000, -630]];
+const POSTS_L = [[420, 0], [660, 0], [1000, 0], [1250, 0], [1700, -330], [1950, -330], [2700, -330], [3010, -330], [3290, -450], [3700, -790], [4560, -1270], [4730, -1270]];
+
+// ---------- props ----------
+function drawUpperProps(t) {
+  inLayer(.92, () => { for (const [x, y] of LAMPS_U) if (Math.abs(x - CAM.x) < 800) drawLamp(ctx, x, y, t, [255, 205, 90], 64); });
+  if (Math.abs(1540 - CAM.x) < 800) inLayer(WALK, () => {
+    const a = smooth(3.85, 3.97, t);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    const sl = tlState(t).sleep;
+    drawHammock(ctx, HAMMOCK.x0, HAMMOCK.x1, -630, t, sl);
+    // alarm clock on the left post
+    const ring = t > 21.6 && t < 22.0, jx = ring ? Math.sin(t * 90) * 2.2 : 0, cx = HAMMOCK.x0 + jx, cy = -630 - 98;
+    ctx.fillStyle = '#0d0e13'; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = '#e8434f'; ctx.beginPath(); ctx.arc(cx, cy, 7.6, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, 5.4, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 4); ctx.moveTo(cx, cy); ctx.lineTo(cx + 3, cy + 1); ctx.stroke();
+    ctx.fillStyle = '#e8434f'; ctx.beginPath(); ctx.arc(cx - 6, cy - 7, 3.2, 0, 7); ctx.arc(cx + 6, cy - 7, 3.2, 0, 7); ctx.fill();
+    if (ring) { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.8; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const a0 = -Math.PI / 2 + s * (.5 + i * .4); ctx.beginPath(); ctx.moveTo(cx + Math.cos(a0) * 13, cy + Math.sin(a0) * 13); ctx.lineTo(cx + Math.cos(a0) * 20, cy + Math.sin(a0) * 20); ctx.stroke(); } }
+    ctx.restore();
+  });
+}
+function drawLowerProps(t) {
+  inLayer(.85, () => { for (const [x, y] of POSTS_L) if (Math.abs(x - CAM.x) < 800) drawPost(ctx, x, y, [165, 210, 255], .75, 40); });
+  if (Math.abs(2300 - CAM.x) < 900) { const b = blockState(t); inLayer(.05, () => drawStoneBlock(ctx, b.x, b.y, BLK.w, BLK.h, b.rot)); }
+  inLayer(WALK, () => {
+    if (Math.abs(3460 - CAM.x) < 800) {
+      drawGantry(ctx, 3292, 3612, -780, -450);
+      for (const cr of CRATES_L) drawArmCrate(ctx, cr.px, cr.py, cr.L, cr.f(t), [165, 210, 255]);
+    }
+    if (t > 35.8) { const k = easeOut(clamp((t - 35.8) / .12)); drawFlag(ctx, 4892, -1810 - 40 * (1 - k), t); }
+  });
+}
+
+// ---------- characters ----------
+function drawTalent(t) {
+  const st = tlState(t);
+  inLayer(KU, () => {
+    if (st.ghosts) for (const gh of st.ghosts) { ctx.save(); ctx.globalAlpha = gh.a; drawMan(ctx, gh.x, gh.y, S_MAN, gh.P, { anchor: gh.feet ? 'feet' : 'hip', col: '#ffd76a', glow: 'rgba(255,200,80,.9)', glowBlur: 9, outline: 'rgba(0,0,0,0)' }); ctx.restore(); }
+    const o = Object.assign({ anchor: st.anchor, dir: st.dir }, TL_OPT);
+    if (st.glow > .05) { o.glow = `rgba(255,205,90,${Math.min(1, st.glow)})`; o.glowBlur = 4 + 10 * st.glow; }
+    if (st.crown) o.frontProp = (c, g) => drawCrown(c, g.head[0], g.head[1] - MR.head * .72, .95, 0);
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, o);
+    if (st.glow > .3) {
+      const h = rigPt(st, 0, [0, -14]);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(h[0], h[1], 4, h[0], h[1], 80); g.addColorStop(0, `rgba(255,210,110,${.2 * st.glow})`); g.addColorStop(1, 'rgba(255,210,110,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], 80, 0, 7); ctx.fill(); ctx.restore();
+      for (let i = 0; i < 4; i++) { const ph = (t * 1.3 + i / 4) % 1, a = Math.sin(ph * Math.PI) * st.glow; twinkle(ctx, h[0] + (hash(i * 7 + Math.floor(t * 1.3 + i / 4)) - .5) * 70, h[1] + (hash(i * 3 + Math.floor(t * 1.3 + i / 4)) - .5) * 90, 4 + 3 * a, a); }
+    }
+    const cs = crownState(t); if (cs) drawCrown(ctx, cs.x, cs.y, 1.4, cs.rot);
+  });
+  return st;
+}
+function drawHW(t) {
+  const st = hwState(t);
+  inLayer(WALK, () => {
+    if (st.ghosts) for (const gh of st.ghosts) { ctx.save(); ctx.globalAlpha = gh.a; drawMan(ctx, st.x + gh.dx, st.y + gh.dy, S_MAN, gh.P, { col: '#ffffff', glow: 'rgba(255,255,255,.8)', glowBlur: 8, outline: 'rgba(255,255,255,0)' }); ctx.restore(); }
+    const o = Object.assign({ anchor: st.anchor, dir: st.dir }, HW_OPT);
+    if (st.glow > 0) { o.glowBlur = 7 + 12 * st.glow; o.glow = 'rgba(255,255,255,1)'; }
+    drawMan(ctx, st.x, st.y, S_MAN, st.P, o);
+    if (st.glow > 0) {
+      const h = manXform(st.x, st.y, S_MAN, st.P, { anchor: st.anchor }, [0, -14]);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(h[0], h[1], 4, h[0], h[1], 90); g.addColorStop(0, `rgba(255,255,255,${.16 * st.glow})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], 90, 0, 7); ctx.fill(); ctx.restore();
+    }
+  });
+  return st;
+}
+
+// ---------- world FX ----------
+function fxWorld(t, hw, tl) {
+  inLayer(KU, () => {
+    // gold sparkles along Talent's flips and jumps
+    for (const [a, b] of [[.12, .6], [1.45, 1.95], [2.55, 3.2], [22.8, 24.0]]) if (t > a && t < b + .5) {
+      for (let ts = Math.floor(t / .05) * .05 - .45; ts <= t; ts += .05) {
+        if (ts < a || ts > b) continue;
+        const s = tlState(ts), p = rigPt(s, 0, [0, -10]), age = t - ts, k = age / .45;
+        twinkle(ctx, p[0] + (hash(ts * 13) - .5) * 30, p[1] + (hash(ts * 7) - .5) * 40 + age * 30, 6 * (1 - k) + 2, 1 - k);
+      }
+    }
+    burst(ctx, 1420, -632, t - 3.2, 18, 41, ['#ffd76a', '#fff1c0'], 170, 150, 2, .5, 'spark');
+    dustPuff(ctx, 1420, -630, t - 3.2, 1.1, .6, 42, '230,215,170');
+    dustPuff(ctx, 1540, -660, t - 3.88, 1.4, .6, 43, '240,230,200');            // hammock appears (poof)
+    // Zzz
+    if (tl.sleep && t > 4.6) {
+      const h = headWorld(tl, 0);
+      ctx.save(); ctx.font = '16px SansBold'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+      for (let i = 0; i < 3; i++) { const ph = (t * .55 + i / 3) % 1, a = Math.sin(ph * Math.PI); ctx.save(); ctx.translate(h[0] + 6 + 26 * ph + Math.sin(ph * 6) * 4, h[1] - 14 - 54 * ph); ctx.scale(.7 + ph, .7 + ph); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3; ctx.strokeText('z', 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillText('z', 0, 0); ctx.restore(); }
+      ctx.restore();
+    }
+    dustPuff(ctx, 1565, -630, t - 22.15, 1, .6, 44);
+    // glow sputters out mid-air
+    { const p = [2478, -630 - 120]; smokePuff(ctx, p[0], p[1], t - 24.38, .8, 1.2, 45); burst(ctx, p[0], p[1], t - 24.36, 12, 46, ['#ffd76a', '#b0a070'], 80, 300, 1.8, .7, 'spark'); }
+    // lands in the pit
+    starFlash(ctx, 2480, -484, t - 24.68, .9, .25, '255,230,170');
+    dustPuff(ctx, 2480, -480, t - 24.68, 1.5, .9, 47);
+  });
+  inLayer(WALK, () => {
+    dustPuff(ctx, 90, 0, t - .02, .6, .5, 1);
+    starFlash(ctx, 806, 0, t - 2.25, .8, .25);                     // grabs the edge
+    // sprint sparks
+    if (t > 8.5 && t < 11.3) for (let ts = Math.floor(t / .07) * .07 - .42; ts <= t; ts += .07) {
+      if (ts < 8.5 || ts > 10.9) continue;
+      const x = lerp(1370, 2000, (ts - 8.5) / 2.5);
+      burst(ctx, x - 8, -332, t - ts, 5, Math.round(ts * 100), ['#ffffff', '#ffe8a0', '#bfe3ff'], 150, 420, 1.8, .4, 'spark');
+    }
+    // block pushes scrape dust, then it falls and fills the gap
+    PUSHES.concat([15.30]).forEach((p, i) => { const b = blockState(p + .15); dustPuff(ctx, b.x + 60, -330, t - p, .7, .5, 60 + i, '170,175,190'); });
+  });
+  inLayer(.5, () => {
+    starFlash(ctx, 2480, -330, t - 16.37, 1.6, .35, '255,245,225');
+    dustPuff(ctx, 2480, -330, t - 16.37, 2.4, 1.1, 70);
+    burst(ctx, 2480, -330, t - 16.37, 18, 71, ['#8b92aa', '#c4c9d8', '#5d6377'], 200, 520, 2.6, .6, 'chunk');
+  });
+  inLayer(WALK, () => {
+    starFlash(ctx, 3392, -565, t - 20.27, 1.1, .3);
+    starFlash(ctx, 3452, -555, t - 21.62, 1.1, .3);
+    dustPuff(ctx, 3330, -450, t - 20.5, 1, .7, 8);
+    dustPuff(ctx, 3420, -450, t - 21.88, 1, .7, 9);
+    dustPuff(ctx, 4830, -1810, t - 35.3, .9, .7, 10);
+    starFlash(ctx, 4892, -1812, t - 35.9, .9, .3, '255,225,140');
+    dustPuff(ctx, 4892, -1810, t - 35.9, 1, .6, 11);
+    // lightning hits the tower right next to him
+    burst(ctx, 4806, -1560, t - 31.17, 22, 81, ['#ffffff', '#bfe3ff'], 240, 420, 2.2, .5, 'spark');
+    burst(ctx, 4806, -1560, t - 31.17, 10, 82, ['#3a3e4c', '#6c7390'], 150, 520, 2.4, .7, 'chunk');
+    starFlash(ctx, 4806, -1560, t - 31.17, 1.6, .4, '230,240,255');
+  });
+}
+
+// ---------- screen overlays ----------
+function drawLabel(text, x, y, alpha, extra = 0) {
+  ctx.save(); ctx.font = '23px SansBold'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const sp = 1.6, chars = text.split(''), ws = chars.map(ch => ctx.measureText(ch).width);
+  const tot = ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+  if (x > 0 && x < LW) x = clamp(x, tot / 2 + 10, LW - tot / 2 - 10 - extra);
+  let cx = x - tot / 2;
+  chars.forEach((ch, i) => {
+    if (ch !== ' ') {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(cx + ws[i] / 2, y);
+      ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1.5;
+      ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 3; ctx.strokeText(ch, -ws[i] / 2, 0);
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.fillStyle = '#ffffff'; ctx.fillText(ch, -ws[i] / 2, 0);
+      ctx.restore();
+    }
+    cx += ws[i] + sp;
+  });
+  ctx.restore();
+  return [x - tot / 2, x + tot / 2];
+}
+function drawBubble(text, x, y, age, life) {
+  if (age < 0 || age > life) return;
+  const k = easeBack(clamp(age / .16)), a = 1 - smooth(life - .15, life, age);
+  ctx.save(); ctx.font = '25px SansBold';
+  const w = ctx.measureText(text).width + 28, h = 40;
+  const bx = clamp(x, w / 2 + 8, LW - w / 2 - 8);
+  ctx.globalAlpha = a; ctx.translate(bx, y); ctx.scale(k, k);
+  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#ffffff'; rr(ctx, -w / 2, -h, w, h, 10); ctx.fill();
+  const tx = clamp(x - bx, -w / 2 + 14, w / 2 - 14);
+  ctx.beginPath(); ctx.moveTo(tx - 7, -1); ctx.lineTo(tx + 7, -1); ctx.lineTo(tx, 10); ctx.closePath(); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = '#111318'; ctx.lineWidth = 2; rr(ctx, -w / 2, -h, w, h, 10); ctx.stroke();
+  ctx.fillStyle = '#111318'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, -h / 2 + 1);
+  ctx.restore();
+}
+function drawRain(t) {
+  const a = smooth(28.6, 29.4, t) * (1 - smooth(35.0, 35.9, t));
+  if (a <= 0) return;
+  ctx.save(); ctx.strokeStyle = `rgba(190,200,225,${.35 * a})`; ctx.lineWidth = 1.2;
+  for (let i = 0; i < 160; i++) {
+    const sx = hash(i * 3.3) * 820 - 50, sp = 1500 + 700 * hash(i * 1.7), ph = hash(i * 5.1);
+    const y = ((t * sp / 1400 + ph) % 1) * 1460 - 90, x = sx - y * .12;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 34); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawBolt(t, t0, tx, ty, seed) {
+  const age = t - t0;
+  if (age < 0 || age > .42) return 0;
+  const fl = age < .08 ? 1 : age < .14 ? .3 : age < .22 ? .9 : clamp(1 - (age - .22) / .2);
+  const R = rng(seed + Math.floor(age / .07));
+  const pts = [[tx + (R() - .5) * 120, -20]];
+  const n = 12;
+  for (let i = 1; i <= n; i++) { const k = i / n; pts.push([lerp(pts[0][0], tx, k) + (i < n ? (R() - .5) * 60 : 0), lerp(-20, ty, k)]); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineJoin = 'round';
+  for (const [w, c] of [[16, `rgba(170,190,255,${.25 * fl})`], [7, `rgba(210,225,255,${.6 * fl})`], [2.6, `rgba(255,255,255,${fl})`]]) {
+    ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts) ctx.lineTo(p[0], p[1]); ctx.stroke();
+  }
+  ctx.strokeStyle = `rgba(230,238,255,${.7 * fl})`; ctx.lineWidth = 1.6; ctx.beginPath();
+  let b = pts[5]; ctx.moveTo(b[0], b[1]); for (let i = 0; i < 4; i++) { b = [b[0] + 18 + R() * 20, b[1] + 22 + R() * 18]; ctx.lineTo(b[0], b[1]); } ctx.stroke();
+  ctx.restore();
+  return fl;
+}
+function speedLines(a, dirX, t, n = 26, warm = false) {
+  if (a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const ph = (t * (1.6 + hash(i * 3.7)) + hash(i)) % 1, y = 120 + hash(i * 9.1) * 1000, L = 30 + 60 * hash(i * 1.3);
+    const x = dirX > 0 ? LW + 60 - ph * (LW + 220) : -160 + ph * (LW + 220);
+    ctx.strokeStyle = warm && i % 3 === 0 ? `rgba(255,170,80,${(.22 + .3 * hash(i * 5.5)) * a})` : `rgba(255,255,255,${(.18 + .3 * hash(i * 5.5)) * a})`;
+    ctx.lineWidth = 1.2 + 1.6 * hash(i * 2.2); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * dirX, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawProgress(t, hw, tl) {
+  const x0 = 96, x1 = 610, y = 84, done = t > 35.3;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12;
+  ctx.fillStyle = 'rgba(12,13,19,.8)'; rr(ctx, x0 - 52, y - 34, x1 - x0 + 104, 68, 18); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = done ? 'rgba(255,214,110,.95)' : 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; rr(ctx, x0 - 52, y - 34, x1 - x0 + 104, 68, 18); ctx.stroke();
+  // start + finish flags
+  ctx.fillStyle = '#9aa2b8'; ctx.font = '15px SansBold'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('GO', x0 - 28, y + 1);
+  { const fx = x1 + 22, fy = y - 13; ctx.fillStyle = '#d8dce6'; ctx.fillRect(fx - 9, fy, 2.4, 28);
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++) { ctx.fillStyle = (r + q) % 2 ? '#111' : '#fff'; ctx.fillRect(fx - 6.6 + q * 5, fy + r * 5, 5, 5); } }
+  // track
+  ctx.fillStyle = '#2a2d3a'; rr(ctx, x0, y - 4, x1 - x0, 8, 4); ctx.fill();
+  const ph = progress(hw.x), pt = progress(tl.x);
+  ctx.fillStyle = done ? '#ffd76a' : '#ffffff'; rr(ctx, x0, y - 4, (x1 - x0) * ph, 8, 4); ctx.fill();
+  // markers: Talent (gold + crown) behind, Hard Work (white) in front
+  const mk = (p, col, ring, crown, pulse) => {
+    const x = lerp(x0, x1, p);
+    if (pulse > 0) { ctx.strokeStyle = `rgba(255,255,255,${pulse})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 14 + (1 - pulse) * 22, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = '#0d0e13'; ctx.beginPath(); ctx.arc(x, y, 13.5, 0, 7); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill();
+    ctx.strokeStyle = ring; ctx.lineWidth = 2; ctx.stroke();
+    if (crown) drawCrown(ctx, x, y - 14, .9, 0);
+  };
+  const tz = tl.sleep ? 'z' : '';
+  mk(pt, '#ffd34d', '#fff2b0', 1, 0);
+  if (tz) { ctx.font = '14px SansBold'; ctx.fillStyle = '#ffffff'; ctx.fillText('z', lerp(x0, x1, pt) + 14, y - 16 + Math.sin(t * 3) * 2); }
+  mk(ph, '#ffffff', done ? '#ffd34d' : '#aeb6cc', 0, t > OVERTAKE ? 1 - clamp((t - OVERTAKE) / .5) : 0);
+  ctx.restore();
+}
+function drawQuote(t) {
+  const a0 = 35.85;
+  if (t < a0) return;
+  const shade = smooth(a0, a0 + .3, t);
+  const g = ctx.createLinearGradient(0, 860, 0, 1200); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.35, `rgba(0,0,0,${.55 * shade})`); g.addColorStop(1, `rgba(0,0,0,${.7 * shade})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 860, LW, 420);
+  const line = (txt, y, size, col, t0, font = 'Anton') => {
+    const k = clamp((t - t0) / .18); if (k <= 0) return;
+    ctx.save(); ctx.translate(LW / 2, y); const s = easeBack(k); ctx.scale(s, s); ctx.globalAlpha = clamp(k * 2);
+    ctx.font = `${size}px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(0,0,0,.9)'; ctx.lineWidth = size * .14; ctx.strokeText(txt, 0, 0);
+    if (col !== '#ffffff') { ctx.shadowColor = col; ctx.shadowBlur = 16; }
+    ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore();
+  };
+  line('HARD WORK', 975, 76, '#ffffff', a0);
+  line('BEATS TALENT', 1055, 76, '#ffd34d', a0 + .2);
+  line("when talent doesn't work hard", 1128, 30, '#ffffff', a0 + .45, 'SansBold');
+}
+
+// ---------- frame ----------
+function render(t) {
+  ctx.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  const cam = camera(t); CAM = { x: cam.x, y: cam.y, z: cam.z * ZB };
+  drawBackground(ctx, CAM, t);
+  ctx.save();
+  ctx.translate(CX, CY); ctx.scale(CAM.z, CAM.z); ctx.translate(-CAM.x, -CAM.y);
+  const v0 = CAM.x - CX / CAM.z - 60, v1 = CAM.x + (LW - CX) / CAM.z + 60;
+  inLayer(1, () => { drawSurfaces(ctx, SURF_U, t, [v0 - O[0], v1 - O[0]], true); drawUpperProps(t); });
+  const tl = drawTalent(t);
+  if (t > 4.15 && t < 21.95 && Math.abs(1540 - CAM.x) < 800) inLayer(KU, () => drawHammockLip(ctx, HAMMOCK.x0, HAMMOCK.x1, -630, tlState(t).sleep || 0));
+  drawSurfaces(ctx, SURF_L, t, [v0, v1], false);
+  drawLowerProps(t);
+  const hw = drawHW(t);
+  fxWorld(t, hw, tl);
+  ctx.restore();
+
+  const hh = toScreen(...headWorld(hw, WALK));
+  drawLabel('HARD WORK', hh[0], hh[1] - 24, 1);
+  const th = toScreen(...headWorld(tl, KU)), crownUp = tl.crown ? 12 : 0;
+  drawLabel('TALENT', th[0], th[1] - 24 - crownUp, 1);
+  for (const [t0, t1, txt] of BUBBLES) drawBubble(txt, th[0], th[1] - 64 - crownUp, t - t0, t1 - t0);
+  drawRain(t);
+  speedLines(smooth(.75, .9, t) * (1 - smooth(1.4, 1.6, t)) * .6, 1, t, 16, true);
+  speedLines(smooth(8.55, 8.75, t) * (1 - smooth(10.75, 10.95, t)), 1, t, 28);
+  speedLines(smooth(22.8, 23.0, t) * (1 - smooth(23.9, 24.05, t)), 1, t, 24, true);
+  { const c0 = camera(t - .03), c1 = camera(t + .03), v = (c1.x - c0.x) / .06 * cam.z;
+    if (Math.abs(v) > 1800) speedLines(clamp((Math.abs(v) - 1800) / 3000) * 1.4, v > 0 ? 1 : -1, t * 3, 40); }
+  // lightning
+  let fl = 0;
+  { const p = toScreen(4806 + O[0] * WALK, -1560 + O[1] * WALK); fl = Math.max(fl, drawBolt(t, 31.17, p[0], p[1], 5)); }
+  { const p = toScreen(4890, -1810); fl = Math.max(fl, drawBolt(t, 34.08, p[0], p[1], 9)); }
+  if (fl > 0) { ctx.fillStyle = `rgba(225,232,255,${.55 * fl})`; ctx.fillRect(0, 0, LW, LH); }
+  // light from above at the end
+  const gl = smooth(35.2, 36.2, t);
+  if (gl > 0) {
+    const p = toScreen(...headWorld(hw, WALK));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(p[0], p[1] + 30, 10, p[0], p[1] + 30, 260); g.addColorStop(0, `rgba(255,245,220,${.32 * gl})`); g.addColorStop(1, 'rgba(255,245,220,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
+    const lg = ctx.createLinearGradient(0, 0, 0, p[1] + 60);
+    lg.addColorStop(0, `rgba(255,248,225,${.22 * gl})`); lg.addColorStop(1, 'rgba(255,248,225,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(p[0] - 70, 0); ctx.lineTo(p[0] + 70, 0); ctx.lineTo(p[0] + 34, p[1] + 60); ctx.lineTo(p[0] - 34, p[1] + 60); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  const vg = ctx.createRadialGradient(LW / 2, LH * .48, LH * .3, LW / 2, LH * .5, LH * .78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, LW, LH);
+  drawProgress(t, hw, tl);
+  drawQuote(t);
+}
+window.render = render;
+window.ready = document.fonts.load('40px Anton').then(() => document.fonts.load('700 12px Oswald')).then(() => document.fonts.load('20px SansBold')).then(() => true);
+</script>
+</body></html>
