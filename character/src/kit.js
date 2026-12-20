@@ -71,7 +71,7 @@ function makeKit(X) {
     if (age > .85) { X.fillStyle = 'rgba(120,110,130,.12)'; X.fillRect(cx - R, cy - R, R * 2, R * 2); }
     X.restore();
     X.beginPath(); X.arc(cx, cy, R, 0, 7); X.strokeStyle = P.ink; X.lineWidth = OL; X.stroke();
-    tuft(cx, cy, yaw, age);
+    tuft(cx, cy, yaw, age, o.sway || 0);
     if (Math.cos(yaw) < -.5) return; // затылок
     const proj = (th, lat) => ({ x: cx + R * Math.sin(th) * Math.cos(lat), y: cy + R * Math.sin(lat), f: Math.cos(th) * Math.cos(lat) });
     // румянец и веснушки
@@ -81,7 +81,8 @@ function makeKit(X) {
       X.fillStyle = P.freckle; for (const [dx, dy] of [[-4, 0], [4, 0], [0, -5]]) { X.beginPath(); X.arc(c.x + dx * c.f, c.y + dy, 1.9, 0, 7); X.fill(); }
     }
     // глаза и брови
-    const lid = { neutral: 0, joy: 0, shock: 0, determined: .32, sad: .12, angry: .28, tired: .5, smirk: .38 }[ex] || 0;
+    let lid = { neutral: 0, joy: 0, shock: 0, determined: .32, sad: .12, angry: .28, tired: .5, smirk: .38 }[ex] || 0;
+    if (o.blink && ex !== 'joy') lid = lid + (1.02 - lid) * o.blink;
     const tilt = { neutral: 0, joy: -.2, shock: -.5, determined: .55, sad: -.75, angry: 1, tired: -.1, smirk: 0 }[ex] || 0;
     const raise = { shock: 9, sad: 3, joy: 4, smirk: 0 }[ex] || 0;
     for (const s of [-1, 1]) {
@@ -125,6 +126,10 @@ function makeKit(X) {
     else if (ex === 'smirk') { X.beginPath(); X.moveTo(mx - mw * .9, my + 1); X.quadraticCurveTo(mx + mw * .2, my + 4, mx + mw * 1.1, my - 4); X.stroke(); }
     else if (ex === 'determined' || ex === 'tired') { X.beginPath(); X.moveTo(mx - mw * .7, my + 1); X.lineTo(mx + mw * .7, my + 1); X.stroke(); }
     else { X.beginPath(); X.moveTo(mx - mw * .55, my); X.quadraticCurveTo(mx, my + 4, mx + mw * .55, my); X.stroke(); }
+    if (o.sweat) { // капли пота
+      for (const [th, la, k] of [[yaw + 1.05, -.35, 1], [yaw - 1.0, -.15, .8]]) { const c = proj(th, la); if (c.f < .05) continue; const yy = c.y + ((o.sweatT || 0) * 40 * k) % 26;
+        X.beginPath(); X.moveTo(c.x, yy - 8 * k); X.quadraticCurveTo(c.x + 6 * k, yy + 2, c.x, yy + 5 * k); X.quadraticCurveTo(c.x - 6 * k, yy + 2, c.x, yy - 8 * k); X.fillStyle = '#bfe6ff'; X.fill(); X.strokeStyle = P.ink; X.lineWidth = 2; X.stroke(); }
+    }
     // урон со временем: царапины → пластырь
     if (age > .3) {
       const c = proj(yaw - .25, -.45); X.strokeStyle = P.scratch; X.lineWidth = 2.4;
@@ -134,12 +139,12 @@ function makeKit(X) {
       const c = proj(yaw + .62, .05); if (c.f > .2) { X.save(); X.translate(c.x, c.y); X.rotate(-.5); X.beginPath(); X.roundRect(-14 * c.f, -5, 28 * c.f, 10, 3); X.fillStyle = P.tape; X.fill(); X.strokeStyle = P.ink; X.lineWidth = 2.4; X.stroke(); X.fillStyle = 'rgba(0,0,0,.25)'; for (const dx of [-5, 0, 5]) { X.beginPath(); X.arc(dx * c.f, 0, 1, 0, 7); X.fill(); } X.restore(); }
     }
   }
-  function tuft(cx, cy, yaw, age) { // вихор из трёх прядей
+  function tuft(cx, cy, yaw, age, sway) { // вихор из трёх прядей
     const bx = cx + R * .2 * Math.sin(yaw + .35), by = cy - R * .97;
     X.strokeStyle = P.ink; X.lineWidth = 4.6; X.lineCap = 'round';
     const droop = age > .85 ? 1 : 0;
     [[-.55, 15], [.05, 24], [.6, 16]].forEach(([a, l], i) => {
-      const aa = a + Math.sin(yaw) * .15 + (droop && i === 1 ? 1.6 : 0);
+      const aa = a + Math.sin(yaw) * .15 + (droop && i === 1 ? 1.6 : 0) + sway * (1 + i * .25);
       const ex = bx + Math.sin(aa) * l, ey = by - Math.cos(aa) * l;
       X.beginPath(); X.moveTo(bx + (i - 1) * 3, by + 2); X.quadraticCurveTo(bx + Math.sin(aa) * l * .3 - 3, by - Math.cos(aa) * l * .8, ex, ey); X.stroke();
     });
@@ -195,7 +200,7 @@ function makeKit(X) {
     if (front3q) { arm(V.shF, SH_Y + 6, aF[0], aF[1], o, true); leg(V.hpF, HIP_Y, lF[0], lF[1], V.shoe, true); leg(V.hpN, HIP_Y, lN[0], lN[1], V.shoe, false); }
     else { leg(V.hpN, HIP_Y, lN[0], lN[1], 0, false); leg(V.hpF, HIP_Y, lF[0], lF[1], 0, false); }
     torso(V, o);
-    X.save(); X.translate(V.hx, HEAD_Y); X.rotate(o.headTilt || 0); head(0, 0, Object.assign({}, o, { yaw: V.yaw })); X.restore();
+    X.save(); X.translate(V.hx, HEAD_Y); X.rotate(o.headTilt || 0); head(0, 0, Object.assign({}, o, { yaw: o.headYaw != null ? o.headYaw : V.yaw })); X.restore();
     if (front3q) arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, true);
     else { arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, !back); arm(V.shF, SH_Y + 6, aF[0], aF[1], o, false, back); }
     X.restore();

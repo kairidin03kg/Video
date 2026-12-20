@@ -1,0 +1,21 @@
+// node video_kit/render.js [full|preview]  — кадры в video_kit/frames/
+const { chromium } = require(require.resolve('playwright', { paths: [process.cwd(), __dirname, '/home/user/Video/project'] }));
+const path = require('path'), fs = require('fs'), { execSync } = require('child_process');
+const mode = process.argv[2] || 'full';
+(async () => {
+  const dur = {}; for (let i = 0; i < 10; i++) dur[i] = +execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 ${__dirname}/vo/vo_${i}.wav`).toString();
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  p.on('pageerror', e => console.log('ERR', e.message));
+  await p.goto('file://' + path.resolve(__dirname, 'index.html') + '?render'); await p.evaluate(d => { window.VODUR = d; return window.ready(); }, dur);
+  const dir = path.join(__dirname, mode === 'full' ? 'frames' : 'preview'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
+  const list = mode === 'full' ? [...Array(900).keys()] : process.argv.slice(3).map(Number);
+  let last = -1;
+  for (let i = 0; i <= Math.max(...list); i++) { // всегда по порядку: пружины и события
+    const want = list.includes(i);
+    const d = await p.evaluate(([i, w]) => w ? window.frame(i) : (window.frame(i), ''), [i, want]);
+    if (want) fs.writeFileSync(path.join(dir, `f${String(i).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
+    if (mode === 'full' && i % 100 === 0) console.log('frame', i);
+  }
+  fs.writeFileSync(path.join(__dirname, 'events.json'), JSON.stringify(await p.evaluate(() => window.EV)));
+  await b.close(); console.log('done');
+})();
