@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Тоша — модельный лист</title>
+<style>
+@font-face{font-family:Pangolin;src:url(../../project/fonts/pangolin-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF;}
+@font-face{font-family:Pangolin;src:url(../../project/fonts/pangolin-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2014,U+00AB,U+00BB;}
+html,body{margin:0;background:#111}canvas{display:block;width:100vw;max-width:177.78vh;margin:auto}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="tosha.js"></script>
+<script>
+const W = 1920, H = 1080, cv = document.getElementById('c'), X = cv.getContext('2d');
+const T = makeTosha(X), INK = TOSHA_PAL.ink;
+const txt = (s, x, y, size, col = INK, align = 'center') => { X.font = `${size}px Pangolin`; X.fillStyle = col; X.textAlign = align; X.textBaseline = 'middle'; X.fillText(s, x, y); };
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let q = Math.imul(s ^ s >>> 15, 1 | s); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; };
+function paper() { X.fillStyle = '#f5f0e6'; X.fillRect(0, 0, W, H); X.strokeStyle = 'rgba(0,0,0,.045)'; X.lineWidth = 1; for (let y = 0; y < H; y += 36) { X.beginPath(); X.moveTo(0, y); X.lineTo(W, y); X.stroke(); } }
+function panel(x, y, w, h, title) { X.beginPath(); X.roundRect(x, y, w, h, 22); X.fillStyle = 'rgba(255,255,255,.55)'; X.fill(); X.lineWidth = 3; X.strokeStyle = 'rgba(26,22,34,.18)'; X.stroke(); txt(title, x + 24, y + 34, 32, '#6a6270', 'left'); }
+
+function sheet() {
+  paper();
+  txt('ТОША', 60, 66, 92, INK, 'left');
+  txt('модельный лист · v3', 330, 78, 40, '#7a7280', 'left');
+  // палитра 60/30/10
+  const pal = [['кожа', TOSHA_PAL.skin], ['худи', TOSHA_PAL.hood], ['шарф', TOSHA_PAL.scarf], ['штаны', TOSHA_PAL.pants], ['пластырь', TOSHA_PAL.plaster], ['контур', INK]];
+  pal.forEach(([n, c], i) => { X.beginPath(); X.roundRect(1150 + i * 122, 34, 100, 54, 14); X.fillStyle = c; X.fill(); X.lineWidth = 4; X.strokeStyle = INK; X.stroke(); txt(n, 1200 + i * 122, 108, 24, '#555'); });
+  // разворот
+  panel(40, 140, 900, 640, 'разворот · голова ≈ 46% роста');
+  const ground = 730;
+  [['анфас', 0, 210], ['голова ¾', 1, 490], ['голова в профиль', 2, 770]].forEach(([n, v, x]) => { T.draw({ x, y: ground, s: .98, view: v, expr: v === 2 ? 'neutral' : 'neutral', t: 1.1, armL: .25, armR: .25, wind: .15 }); txt(n, x, ground + 34, 30); });
+  // мерка в головах
+  X.setLineDash([8, 10]); X.strokeStyle = 'rgba(26,22,34,.25)'; X.lineWidth = 2;
+  for (const y of [ground, ground - 262 * .98, ground - (262 + 226) * .98]) { X.beginPath(); X.moveTo(70, y); X.lineTo(910, y); X.stroke(); }
+  X.setLineDash([]); 
+  // эмоции
+  panel(960, 140, 920, 640, 'эмоции');
+  const ex = [['спокоен', { expr: 'neutral' }], ['радость', { expr: 'joy', blush: 1 }], ['шок', { expr: 'shock', sweat: 1 }], ['решимость', { expr: 'determined', look: [.3, 0] }], ['тревога', { expr: 'worry', sweat: 1 }], ['хитрый', { expr: 'smug', look: [.6, 0] }], ['устал', { expr: 'tired' }], ['слёзы', { expr: 'cry', headTilt: -.06 }]];
+  ex.forEach(([n, o], i) => { const x = 1080 + (i % 4) * 225, y = 430 + Math.floor(i / 4) * 300; T.bust(Object.assign({ x, y, s: .78, t: 1 }, o)); txt(n, x, y + 40, 28); });
+  // время на герое
+  panel(40, 800, 1840, 250, '');
+  txt('время на герое', 80, 925, 40, INK, 'left'); txt('трещины, выцветание, заплатки — силуэт и пластырь остаются', 80, 975, 26, '#6a6270', 'left');
+  [['сейчас', 0, 'neutral'], ['годы спустя', .45, 'tired'], ['в конце', .9, 'sad']].forEach(([n, ag, e], i) => { const x = 1060 + i * 300; T.bust({ x, y: 1040, s: .62, expr: e, age: ag, t: 1 }); txt(n, x, 842, 26, '#6a6270'); if (i) txt('→', x - 150, 960, 40, '#b0a8b6'); });
+}
+
+// ---------------- КЛЮЧЕВОЙ АРТ: крыша на рассвете ----------------
+function glow(x, y, r, c, a) { X.save(); X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.4, `rgba(${c},${a * .35})`); g.addColorStop(1, `rgba(${c},0)`); X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.restore(); }
+function city(seed, base, hMin, hMax, col, winCol, winP, blur) {
+  X.save(); if (blur) X.filter = `blur(${blur}px)`;
+  const r = rng(seed); let x = -60;
+  while (x < W + 60) {
+    const w = 70 + r() * 150, h = hMin + r() * (hMax - hMin);
+    X.fillStyle = col; X.fillRect(x, base - h, w, h + 400);
+    if (r() > .6) { X.fillRect(x + w * .4, base - h - 40 - r() * 50, 5, 90); }
+    if (r() > .75) { X.beginPath(); X.moveTo(x, base - h); X.lineTo(x + w / 2, base - h - 30); X.lineTo(x + w, base - h); X.fill(); }
+    if (winCol) for (let wy = base - h + 16; wy < base; wy += 24) for (let wx = x + 10; wx < x + w - 12; wx += 18) if (r() < winP) { X.fillStyle = winCol; X.fillRect(wx, wy, 8, 11); X.fillStyle = col; }
+    x += w + 2 + r() * 10;
+  }
+  X.restore();
+}
+function keyart() {
+  const sunX = 1560, sunY = 500;
+  // небо
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#26325f'); g.addColorStop(.38, '#6f6aa3'); g.addColorStop(.62, '#e99a86'); g.addColorStop(.74, '#ffc98f'); g.addColorStop(1, '#ffe2b0');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // кучевые облака: кластеры кругов, снизу подсвечены солнцем
+  const r = rng(3);
+  const cloud = (cx, cy, w, warm) => { const k = rng(Math.floor(cx * 7 + cy)); const blobs = []; for (let i = 0; i < 9; i++) blobs.push([cx + (k() - .5) * w, cy - k() * w * .18, w * (.12 + k() * .14)]);
+    X.save(); X.fillStyle = warm ? '#b58bb0' : '#7c76ad'; blobs.forEach(([x, y, rr]) => { X.beginPath(); X.arc(x, y, rr, 0, Math.PI * 2); X.fill(); });
+    X.beginPath(); blobs.forEach(([x, y, rr]) => { X.moveTo(x + rr, y); X.arc(x, y, rr, 0, Math.PI * 2); }); X.clip(); const lg = X.createLinearGradient(0, cy - w * .3, 0, cy + w * .2); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, warm ? 'rgba(255,190,140,.95)' : 'rgba(255,170,150,.55)'); X.fillStyle = lg; X.fillRect(cx - w, cy - w, w * 2, w * 2); X.restore();
+    X.save(); X.fillStyle = warm ? '#ffcfa0' : '#c99ab0'; X.globalAlpha = .9; X.beginPath(); X.ellipse(cx, cy + w * .08, w * .55, w * .045, 0, 0, Math.PI * 2); X.fill(); X.restore(); };
+  X.save(); X.filter = 'blur(1.5px)'; cloud(380, 230, 420, false); cloud(1000, 150, 340, false); cloud(1300, 360, 380, true); cloud(620, 420, 300, true); cloud(1780, 260, 300, false); X.restore();
+  // солнце
+  glow(sunX, sunY, 700, '255,190,120', .55); X.beginPath(); X.arc(sunX, sunY, 70, 0, Math.PI * 2); X.fillStyle = '#fff4d6'; X.fill(); glow(sunX, sunY, 220, '255,240,200', .8);
+  // город — воздушная перспектива
+  city(11, 760, 120, 300, '#c88f9a', null, 0, 4);
+  city(12, 800, 150, 380, '#a06f86', 'rgba(255,214,150,.55)', .08, 2.5);
+  city(13, 860, 180, 420, '#6c4d6e', 'rgba(255,200,120,.9)', .14, 1);
+  // дымка у горизонта
+  X.fillStyle = 'linear'; const hz = X.createLinearGradient(0, 600, 0, 900); hz.addColorStop(0, 'rgba(255,200,160,0)'); hz.addColorStop(1, 'rgba(255,200,160,.35)'); X.fillStyle = hz; X.fillRect(0, 600, W, 300);
+  // лучи
+  X.save(); X.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 7; i++) { const a = Math.PI * (.62 + i * .11); X.fillStyle = 'rgba(255,210,160,.06)'; X.beginPath(); X.moveTo(sunX, sunY); X.lineTo(sunX + Math.cos(a) * 2600, sunY + Math.sin(a) * 2600); X.lineTo(sunX + Math.cos(a + .035) * 2600, sunY + Math.sin(a + .035) * 2600); X.closePath(); X.fill(); }
+  X.restore();
+  // средний план: соседняя крыша с водонапорной башней и антенной
+  X.save(); X.lineWidth = 2.5; X.strokeStyle = '#2a1d2e';
+  X.fillStyle = '#4a3550'; X.fillRect(0, 820, 760, 300);
+  X.fillStyle = '#3c2b44'; X.beginPath(); X.roundRect(160, 600, 170, 170, 18); X.fill(); X.stroke();
+  for (const lx of [175, 230, 280, 315]) { X.beginPath(); X.moveTo(lx, 770); X.lineTo(lx - 6 + (lx > 240 ? 12 : 0), 830); X.stroke(); }
+  X.beginPath(); X.moveTo(150, 600); X.lineTo(245, 545); X.lineTo(340, 600); X.closePath(); X.fill(); X.stroke();
+  for (let y = 615; y < 770; y += 22) { X.beginPath(); X.moveTo(165, y); X.lineTo(325, y); X.strokeStyle = 'rgba(255,190,150,.18)'; X.stroke(); }
+  X.strokeStyle = '#2a1d2e'; X.beginPath(); X.moveTo(560, 830); X.lineTo(560, 430); X.stroke(); for (const [y, w] of [[460, 70], [500, 50], [540, 34]]) { X.beginPath(); X.moveTo(560 - w, y); X.lineTo(560 + w, y); X.stroke(); }
+  X.restore();
+  // провода с голубями
+  X.save(); X.strokeStyle = 'rgba(40,28,48,.8)'; X.lineWidth = 2.5;
+  const wire = (x0, y0, x1, y1, sag) => { X.beginPath(); X.moveTo(x0, y0); X.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + sag, x1, y1); X.stroke(); };
+  wire(560, 470, 1950, 380, 120); wire(560, 500, 1950, 430, 130);
+  const bird = (x, y, s) => { X.save(); X.translate(x, y); X.scale(s, s); X.fillStyle = '#3b2a40'; X.beginPath(); X.ellipse(0, -10, 16, 11, 0, 0, Math.PI * 2); X.fill(); X.beginPath(); X.arc(12, -22, 7, 0, Math.PI * 2); X.fill(); X.beginPath(); X.moveTo(-14, -8); X.lineTo(-26, -2); X.lineTo(-12, -4); X.fill(); X.restore(); };
+  bird(1180, 462, .9); bird(1240, 456, .85); bird(1420, 432, .8);
+  X.restore();
+  // передний план: наша крыша
+  X.save(); X.lineWidth = 3; X.strokeStyle = '#21162a';
+  const roof = X.createLinearGradient(0, 900, 0, H); roof.addColorStop(0, '#7a5060'); roof.addColorStop(1, '#4a2f40'); X.fillStyle = roof; X.fillRect(0, 920, W, 200);
+  for (let i = 0; i < 26; i++) { X.beginPath(); X.moveTo(i * 80, 920); X.lineTo(i * 80 - 120, H); X.strokeStyle = 'rgba(33,22,42,.25)'; X.stroke(); }
+  // парапет
+  X.strokeStyle = '#21162a'; X.fillStyle = '#9a6a72'; X.beginPath(); X.rect(-10, 880, W + 20, 46); X.fill(); X.stroke(); X.fillStyle = '#ffcf9e'; X.globalAlpha = .55; X.fillRect(-10, 880, W + 20, 7); X.globalAlpha = 1;
+  for (let x = 40; x < W; x += 150) { X.beginPath(); X.moveTo(x, 884); X.lineTo(x, 922); X.strokeStyle = 'rgba(33,22,42,.35)'; X.stroke(); }
+  // вентиляционный короб
+  X.strokeStyle = '#21162a'; X.fillStyle = '#8a7c8c'; X.beginPath(); X.roundRect(1380, 760, 260, 160, 10); X.fill(); X.stroke(); X.fillStyle = '#6e6070'; X.fillRect(1384, 840, 252, 76);
+  for (let y = 780; y < 830; y += 12) { X.beginPath(); X.moveTo(1400, y); X.lineTo(1620, y); X.strokeStyle = 'rgba(33,22,42,.4)'; X.stroke(); }
+  X.fillStyle = 'rgba(255,200,150,.5)'; X.fillRect(1384, 764, 252, 6);
+  // бельевая верёвка со шмотками
+  X.strokeStyle = '#21162a'; X.beginPath(); X.moveTo(240, 880); X.lineTo(240, 520); X.stroke(); X.beginPath(); X.moveTo(1880, 880); X.lineTo(1880, 560); X.stroke();
+  X.beginPath(); X.moveTo(240, 540); X.quadraticCurveTo(1060, 640, 1880, 580); X.stroke();
+  const shirt = (x, y, w, h, c, rot) => { X.save(); X.translate(x, y); X.rotate(rot); X.fillStyle = c; X.beginPath(); X.moveTo(-w * .22, 0); X.quadraticCurveTo(0, h * .1, w * .22, 0); X.lineTo(w * .5, h * .12); X.lineTo(w * .42, h * .32); X.lineTo(w * .3, h * .26); X.lineTo(w * .32, h); X.lineTo(-w * .3, h - 4); X.lineTo(-w * .3, h * .26); X.lineTo(-w * .42, h * .32); X.lineTo(-w * .5, h * .12); X.closePath(); X.fill(); X.stroke(); X.fillStyle = 'rgba(0,0,0,.14)'; X.fillRect(w * .05, h * .3, w * .26, h * .68); X.restore(); };
+  const sock = (x, y, c, rot) => { X.save(); X.translate(x, y); X.rotate(rot); X.fillStyle = c; X.beginPath(); X.moveTo(-12, 0); X.lineTo(12, 0); X.lineTo(12, 60); X.quadraticCurveTo(12, 82, -10, 82); X.lineTo(-34, 82); X.quadraticCurveTo(-44, 66, -22, 60); X.lineTo(-12, 56); X.closePath(); X.fill(); X.stroke(); X.fillStyle = '#fff'; X.fillRect(-11, 8, 22, 7); X.restore(); };
+  shirt(420, 566, 120, 130, '#e3d7c4', .08); sock(560, 584, '#5a86c4', .14); sock(600, 590, '#ff7a2f', .16); shirt(1300, 610, 130, 140, '#c4566a', .18); sock(1460, 606, '#f1e5c9', .2); shirt(1620, 600, 100, 110, '#3f7d6a', .22);
+  // прищепки
+  for (const x of [380, 460, 540, 580, 1250, 1350, 1440, 1480, 1590, 1650]) { X.fillStyle = '#e8b46a'; X.fillRect(x - 3, 540 + ((x - 240) / 1640) * 40 + Math.sin((x - 240) / 1640 * Math.PI) * 50 - 14, 7, 20); }
+  // горшок с растением на парапете
+  X.fillStyle = '#c0663e'; X.beginPath(); X.moveTo(1700, 880); X.lineTo(1690, 820); X.lineTo(1790, 820); X.lineTo(1780, 880); X.closePath(); X.fill(); X.stroke();
+  for (let i = 0; i < 6; i++) { X.save(); X.translate(1740, 822); X.rotate(-1.1 + i * .42); X.fillStyle = i % 2 ? '#4f9a63' : '#3f8656'; X.beginPath(); X.ellipse(0, -50, 15, 50, 0, 0, Math.PI * 2); X.fill(); X.stroke(); X.restore(); }
+  // кружка на парапете
+  X.fillStyle = '#f0ead8'; X.beginPath(); X.roundRect(1060, 836, 46, 48, 8); X.fill(); X.stroke(); X.beginPath(); X.arc(1110, 858, 13, -1.2, 1.2); X.stroke(); glow(1083, 830, 40, '255,255,255', .15);
+  X.restore();
+  // ГЕРОЙ — тёплый контровой от солнца справа
+  T.draw({ x: 830, y: 960, s: 1.32, view: 1, expr: 'smug', look: [1, -.25], t: 2.3, wind: .75, armL: .22, elbowL: .2, armR: 2.55, elbowR: 1.55, rimColor: '255,200,140', headTilt: .04 });
+  glow(1000, 450, 520, '255,180,120', .16);
+  // частицы в луче
+  const pr = rng(9); X.save(); X.globalCompositeOperation = 'lighter'; for (let i = 0; i < 90; i++) { const x = 600 + pr() * 1300, y = 200 + pr() * 700, s = 1 + pr() * 3; X.fillStyle = `rgba(255,230,190,${.2 + pr() * .5})`; X.beginPath(); X.arc(x, y, s, 0, Math.PI * 2); X.fill(); } X.restore();
+  // сверхближний передний план (DOF): размытые листья слева снизу
+  X.save(); X.filter = 'blur(10px)'; X.strokeStyle = '#1a1020'; X.lineWidth = 8; for (let i = 0; i < 4; i++) { X.save(); X.translate(40, 1120); X.rotate(-.5 + i * .3); X.fillStyle = '#2f5a3e'; X.beginPath(); X.ellipse(0, -230, 60, 230, 0, 0, Math.PI * 2); X.fill(); X.restore(); } X.restore();
+  // грейд, виньетка, зерно
+  X.save(); X.globalCompositeOperation = 'soft-light'; X.fillStyle = 'rgba(255,170,120,.35)'; X.fillRect(0, 0, W, H); X.restore();
+  const v = X.createRadialGradient(W * .55, H * .5, H * .3, W * .55, H * .5, H * 1.05); v.addColorStop(0, 'rgba(20,10,30,0)'); v.addColorStop(1, 'rgba(20,10,30,.55)'); X.fillStyle = v; X.fillRect(0, 0, W, H);
+  const id = X.getImageData(0, 0, W, H), d = id.data, nr = rng(5); for (let i = 0; i < d.length; i += 4) { const n = (nr() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; } X.putImageData(id, 0, 0);
+}
+window.render = async mode => { await document.fonts.ready; await document.fonts.load('40px Pangolin', 'Тоша'); X.setTransform(1, 0, 0, 1, 0, 0); (mode === 'keyart' ? keyart : sheet)(); return cv.toDataURL('image/png'); };
+if (!/render/.test(location.search)) window.render(/keyart/.test(location.search) ? 'keyart' : 'sheet');
+</script></body></html>

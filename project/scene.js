@@ -20,6 +20,7 @@ const spring = (dt, f = 2.2, d = 7) => dt <= 0 ? 0 : 1 - Math.exp(-d * dt) * Mat
 const wob = (dt, f = 6, d = 6) => dt <= 0 ? 0 : Math.exp(-d * dt) * Math.sin(2 * Math.PI * f * dt);
 const tw = t => Math.floor(t * 30 + 1e-6) / 30; // «на двойках»
 function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let q = Math.imul(s ^ s >>> 15, 1 | s); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
+const mixc = (a, b, k) => { const h = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16)); const A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; };
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const noise1 = (x, seed = 1) => { const i = Math.floor(x), f = x - i; const h = n => { const s = Math.sin((n + seed * 57.3) * 127.1) * 43758.5453; return s - Math.floor(s); }; const u = f * f * (3 - 2 * f); return lerp(h(i), h(i + 1), u) * 2 - 1; };
 
@@ -121,33 +122,24 @@ function drawTosha(o) {
   // голова-яйцо
   X.save(); X.translate(0, -320); X.rotate(p.headTilt); X.translate(0, 320);
   const hx0 = 0, hy0 = -428;
-  const egg = () => { X.beginPath(); X.moveTo(hx0, hy0 - 128); X.bezierCurveTo(hx0 + 78, hy0 - 128, hx0 + 108, hy0 - 30, hx0 + 104, hy0 + 30); X.bezierCurveTo(hx0 + 100, hy0 + 92, hx0 + 50, hy0 + 112, hx0, hy0 + 112); X.bezierCurveTo(hx0 - 50, hy0 + 112, hx0 - 100, hy0 + 92, hx0 - 104, hy0 + 30); X.bezierCurveTo(hx0 - 108, hy0 - 30, hx0 - 78, hy0 - 128, hx0, hy0 - 128); X.closePath(); };
-  egg(); fs(C.skin, 0);
+  const ag = p.age || 0;
+  const skin = ag ? mixc(C.skin, '#cfc7bb', ag * .8) : C.skin;
+  // голова — скруглённый квадрат («кубик тофу»), чуть шире книзу
+  const egg = () => { X.beginPath(); X.moveTo(hx0 - 80, hy0 - 118); X.lineTo(hx0 + 80, hy0 - 122); X.quadraticCurveTo(hx0 + 112, hy0 - 120, hx0 + 112, hy0 - 86); X.lineTo(hx0 + 116, hy0 + 76); X.quadraticCurveTo(hx0 + 116, hy0 + 112, hx0 + 80, hy0 + 112); X.lineTo(hx0 - 80, hy0 + 112); X.quadraticCurveTo(hx0 - 116, hy0 + 112, hx0 - 116, hy0 + 76); X.lineTo(hx0 - 112, hy0 - 82); X.quadraticCurveTo(hx0 - 112, hy0 - 116, hx0 - 80, hy0 - 118); X.closePath(); };
+  egg(); fs(skin, 0);
   X.save(); egg(); X.clip();
-  X.fillStyle = C.skinSh; ell(hx0 + 70, hy0 + 40, 70, 110, -.3); X.fill();
-  if (p.rim) { // контровой серп со стороны источника
-    const g = X.createLinearGradient(hx0 + p.rim.dx * 110, hy0 + p.rim.dy * 120, hx0 - p.rim.dx * 40, hy0 - p.rim.dy * 40);
-    g.addColorStop(0, rgba(p.rim.c, p.rim.a)); g.addColorStop(1, rgba(p.rim.c, 0));
-    X.globalCompositeOperation = 'lighter'; X.lineWidth = 34; X.strokeStyle = g; egg(); X.stroke(); X.globalCompositeOperation = 'source-over';
-  }
-  // волосы-шапочка
-  X.fillStyle = C.hair; X.beginPath(); X.moveTo(hx0 - 120, hy0 - 40);
-  for (let i = 0; i <= 8; i++) { const xx = hx0 - 110 + i * 27.5; X.lineTo(xx, hy0 - 52 + (i % 2 ? 22 : 0) + (i === 0 || i === 8 ? 40 : 0)); }
-  X.lineTo(hx0 + 130, hy0 - 140); X.lineTo(hx0 - 130, hy0 - 140); X.closePath(); X.fill();
+  X.fillStyle = ag ? mixc(C.skinSh, '#b3aa9c', ag * .8) : C.skinSh; X.beginPath(); X.moveTo(hx0 + 40, hy0 + 130); X.lineTo(hx0 + 130, hy0 + 130); X.lineTo(hx0 + 130, hy0 - 60); X.quadraticCurveTo(hx0 + 70, hy0 + 20, hx0 + 40, hy0 + 130); X.fill();
+  if (p.rim) { const g = X.createLinearGradient(hx0 + p.rim.dx * 110, hy0 + p.rim.dy * 120, hx0 - p.rim.dx * 40, hy0 - p.rim.dy * 40); g.addColorStop(0, rgba(p.rim.c, p.rim.a)); g.addColorStop(1, rgba(p.rim.c, 0)); X.globalCompositeOperation = 'lighter'; X.lineWidth = 34; X.strokeStyle = g; egg(); X.stroke(); X.globalCompositeOperation = 'source-over'; }
+  // трещины времени
+  if (ag > .2) { line([hx0 - 112, hy0 - 30, hx0 - 82, hy0 - 22, hx0 - 74, hy0 + 4, hx0 - 52, hy0 + 10], 4); }
+  if (ag > .55) { line([hx0 + 30, hy0 - 120, hx0 + 22, hy0 - 96, hx0 + 38, hy0 - 82, hx0 + 30, hy0 - 60], 4); line([hx0 + 22, hy0 - 96, hx0 + 4, hy0 - 90], 3); }
   X.restore();
-  egg(); fs(null, 6);
-  // линия чёлки поверх
-  X.beginPath(); X.moveTo(hx0 - 103, hy0 - 4);
-  for (let i = 1; i <= 8; i++) { const xx = hx0 - 110 + i * 27.5; X.lineTo(Math.min(xx, hx0 + 103), hy0 - 52 + (i % 2 ? 22 : 0) + (i === 8 ? 44 : 0)); }
-  X.lineWidth = 5; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
-  // спиральный чуб (curl: 1 — торчит пружиной, −1 — поник)
-  X.save(); X.translate(hx0 + 6, hy0 - 124);
-  X.rotate(p.curl < 0 ? -p.curl * 2.1 : 0);
-  const cl = 1 + Math.max(0, p.curl) * .9;
-  X.beginPath(); X.moveTo(0, 4);
-  for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 3.2; const r = 6 + i * .55; X.lineTo(Math.sin(a) * r * .9, -i * 1.6 * cl - Math.cos(a) * r * .5 + r * .5); }
-  X.lineWidth = 9; X.strokeStyle = INK; X.stroke(); X.lineWidth = 4; X.strokeStyle = C.hair; X.stroke();
+  egg(); fs(null, 7);
+  // фирменный знак — крестовой пластырь на углу головы (с возрастом — заплатка)
+  X.save(); X.translate(hx0 + 70, hy0 - 86); X.rotate(.6);
+  for (const r of [0, Math.PI / 2]) { X.save(); X.rotate(r); rr(-34, -11, 68, 22, 9); fs(ag > .55 ? '#9fb7c9' : '#f6c9a8', 5); X.fillStyle = 'rgba(23,21,31,.35)'; for (const d of [-14, 0, 14]) { ell(d, 0, 2.4, 2.4); X.fill(); } X.restore(); }
   X.restore();
+  if (ag > .55) { X.save(); X.translate(hx0 - 70, hy0 + 70); X.rotate(-.3); rr(-22, -16, 44, 32, 6); fs('#e8c37a', 4); line([-14, -8, 14, 8], 2); line([-14, 8, 14, -8], 2); X.restore(); }
   // лицо
   drawFace(p, hx0, hy0);
   X.restore();
@@ -687,25 +679,23 @@ function drawSheet() {
   X.setTransform(1, 0, 0, 1, 0, 0);
   X.fillStyle = '#f4efe4'; X.fillRect(0, 0, W, H);
   for (let y = 0; y < H; y += 40) line([0, y, W, y], 1, 'rgba(0,0,0,.05)');
-  txt('ТОША — модельный лист', 60, 70, 72, INK, { align: 'left' });
-  txt('яйцевидная голова · спиральный чуб · глаза-овалы с бликом · бирюзовое худи · оранжевый шарф', 62, 130, 34, '#555', { align: 'left' });
+  txt('ТОША — модельный лист v2', 60, 64, 68, INK, { align: 'left' });
+  txt('голова-«кубик» · крестовой пластырь · глаза-овалы с бликом · бирюзовое худи · длинный оранжевый шарф', 62, 120, 30, '#555', { align: 'left' });
   const poses = [
     ['спокойный', { expr: 'neutral' }],
-    ['доволен собой', { expr: 'smug', armL: 1.75, elbowL: 1.5, armR: 1.75, elbowR: 1.5 }],
-    ['счастлив', { expr: 'happy', armL: 2.9, elbowL: .2, armR: 2.9, elbowR: .2, curl: 1, blush: 1 }],
-    ['шок', { expr: 'shock', armL: 2.6, elbowL: .5, armR: 2.6, elbowR: .5, curl: 1, sweat: 1 }],
+    ['доволен', { expr: 'smug', armL: 1.75, elbowL: 1.5, armR: 1.75, elbowR: 1.5 }],
+    ['счастлив', { expr: 'happy', armL: 2.9, elbowL: .2, armR: 2.9, elbowR: .2, blush: 1 }],
+    ['шок', { expr: 'shock', armL: 2.6, elbowL: .5, armR: 2.6, elbowR: .5, sweat: 1 }],
     ['тревога', { expr: 'worry', armL: 2.35, elbowL: 1.55, armR: 2.35, elbowR: 1.55, sweat: 1 }],
     ['«ну класс»', { expr: 'deadpan', armL: .2, armR: .2 }],
-    ['грусть', { expr: 'sad', curl: -1, headTilt: -.1, armL: .1, armR: .1 }],
   ];
-  poses.forEach(([name, o], i) => {
-    const x = 160 + i * 262;
-    X.fillStyle = 'rgba(0,0,0,.12)'; ell(x, 905, 90, 14); X.fill();
-    drawTosha(Object.assign({ x, y: 900, s: .62, t: 1.3 }, o));
-    txt(name, x, 960, 34, INK);
-  });
-  const pal = [['кожа', TOSHA.skin], ['волосы', TOSHA.hair], ['худи', TOSHA.hood], ['шарф', TOSHA.scarf], ['контур', INK]];
-  pal.forEach(([n, c], i) => { rr(1340 + i * 112, 40, 90, 70, 12); fs(c, 4); txt(n, 1385 + i * 112, 132, 24, '#444'); });
-  txt('высота ≈ 4.6 головы · контур 6 px @1080p · анимация «на двойках»', W - 60, 1040, 28, '#666', { align: 'right' });
+  poses.forEach(([name, o], i) => { const x = 140 + i * 205; X.fillStyle = 'rgba(0,0,0,.12)'; ell(x, 905, 80, 12); X.fill(); drawTosha(Object.assign({ x, y: 900, s: .56, t: 1.3 }, o)); txt(name, x, 960, 30, INK); });
+  // время на герое
+  line([1330, 180, 1330, 1000], 3, 'rgba(0,0,0,.2)');
+  txt('время на герое', 1610, 210, 40, INK);
+  [['сейчас', 0, 'neutral'], ['спустя годы', .45, 'deadpan'], ['в конце', .9, 'sad']].forEach(([n, ag, e], i) => { const x = 1430 + i * 185; X.fillStyle = 'rgba(0,0,0,.12)'; ell(x, 905, 70, 10); X.fill(); drawTosha({ x, y: 900, s: .5, t: 1.3, expr: e, age: ag, armL: .15, armR: .15, wind: i * .2 }); txt(n, x, 960, 28, INK); });
+  const pal = [['кожа', TOSHA.skin], ['худи', TOSHA.hood], ['шарф', TOSHA.scarf], ['пластырь', '#f6c9a8'], ['контур', INK]];
+  pal.forEach(([n, c], i) => { rr(1340 + i * 112, 30, 90, 60, 12); fs(c, 4); txt(n, 1385 + i * 112, 112, 22, '#444'); });
+  txt('принцип: простой герой с толстым контуром 7px — детальный мир тонкой линией', W - 60, 1040, 28, '#666', { align: 'right' });
 }
 window.drawSheet = drawSheet;

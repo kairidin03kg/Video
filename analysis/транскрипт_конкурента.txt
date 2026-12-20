@@ -1,0 +1,379 @@
+[   0.00-   5.01] You just woke up from a hundred-year simulation.
+[   5.01-  15.52] You are 15 years old.
+[  15.52-  29.20] Yesterday morning, you had never been in a fight.
+[  29.20-  32.45] None of this is new to you.
+[  32.45-  35.33] The clock on the wall says you have been here for one day.
+[  35.33-  37.17] You remember a hundred years,
+[  41.33-  43.89] and you are not the one you are crying for.
+[  43.89-  45.09] Eleven thousand.
+[  45.09-  46.29] I saw the envelope.
+[  46.29-  47.33] What did yours get?
+[  47.33-  49.41] Yesterday morning, you were in the back of a truck
+[  49.41-  51.01] with 20 kids your age,
+[  51.01-  52.45] and the girl opposite wants to know
+[  52.45-  53.81] what your parents sold you for.
+[  54.45-  57.33] The big one next to her has just given his jacket away.
+[  57.33-  58.45] Nobody is crying.
+[  58.45-  59.57] They have done that already.
+[  59.57-  60.77] You can't answer her.
+[  60.77-  62.61] You don't remember who put you in this truck.
+[  62.61-  64.77] You don't remember anything before it.
+[  64.77-  66.61] Sorry, do I know you?
+[  68.05-  70.05] No, I'm Theo.
+[  70.05-  71.81] It takes him a second too long.
+[  72.61-  74.61] Then a haul with a thousand beds,
+[  74.61-  76.13] cold enough to see your breath.
+[  76.13-  77.81] They count you in like boxes.
+[  77.81-  80.29] You are the last one, number one thousand.
+[  80.93-  82.61] Run length, 24 hours.
+[  83.25-  85.33] Experience length, 100 years.
+[  85.89-  86.85] Lie still.
+[  86.85-  89.49] One day out here is 100 years in there,
+[  89.49-  91.33] and from every batch before yours,
+[  91.33-  93.01] nobody has ever woken up.
+[  93.01-  94.61] You look for the faces you know.
+[  94.61-  96.77] Theo is in the next bed, close enough to touch.
+[  98.61- 100.05] You open your eyes in a meadow,
+[ 100.05- 101.25] all thousand of you.
+[ 101.25- 103.09] Warm wind, grass to your knees,
+[ 103.09- 104.29] and it smells real.
+[ 104.29- 105.09] Somebody laughs.
+[ 105.81- 106.85] For a few minutes,
+[ 106.85- 109.17] a thousand kids think they have been let go.
+[ 109.17- 110.61] Only the sky is wrong.
+[ 110.61- 112.45] The stars stand in straight rows.
+[ 112.69- 114.77] 40 across, 25 down.
+[ 114.77- 117.17] Then, out of the empty sky, a bell.
+[ 120.29- 122.05] Everybody runs for the cliffs.
+[ 122.05- 126.24] You are slow, and then you are on the ground.
+[ 126.24- 127.68] A hand takes your wrist.
+[ 127.68- 130.00] The boy from the truck came back for you.
+[ 130.00- 131.44] The fog stays low.
+[ 131.44- 133.20] From the rock, you watch it pass.
+[ 133.20- 134.32] And when it is gone,
+[ 134.32- 136.88] so is everyone who was still in the grass.
+[ 136.88- 139.04] That night, the sky has holes in it.
+[ 139.04- 142.08] Theo counts what is left, 712.
+[ 145.10- 146.54] What the meadow does to you,
+[ 146.54- 148.06] the bed does to your body.
+[ 148.06- 149.66] A year later, to the day,
+[ 149.66- 152.06] the bell rings again with something worse.
+[ 152.06- 154.22] One bell a year, and a year to get ready.
+[ 154.86- 158.38] Out here, your whole first year took 14 minutes.
+[ 158.38- 160.30] Coffee's cold already.
+[ 160.30- 161.18] It would be.
+[ 161.18- 165.10] Every brain down there is running 36,000 times too fast.
+[ 165.10- 167.26] Normally, a brain burns about 20 watts.
+[ 167.26- 170.86] At that speed, each head gives off a thousand horsepower of heat.
+[ 170.86- 173.82] So the hall is a freezer, and the hoods are ice.
+[ 173.82- 176.30] First cycle, 288.
+[ 176.30- 177.42] That's low.
+[ 177.50- 178.62] It's material.
+[ 178.62- 179.50] Turn it up.
+[ 179.50- 180.94] Nobody looks down at the beds.
+[ 181.66- 183.42] Nobody here knows how to fight.
+[ 183.42- 185.50] So four kids nobody came for
+[ 185.50- 187.98] teach each other the one thing each of them can do.
+[ 187.98- 189.74] Mara, who knows her own price.
+[ 189.74- 191.58] Ox, who gave his jacket away.
+[ 191.58- 193.02] Theo, who came back.
+[ 193.02- 194.78] And you, who can't do anything yet.
+[ 194.78- 195.42] Which hand?
+[ 196.38- 197.58] Don't watch the stone.
+[ 197.58- 198.54] Watch me.
+[ 198.54- 199.66] You don't stop a bull.
+[ 200.22- 201.02] You agree with it.
+[ 201.58- 202.14] Sideways.
+[ 203.10- 204.22] Eyes shut.
+[ 204.22- 205.34] Where's everybody?
+[ 205.34- 206.78] You point the wrong way.
+[ 206.78- 207.74] Every time.
+[ 207.74- 209.02] So who sold you?
+[ 209.58- 210.22] I don't know.
+[ 210.86- 213.18] Theo pokes the fire and says nothing.
+[ 213.82- 214.62] Year two.
+[ 214.62- 215.50] Year three.
+[ 215.50- 217.34] You are still the one in the stream.
+[ 217.34- 219.58] Every bell, one of them drags you through.
+[ 219.58- 221.90] And every bell, the sky gets darker.
+[ 221.90- 223.50] Not for lack of practice.
+[ 223.50- 228.30] By 20, the best young violinists in one famous study had 10,000 hours of it.
+[ 228.30- 229.98] You pass that in year three.
+[ 229.98- 231.82] 43 minutes on the clock outside.
+[ 231.82- 233.18] So does everybody else in here.
+[ 233.82- 234.78] Year eight.
+[ 234.78- 236.38] Wasps as big as dogs.
+[ 236.78- 239.90] One takes aim at Theo's back and you are already moving.
+[ 239.90- 241.42] You weren't watching the dart.
+[ 241.42- 242.62] You were watching the wasp.
+[ 244.70- 247.42] For once, the hand on somebody's wrist is yours.
+[ 248.06- 249.18] Year 13.
+[ 249.18- 251.66] A rain of thorns as long as swords.
+[ 251.66- 253.42] You walk four people out between them.
+[ 254.14- 256.14] Outside, it is almost noon.
+[ 256.14- 259.26] And somebody wants to see how much the batch can take before lunch.
+[ 259.26- 261.42] He loads the heaviest thing on the list.
+[ 261.42- 262.30] Year 20.
+[ 262.30- 263.74] The bell brings a giant.
+[ 266.06- 268.14] 166 of you are left.
+[ 268.14- 269.90] And everyone runs for the caves.
+[ 269.90- 273.58] At the cave mouth, Theo counts heads and comes up one short.
+[ 273.58- 275.02] You are walking towards it.
+[ 275.02- 277.58] It plants its left foot before every blow.
+[ 277.58- 278.38] Mara's game.
+[ 278.38- 281.10] You know where every one of them is without turning around.
+[ 281.10- 281.82] Theo's.
+[ 281.82- 288.56] And when the fist comes down, ox's.
+[ 291.68- 294.24] That night, for the first time in 20 years,
+[ 294.24- 296.16] the sky doesn't lose a single star.
+[ 297.60- 298.96] They come back from lunch.
+[ 298.96- 300.64] Nobody died while they ate.
+[ 300.64- 302.08] Force doesn't thin them anymore.
+[ 302.64- 303.84] Change the variable.
+[ 303.92- 305.20] Year 26.
+[ 305.20- 307.20] The bell brings nothing you can hit.
+[ 307.20- 309.20] In the fog, just past the cliff's edge,
+[ 309.20- 311.84] stand everybody's parents saying sorry.
+[ 311.84- 314.08] 40 people walk out to them, smiling.
+[ 314.08- 315.68] Yours has no face.
+[ 315.68- 317.20] You are one step from its hand
+[ 317.20- 319.68] when Mara's fist closes on your sleeve.
+[ 319.68- 321.60] Nothing alive stands that still.
+[ 326.27- 327.87] You were watching the wrong hand.
+[ 327.87- 331.15] For the first time in 27 years, you don't train.
+[ 331.15- 331.71] What for?
+[ 332.27- 333.47] It takes us one by one.
+[ 334.03- 334.59] Which hand?
+[ 335.47- 336.99] I never worked out how she did it.
+[ 337.47- 338.99] So, I put one in both.
+[ 341.04- 341.76] You get up.
+[ 341.76- 343.76] Not because you think anyone wins this,
+[ 343.76- 346.00] because there are still people at the fire.
+[ 346.00- 347.92] Subscribing takes one second.
+[ 348.64- 350.64] In there, that's 10 hours.
+[ 352.56- 353.76] Is that a trial?
+[ 354.80- 355.44] They'll wait.
+[ 356.24- 357.44] Then the years run.
+[ 357.44- 358.64] Year 31.
+[ 358.64- 361.52] 40 pale nights, and you never stop walking.
+[ 363.52- 364.96] The bell can't touch you now,
+[ 364.96- 366.88] so it takes the people beside you.
+[ 366.88- 367.68] Still nine?
+[ 368.24- 369.20] Stubborn batch.
+[ 369.60- 370.72] Leave it running.
+[ 370.72- 372.16] It'll be dark by morning.
+[ 372.16- 373.84] Out there, one working day.
+[ 373.84- 375.36] In here, your hair is white,
+[ 375.36- 377.84] and under the ice, your face is still 15.
+[ 378.48- 379.60] Year 61.
+[ 379.60- 380.96] The mountain comes down,
+[ 380.96- 384.08] and ox holds the pass until the last of you is through.
+[ 384.08- 385.36] I'm agreeing with it.
+[ 388.62- 390.54] Nobody says when we get out anymore.
+[ 390.54- 392.14] Nobody remembers there is an out.
+[ 392.94- 394.30] Year 78.
+[ 394.30- 397.10] Two stars, two old men, one fire.
+[ 397.10- 398.94] Today's trial was aimed at you.
+[ 398.94- 400.30] Teo stepped in front of it.
+[ 400.30- 403.18] I should have told you, in the truck.
+[ 403.18- 405.42] You have to search for the word, truck.
+[ 405.42- 407.34] You were on the other side of the glass,
+[ 407.98- 409.74] shouting at him, for me.
+[ 410.30- 410.94] At who?
+[ 411.58- 417.57] A thousand came.
+[ 417.57- 420.21] Now there is one star, and it is yours.
+[ 420.21- 421.41] The bell keeps ringing,
+[ 421.41- 423.57] because nobody is there to switch it off.
+[ 423.57- 424.77] Year 99.
+[ 424.77- 427.33] It sends everything it has all at once.
+[ 427.33- 428.69] You don't get up from the fire.
+[ 430.96- 432.88] Nothing in this world ever beat you.
+[ 432.88- 433.92] Only time can.
+[ 433.92- 435.44] You have built a pile of stones
+[ 435.44- 436.96] for every star that went out,
+[ 436.96- 439.52] and you still don't know why any of you were brought here.
+[ 439.52- 440.24] I'm sorry.
+[ 440.96- 442.56] I should have saved more of you.
+[ 450.54- 451.34] You breathe in.
+[ 451.90- 454.94] You lift an old man's hands, and they are 15.
+[ 454.94- 457.98] It comes back slowly, like a street from childhood.
+[ 457.98- 458.78] A truck.
+[ 458.78- 459.50] A hall.
+[ 459.50- 461.18] A man reading out numbers.
+[ 461.18- 463.98] The machine copied 100 years onto this body.
+[ 463.98- 467.02] Every fall, every fight, every hour of training.
+[ 467.02- 468.30] Everything but age.
+[ 468.30- 470.86] So when you died of age, there was nothing to copy.
+[ 470.86- 472.06] None of it was real.
+[ 472.06- 473.34] All of it happened.
+[ 473.34- 474.94] Nobody wrote a code for this.
+[ 474.94- 476.94] Nobody ever lived a whole life in there.
+[ 476.94- 479.90] The night shift sends three guards to look at bed 1,000.
+[ 480.62- 482.86] You sit up, and you know this sky.
+[ 482.86- 484.86] 40 across, 25 down.
+[ 484.86- 485.98] You don't have to search.
+[ 485.98- 488.46] You know exactly where three stars went out.
+[ 488.46- 489.90] Mara is 15.
+[ 489.90- 492.22] Ox's feet still hang over the end of the bed,
+[ 492.22- 494.22] and Teo is where he always was.
+[ 494.22- 495.34] And arms length away.
+[ 499.44- 500.40] Leave them.
+[ 500.40- 501.52] Disposals at eight.
+[ 506.59- 508.03] You don't look at the machine.
+[ 508.03- 510.03] You haven't needed to for 70 years.
+[ 513.07- 514.19] You don't stop a bull.
+[ 514.75- 517.07] You agree with it sideways.
+[ 517.07- 518.43] You could step out of the way.
+[ 518.43- 519.95] The bed's behind you can't.
+[ 519.95- 521.23] Don't watch the stone.
+[ 521.23- 521.79] Watch me.
+[ 523.79- 524.83] Eyes shut.
+[ 524.83- 525.63] Where's everybody?
+[ 527.66- 529.98] It is over before the first of them understands it.
+[ 530.62- 531.82] Then the alarm.
+[ 531.82- 532.86] You know that sound.
+[ 532.86- 534.70] You have heard it a hundred times,
+[ 534.70- 537.02] and it always means the same thing.
+[ 537.02- 538.38] Something is coming.
+[ 538.38- 540.30] And here is the building's mistake.
+[ 540.30- 542.86] To test you, it used its own security.
+[ 542.86- 545.50] For a hundred years it showed you everything it has
+[ 545.50- 547.50] and only changed the costumes.
+[ 547.50- 548.94] Nobody dodges a bullet.
+[ 548.94- 551.50] A body needs a fifth of a second just to start moving,
+[ 551.50- 554.22] and a bullet crosses this floor in a quarter of that.
+[ 554.22- 555.90] So, like every trained fighter,
+[ 555.90- 557.74] you watch the body, never the bullet.
+[ 559.78- 561.14] Gas stays low.
+[ 561.14- 562.42] It did on your first day,
+[ 562.42- 564.58] and 40 of these once wore pale armor.
+[ 569.36- 571.20] For the first time since yesterday,
+[ 571.20- 573.28] everyone behind the glass is looking down.
+[ 574.00- 576.64] So the voice sends the last thing on the list.
+[ 576.64- 578.16] Two stories of steel.
+[ 578.16- 579.28] The last time you met it,
+[ 579.28- 581.84] it was made of stone, and you were 35.
+[ 581.84- 584.40] It planted its left foot before every blow.
+[ 584.40- 585.44] It still does.
+[ 585.44- 606.14] 80 years ago, this took everything you had.
+[ 606.14- 607.26] The bell stops.
+[ 607.26- 609.50] For the first time in a hundred years,
+[ 609.50- 610.46] nothing is coming.
+[ 611.10- 613.90] The room behind the glass is empty when you get there.
+[ 613.90- 617.02] You sit down the way you have sat down for 40 years.
+[ 617.02- 617.74] Carefully.
+[ 617.74- 620.06] This is your sky, from the other side.
+[ 620.14- 621.98] Under every star, there is a tag.
+[ 621.98- 625.18] A number, a price, and the signature of whoever took the money.
+[ 628.26- 630.34] 999 children.
+[ 630.34- 632.50] 999 prices.
+[ 632.50- 635.38] Under the last light, yours, the tag is blank.
+[ 635.38- 636.26] Nobody sold you.
+[ 636.82- 639.46] Then every screen comes on by itself.
+[ 639.46- 641.70] Yesterday, 12 minutes past six.
+[ 641.70- 643.54] You, on the free side of the glass,
+[ 643.54- 646.90] in your own clothes, shouting at somebody the camera doesn't show.
+[ 646.90- 648.90] And down in the line, looking up at you.
+[ 648.90- 649.30] Teo.
+[ 650.26- 652.66] He didn't come back in the fog for a stranger.
+[ 652.66- 655.62] He came back for the friend who was in that truck because of him.
+[ 655.62- 658.10] And he could not say so for 78 years.
+[ 658.90- 659.30] Come up.
+[ 662.50- 664.66] Somebody has been watching you since you woke.
+[ 665.38- 666.66] You look well.
+[ 666.66- 668.34] You haven't aged a day.
+[ 668.34- 670.10] Dad, that's Teo.
+[ 670.10- 670.42] Dad.
+[ 672.26- 674.50] The man with no face has one after all.
+[ 674.50- 677.22] It is in a photograph on his desk beside yours.
+[ 677.22- 679.14] I showed you my life's work.
+[ 679.14- 680.50] You called it horrible.
+[ 680.50- 682.58] And you said you would tell everyone.
+[ 682.58- 686.66] I had 999 subjects and one empty bed.
+[ 686.66- 689.22] So I took your memory and I filled the bed.
+[ 689.22- 691.54] He says it the way he would read out a result.
+[ 691.54- 693.22] I didn't single you out.
+[ 693.22- 694.58] Nobody was expected to live.
+[ 695.14- 697.38] A soldier takes 20 years to make.
+[ 697.38- 698.82] And he has one war in him.
+[ 699.38- 700.34] You took one day.
+[ 700.90- 702.98] You have 100 years of war in you.
+[ 703.54- 705.70] You are the first who ever came out.
+[ 705.70- 706.98] And you are my proof.
+[ 707.54- 708.26] Stand with me.
+[ 708.90- 712.26] Before you say no, count the men lying on the floors below us.
+[ 712.82- 714.26] You didn't ask their names either.
+[ 714.82- 716.82] So what makes you better than me?
+[ 716.82- 718.66] Don't let your friends have died for nothing.
+[ 720.62- 721.10] You're right.
+[ 721.66- 722.70] I'm no better than you.
+[ 723.26- 724.06] They were.
+[ 724.06- 729.15] I did not think we would quarrel this badly twice in one day.
+[ 729.15- 731.23] In his hand is what it was all for.
+[ 731.23- 733.95] A hundred years of training without the hundred years.
+[ 733.95- 735.23] It has never been tried.
+[ 745.30- 747.22] One blow and a pillar is gone.
+[ 747.22- 749.22] If one of those touches you, it is over.
+[ 749.78- 753.06] And he is the one thing in this building you have never met.
+[ 753.06- 754.26] He was never in there.
+[ 754.26- 756.26] So you do what dropped a giant.
+[ 756.26- 759.94] A palm, a turn, and his own blow takes him through two walls.
+[ 762.10- 762.90] It works.
+[ 762.90- 763.94] It just doesn't matter.
+[ 763.94- 765.38] You can throw him all morning.
+[ 765.38- 766.26] You can't hurt him.
+[ 766.82- 767.86] He stamps.
+[ 767.86- 770.26] The window goes and the floor goes with it.
+[ 775.86- 776.66] The hall.
+[ 776.66- 779.94] A thousand beds behind you and nowhere further back to go.
+[ 779.94- 781.62] You are breathing like a boy.
+[ 781.62- 783.30] These are a boy's lungs.
+[ 783.30- 784.82] He sees it and he is sure.
+[ 786.96- 788.88] Strength is all on his side.
+[ 788.88- 790.64] All you have is a hundred years.
+[ 791.28- 791.84] Which hand?
+[ 792.40- 792.96] Left.
+[ 792.96- 795.36] You were gone before his shoulder finishes telling you.
+[ 795.36- 796.00] Right.
+[ 796.00- 796.56] Left.
+[ 796.56- 797.28] He hits air.
+[ 798.48- 800.16] You're watching my shoulders.
+[ 800.72- 802.32] He is still a scientist.
+[ 802.32- 803.60] He changes the variable.
+[ 804.40- 808.14] And stands still.
+[ 808.70- 809.50] Eyes shut.
+[ 809.50- 811.26] You know where everybody is.
+[ 811.26- 812.78] Now he knows where you will be.
+[ 814.82- 816.26] You don't stop a bull.
+[ 816.26- 817.30] You agree with it.
+[ 817.30- 819.78] And this once, not sideways, down.
+[ 827.84- 829.12] Mara saw it coming.
+[ 829.12- 830.48] Teo knew where to stand.
+[ 830.48- 831.84] Ox put it in the floor.
+[ 831.84- 833.52] He called the material.
+[ 833.52- 835.84] The dose burns out as fast as it came.
+[ 835.84- 839.76] Half a minute flat out and a muscle's fastest fuel is four-fifths gone.
+[ 839.76- 843.84] He has been flat out since the top floor and nothing ever taught him to last.
+[ 843.84- 846.24] You wouldn't kill me.
+[ 846.24- 850.48] Father, in one whole day it is the first time he has used the word.
+[ 850.48- 850.72] No.
+[ 853.90- 855.66] There is one empty bed in the hall.
+[ 855.66- 856.30] It was yours.
+[ 856.86- 857.50] How long?
+[ 858.22- 858.78] One day.
+[ 861.90- 863.02] One day out here.
+[ 863.02- 864.46] He knows what that makes in there.
+[ 864.46- 865.66] He wrote the sum himself.
+[ 866.30- 868.14] He opens his eyes in a meadow.
+[ 868.14- 869.02] Warm wind.
+[ 869.02- 869.90] It smells real.
+[ 874.88- 877.12] On your first day, somebody came back for you.
+[ 877.76- 879.84] Ox gave his jacket away in the truck.
+[ 879.84- 881.04] You cover his feet.
+[ 881.04- 882.96] At the door, you close your eyes.
+[ 882.96- 883.76] Where's everybody?
+[ 886.80- 889.04] Outside, it is only the next morning.
+[ 889.04- 890.88] The sky has no rows in it.
+[ 890.88- 892.16] Nobody has counted this one.
+[ 894.19- 895.39] A thousand went in.
+[ 895.39- 896.59] How long would you have lasted?
