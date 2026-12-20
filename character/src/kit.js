@@ -1,9 +1,9 @@
 // Кит — герой в стиле «голова-шар + тело-палочка» (формула жанра), со своими приметами:
-// вихор из трёх прядей, веснушки-треугольники, куртка-олимпийка с номером 07, красные кеды,
+// вихор из трёх прядей, веснушки-треугольники, куртка-свободная серая футболка с 07 на спине, красные кеды,
 // оранжевый напульсник. Урон со временем — царапины и полоски пластыря.
 const KIT_PAL = {
-  skin: '#F5F0E9', skinSh: '#CBC3DA', ink: '#17151d',
-  jacket: '#2F6F8F', jacketSh: '#22526B', jacketHi: '#4F95B6', zip: '#EAE3D2',
+  skin: '#FBFBFE', skinSh: '#C8C5DE', ink: '#17151d',
+  shirt: '#A9AEBA', shirtSh: '#868B9B', shirtHi: '#C3C7D1',
   shorts: '#474959', shortsSh: '#35374A',
   shoe: '#D9443A', shoeSh: '#A8322A', sole: '#F7F3EA', sock: '#F7F3EA',
   band: '#F39A2C', freckle: '#C4876A', tape: '#EFE4CB', scratch: '#7D6E9C'
@@ -36,17 +36,16 @@ function makeKit(X) {
     const px = Math.cos(a), py = -Math.sin(a); // перпендикуляр
     const th = [h[0] + px * 8, h[1] + py * 8, 4.2];
     const c2 = [h[0] + Math.sin(a) * 4, h[1] + Math.cos(a) * 4, fist ? 8.5 : 7.5];
-    blob([[h[0], h[1], 9], c2, th], dark ? '#DCD5E4' : P.skin);
+    blob([[h[0], h[1], 9], c2, th], dark ? '#DDDBEA' : P.skin);
     X.strokeStyle = P.ink; X.lineWidth = 1.8; X.lineCap = 'round';
     if (fist) { X.beginPath(); X.arc(c2[0], c2[1], 4.5, a + 1.2, a + 2.4); X.stroke(); }
     else { const b = [c2[0] - px * 2, c2[1] - py * 2]; X.beginPath(); X.moveTo(b[0], b[1]); X.lineTo(b[0] + Math.sin(a) * 6, b[1] + Math.cos(a) * 6); X.stroke(); }
   }
   function arm(sx, sy, a1, a2, o, far, band) {
     const e = pt([sx, sy], a1, UPA), h = pt(e, a2, FOA);
-    tube([[sx, sy], e, h], 10, far ? '#DCD5E4' : P.skin);
+    tube([[sx, sy], e, h], 10, far ? '#DDDBEA' : P.skin);
     if (band) tube([pt(e, a2, FOA - 16), pt(e, a2, FOA - 10)], 12.5, P.band);
-    tube([[sx, sy], e, pt(e, a2, FOA - 26)], 19, far ? P.jacketSh : P.jacket);
-    tube([pt(e, a2, FOA - 27), pt(e, a2, FOA - 22)], 16, P.jacketSh); // манжета
+    tube([[sx, sy], pt([sx, sy], a1, UPA * .55)], 23, far ? P.shirtSh : P.shirt); // короткий рукав
     hand(h, a2, o.fist, far);
   }
   function shoe(x, y, dir, far) {
@@ -57,7 +56,7 @@ function makeKit(X) {
   }
   function leg(hx, hy, a1, a2, dir, far) {
     const k = pt([hx, hy], a1, TH), an = pt(k, a2, SN);
-    tube([[hx, hy], k, an], 12, far ? '#DCD5E4' : P.skin);
+    tube([[hx, hy], k, an], 12, far ? '#DDDBEA' : P.skin);
     tube([pt(k, a2, SN - 14), an], 13.5, P.sock);
     shoe(an[0], an[1] + 2, dir, far);
   }
@@ -161,36 +160,25 @@ function makeKit(X) {
     X.fillStyle = P.shorts; X.fill(); X.strokeStyle = P.ink; X.lineWidth = OL; X.lineJoin = 'round'; X.stroke();
     // шея
     tube([[V.hx * .5, SH_Y - 2], [V.hx * .8, HEAD_Y + R - 6]], 11, P.skin);
-    // куртка
-    torsoPath(wf, ox); X.fillStyle = P.jacket; X.fill();
+    // свободная футболка
+    torsoPath(wf, ox); X.fillStyle = P.shirt; X.fill();
     X.save(); torsoPath(wf, ox); X.clip();
-    X.fillStyle = P.jacketSh; X.beginPath(); X.moveTo(s(18), SH_Y - 10); X.lineTo(s(60), SH_Y - 10); X.lineTo(s(60), -140); X.lineTo(s(10), -140); X.closePath(); X.fill();
-    X.fillStyle = P.jacketHi; X.fillRect(s(-40), SH_Y - 8, 8 * wf, 70);
-    X.fillStyle = P.jacketSh; X.fillRect(s(-60), -166, 140, 16); // резинка низа
+    X.fillStyle = P.shirtSh; X.beginPath(); X.moveTo(s(16), SH_Y - 10); X.lineTo(s(60), SH_Y - 10); X.lineTo(s(60), -140); X.lineTo(s(8), -140); X.closePath(); X.fill();
+    X.fillStyle = P.shirtHi; X.fillRect(s(-41), SH_Y - 8, 7 * wf, 60);
     X.restore();
     torsoPath(wf, ox); X.strokeStyle = P.ink; X.lineWidth = OL; X.stroke();
-    X.strokeStyle = P.ink; X.lineWidth = 2.2; X.beginPath(); X.moveTo(s(-43), -166); X.lineTo(s(43), -166); X.stroke();
+    // складки ткани
+    X.strokeStyle = 'rgba(23,21,29,.55)'; X.lineWidth = 2; X.lineCap = 'round';
+    for (const [x1, y1, x2, y2] of [[-30, -175, -18, -158], [24, -182, 30, -160], [-6, -235, 4, -215]]) { X.beginPath(); X.moveTo(s(x1), y1); X.quadraticCurveTo(s((x1 + x2) / 2 + 3), (y1 + y2) / 2, s(x2), y2); X.stroke(); }
     if (back) {
-      X.beginPath(); X.moveTo(-27, SH_Y - 5); X.quadraticCurveTo(-30, SH_Y + 30, 0, SH_Y + 38); X.quadraticCurveTo(30, SH_Y + 30, 27, SH_Y - 5); X.closePath();
-      X.fillStyle = P.jacketSh; X.fill(); X.strokeStyle = P.ink; X.lineWidth = OL; X.stroke();
-      X.font = 'bold 40px Pangolin'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = P.zip; X.fillText('07', 0, -205);
+      X.font = 'bold 34px Pangolin'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#5E6272'; X.fillText('07', 0, -215);
+      X.strokeStyle = P.ink; X.lineWidth = 2.6; X.beginPath(); X.moveTo(-18, SH_Y - 7); X.quadraticCurveTo(0, SH_Y - 1, 18, SH_Y - 7); X.stroke();
       return;
     }
-    // воротник-стойка
-    const zx = Math.sin(V.yaw) * 40 * wf;
-    if (Math.cos(V.yaw) > .3) {
-    X.beginPath(); X.moveTo(zx - 17 * Math.max(Math.cos(V.yaw), .4), SH_Y - 8); X.quadraticCurveTo(zx, SH_Y + 10, zx + 17 * Math.max(Math.cos(V.yaw), .4), SH_Y - 8);
-    X.lineTo(zx + 13, SH_Y - 15); X.quadraticCurveTo(zx, SH_Y - 2, zx - 13, SH_Y - 15); X.closePath();
-    X.fillStyle = P.jacketSh; X.fill(); X.strokeStyle = P.ink; X.lineWidth = 2.6; X.stroke();
-    } else { X.beginPath(); X.moveTo(V.hx * .5 - 12, SH_Y - 4); X.quadraticCurveTo(V.hx * .5, SH_Y - 18, V.hx * .5 + 13, SH_Y - 6); X.fillStyle = P.jacketSh; X.fill(); X.strokeStyle = P.ink; X.lineWidth = 2.6; X.stroke(); }
-    if (Math.cos(V.yaw) > .15) {
-      X.strokeStyle = P.zip; X.lineWidth = 3; X.beginPath(); X.moveTo(zx, SH_Y + 4); X.lineTo(zx, -151); X.stroke();
-      ell(zx, SH_Y + 18, 3, 5, P.zip, P.ink, 1.6);
-      X.strokeStyle = P.ink; X.lineWidth = 2.2;
-      for (const sx of [-1, 1]) { const px = zx + sx * 26 * wf; if (Math.abs(px) < 44 * wf - 3) { X.beginPath(); X.moveTo(px - sx * 3, -205); X.lineTo(px + sx * 5, -182); X.stroke(); } }
-      // полоса-кант по рукаву/груди
-      X.strokeStyle = P.zip; X.lineWidth = 3.4; X.beginPath(); X.moveTo(s(-39), SH_Y + 26); X.lineTo(zx - 8, SH_Y + 26); X.stroke();
-    }
+    // круглый ворот
+    const cx = Math.sin(V.yaw) * 24 * wf, cw = 17 * Math.max(Math.cos(V.yaw), .45);
+    X.beginPath(); X.moveTo(cx - cw, SH_Y - 7); X.quadraticCurveTo(cx, SH_Y + 12, cx + cw, SH_Y - 7);
+    X.quadraticCurveTo(cx, SH_Y + 3, cx - cw, SH_Y - 7); X.fillStyle = P.shirtSh; X.fill(); X.strokeStyle = P.ink; X.lineWidth = 2.6; X.stroke();
   }
 
   // ---------- сборка ----------

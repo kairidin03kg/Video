@@ -19,7 +19,7 @@ function sheet() {
   paper();
   txt('КИТ', 60, 70, 96, INK, 'left');
   txt('модельный лист · голова-шар, рост 3,6 головы', 250, 82, 36, '#6f6a7a', 'left');
-  const pal = [['кожа', P.skin], ['тень', P.skinSh], ['куртка', P.jacket], ['шорты', P.shorts], ['кеды', P.shoe], ['напульсник', P.band]];
+  const pal = [['кожа', P.skin], ['тень', P.skinSh], ['футболка', P.shirt], ['шорты', P.shorts], ['кеды', P.shoe], ['напульсник', P.band]];
   pal.forEach(([n, c], i) => { X.beginPath(); X.roundRect(1150 + i * 122, 32, 100, 52, 14); X.fillStyle = c; X.fill(); X.lineWidth = 4; X.strokeStyle = INK; X.stroke(); txt(n, 1200 + i * 122, 104, 22, '#555'); });
   // разворот
   panel(40, 136, 1000, 600, 'разворот');
@@ -43,7 +43,7 @@ function sheet() {
   K.draw({ x: 520, y: gy, s: ps, view: 0, expr: 'joy', blush: 1, aF: [2.4, 3.0] }); txt('привет', 520, 1040, 24, '#6a6474');
   K.draw({ x: 680, y: gy, s: ps, view: 0, expr: 'joy', blush: 1, aN: [-2.3, -2.9], aF: [2.3, 2.9], fist: true, lift: -14, lN: [-.25, .1], lF: [.25, -.1] }); txt('победа', 680, 1040, 24, '#6a6474');
   X.strokeStyle = 'rgba(26,22,34,.12)'; X.lineWidth = 3; X.beginPath(); X.moveTo(790, 780); X.lineTo(790, 1035); X.stroke();
-  txt('время на герое', 830, 900, 36, INK, 'left'); txt('царапины → пластырь → поникший вихор;', 830, 948, 24, '#6a6474', 'left'); txt('силуэт, веснушки и куртка не меняются', 830, 980, 24, '#6a6474', 'left');
+  txt('время на герое', 830, 900, 36, INK, 'left'); txt('царапины → пластырь → поникший вихор;', 830, 948, 24, '#6a6474', 'left'); txt('силуэт, веснушки и футболка не меняются', 830, 980, 24, '#6a6474', 'left');
   [['день 1', 0, 'neutral'], ['годы спустя', .5, 'determined'], ['в конце', .9, 'tired']].forEach(([n, ag, e], i) => { const x = 1330 + i * 230; K.bust({ x, y: 920, s: .95, expr: e, age: ag }); txt(n, x, 1030, 26, '#6a6474'); if (i) txt('→', x - 115, 920, 40, '#b0a8b6'); });
 }
 
