@@ -41,7 +41,8 @@ function makeKit(X) {
     if (fist) { X.beginPath(); X.arc(c2[0], c2[1], 4.5, a + 1.2, a + 2.4); X.stroke(); }
     else { const b = [c2[0] - px * 2, c2[1] - py * 2]; X.beginPath(); X.moveTo(b[0], b[1]); X.lineTo(b[0] + Math.sin(a) * 6, b[1] + Math.cos(a) * 6); X.stroke(); }
   }
-  function arm(sx, sy, a1, a2, o, far, band) {
+  function arm(sx, sy, a1, a2, o, far, band, k) {
+    k = k || [1, 1]; const UPA = 62 * k[0], FOA = 56 * k[1];
     const e = pt([sx, sy], a1, UPA), h = pt(e, a2, FOA);
     tube([[sx, sy], e, h], 10, far ? '#DDDBEA' : P.skin);
     if (band) tube([pt(e, a2, FOA - 16), pt(e, a2, FOA - 10)], 12.5, P.band);
@@ -54,7 +55,8 @@ function makeKit(X) {
     X.beginPath(); X.roundRect(x - heel, y + 5, heel + toe, 7, 3.5); X.fillStyle = P.sole; X.fill(); X.stroke();
     if (dir > .3) { X.strokeStyle = P.sole; X.lineWidth = 2.5; X.beginPath(); X.moveTo(x + toe * .25, y - 1); X.lineTo(x + toe * .7, y - 1); X.stroke(); }
   }
-  function leg(hx, hy, a1, a2, dir, far) {
+  function leg(hx, hy, a1, a2, dir, far, kk) {
+    kk = kk || [1, 1]; const TH = 80 * kk[0], SN = 76 * kk[1];
     const k = pt([hx, hy], a1, TH), an = pt(k, a2, SN);
     tube([[hx, hy], k, an], 12, far ? '#DDDBEA' : P.skin);
     tube([pt(k, a2, SN - 14), an], 13.5, P.sock);
@@ -197,12 +199,12 @@ function makeKit(X) {
     X.translate(0, o.lift || 0);
     const front3q = o.view === 1 || o.view === 2;
     // дальние конечности
-    if (front3q) { arm(V.shF, SH_Y + 6, aF[0], aF[1], o, true); leg(V.hpF, HIP_Y, lF[0], lF[1], V.shoe, true); leg(V.hpN, HIP_Y, lN[0], lN[1], V.shoe, false); }
-    else { leg(V.hpN, HIP_Y, lN[0], lN[1], 0, false); leg(V.hpF, HIP_Y, lF[0], lF[1], 0, false); }
+    if (front3q) { arm(V.shF, SH_Y + 6, aF[0], aF[1], o, true, false, o.kaF); leg(V.hpF, HIP_Y, lF[0], lF[1], V.shoe, true, o.klF); leg(V.hpN, HIP_Y, lN[0], lN[1], V.shoe, false, o.klN); }
+    else { leg(V.hpN, HIP_Y, lN[0], lN[1], 0, false, o.klN); leg(V.hpF, HIP_Y, lF[0], lF[1], 0, false, o.klF); }
     torso(V, o);
     X.save(); X.translate(V.hx, HEAD_Y); X.rotate(o.headTilt || 0); head(0, 0, Object.assign({}, o, { yaw: o.headYaw != null ? o.headYaw : V.yaw })); X.restore();
-    if (front3q) arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, true);
-    else { arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, !back); arm(V.shF, SH_Y + 6, aF[0], aF[1], o, false, back); }
+    if (front3q) arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, true, o.kaN);
+    else { arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, !back, o.kaN); arm(V.shF, SH_Y + 6, aF[0], aF[1], o, false, back, o.kaF); }
     X.restore();
   }
   // бюст: фигура, обрезанная по грудь, голова в (x,y)
