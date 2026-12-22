@@ -149,6 +149,8 @@ export function makeHero(O = {}) {
   if (!O.noPack) for (const sx of [-1, 1]) { const s = add(chest, new RoundedBoxGeometry(.03, .26, .015, 2, .006), M.strap, 'лямки', sx * .085, .03, .11); s.rotation.x = -.12; s.rotation.z = sx * .08;
     const s2 = add(chest, new RoundedBoxGeometry(.03, .1, .015, 2, .006), M.strap, 'лямки', sx * .09, .16, .0); s2.rotation.x = 1.3; }
   // --- шея и голова
+  if (O.scarf) { const smt = toon(O.scarf); const ring = add(chest, new THREE.TorusGeometry(.105, .045, 12, 32), smt, 'шарф', 0, D.chest - .01, .0); ring.rotation.x = Math.PI / 2;
+    const tl = joint('scarfTail', chest, .05, D.chest - .02, -.1); J.scarf = tl; for (let i = 0; i < 3; i++) { const seg_ = add(tl, new THREE.BoxGeometry(.07, .08, .022), smt, 'шарф', i * .008, -.04 - i * .075, -.012 * i); seg_.rotation.z = .08; } }
   const neck = joint('neck', chest, 0, D.chest + .005, 0);
   add(neck, cap(.036, .05), M.skin, 'кожа', 0, .03, .005);
   const head = joint('head', neck, 0, .05, .012);
@@ -191,6 +193,16 @@ export function makeHero(O = {}) {
   if (O.capCol) { const cm = toon(O.capCol); add(H, new THREE.SphereGeometry(D.headR * 1.08, 40, 20, 0, Math.PI * 2, 0, Math.PI * .45), cm, 'кепка', 0, .03, -.01); const br = add(H, new THREE.CylinderGeometry(.16, .16, .018, 32, 1, false, -Math.PI * .5, Math.PI), cm, 'кепка', 0, .1, .1, 1, 1, 1.1); br.rotation.y = Math.PI; }
   if (O.beanie) { const bm = toon(O.beanie); const bh_ = add(H, new THREE.SphereGeometry(D.headR * 1.1, 40, 20, 0, Math.PI * 2, 0, Math.PI * .5), bm, 'шапка', 0, .04, -.01, 1, 1.15, 1); bh_.rotation.x = -.15;
     const rim = add(H, new THREE.TorusGeometry(D.headR * 1.07, .035, 12, 48), toon(O.beanieRim ?? O.beanie), 'шапка', 0, .05, .0); rim.rotation.x = Math.PI / 2 - .15; add(H, sph(.07, 20, 14), toon(O.pom ?? 0xffffff), 'помпон', 0, .3, -.04); }
+  if (O.animalHood) { const hm = toon(O.animalHood); const R = D.headR * 1.22; const DS = THREE.DoubleSide;
+    const sh_ = add(H, new THREE.SphereGeometry(R, 48, 32, Math.PI / 2 + 1.05, Math.PI * 2 - 2.1, 0, Math.PI * .86), hm, 'капюшон', 0, .01, -.03); sh_.material = sh_.material.clone(); sh_.material.side = DS;
+    const rim = add(H, new THREE.TorusGeometry(R * .9, .035, 12, 40), hm, 'капюшон', 0, .01, R * .42); rim.scale.set(.95, 1.08, 1);
+    if (O.ears === 'frog') for (const sx of [-1, 1]) { add(H, sph(.085, 24, 18), hm, 'глаз-капюшон', sx * .12, R * .95, .02); add(H, sph(.062, 20, 14), toon(0xffffff), 'глаз-капюшон', sx * .12, R * .98, .07); add(H, sph(.032, 16, 12), toon(0x141018), 'глаз-капюшон', sx * .12, R * .99, .12); } }
+  if (O.helmet) { const hm = toon(O.helmet); add(H, new THREE.SphereGeometry(D.headR * 1.14, 40, 20, 0, Math.PI * 2, 0, Math.PI * .5), hm, 'каска', 0, .05, -.01, 1, 1.05, 1.05);
+    const br = add(H, new THREE.TorusGeometry(D.headR * 1.12, .025, 10, 48), hm, 'каска', 0, .055, -.01); br.rotation.x = Math.PI / 2; add(H, new THREE.BoxGeometry(.03, .05, .3), hm, 'каска', 0, .28, -.02);
+    const lp = add(H, new THREE.CylinderGeometry(.05, .055, .05, 20), toon(0x3a3a44), 'фонарик', 0, .19, .2); lp.rotation.x = Math.PI / 2 - .3;
+    const ln = add(H, new THREE.CircleGeometry(.04, 20), new THREE.MeshBasicMaterial({ color: 0xfff6a0 }), 'фонарик', 0, .197, .228); ln.rotation.x = -.3; }
+  if (O.goggles) { const gm = toon(O.goggles); const band = add(H, new THREE.TorusGeometry(D.headR * 1.04, .018, 8, 48), toon(0x3a2a20), 'очки-пилот', 0, .11, 0); band.rotation.x = Math.PI / 2 - .25;
+    for (const sx of [-1, 1]) { const g = add(H, new THREE.CylinderGeometry(.06, .06, .05, 24), gm, 'очки-пилот', sx * .075, .15, .17); g.rotation.x = Math.PI / 2 - .5; const l = add(H, new THREE.CircleGeometry(.045, 24), new THREE.MeshBasicMaterial({ color: O.lens ?? 0x6ae0ff }), 'очки-пилот', sx * .075, .163, .193); l.rotation.x = -.5; } }
   if (O.freckles) { const fm = toon(0xc0703a); for (const [x, y] of [[-.1, -.04], [-.08, -.06], [-.12, -.065], [.1, -.04], [.08, -.06], [.12, -.065]]) add(H, sph(.008, 8, 6), fm, 'веснушки', x, y, .2); }
   if (O.headS) head.scale.setScalar(O.headS);
   const cloudTop = joint('cloud', H, 0, .3, -.02); cloudTop.scale.setScalar(1.3); if (kid) cloudTop.visible = false;
