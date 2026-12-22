@@ -276,6 +276,7 @@ export function applyPose(A, P) {
   for (const s of ['L', 'R']) {
     const f = P['foot' + s];
     pole.set(Math.sin(P.yaw + (f.knee || 0)), 0, Math.cos(P.yaw + (f.knee || 0)));
+    if (P.pole) pole.set(P.pole[0], P.pole[1], P.pole[2]);
     // цель для голеностопа: точка стопы + подъём на высоту голеностопа с учётом наклона стопы
     const yaw = P.yaw + (f.yaw || 0);
     const tgt = new THREE.Vector3(f.x, f.y + (P.fy || 0), f.z); if (A.space) tgt.applyMatrix4(A.space.matrixWorld);

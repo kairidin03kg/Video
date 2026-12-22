@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ombre</title><style>html,body{margin:0;background:#111}canvas{width:100%;height:auto;display:block}</style>
+<script type="importmap">{"imports":{"three":"../three/three.module.js","three/addons/":"../three/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import { createEngine } from './engine.js'; import { build } from './story.js';
+const q = new URLSearchParams(location.search);
+const env = await (await fetch('env.json')).json();
+const S = createEngine(document.getElementById('c'), { width: +(q.get('w') || 1920), height: +(q.get('h') || 1080), sub: +(q.get('sub') || 1), env }, build);
+window.renderFrame = n => S.renderFrame(n); window.S = S; window.sceneReady = true;
+</script></body></html>

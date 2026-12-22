@@ -1,0 +1,33 @@
+Звуки к ролику «Et si ton ombre vivait sa vie ?» (Freesound, через freesound-laion-640k)
+Музыка — синтезирована в mix.py (своя, без чужих прав).
+
+alarm: «Alarm Clock Bedside Clockwork.» — squeakyballoon — CC-BY-4.0 — https://freesound.org/s/211408/
+bark: «Dog Shih Tzu Bark Series 02.» — Glitchedtones — CC0-1.0 — https://freesound.org/s/372570/
+applause: «applause006.» — tec_studio — CC0-1.0 — https://freesound.org/s/361557/
+crickets: «cherping summer night crickets.» — Dashman71 — CC0-1.0 — https://freesound.org/s/477863/
+kick: «17 Football kick-1.» — 16HPanskaResatko_Matej — CC0-1.0 — https://freesound.org/s/497972/
+wow: «Kids Say "Wow".» — NicknameLarry — CC0-1.0 — https://freesound.org/s/487519/
+schoolwalla: «crowd int elementary school or kindergarten children french enfants quebecois lunch time kitchen fridge hum.» — kyles — CC0-1.0 — https://freesound.org/s/449967/
+glass: «glass fall break.» — Troutpack — CC-BY-4.0 — https://freesound.org/s/590126/
+click: «SWITCH.» — EricsSoundschmiede — CC0-1.0 — https://freesound.org/s/457410/
+kidslaugh: «20160503 rowdy.kids.» — dobroide — CC-BY-4.0 — https://freesound.org/s/344982/
+magic: «Magic.» — Bastianhallo — CC0-1.0 — https://freesound.org/s/434050/
+sparkle: «Key Chimes 01.» — dheming — CC-BY-4.0 — https://freesound.org/s/173849/
+door: «Door 4.» — katfolker — CC0-1.0 — https://freesound.org/s/426867/
+run1: «running hard ground.» — tommy_mooney — CC0-1.0 — https://freesound.org/s/386708/
+birds1: «Birds Chirping.» — Vitaandthewoolf — CC0-1.0 — https://freesound.org/s/523469/
+spray: «relaxing spritzy whooshy noise texture normtrim.» — Saltbearer — CC0-1.0 — https://freesound.org/s/487498/
+vehicle: «Vehicle passing - driving car - lorry - van - bus - tractor - truck.» — Jagadamba — CC-BY-4.0 — https://freesound.org/s/257028/
+slap: «Body Slap 1 6.» — Joao_Janz — CC0-1.0 — https://freesound.org/s/484011/
+knock: «VSH-29-knuckle-thump-metal pipe-med.» — newagesoup — CC0-1.0 — https://freesound.org/s/369087/
+sigh: «defeated sigh.» — Reitanna — CC0-1.0 — https://freesound.org/s/252224/
+kidsplay: «R08-12-Kids Playing Outside.» — craigsmith — CC0-1.0 — https://freesound.org/s/480696/
+wh1: «ESE - WHOOSH - QUICK - Tennis Smash.» — EpicSoundEffects — CC0-1.0 — https://freesound.org/s/475882/
+wh2: «Short Woosh 04.» — ironcross32 — CC0-1.0 — https://freesound.org/s/582895/
+wh3: «Slingshot flyby 22.» — saturdaysoundguy — CC0-1.0 — https://freesound.org/s/394190/
+Для описания YouTube (обязательно для CC-BY):
+«Alarm Clock Bedside Clockwork.» by squeakyballoon (freesound.org/s/211408) — CC-BY-4.0
+«glass fall break.» by Troutpack (freesound.org/s/590126) — CC-BY-4.0
+«20160503 rowdy.kids.» by dobroide (freesound.org/s/344982) — CC-BY-4.0
+«Key Chimes 01.» by dheming (freesound.org/s/173849) — CC-BY-4.0
+«Vehicle passing - driving car - lorry - van - bus - tractor - truck.» by Jagadamba (freesound.org/s/257028) — CC-BY-4.0

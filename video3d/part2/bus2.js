@@ -8,7 +8,7 @@ export const BUS = { L: 9.2, Wd: 2.45, y0: .55, FLOOR: .66, wb: 1.5, wt: 2.36, t
 
 function canvasTex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 
-export function makeBus2() {
+export function makeBus2(O = {}) { const TX = Object.assign({ kids: 'ДЕТИ', bus: 'ШКОЛЬНЫЙ АВТОБУС', stop: 'СТОП', plate: null }, O.text || {});
   const B = { root: new THREE.Group(), body: new THREE.Group() }; const R = B.root; R.userData.vz = 'автобус'; R.add(B.body); const Bd = B.body;
   const { L, Wd, y0, FLOOR, wb, wt, top, doorX, doorW } = BUS; const hw = Wd / 2, t = .06;
   const yel = toon(0xffc21a, { soft: 1 }), yelD = toon(0xf0a810, { soft: 1 }), blk = toon(0x23232d), chrome = toonRGB(0xd8dee6, [[120, 130, 150], [220, 228, 238], [255, 255, 255]]), red = toon(0xe33a3a), amber = toon(0xffa020);
@@ -59,14 +59,14 @@ export function makeBus2() {
   for (let k = 0; k < 6; k++) box(.09, .025, 1.25, blk, L / 2 + 1.52, y0 + .16 + k * .11, 0);
   for (const s of [-1, 1]) { const hl = cyl(.15, .15, .1, new THREE.MeshBasicMaterial({ color: 0xfff6c8 }), L / 2 + 1.47, y0 + .68, s * .88); hl.rotation.z = Math.PI / 2; const rim = cyl(.18, .18, .06, chrome, L / 2 + 1.44, y0 + .68, s * .88); rim.rotation.z = Math.PI / 2; }
   rbox(.28, .26, Wd + .12, .06, blk, L / 2 + 1.55, y0 - .05, 0); rbox(.28, .26, Wd + .1, .06, blk, -L / 2 - .1, y0 - .05, 0);
-  const plate = canvasTex(256, 96, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = '#111'; g.font = 'bold 56px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('А 123 ВС', w / 2, h / 2 + 3); });
+  const plate = canvasTex(256, 96, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = '#111'; g.font = 'bold 56px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TX.plate || 'А 123 ВС', w / 2, h / 2 + 3); });
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(.5, .19), new THREE.MeshBasicMaterial({ map: plate })); pl.rotation.y = Math.PI / 2; pl.position.set(L / 2 + 1.7, y0 - .05, 0); Bd.add(pl);
   // табличка над лобовым стеклом
-  const sign = canvasTex(1024, 160, (g, w, h) => { g.fillStyle = '#ffc21a'; g.fillRect(0, 0, w, h); g.fillStyle = '#16161e'; g.font = 'bold 110px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ДЕТИ', w / 2, h / 2 + 6); });
+  const sign = canvasTex(1024, 160, (g, w, h) => { g.fillStyle = '#ffc21a'; g.fillRect(0, 0, w, h); g.fillStyle = '#16161e'; g.font = 'bold 110px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TX.kids, w / 2, h / 2 + 6); });
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .2), new THREE.MeshBasicMaterial({ map: sign })); sg.rotation.y = Math.PI / 2; sg.position.set(L / 2 + .015, top - .22, 0); Bd.add(sg);
   // полосы и надписи
   for (const y of [wb - .12, y0 + .45]) for (const s of [-1, 1]) { const st = box(L - .2, .055, .015, blk, 0, y, s * (hw + .01)); if (s > 0) { st.scale.x = 1; } }
-  const txt = canvasTex(1024, 128, (g, w, h) => { g.fillStyle = '#16161e'; g.font = 'bold 92px Inter, "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ШКОЛЬНЫЙ АВТОБУС', 512, 68); });
+  const txt = canvasTex(1024, 128, (g, w, h) => { g.fillStyle = '#16161e'; g.font = 'bold 92px Inter, "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TX.bus, 512, 68); });
   for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .58), new THREE.MeshBasicMaterial({ map: txt, transparent: true })); p.position.set(-1.3, (wb - .12 + y0 + .45) / 2 + .03, s * (hw + .02)); if (s < 0) p.rotation.y = Math.PI; p.castShadow = false; Bd.add(p); }
   // мигалки на крыше
   B.flashers = []; for (const xx of [L / 2 - .12, -L / 2 + .12]) for (const s of [-1, 1]) for (const [dz, m] of [[.55, red], [.25, amber]]) { const f = cyl(.09, .09, .06, m, xx, top - .25, s * dz); f.rotation.z = Math.PI / 2; B.flashers.push(f); }
@@ -101,7 +101,7 @@ export function makeBus2() {
   // знак СТОП на рычаге (сторона −Z, как у настоящих автобусов)
   const arm = new THREE.Group(); arm.position.set(L / 2 - 2.0, y0 + 1.25, -hw - .04); R.add(arm); B.stopArm = arm;
   const oct = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .04, 8), red); oct.rotation.x = Math.PI / 2; oct.rotation.y = Math.PI / 8; oct.position.set(-.38, 0, 0); arm.add(oct);
-  const stopTxt = canvasTex(256, 128, (g) => { g.fillStyle = '#fff'; g.font = 'bold 76px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('СТОП', 128, 68); });
+  const stopTxt = canvasTex(256, 128, (g) => { g.fillStyle = '#fff'; g.font = 'bold 76px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TX.stop, 128, 68); });
   const stp = new THREE.Mesh(new THREE.PlaneGeometry(.5, .25), new THREE.MeshBasicMaterial({ map: stopTxt, transparent: true })); stp.position.set(-.38, 0, -.03); stp.rotation.y = Math.PI; arm.add(stp);
   // --- зеркала: большие боковые на кронштейнах + обзорные шары на крыльях капота
   const mirM = toonRGB(0xbfe4ff, [[150, 180, 210], [255, 255, 255]]);
