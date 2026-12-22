@@ -28,7 +28,8 @@ Retiens le bus !
 Ton ombre file sur le trottoir, saute sur la première marche et se plante devant le petit capteur de la porte.
 Les portes se referment. Elles se rouvrent. Elles se referment. Elles se rouvrent.
 Ton père tapote le tableau de bord. Mais qu'est-ce qu'il a, ce capteur, aujourd'hui ?
-Tu montes en souriant. 
+Tu montes en souriant.
+
 Dans le bus, il y a Inès.
 Inès a des bonnes notes partout, une trousse rangée par couleurs, et depuis le CP, elle t'appelle la Météo. À cause de ton nuage sur la tête.
 Alors, la Météo, il va pleuvoir aujourd'hui ?
