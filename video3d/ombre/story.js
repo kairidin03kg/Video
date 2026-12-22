@@ -72,7 +72,7 @@ export function build(E) {
   S(121.7, 'street', follow('^ines', [.5, .45, -.8], [0, -.22, 0], 38), { ins: true });
   S(125.1, 'street', follow('^ines', [.45, .4, -.85], [0, -.2, 0], 38), { ins: true });
   S(128.0, 'street', follow('^heroIn', [.5, .42, -.6], [0, -.22, 0], 38), { ins: true });
-  S(130.2, 'street', follow('^heroIn', [1.5, .5, -.75], [.4, -.25, .2], 40), { ins: true });
+  S(130.2, 'street', follow('^heroIn', [1.5, .5, -.75], [.4, -.25, .2], 40), { ins: true, noCollide: 1 });
   S(133.1, 'street', dolly(bw(-.2, 1.65, -.85), bw(-.1, 1.6, -.8), bw(-.75, 1.15, .4), bw(-.75, 1.15, .4), 32), { ins: true });
   S(137.9, 'street', follow('^ines', [.48, .42, -.75], [0, -.2, 0], 36), { ins: true });
   S(140.7, 'street', dolly(bw(3.3, 2.0, 0), bw(3.0, 1.9, 0), bw(-1, 1.0, .2), bw(-1, 1.0, .2), 38), { ins: true });
@@ -332,7 +332,7 @@ export function build(E) {
   // ===== ХУК 0–2.2 с: нарезка самых зрелищных моментов (как «конец в начале» у конкурента)
   shots.sort((a, b) => a.t0 - b.t0);
   const pick = at => { let r = shots[0]; for (const x of shots) if (x.t0 <= at && !x.hook) r = x; return r; };
-  const HOOK = [[0, 266.6], [.42, 111.2], [.84, 228.3], [1.22, 446.2], [1.6, 465.9], [1.92, 509.9]];
+  const HOOK = [[0, 266.6], [.42, 351.27], [.84, 498.45], [1.22, 446.2], [1.6, 465.9], [1.92, 509.9]];
   const base = HOOK.map(([t0, at]) => ({ t0, at, src: pick(at) }));
   shots[0].t0 = 2.2; shots[0].fadeIn = 0;
   base.forEach(({ t0, at, src }) => shots.push({ t0, set: src.set, cam: src.cam, at, hook: 1, flash: t0 + .001, jolt: at + .02 }));

@@ -89,7 +89,8 @@ def hit(): n = int(.5 * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 6
 WH = [wh1, wh2, wh3]
 # будильник и утро
 put(sfx, cut(alarm, 0, 4.6), 3.04, .55, .05); put(sfx, click, 7.6, .5); put(sfx, wh2, 10.6, .35); put(amb, birds, 0, .12, 1.5)
-put(sfx, wh1, .0, .4)
+for i, tc in enumerate([0, .42, .84, 1.22, 1.6, 1.92]): put(sfx, cut(WH[i % 3], 0, .45), max(0, tc - .05), .45, .02)
+put(sfx, hit(), 2.2, .35)  # удар на конце хука
 # кухня
 for tt in [19.0, 20.5, 22.0, 79.7, 80.9]: put(sfx, cut(slap, 0, .15), tt, .12)
 put(sfx, sigh, 27.6, .0)
