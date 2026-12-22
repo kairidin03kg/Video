@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ombre v3</title><style>html,body{margin:0;background:#111}canvas{width:100%;height:auto;display:block}</style>
+<script type="importmap">{"imports":{"three":"../../three/three.module.js","three/addons/":"../../three/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import { createFilm } from './film.js';
+const q = new URLSearchParams(location.search); const W = +(q.get('w') || 1920), H = +(q.get('h') || 1080), FPS = +(q.get('fps') || 25), part = q.get('part') || '1';
+const { story } = await import(`./part${part}.js`);
+const F = await createFilm(document.getElementById('c'), W, H, story);
+const from = +(q.get('from') ?? story.start ?? 0), to = +(q.get('to') ?? story.end);
+window.renderAt = t => F.render(t);
+window.renderFrame = n => F.render(from + n / FPS);
+window.NFR = Math.round((to - from) * FPS); window.FROM = from;
+F.render(+(q.get('t') || from)); window.sceneReady = true;
+</script></body></html>
