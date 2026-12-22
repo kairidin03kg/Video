@@ -6,7 +6,8 @@ const KIT_PAL = {
   shirt: '#A9AEBA', shirtSh: '#868B9B', shirtHi: '#C3C7D1',
   shorts: '#474959', shortsSh: '#35374A',
   shoe: '#D9443A', shoeSh: '#A8322A', sole: '#F7F3EA', sock: '#F7F3EA',
-  band: '#F39A2C', freckle: '#C4876A', tape: '#EFE4CB', scratch: '#7D6E9C'
+  band: '#F39A2C', freckle: '#C4876A', tape: '#EFE4CB', scratch: '#7D6E9C',
+  toonSh: '#B8B2D8', iris: '#1FA6A0', irisD: '#0E5E61', power: '#62F5EA'
 };
 
 function makeKit(X) {
@@ -20,10 +21,16 @@ function makeKit(X) {
   ];
   const pt = (p, a, l) => [p[0] + Math.sin(a) * l, p[1] + Math.cos(a) * l];
   const path = pts => { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) X.lineTo(pts[i][0], pts[i][1]); };
-  function tube(pts, w, col) {
+  let TL = null; // направление света в локальных координатах тела (toon), null — старый вид
+  function tube(pts, w, col, sh) {
     X.lineCap = 'round'; X.lineJoin = 'round';
     path(pts); X.strokeStyle = P.ink; X.lineWidth = w + OL * 2; X.stroke();
     path(pts); X.strokeStyle = col; X.lineWidth = w; X.stroke();
+    if (TL && sh) { // жёсткая тень на стороне от света
+      for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+        let nx = -dy / L, ny = dx / L; if (nx * TL[0] + ny * TL[1] > 0) { nx = -nx; ny = -ny; } const o = w * .27;
+        X.beginPath(); X.moveTo(a[0] + nx * o, a[1] + ny * o); X.lineTo(b[0] + nx * o, b[1] + ny * o); X.strokeStyle = sh; X.lineWidth = w * .46; X.stroke(); }
+    }
   }
   function blob(shapes, col) { // shapes: [[x,y,r]] — общий контур, потом заливка
     X.fillStyle = P.ink; shapes.forEach(([x, y, r]) => { X.beginPath(); X.arc(x, y, r + OL, 0, 7); X.fill(); });
@@ -44,9 +51,9 @@ function makeKit(X) {
   function arm(sx, sy, a1, a2, o, far, band, k) {
     k = k || [1, 1]; const UPA = 62 * k[0], FOA = 56 * k[1];
     const e = pt([sx, sy], a1, UPA), h = pt(e, a2, FOA);
-    tube([[sx, sy], e, h], 10, far ? '#DDDBEA' : P.skin);
+    tube([[sx, sy], e, h], 10, far ? '#DDDBEA' : P.skin, P.toonSh);
     if (band) tube([pt(e, a2, FOA - 16), pt(e, a2, FOA - 10)], 12.5, P.band);
-    tube([[sx, sy], pt([sx, sy], a1, UPA * .55)], 23, far ? P.shirtSh : P.shirt); // короткий рукав
+    tube([[sx, sy], pt([sx, sy], a1, UPA * .55)], 23, far ? P.shirtSh : P.shirt, P.shirtSh); // короткий рукав
     hand(h, a2, o.fist, far);
   }
   function shoe(x, y, dir, far) {
@@ -58,7 +65,7 @@ function makeKit(X) {
   function leg(hx, hy, a1, a2, dir, far, kk) {
     kk = kk || [1, 1]; const TH = 80 * kk[0], SN = 76 * kk[1];
     const k = pt([hx, hy], a1, TH), an = pt(k, a2, SN);
-    tube([[hx, hy], k, an], 12, far ? '#DDDBEA' : P.skin);
+    tube([[hx, hy], k, an], 12, far ? '#DDDBEA' : P.skin, P.toonSh);
     tube([pt(k, a2, SN - 14), an], 13.5, P.sock);
     shoe(an[0], an[1] + 2, dir, far);
   }
@@ -68,17 +75,29 @@ function makeKit(X) {
     const yaw = o.yaw, ex = o.expr || 'neutral', age = o.age || 0;
     // контур + тень одной заливкой (свет сверху-слева)
     X.save(); X.beginPath(); X.arc(cx, cy, R, 0, 7); X.clip();
+    if (o.toonL) { // шар, освещённый двумя цветами: граница тени — проекция большого круга (эллипс)
+      const [lx, ly, lz] = o.toonL, lu = Math.hypot(lx, ly) || 1e-6, n = Math.hypot(lu, lz), Lz = lz / n;
+      X.fillStyle = P.skin; X.fillRect(cx - R, cy - R, R * 2, R * 2);
+      X.save(); X.translate(cx, cy); X.rotate(Math.atan2(ly, lx));
+      X.beginPath(); X.moveTo(0, -R); for (let k = 1; k <= 24; k++) { const yy = -R + 2 * R * k / 24; X.lineTo(-Lz * Math.sqrt(Math.max(0, R * R - yy * yy)), yy); }
+      X.arc(0, 0, R, Math.PI / 2, Math.PI * 1.5); X.closePath(); X.fillStyle = o.toonSh || P.toonSh; X.fill();
+      if (o.rim) { X.strokeStyle = o.rim; X.lineWidth = 5; X.beginPath(); X.arc(0, 0, R - 2.5, Math.PI * .62, Math.PI * 1.38); X.stroke(); }
+      const hx = R * .55 * lu / n, hy = 0; const g = X.createRadialGradient(hx, hy - R * .1, 1, hx, hy - R * .1, R * .45); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); X.fillStyle = g; X.fillRect(-R, -R, 2 * R, 2 * R);
+      X.restore();
+    } else {
     X.fillStyle = P.skinSh; X.fillRect(cx - R, cy - R, R * 2, R * 2);
     X.beginPath(); X.arc(cx - 11, cy - 13, R, 0, 7); X.fillStyle = P.skin; X.fill();
+    }
     if (age > .85) { X.fillStyle = 'rgba(120,110,130,.12)'; X.fillRect(cx - R, cy - R, R * 2, R * 2); }
     X.restore();
     X.beginPath(); X.arc(cx, cy, R, 0, 7); X.strokeStyle = P.ink; X.lineWidth = OL; X.stroke();
-    tuft(cx, cy, yaw, age, o.sway || 0);
+    tuft(cx, cy, yaw, age, o.sway || 0, o.glow);
     if (Math.cos(yaw) < -.5) return; // затылок
+    X.save(); X.beginPath(); X.arc(cx, cy, R - 1.2, 0, 7); X.clip(); // черты лица не вылезают за шар
     const proj = (th, lat) => ({ x: cx + R * Math.sin(th) * Math.cos(lat), y: cy + R * Math.sin(lat), f: Math.cos(th) * Math.cos(lat) });
     // румянец и веснушки
     for (const s of [-1, 1]) {
-      const c = proj(yaw + s * .6, .3); if (c.f < .2) continue;
+      const c = proj(yaw + s * .62, o.eyes === 'anime' ? .44 : .3); if (c.f < .2) continue;
       if (o.blush) ell(c.x, c.y + 2, 11 * c.f, 6, `rgba(255,140,140,${.45 * o.blush})`);
       X.fillStyle = P.freckle; for (const [dx, dy] of [[-4, 0], [4, 0], [0, -5]]) { X.beginPath(); X.arc(c.x + dx * c.f, c.y + dy, 1.9, 0, 7); X.fill(); }
     }
@@ -96,14 +115,32 @@ function makeKit(X) {
         X.strokeStyle = P.ink; X.lineWidth = 4.5; X.lineCap = 'round'; X.beginPath(); X.ellipse(e.x, e.y + 4, rx * 1.1, ry * .7, 0, Math.PI * 1.1, Math.PI * 1.9); X.stroke();
       } else {
         const ey = e.y;
-        if (ex === 'shock') { ell(e.x, ey, rx * 1.12, ry * 1.08, '#fff', P.ink, 3); ell(e.x + lx, ey + ly, rx * .5, ry * .5, P.ink); }
+        const anime = o.eyes === 'anime';
+        let sx = rx, sy = ry, scx = e.x + lx, scy = ey + ly;
+        if (anime) { // большие глаза: склера + радужка
+          sx = rx * 1.5; sy = ry * 1.22; scx = e.x; scy = ey + 2;
+          ell(scx, scy, sx, sy, '#fff');
+          X.save(); X.beginPath(); X.ellipse(scx, scy, sx, sy, 0, 0, 7); X.clip();
+          const ir = Math.min(sx * .82, sy * .78) * (ex === 'shock' ? .62 : 1), ix = scx + lx * 1.6, iy = scy + ly * 1.4 + sy * .08, gl = o.irisGlow || 0;
+          if (gl > 0) { X.shadowColor = P.power; X.shadowBlur = 25 * gl; }
+          const ig = X.createLinearGradient(ix, iy - ir, ix, iy + ir); ig.addColorStop(0, gl > .3 ? '#3fe0d6' : P.irisD); ig.addColorStop(1, gl > .3 ? P.power : P.iris);
+          ell(ix, iy, ir * .86, ir, ig); X.shadowBlur = 0;
+          X.strokeStyle = P.irisD; X.lineWidth = 2.4; X.beginPath(); X.ellipse(ix, iy, ir * .86, ir, 0, 0, 7); X.stroke();
+          ell(ix, iy, ir * .4, ir * .48, P.ink);
+          X.fillStyle = 'rgba(23,21,29,.18)'; X.fillRect(scx - sx, scy - sy, sx * 2, sy * .3); // тень от века
+          ell(ix - ir * .32, iy - ir * .42, ir * .3, ir * .3, '#fff'); ell(ix + ir * .34, iy + ir * .38, ir * .13, ir * .13, '#fff');
+          X.restore();
+          X.strokeStyle = P.ink; X.lineWidth = 2.6; X.beginPath(); X.ellipse(scx, scy, sx, sy, 0, 0, 7); X.stroke();
+          X.lineWidth = 5.5; X.lineCap = 'round'; X.beginPath(); X.ellipse(scx, scy, sx, sy, 0, Math.PI * 1.08, Math.PI * 1.92); X.stroke(); // ресницы
+          const ox = scx + s * sx * .95; X.beginPath(); X.moveTo(ox - s * 3, scy - sy * .45); X.lineTo(ox + s * 7, scy - sy * .78); X.stroke();
+        } else if (ex === 'shock') { ell(e.x, ey, rx * 1.12, ry * 1.08, '#fff', P.ink, 3); ell(e.x + lx, ey + ly, rx * .5, ry * .5, P.ink); }
         else ell(e.x + lx, ey + ly, rx, ry, P.ink);
         const hl = ex === 'sad' ? 1.35 : 1;
-        if (ex !== 'shock') { ell(e.x + lx - rx * .32, ey + ly - ry * .4, 4.2 * hl, 4.4 * hl, '#fff'); if (ex === 'sad') ell(e.x + lx + rx * .3, ey + ly + ry * .3, 1.8, 1.8, '#fff'); }
+        if (!anime && ex !== 'shock') { ell(e.x + lx - rx * .32, ey + ly - ry * .4, 4.2 * hl, 4.4 * hl, '#fff'); if (ex === 'sad') ell(e.x + lx + rx * .3, ey + ly + ry * .3, 1.8, 1.8, '#fff'); }
         if (lid > 0) { // веко
-          const ly0 = ey - ry * 1.1 + ry * 2.2 * lid;
-          X.save(); X.beginPath(); X.ellipse(e.x + lx, ey + ly, rx + 1, ry + 1, 0, 0, 7); X.clip();
-          X.fillStyle = P.skin; X.fillRect(e.x - rx * 2, ey - ry * 2, rx * 4, ly0 - (ey - ry * 2)); X.restore();
+          const ly0 = scy - sy * 1.1 + sy * 2.2 * lid; rx = sx; ry = sy;
+          X.save(); X.beginPath(); X.ellipse(scx, scy, sx + 2, sy + 2, 0, 0, 7); X.clip();
+          X.fillStyle = P.skin; X.fillRect(scx - rx * 2, scy - ry * 2, rx * 4, ly0 - (scy - ry * 2)); X.restore();
           X.strokeStyle = P.ink; X.lineWidth = 3.2; X.lineCap = 'round';
           const sl = ex === 'smirk' ? s * 2 : (ex === 'angry' || ex === 'determined' ? -s * 3 : 0);
           X.beginPath(); X.moveTo(e.x - rx * 1.25, ly0 + sl); X.lineTo(e.x + rx * 1.25, ly0 - sl); X.stroke();
@@ -121,7 +158,13 @@ function makeKit(X) {
     const m = proj(yaw, .5); const mw = 9 * Math.max(m.f, .35);
     X.strokeStyle = P.ink; X.lineWidth = 3.6; X.lineCap = 'round'; X.fillStyle = P.ink;
     const mx = m.x, my = m.y;
-    if (ex === 'joy') { X.beginPath(); X.moveTo(mx - mw * 1.3, my - 3); X.quadraticCurveTo(mx, my + 2, mx + mw * 1.3, my - 3); X.quadraticCurveTo(mx, my + 16, mx - mw * 1.3, my - 3); X.fill(); ell(mx, my + 7, mw * .6, 2.6, '#e8707a'); }
+    const talk = o.talk || 0;
+    if (talk > .06 && ex !== 'joy') { // рот говорит: открытие по громкости голоса
+      const h = 3 + 7.5 * talk, w = mw * (2.0 - .3 * talk) * (ex === 'smirk' ? 1.1 : 1), sk = ex === 'smirk' ? 3 : 0;
+      X.beginPath(); X.moveTo(mx - w, my - sk); X.quadraticCurveTo(mx, my - 3 - (ex === 'angry' ? 2 : 0), mx + w, my + sk * -1); X.bezierCurveTo(mx + w * .9, my + h * 2.1, mx - w * .9, my + h * 2.1, mx - w, my - sk); X.closePath();
+      X.fillStyle = '#3a1622'; X.fill(); X.save(); X.clip(); ell(mx, my + h * 1.15, w * .6, h * .45, '#e8707a'); X.fillStyle = '#fff'; X.fillRect(mx - w * .7, my - 6, w * 1.4, 4.5); X.restore();
+      X.strokeStyle = P.ink; X.lineWidth = 3; X.stroke();
+    } else if (ex === 'joy') { X.beginPath(); X.moveTo(mx - mw * 1.3, my - 3); X.quadraticCurveTo(mx, my + 2, mx + mw * 1.3, my - 3); X.quadraticCurveTo(mx, my + 16, mx - mw * 1.3, my - 3); X.fill(); ell(mx, my + 7, mw * .6, 2.6, '#e8707a'); }
     else if (ex === 'shock') ell(mx, my + 3, mw * .55, 7, P.ink);
     else if (ex === 'sad') { X.beginPath(); X.moveTo(mx - mw, my + 4); X.quadraticCurveTo(mx - mw * .3, my - 3, mx, my + 1); X.quadraticCurveTo(mx + mw * .4, my - 3, mx + mw, my + 4); X.stroke(); }
     else if (ex === 'angry') { X.beginPath(); X.roundRect(mx - mw * 1.1, my - 3, mw * 2.2, 9, 3); X.fill(); X.fillStyle = '#fff'; X.fillRect(mx - mw * .9, my - 1, mw * 1.8, 3.4); }
@@ -140,15 +183,20 @@ function makeKit(X) {
     if (age > .6) {
       const c = proj(yaw + .62, .05); if (c.f > .2) { X.save(); X.translate(c.x, c.y); X.rotate(-.5); X.beginPath(); X.roundRect(-14 * c.f, -5, 28 * c.f, 10, 3); X.fillStyle = P.tape; X.fill(); X.strokeStyle = P.ink; X.lineWidth = 2.4; X.stroke(); X.fillStyle = 'rgba(0,0,0,.25)'; for (const dx of [-5, 0, 5]) { X.beginPath(); X.arc(dx * c.f, 0, 1, 0, 7); X.fill(); } X.restore(); }
     }
+    X.restore();
   }
-  function tuft(cx, cy, yaw, age, sway) { // вихор из трёх прядей
+  function tuft(cx, cy, yaw, age, sway, glow) { // вихор из трёх прядей; glow[i] — прядь светится (одна секунда будущего)
     const bx = cx + R * .2 * Math.sin(yaw + .35), by = cy - R * .97;
-    X.strokeStyle = P.ink; X.lineWidth = 4.6; X.lineCap = 'round';
-    const droop = age > .85 ? 1 : 0;
+    X.lineCap = 'round';
+    const droop = age > .85 && !glow ? 1 : 0;
     [[-.55, 15], [.05, 24], [.6, 16]].forEach(([a, l], i) => {
-      const aa = a + Math.sin(yaw) * .15 + (droop && i === 1 ? 1.6 : 0) + sway * (1 + i * .25);
-      const ex = bx + Math.sin(aa) * l, ey = by - Math.cos(aa) * l;
-      X.beginPath(); X.moveTo(bx + (i - 1) * 3, by + 2); X.quadraticCurveTo(bx + Math.sin(aa) * l * .3 - 3, by - Math.cos(aa) * l * .8, ex, ey); X.stroke();
+      const g = glow ? (glow[i] || 0) : 0, L = l * (1 + .35 * g);
+      const aa = a + Math.sin(yaw) * .15 + (droop && i === 1 ? 1.6 : 0) + sway * (1 + i * .25) * (1 - .5 * g);
+      const ex = bx + Math.sin(aa) * L, ey = by - Math.cos(aa) * L;
+      const strand = () => { X.beginPath(); X.moveTo(bx + (i - 1) * 3, by + 2); X.quadraticCurveTo(bx + Math.sin(aa) * L * .3 - 3, by - Math.cos(aa) * L * .8, ex, ey); X.stroke(); };
+      X.strokeStyle = P.ink; X.lineWidth = 4.6 + 3.4 * g; strand();
+      if (g > 0) { X.save(); X.shadowColor = P.power; X.shadowBlur = 26 * g; X.strokeStyle = P.power; X.globalAlpha = g; X.lineWidth = 3.2 + 1.4 * g; strand(); strand();
+        X.fillStyle = '#eafffd'; X.beginPath(); X.arc(ex, ey, 3 + 4 * g, 0, 7); X.fill(); X.restore(); }
     });
   }
 
@@ -170,8 +218,9 @@ function makeKit(X) {
     // свободная футболка
     torsoPath(wf, ox); X.fillStyle = P.shirt; X.fill();
     X.save(); torsoPath(wf, ox); X.clip();
-    X.fillStyle = P.shirtSh; X.beginPath(); X.moveTo(s(16), SH_Y - 10); X.lineTo(s(60), SH_Y - 10); X.lineTo(s(60), -140); X.lineTo(s(8), -140); X.closePath(); X.fill();
-    X.fillStyle = P.shirtHi; X.fillRect(s(-41), SH_Y - 8, 7 * wf, 60);
+    const sd = TL && TL[0] > 0 ? -1 : 1; // сторона тени
+    X.fillStyle = P.shirtSh; X.beginPath(); X.moveTo(s(16 * sd), SH_Y - 10); X.lineTo(s(60 * sd), SH_Y - 10); X.lineTo(s(60 * sd), -140); X.lineTo(s(8 * sd), -140); X.closePath(); X.fill();
+    X.fillStyle = P.shirtHi; X.fillRect(sd > 0 ? s(-41) : s(34), SH_Y - 8, 7 * wf, 60);
     X.restore();
     torsoPath(wf, ox); X.strokeStyle = P.ink; X.lineWidth = OL; X.stroke();
     // складки ткани
@@ -194,6 +243,8 @@ function makeKit(X) {
     const V = Object.assign({}, VIEWS[o.view]); if (o.yaw != null) V.yaw = o.yaw;
     const back = Math.cos(V.yaw) < -.5;
     const aN = o.aN || [-.13, -.05], aF = o.aF || [.13, .05], lN = o.lN || [-.03, -.01], lF = o.lF || [.03, .01];
+    const rot = (v, a) => [v[0] * Math.cos(a) + v[1] * Math.sin(a), -v[0] * Math.sin(a) + v[1] * Math.cos(a), v[2]];
+    TL = o.toonL ? rot([o.toonL[0] * (o.flip ? -1 : 1), o.toonL[1], o.toonL[2]], o.lean || 0) : null;
     X.save(); X.translate(o.x, o.y); X.scale(o.s * (o.flip ? -1 : 1), o.s); X.rotate(o.lean || 0);
     if (o.shadow !== false) ell(0, 12, 70, 11, 'rgba(30,20,50,.16)');
     X.translate(0, o.lift || 0);
@@ -202,7 +253,9 @@ function makeKit(X) {
     if (front3q) { arm(V.shF, SH_Y + 6, aF[0], aF[1], o, true, false, o.kaF); leg(V.hpF, HIP_Y, lF[0], lF[1], V.shoe, true, o.klF); leg(V.hpN, HIP_Y, lN[0], lN[1], V.shoe, false, o.klN); }
     else { leg(V.hpN, HIP_Y, lN[0], lN[1], 0, false, o.klN); leg(V.hpF, HIP_Y, lF[0], lF[1], 0, false, o.klF); }
     torso(V, o);
-    X.save(); X.translate(V.hx, HEAD_Y); X.rotate(o.headTilt || 0); head(0, 0, Object.assign({}, o, { yaw: o.headYaw != null ? o.headYaw : V.yaw })); X.restore();
+    const hs = o.hs || 1;
+    X.save(); X.translate(V.hx, HEAD_Y - R * (hs - 1) * .85); X.rotate(o.headTilt || 0); X.scale(hs, hs);
+    head(0, 0, Object.assign({}, o, { yaw: o.headYaw != null ? o.headYaw : V.yaw, toonL: TL ? rot(TL, o.headTilt || 0) : null })); X.restore();
     if (front3q) arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, true, o.kaN);
     else { arm(V.shN, SH_Y + 6, aN[0], aN[1], o, false, !back, o.kaN); arm(V.shF, SH_Y + 6, aF[0], aF[1], o, false, back, o.kaF); }
     X.restore();
@@ -214,6 +267,6 @@ function makeKit(X) {
     draw(Object.assign({}, o, { x: o.x, y: o.y - HEAD_Y * s, shadow: false }));
     X.restore();
   }
-  return { draw, bust, head, R, HEAD_Y, P };
+  return { draw, bust, head, tuft, R, HEAD_Y, P };
 }
 if (typeof module !== 'undefined') module.exports = { makeKit, KIT_PAL };
