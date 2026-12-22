@@ -8,10 +8,10 @@ sc.add(new THREE.HemisphereLight(0xffffff, 0x9adf80, 1.4)); const d = new THREE.
 const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 10), new THREE.MeshToonMaterial({ color: 0x8adf6a })); fl.rotation.x = -Math.PI / 2; sc.add(fl);
 let list = [['hero', LOOK.hero, 1], ['shadow', null, 1.05], ['noe', LOOK.noe, SC.noe], ['ines', LOOK.ines, SC.ines], ['mom', LOOK.mom, SC.adult], ['dad', LOOK.dad, SC.adult], ['papi', LOOK.papi, SC.adult], ['prof', LOOK.prof, SC.adult], ...KIDLOOKS.slice(0, 5).map((m, i) => ['kid' + i, m, SC.kid])];
 const q = new URLSearchParams(location.search); const back = q.get('back');
-if (q.get('concepts')) { const base = { ...LOOK.hero }; delete base.hood;
-  const A = { ...base, hair: 'bald', hairCol: 0xf2c8a0, animalHood: 0x4ad04a, ears: 'frog', hood: 0x4ad04a, hoodD: 0x2aa83a, jog: 0xff7a1a, sole: 0xffd21a, headS: 1.28, ink: .009 };
-  const B = { ...base, hair: 'short', hairCol: 0xff6a1a, helmet: 0xffd21a, scarf: 0xff2a3a, hood: 0x2a6af0, hoodD: 0x1a4ac0, jog: 0x2a3a6a, headS: 1.22, ink: .009 };
-  const C = { ...base, hair: 'spiky', hairCol: 0x2ad0ff, goggles: 0x8a5a2a, lens: 0xffd21a, scarf: 0xff3a8a, hood: 0x1a3a5a, hoodD: 0x0a2a4a, jog: 0xf0f0f0, sole: 0xff3a8a, headS: 1.22, ink: .009 };
+if (q.get('concepts')) { const base = { noPack: true, ink: .011, headS: 1.3, sole: 0xf0f0f0, shoe: 0x3a3a4a };
+  const A = { ...base, ball: { skin: '#f8f6ff' }, plaster: 1, hood: 0xff2a3a, hoodD: 0xd0102a, jog: 0x2a2a48 };
+  const B = { ...base, ball: { skin: '#f8f6ff', lid: .05, iris: ['#0a3a2a', '#1aa06a'] }, sprout: 0x4ad04a, hood: 0xffb81a, hoodD: 0xe09000, jog: 0x2a3a6a };
+  const C = { ...base, ball: { skin: '#f8f6ff', lid: .3 }, phones: 0xff5aa8, hood: 0x2ad0c0, hoodD: 0x10a898, jog: 0x26264a };
   list.length = 0; for (const [m, n] of [[A, 'A'], [B, 'B'], [C, 'C']]) { list.push([n, m, 1], [n + 'q', m, 1, .7]); } list.push(['noe', LOOK.noe, SC.noe], ['shadow', null, 1.05]); }
 const X = []; const sp = q.get('concepts') ? .92 : .78; list.forEach(([n, m, k, yw], i) => { const x = (i - (list.length - 1) / 2) * sp; const y0 = (back ? Math.PI : 0) + (yw || 0); const a = makeActor(m ? { model: m, scale: k, path: [[0, x, 0]], yaw: [[0, y0]] } : { shadow: true, scale: k, path: [[0, x, 0]], yaw: [[0, y0]] }); X.push(a); });
 const cam = new THREE.PerspectiveCamera(30, W / H, .1, 100); cam.position.set(0, 1.1, 13); cam.lookAt(0, .95, 0); cam.fov = q.get('concepts') ? 20 : 24; cam.updateProjectionMatrix();

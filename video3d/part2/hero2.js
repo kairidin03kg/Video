@@ -3,7 +3,7 @@
 // Оси персонажа: вперёд +Z, вверх +Y, её левая рука в сторону +X.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { toon, toonRGB, inkAll } from './toon.js';
+import { toon, toonRGB, inkAll, gradRGB } from './toon.js';
 
 // --- размеры (метры), стилизованный ребёнок 1.36 м
 export const DIM = {
@@ -97,6 +97,41 @@ function makeFace(EYE) {
   return { tex, draw, canvas: c };
 }
 
+
+// --- лицо-шар (стиль «голова-мяч»): без носа и ушей, большие тёмные глаза, толстые брови
+function makeBallFace(SK) {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const SKIN = SK.skin || '#f6f4ff', INK = SK.ink || '#2a1850', IR = SK.iris || ['#1a0e3a', '#4a2a9a']; let last = '';
+  function draw(F) {
+    const key = [F.blink, F.squint, F.wide, F.lookX, F.lookY, F.brow, F.browIn, F.open, F.smile, F.wideM, F.sweat].map(v => Math.round((v || 0) * 40)).join(',');
+    if (key === last) return; last = key;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = SKIN; g.fillRect(0, 0, 1024, 1024); const SC_ = SK.faceK ?? 1.45; g.setTransform(SC_, 0, 0, SC_, 512 * (1 - SC_), 540 * (1 - SC_));
+    for (const sx of [-1, 1]) { const cx = 512 + sx * 230, cy = 640; const rg = g.createRadialGradient(cx, cy, 5, cx, cy, 70); rg.addColorStop(0, 'rgba(255,130,170,.45)'); rg.addColorStop(1, 'rgba(255,130,170,0)'); g.fillStyle = rg; g.beginPath(); g.ellipse(cx, cy, 80, 46, 0, 0, 7); g.fill(); }
+    const lid = Math.min(1, (SK.lid ?? .18) + Math.max(F.blink || 0, (F.squint || 0) * .6) - (F.wide || 0) * .3);
+    for (const sx of [-1, 1]) { const cx = 512 + sx * 125, cy = 520, w = 62, h = 92;
+      g.save(); g.translate(cx, cy);
+      if (lid > .85) { g.strokeStyle = INK; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); if ((F.smile || 0) > .4) g.arc(0, 30, w, Math.PI * 1.15, Math.PI * 1.85); else g.arc(0, -20, w, Math.PI * .15, Math.PI * .85); g.stroke(); g.restore(); continue; }
+      g.beginPath(); g.ellipse(0, 0, w, h, 0, 0, 7); g.save(); g.clip();
+      const ix = (F.lookX || 0) * 14, iy = -(F.lookY || 0) * 16;
+      const gr = g.createLinearGradient(0, -h, 0, h); gr.addColorStop(0, IR[0]); gr.addColorStop(1, IR[1]); g.fillStyle = gr; g.fillRect(-w, -h, w * 2, h * 2);
+      g.fillStyle = '#fff'; g.beginPath(); g.ellipse(ix + 18 * sx, iy - 30, 20, 26, 0, 0, 7); g.fill(); g.beginPath(); g.arc(ix - 16 * sx, iy + 34, 9, 0, 7); g.fill();
+      const ly = -h + lid * h * 2; g.fillStyle = SKIN; g.fillRect(-w - 4, -h - 4, w * 2 + 8, ly + h + 4); g.restore();
+      g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.ellipse(0, 0, w, h, 0, 0, 7); g.stroke();
+      if (lid > .05) { g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); const ww = w * Math.sqrt(Math.max(0, 1 - ((ly) / h) ** 2)); g.moveTo(-ww - 6, ly); g.lineTo(ww + 6, ly); g.stroke(); }
+      g.restore(); }
+    for (const sx of [-1, 1]) { g.save(); g.translate(512 + sx * 128, 385 - (F.brow || 0) * 34 + (F.browIn || 0) * 10); g.rotate(sx * ((F.browIn || 0) * .35 - .08));
+      g.fillStyle = INK; g.beginPath(); g.moveTo(-72, 14); g.quadraticCurveTo(0, -36, 74, 2); g.quadraticCurveTo(80, 22, 64, 26); g.quadraticCurveTo(0, 4, -66, 36); g.closePath(); g.fill(); g.restore(); }
+    const op = F.open || 0, sm = F.smile || 0, mw = 26 + Math.abs(sm) * 26 + (F.wideM || 0) * 26, my = 690;
+    g.strokeStyle = INK; g.lineWidth = 11; g.lineCap = 'round';
+    if (op > .12) { const mh = 10 + op * 60; g.fillStyle = '#4a1a40'; g.beginPath(); g.moveTo(512 - mw, my - sm * 8); g.quadraticCurveTo(512, my - 6, 512 + mw, my - sm * 8); g.quadraticCurveTo(512, my + mh, 512 - mw, my - sm * 8); g.closePath(); g.fill(); g.stroke(); }
+    else { g.beginPath(); g.moveTo(512 - mw, my - sm * 18); g.quadraticCurveTo(512, my + sm * 26, 512 + mw, my - sm * 18); g.stroke(); }
+    if ((F.sweat || 0) > .2) { g.fillStyle = '#7ad0ff'; g.strokeStyle = INK; g.lineWidth = 5; for (const [x, y] of [[700, 330], [760, 400]]) { g.beginPath(); g.moveTo(x, y - 34); g.quadraticCurveTo(x + 22, y, x, y + 14); g.quadraticCurveTo(x - 22, y, x, y - 34); g.fill(); g.stroke(); } }
+    tex.needsUpdate = true;
+  }
+  draw({ smile: .2 }); return { tex, draw, canvas: c };
+}
+
 export function makeHero(O = {}) {
   const D = DIM; const kid = !!O.hair;
   const rough = noiseTex(128, .5, .5, 7); rough.repeat.set(3, 3);
@@ -156,11 +191,11 @@ export function makeHero(O = {}) {
   const head = joint('head', neck, 0, .05, .012);
   const H = new THREE.Group(); H.position.set(0, D.headR * .95, .012); head.add(H); J.face = H;
   // голова: шар чуть вытянут по вертикали; лицо — нарисованная текстура с проекцией спереди
-  const fe = O.eye ? [...O.eye] : null; if (fe) fe.skin = O.skinHex; const face = makeFace(fe);
+  const fe = O.eye ? [...O.eye] : null; if (fe) fe.skin = O.skinHex; const face = O.ball ? makeBallFace(O.ball) : makeFace(fe);
   const hg = sph(D.headR, 72, 56); { const pa = hg.attributes.position, uv = hg.attributes.uv; const k = 1 / (2.3 * D.headR);
     for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
       if (z > -D.headR * .15) uv.setXY(i, .5 + x * k, .5 + y * k); else uv.setXY(i, .02, .02); } }
-  M.face = new THREE.MeshToonMaterial({ map: face.tex, gradientMap: M.skin.gradientMap });
+  M.face = new THREE.MeshToonMaterial({ map: face.tex, gradientMap: O.ball ? gradRGB([[205, 200, 240], [255, 255, 255], [255, 255, 255], [255, 255, 255]]) : M.skin.gradientMap });
   add(H, hg, M.face, 'лицо', 0, 0, 0, 1, 1.06, .97);
   for (const sx of [-1, 1]) add(H, sph(.03, 20, 16), M.skin, 'кожа', sx * .208, -.02, -.01, .5, 1, .8); // уши
   // облачные пуфы вместо волос: 4 группы на пружинах (используют tailX/tailZ)
@@ -216,6 +251,11 @@ export function makeHero(O = {}) {
     sub.forEach(([a, b, c, rr]) => add(g, sph(rr, 30, 22), M.cloud, 'облако', a, b, c, 1, .88, 1)); });
   // маленькое облачко-спутник
   const mini = joint('miniCloud', cloudTop, .2, .16, -.02); add(mini, sph(.035, 20, 14), M.cloud, 'облако', 0, 0, 0, 1.3, .8, 1); add(mini, sph(.025, 16, 12), M.cloud, 'облако', .035, -.005, 0);
+  if (O.ball) { backHair.visible = false; cloudTop.visible = false; H.children.forEach(o => { if (o.userData.vzPart === 'кожа') o.visible = false; }); neck.children.forEach(o => { if (o.isMesh) o.visible = false; });
+    H.children.forEach(o => { if (o.userData.vzPart === 'лицо') o.scale.set(1, 1, 1); }); }
+  if (O.plaster) { const pm = toon(0xffd8a8); const pl = add(H, new RoundedBoxGeometry(.13, .04, .02, 2, .008), pm, 'пластырь', .07, .15, .17); pl.rotation.set(-.7, .3, .5); }
+  if (O.sprout) { const sm_ = toon(O.sprout); add(H, cap(.008, .06, 6), sm_, 'росток', 0, D.headR + .03, 0); for (const sx of [-1, 1]) { const lf = add(H, sph(.04, 16, 12), sm_, 'росток', sx * .04, D.headR + .07, 0, 1.3, .45, .8); lf.rotation.z = sx * .5; } }
+  if (O.phones) { const pm = toon(O.phones); const arc = add(H, new THREE.TorusGeometry(D.headR * 1.04, .02, 10, 40, Math.PI), toon(0x2a2a3a), 'наушники', 0, 0, -.02); for (const sx of [-1, 1]) { const c_ = add(H, new THREE.CylinderGeometry(.07, .07, .06, 24), pm, 'наушники', sx * D.headR * 1.02, -.01, -.02); c_.rotation.z = Math.PI / 2; } }
   J.faceCanvas = face; if (O.scale) root.scale.setScalar(O.scale);
 
   // --- руки
@@ -252,7 +292,8 @@ export function makeHero(O = {}) {
   // контур: всё, кроме мелочей лица
   root.traverse(o => { if (o.isMesh) { o.userData.vz = 'Тучка'; if (o.material === M.string) o.userData.noInk = true; } });
   root.traverse(o => { if (o.userData.noInkTree) o.traverse(c => { c.userData.noInk = true; }); });
-  inkAll(root, O.ink ?? .0045);
+  if (O.ball) { const gl = toonRGB(0xffffff, [[200, 195, 235], [255, 255, 255], [255, 255, 255], [255, 255, 255]]); root.traverse(o => { if (o.isMesh && o.userData.vzPart === 'кожа' && o.visible) { o.material = gl; o.scale.multiplyScalar(1.7); } }); }
+  inkAll(root, O.ink ?? .0045, null, O.ball ? (O.ball.inkCol ?? 0x2a1850) : undefined);
   return { root, J, M };
 }
 
