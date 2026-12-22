@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {makeHero as makeAsya, applyPose} from './src/hero.js'; import {build, poseAt, W, EV} from './src/motion.js';
+const W_=960,H_=540; const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W_,H_); document.body.appendChild(r.domElement);
+r.shadowMap.enabled=true; r.toneMapping=THREE.ACESFilmicToneMapping;
+const s=new THREE.Scene(); s.background=new THREE.Color(0x3a4458); const pm=new THREE.PMREMGenerator(r); s.environment=pm.fromScene(new RoomEnvironment(),.04).texture; s.environmentIntensity=.5;
+const key=new THREE.DirectionalLight(0xffe2c0,2.6); key.position.set(3,6,4); key.castShadow=true; key.shadow.mapSize.set(1024,1024); s.add(key); s.add(key.target);
+s.add(new THREE.HemisphereLight(0x8fa8d8,0x3a3028,.8));
+const grid=new THREE.GridHelper(200,200,0x555555,0x4a4a4a); s.add(grid);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(400,40),new THREE.MeshStandardMaterial({color:0x6a6e78,roughness:.6})); fl.rotation.x=-Math.PI/2; fl.position.y=-.001; fl.receiveShadow=true; s.add(fl);
+const cam=new THREE.PerspectiveCamera(30,W_/H_,.05,200);
+const A=makeAsya(); s.add(A.root); const t0=performance.now(); const P=build(); window.buildMs=performance.now()-t0;
+window.at=(w,view='side')=>{const p=poseAt(P,w); applyPose(A,p); const x=p.x,z=p.z; key.position.set(x+3,6,z+4); key.target.position.set(x,0,z);
+  if(view==='side'){cam.position.set(x,.85,z+3.2); cam.lookAt(x,.68,z);} else if(view==='front'){cam.position.set(x+5,1,z+.3); cam.lookAt(x,.7,z);} else {cam.position.set(x+2.2,1.3,z+2.6); cam.lookAt(x,.75,z);}
+  r.render(s,cam); return r.domElement.toDataURL('image/jpeg',.85);};
+window.multi=async(list)=>{const out=[];for(const [w,v] of list) out.push(window.at(w,v)); return out;};window.ok=1;
+</script></body></html>
