@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+import { drawRig, CHARS, shadowOf } from './rig2d.js';
+const W = 1920, H = 1080, c = document.getElementById('c'); c.width = W; c.height = H; const g = c.getContext('2d');
+g.fillStyle = '#eaf4ff'; g.fillRect(0, 0, W, H); g.fillStyle = '#cfe7b8'; g.fillRect(0, 800, W, 280);
+const items = [
+  ['hero', { turn: 0 }], ['hero', { turn: .5, armR: [.4, -1.9], holdR: { k: 'mug' }, face: { smile: .6 } }], ['hero', { turn: 1, armL: [-.5, -.3], armR: [.5, -.3], legL: .4, legR: -.4 }], ['hero', { back: 1 }],
+  ['mom', { turn: -.3, armL: [.2, -2.2, 0], armR: [.25, -.4], face: { browIn: .7, smile: -.1 } }], ['mom', { turn: .5, face: { open: .6 }, armR: [2.4, .2], }],
+  ['shadow', { turn: -.4, armL: [.3, -2.3], holdL: { k: 'toast', bite: .4 }, face: { chew: .3 } }], ['shadow', { turn: 0, armR: [2.6, .3, 0], face: { smile: .8 } }],
+];
+items.forEach(([who, P], i) => { const C = who === 'shadow' ? shadowOf(CHARS.hero) : CHARS[who]; g.save(); g.translate(130 + i * 236, who === 'mom' ? 560 : 610); const k = who === 'mom' ? .58 : .58; g.scale(k, k); if (who === 'shadow') g.globalAlpha = .9; drawRig(g, C, P); g.restore(); });
+window.sceneReady = true;
+</script></body></html>

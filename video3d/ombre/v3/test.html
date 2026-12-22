@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ombre v3 — тест кухня</title><style>html,body{margin:0;background:#111}canvas{width:100%;height:auto;display:block}</style>
+<script type="importmap">{"imports":{"three":"../../three/three.module.js","three/addons/":"../../three/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { buildKitchen } from './kitchen3.js';
+import { makeCut } from './cut.js';
+import { CHARS, shadowOf } from './rig2d.js';
+const q = new URLSearchParams(location.search); const WID = +(q.get('w') || 1920), HEI = +(q.get('h') || 1080);
+const T0 = 15.4, T1 = 30.9, FPS = 30;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(WID, HEI, false);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.12; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(36, WID / HEI, .02, 100);
+const K = buildKitchen(); scene.add(K.root); scene.background = new THREE.Color(K.light.bg);
+const sun = new THREE.DirectionalLight(K.light.sunC, K.light.sunI); sun.position.set(-2.2, 5, 3.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4; sun.shadow.bias = -.0005; sun.shadow.normalBias = .02; scene.add(sun);
+const hemi = new THREE.HemisphereLight(...K.light.hemi); scene.add(hemi);
+const fill = new THREE.PointLight(0xfff2d8, 6, 8, 1.4); fill.position.set(0, 2.0, .4); scene.add(fill);
+const ENV = await (await fetch('env_kitchen.json')).json(); const amp = t => { const i = Math.round((t - ENV.t0) * ENV.fps); return ENV.v[Math.max(0, Math.min(ENV.v.length - 1, i))] || 0; };
+
+// ---------- актёры
+const hero = makeCut(CHARS.hero, 1.32), mom = makeCut(CHARS.mom, 1.74), shad = makeCut(shadowOf(CHARS.hero), 1.34, { opacity: .9, order: 1 });
+for (const X of [hero, mom, shad]) scene.add(X.root);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, u) => a + (b - a) * u;
+const talk = (t, a, b) => (t > a && t < b) ? amp(t) : 0;
+const blink = (t, ph) => { const x = (t + ph) % 3.7; return x < .12 ? Math.sin(x / .12 * Math.PI) : 0; };
+
+function poseHero(t) {
+  const P = { t, face: { blink: blink(t, .3) } };
+  const walk = seg(t, 15.5, 17.9); const ph = t * 2 * Math.PI * 1.7;
+  if (t < 17.9) { hero.pos.set(lerp(3.2, 1.25, walk), 0, lerp(1.25, .95, walk)); hero.yaw = -Math.PI / 2 - .15; const k = t > 15.5 ? 1 : 0;
+    Object.assign(P, { legL: .42 * Math.sin(ph) * k, legR: -.42 * Math.sin(ph) * k, armL: [-.45 * Math.sin(ph) * k, -.25], armR: [.45 * Math.sin(ph) * k, -.25], bob: Math.abs(Math.sin(ph)) * 12 * k }); P.face.smile = .5; P.face.lookX = -1; }
+  else { hero.pos.set(1.25, 0, .95); const u = sm(seg(t, 17.9, 18.4)); hero.yaw = lerp(-Math.PI / 2 - .15, -1.05, u); P.armL = [.12, -.1]; P.armR = [.12, -.1]; P.face.smile = .55; P.face.lookX = -.6; }
+  if (t >= 19.9 && t < 22.2) { const re = sm(seg(t, 19.95, 20.3)), fr = seg(t, 20.5, 20.8); P.armL = [lerp(.12, 1.4, re), lerp(-.1, -.2, re), 0]; P.armL.open = true; P.face = { ...P.face, wide: fr, open: fr * .35, smile: lerp(.55, -.1, fr), brow: fr * .8, lookX: -1 }; }
+  if (t >= 22.2 && t < 24.2) { P.face = { ...P.face, wide: .7, open: .2, smile: -.2, brow: .7, lookX: -1 }; }
+  if (t >= 24.2 && t < 27.7) { const c = seg(t, 24.3, 26.2); P.armL = [.3, -2.45]; P.face = { ...P.face, chew: c > 0 && c < 1 ? t : 0, smile: .1, lookX: .5, squint: .2 }; P.headTilt = Math.sin(t * 7) * .03; }
+  if (t >= 27.7) { const sp = talk(t, 27.7, 30.6); P.armL = [.3, -1.05]; P.armR = [.3, -1.05]; P.face = { ...P.face, open: sp, smile: .75, squint: .3, sweat: 1, lookX: .6 }; P.headTilt = -.06; }
+  return P;
+}
+function poseShadow(t) {
+  shad.pos.set(-.3, 0, -.42); shad.sitY = .47; shad.yaw = .45; const P = { t, face: { blink: blink(t, 1.7), smile: .45, lookX: .7 } };
+  P.armL = [.25, -.3]; P.armR = [.25, -.3];
+  if (t >= 18.6 && t < 20.6) { P.armR = [.35, -2.3]; P.holdR = { k: 'mug', t, r: 0 }; P.face = { ...P.face, squint: .3, smile: .6 }; }
+  if (t >= 20.0 && t < 20.8) { const u = sm(seg(t, 20.0, 20.35)), b = sm(seg(t, 20.45, 20.8)); P.armR = [lerp(.3, 1.45, u - b * .2), lerp(-.3, -.15, u)]; P.armR = b > 0 ? [lerp(1.45, .35, b), lerp(-.15, -2.3, b)] : P.armR; P.holdR = u > .9 || b > 0 ? { k: 'toast', bite: 0 } : null; }
+  if (t >= 20.8 && t < 26.6) { const bite = seg(t, 21.0, 25.5); P.armR = [.35, -2.3 + Math.sin(t * 6) * .06]; P.holdR = bite < .98 ? { k: 'toast', bite } : null; P.face = { ...P.face, chew: t, smile: .5, squint: .4, lookX: .3 }; }
+  if (t >= 26.6) { P.armR = [.3, -1.6]; P.face = { ...P.face, happy: 1, smile: .9 }; }
+  if (t >= 28.6) { const w = Math.sin(t * 9); P.armL = [2.5 + w * .15, .3]; P.armL.open = true; P.face = { ...P.face, happy: 1, smile: 1 }; }
+  return P;
+}
+function poseMom(t) {
+  const P = { t, face: { blink: blink(t, 2.4) } };
+  const go = sm(seg(t, 22.4, 24.4));
+  mom.pos.set(lerp(-1.65, 2.05, go), 0, lerp(-1.85, -.75, go)); mom.yaw = go <= 0 ? Math.PI : go < 1 ? Math.PI / 2 + .3 : -.6;
+  if (t < 22.4) { P.armR = [.3, -1.2 + Math.sin(t * 5) * .25]; P.armL = [.3, -1.3]; P.face.smile = .5; }
+  else { P.armL = [.7, -1.28]; P.armR = [.7, -1.28]; P.face = { ...P.face, browIn: .7, smile: -.15, lookX: .6, squint: .3 }; if (go > 0 && go < 1) { const ph = t * 11; P.legL = .25 * Math.sin(ph); P.legR = -.25 * Math.sin(ph); P.bob = Math.abs(Math.sin(ph)) * 8; } }
+  if (t >= 26.6) { const sp = talk(t, 26.72, 27.7); P.face = { ...P.face, open: sp, brow: .9, browIn: .2, smile: .15, squint: 0 }; P.armR = [1.25, -.95]; P.armR.open = true; P.headTilt = .08; }
+  return P;
+}
+// ---------- кадры (по озвучке)
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const SH = [
+  { t: 15.4, a: { p: V(1.3, 1.6, 4.4), l: V(.4, .95, -.3), f: 38 }, b: { p: V(.9, 1.5, 3.7), l: V(.4, .95, -.3), f: 38 } },          // общий: кухня, герой входит
+  { t: 18.6, a: { p: V(.66, 1.05, 1.3), l: V(.48, .84, .45), f: 30 }, b: { p: V(.6, 1.0, 1.12), l: V(.48, .84, .45), f: 30 } },          // вставка: тартинка и шоколад
+  { t: 19.9, a: { p: V(.55, 1.35, 3.3), l: V(.45, .95, .1), f: 34 }, b: { p: V(.55, 1.3, 2.95), l: V(.45, .95, .1), f: 34 } },        // герой тянется — тень забирает
+  { t: 22.2, a: { p: V(-.6, 1.25, 1.5), l: V(-.3, 1.05, -.4), f: 36 }, b: { p: V(-.55, 1.22, 1.25), l: V(-.3, 1.05, -.4), f: 36 } },     // тень доедает
+  { t: 24.2, a: { p: V(-1.6, 1.45, 2.7), l: V(.8, 1.0, .1), f: 38 }, b: { p: V(-1.35, 1.4, 2.5), l: V(.8, 1.0, .1), f: 38 } },          // мама смотрит, герой жуёт воздух
+  { t: 26.5, a: { p: V(1.0, 1.45, 1.35), l: V(2.05, 1.45, -.75), f: 34 }, b: { p: V(1.3, 1.47, 1.1), l: V(2.05, 1.47, -.75), f: 34 } },    // мама: «Tu manges pas ta tartine ?»
+  { t: 27.7, a: { p: V(.3, 1.15, 2.55), l: V(1.25, 1.08, .95), f: 32 }, b: { p: V(.4, 1.15, 2.3), l: V(1.25, 1.08, .95), f: 32 } },        // герой: «Si, si… délicieuse»
+  { t: 29.4, a: { p: V(.5, 1.45, 3.7), l: V(.35, .95, .1), f: 38 }, b: { p: V(.4, 1.4, 3.3), l: V(.35, .95, .1), f: 38 } },            // общий: тень машет
+];
+function camAt(t) { let i = 0; while (i + 1 < SH.length && SH[i + 1].t <= t) i++; const s = SH[i], e = SH[i + 1] ? SH[i + 1].t : T1; const u = sm(seg(t, s.t, e)) * .7 + seg(t, s.t, e) * .3;
+  cam.position.lerpVectors(s.a.p, s.b.p, u); cam.lookAt(new THREE.Vector3().lerpVectors(s.a.l, s.b.l, u)); cam.fov = s.a.f; cam.updateProjectionMatrix(); }
+window.renderFrame = n => { const t = T0 + n / FPS; camAt(t);
+  hero.update(poseHero(t), cam); mom.update(poseMom(t), cam); shad.update(poseShadow(t), cam);
+  K.toastH.visible = t < 20.3; K.steam(t, cam);
+  r.render(scene, cam); };
+window.NFR = Math.round((T1 - T0) * FPS); window.renderFrame(+(q.get('f') || 0)); window.sceneReady = true;
+</script></body></html>
