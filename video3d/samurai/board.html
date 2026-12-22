@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Раскадровка — Сэкигахара</title><style>html,body{margin:0;background:#111}canvas{display:none}</style>
+<script type="importmap">{"imports":{"three":"../three/three.module.js","three/addons/":"../three/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import { createBoard } from './src/board.js'; import { SHOTS } from './src/shots.js';
+const q = new URLSearchParams(location.search);
+await document.fonts.load('800 72px Inter'); await document.fonts.load('700 22px Inter');
+const B = createBoard(document.getElementById('c'), +(q.get('w') || 720), +(q.get('h') || 1280), +(q.get('ss') || 1.25));
+window.SHOTS = SHOTS.map(s => ({ n: s.n, t: s.t, name: s.name, camera: s.camera, voice: s.voice, env: s.env, star: !!s.star }));
+window.renderShot = (n, k) => B.render(SHOTS.find(s => s.n === n), k);
+window.B = B; window.ready = true;
+</script></body></html>

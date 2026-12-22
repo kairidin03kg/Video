@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}</style>
+<script type="importmap">{"imports":{"three":"../three/three.module.js","three/addons/":"../three/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeTuchka } from './src/tuchka.js';
+const W=1600,H=900; const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.0;
+const S=new THREE.Scene(); S.background=new THREE.Color(0xd9e6f2);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.55;
+S.add(new THREE.HemisphereLight(0xdfeeff,0x7a8a5a,1.1)); const sun=new THREE.DirectionalLight(0xfff1dc,2.6); sun.position.set(2,4,3); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2}); S.add(sun);
+const fl=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.MeshStandardMaterial({color:0xb8c4a0})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; S.add(fl);
+const T=makeTuchka(); S.add(T.root); window.T=T;
+const cam=new THREE.PerspectiveCamera(30,W/H,.05,50);
+window.shot=(P,camPos,look,fov=30)=>{T.pose(P); cam.fov=fov; cam.position.set(...camPos); cam.lookAt(...look); cam.updateProjectionMatrix(); R.render(S,cam);};
+window.multi=(list)=>{R.setScissorTest(true);const n=list.length,w=W/n;list.forEach((L,i)=>{T.pose(L[0]);cam.aspect=w/H;cam.fov=L[3]||30;cam.position.set(...L[1]);cam.lookAt(...L[2]);cam.updateProjectionMatrix();R.setViewport(i*w,0,w,H);R.setScissor(i*w,0,w,H);R.render(S,cam);});R.setScissorTest(false);};
+window.ready=true;
+</script></body></html>
