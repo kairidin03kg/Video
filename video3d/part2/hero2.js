@@ -256,6 +256,10 @@ export function makeHero(O = {}) {
   if (O.plaster) { const pm = toon(0xffd8a8); const pl = add(H, new RoundedBoxGeometry(.13, .04, .02, 2, .008), pm, 'пластырь', .07, .15, .17); pl.rotation.set(-.7, .3, .5); }
   if (O.sprout) { const sm_ = toon(O.sprout); add(H, cap(.008, .06, 6), sm_, 'росток', 0, D.headR + .03, 0); for (const sx of [-1, 1]) { const lf = add(H, sph(.04, 16, 12), sm_, 'росток', sx * .04, D.headR + .07, 0, 1.3, .45, .8); lf.rotation.z = sx * .5; } }
   if (O.phones) { const pm = toon(O.phones); const arc = add(H, new THREE.TorusGeometry(D.headR * 1.04, .02, 10, 40, Math.PI), toon(0x2a2a3a), 'наушники', 0, 0, -.02); for (const sx of [-1, 1]) { const c_ = add(H, new THREE.CylinderGeometry(.07, .07, .06, 24), pm, 'наушники', sx * D.headR * 1.02, -.01, -.02); c_.rotation.z = Math.PI / 2; } }
+  if (O.bandana) { const bm = toon(O.bandana); const b_ = add(H, new THREE.TorusGeometry(D.headR * .97, .035, 10, 48), bm, 'бандана', 0, .06, -.01, 1, 1, 1); b_.rotation.x = Math.PI / 2 - .32; b_.scale.z = 1;
+    add(H, sph(.04, 14, 10), bm, 'бандана', 0, .14, -D.headR * .98); for (const sx of [-1, 1]) { const t_ = add(H, new THREE.BoxGeometry(.05, .1, .015), bm, 'бандана', sx * .035, .08, -D.headR * 1.02); t_.rotation.z = sx * .5; } }
+  if (O.capBack) { const cm = toon(O.capBack); add(H, new THREE.SphereGeometry(D.headR * 1.06, 40, 20, 0, Math.PI * 2, 0, Math.PI * .42), cm, 'кепка', 0, .03, -.01); const br = add(H, new THREE.CylinderGeometry(.15, .15, .022, 32, 1, false, Math.PI * .5, Math.PI), cm, 'кепка', 0, .08, -.13, 1, 1, 1.25); br.rotation.x = -.2; }
+  if (O.bigGlasses) { const gm = toon(O.bigGlasses); for (const sx of [-1, 1]) add(H, new THREE.TorusGeometry(.08, .009, 8, 32), gm, 'очки', sx * .1, .03, D.headR * .96); add(H, cap(.008, .03, 6), gm, 'очки', 0, .04, D.headR * 1.0).rotation.z = Math.PI / 2; }
   J.faceCanvas = face; if (O.scale) root.scale.setScalar(O.scale);
 
   // --- руки
@@ -293,6 +297,8 @@ export function makeHero(O = {}) {
   root.traverse(o => { if (o.isMesh) { o.userData.vz = 'Тучка'; if (o.material === M.string) o.userData.noInk = true; } });
   root.traverse(o => { if (o.userData.noInkTree) o.traverse(c => { c.userData.noInk = true; }); });
   if (O.ball) { const gl = toonRGB(0xffffff, [[200, 195, 235], [255, 255, 255], [255, 255, 255], [255, 255, 255]]); root.traverse(o => { if (o.isMesh && o.userData.vzPart === 'кожа' && o.visible) { o.material = gl; o.scale.multiplyScalar(1.7); } }); }
+  if (O.bulk) { const b = O.bulk; const inHead = new Set(); H.traverse(o => inHead.add(o)); root.traverse(o => { if (o.isMesh && !inHead.has(o)) { o.scale.x *= b; o.scale.z *= b; o.position.x *= b; o.position.z *= b; } });
+    for (const sd of ['L', 'R']) { J['shoulder' + sd].position.x *= b; J['thigh' + sd].position.x *= b; } }
   inkAll(root, O.ink ?? .0045, null, O.ball ? (O.ball.inkCol ?? 0x2a1850) : undefined);
   return { root, J, M };
 }
