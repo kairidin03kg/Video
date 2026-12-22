@@ -293,6 +293,45 @@ export function makeHero(O = {}) {
     add(shoe, new RoundedBoxGeometry(.05, .012, .07, 2, .005), M.lace, 'шнурки', 0, .004, .075).rotation.x = -.25;
     add(shoe, new THREE.CylinderGeometry(.043, .045, .05, 24), M.shoe, 'кроссовки', 0, .0, -.005);
   }
+  // --- «дорогая» одежда: ткань, шнурки с наконечниками, строчка, резинки в рубчик, джинса со швами, часы
+  if (O.rich) {
+    const hx = c => '#' + new THREE.Color(c).getHexString();
+    const knit = (col, dark) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = hx(col); g.fillRect(0, 0, 128, 128);
+      let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { g.fillStyle = rnd() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,30,.07)'; g.fillRect(rnd() * 128, rnd() * 128, 2, 2); }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(4, 4); return t; };
+    const rib = col => { const c = document.createElement('canvas'); c.width = 64; c.height = 8; const g = c.getContext('2d'); g.fillStyle = hx(col); g.fillRect(0, 0, 64, 8);
+      g.fillStyle = 'rgba(0,0,30,.28)'; for (let x = 0; x < 64; x += 4) g.fillRect(x, 0, 1.5, 8); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(8, 1); return t; };
+    M.hood.map = knit(0xffffff); M.hood.needsUpdate = true; M.hoodIn.map = M.hood.map;
+    const ribM = new THREE.MeshToonMaterial({ color: O.hoodD || 0xc0223a, map: rib(0xffffff), gradientMap: M.hood.gradientMap });
+    const cordM = toon(O.cord ?? 0xffffff), tipM = toon(O.cordTip ?? 0xf4f4f4), stM = toon(O.stitch ?? O.cord ?? 0xffffff);
+    root.traverse(o => { if (o.isMesh && o.material === M.string) o.visible = false; });
+    // шнурки капюшона: толстые, висят от ворота, с наконечниками
+    for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * .036, .15, .124); g.rotation.set(-.18, 0, sx * .1); chest.add(g);
+      add(g, cap(.012, .15, 8), cordM, 'шнурок', 0, -.08, 0); add(g, new THREE.CylinderGeometry(.014, .014, .028, 10), tipM, 'наконечник', 0, -.17, 0); }
+    { const rimH = add(chest, new THREE.TorusGeometry(.1, .05, 14, 40), M.hood, 'капюшон', 0, .16, .012, 1.12, 1, 1); rimH.rotation.x = Math.PI / 2 - .3; }
+    // строчка вокруг кармана-кенгуру и на плечах
+    const dash = (par, x0, y0, x1, y1, z, n) => { for (let i = 0; i < n; i++) { const u = (i + .5) / n; const d = add(par, new THREE.BoxGeometry(.011, .0035, .003), stM, 'строчка', x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z); d.rotation.z = Math.atan2(y1 - y0, x1 - x0); d.userData.noInk = true; } };
+    chest.children.forEach(o => { if (o.isMesh && o.material === M.hoodD && o.geometry.type === 'RoundedBoxGeometry') o.visible = false; });
+    { const sh = new THREE.Shape(); sh.moveTo(-.105, -.11); sh.lineTo(.105, -.11); sh.lineTo(.07, -.025); sh.lineTo(-.07, -.025); sh.closePath();
+      const pk = add(chest, new THREE.ExtrudeGeometry(sh, { depth: .012, bevelEnabled: true, bevelThickness: .004, bevelSize: .004, bevelSegments: 2 }), M.hood, 'карман', 0, 0, .108); }
+    const pz = .127; dash(chest, -.092, -.1, .092, -.1, pz, 14); dash(chest, -.092, -.1, -.062, -.035, pz, 6); dash(chest, .092, -.1, .062, -.035, pz, 6);
+    skirt.scale.y = 1.5; skirt.position.y = .0;
+    // резинки в рубчик: низ худи и манжеты
+    add(hips, new THREE.CylinderGeometry(.152, .148, .05, 40, 1, true), ribM, 'резинка', 0, -.14, 0, 1, 1, .9).material.side = THREE.DoubleSide;
+    for (const sd of ['L', 'R']) { const el = J['elbow' + sd]; el.children.forEach(o => { if (o.isMesh && o.geometry.type === 'TorusGeometry') o.visible = false; }); add(el, new THREE.CylinderGeometry(.052, .049, .05, 24), ribM, 'манжета', 0, -D.fore + .05, 0); }
+    // джинсы: ткань-деним и светлый боковой шов
+    M.jog.map = fabricTex(64, '#ffffff', '#c8d0e8', 5); M.jog.map.repeat.set(3, 6); M.jog.needsUpdate = true;
+    const seamM = toon(O.seam ?? 0xc89a4a);
+    for (const [sd, sx] of [['L', 1], ['R', -1]]) { const d1 = add(J['thigh' + sd], new THREE.BoxGeometry(.004, D.thigh * .9, .004), seamM, 'шов', sx * .06, -D.thigh * .5, 0); d1.userData.noInk = true; const d2 = add(J['knee' + sd], new THREE.BoxGeometry(.004, D.shin * .8, .004), seamM, 'шов', sx * .05, -D.shin * .45, 0); d2.userData.noInk = true; }
+    // кроссовки: носок и задник другого цвета, белые шнурки
+    for (const sd of ['L', 'R']) { const sh_ = J['shoe' + sd]; add(sh_, new THREE.SphereGeometry(.046, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), toon(O.toe ?? 0xffffff), 'носок', 0, -.04, .12, 1, .7, 1).rotation.x = .2;
+      for (let i = 0; i < 3; i++) add(sh_, new THREE.BoxGeometry(.045, .006, .008), toon(0xffffff), 'шнурки', 0, .012 - i * .008, .06 + i * .025).rotation.x = -.3; }
+    // часы / браслет на левой руке
+    if (O.watch) { const w = new THREE.Group(); w.position.set(0, -D.fore + .1, 0); J.elbowL.add(w); add(w, new THREE.CylinderGeometry(.047, .047, .024, 20, 1, true), toon(0x2a2a3a), 'часы', 0, .012, 0).material.side = THREE.DoubleSide; const f = add(w, new RoundedBoxGeometry(.035, .05, .06, 2, .01), toon(O.watch), 'часы', .048, .012, 0); add(w, new THREE.BoxGeometry(.002, .034, .042), new THREE.MeshBasicMaterial({ color: 0x1a1a2a }), 'часы', .0665, .012, 0).userData.noInk = true; }
+    // полосы по рукавам и штанинам (спортивный костюм)
+    if (O.stripes) { const sm = toon(O.stripes); for (const [sd, sx] of [['L', 1], ['R', -1]]) { for (const [jn, len, r] of [['shoulder', D.upper, .047], ['elbow', D.fore - .02, .043]]) add(J[jn + sd], new THREE.BoxGeometry(.012, len, .01), sm, 'полоса', sx * r, -len * .5, 0).userData.noInk = true;
+      for (const [jn, len, r] of [['thigh', D.thigh, .064], ['knee', D.shin - .03, .05]]) add(J[jn + sd], new THREE.BoxGeometry(.012, len, .01), sm, 'полоса', sx * r, -len * .5, 0).userData.noInk = true; } }
+  }
   // контур: всё, кроме мелочей лица
   root.traverse(o => { if (o.isMesh) { o.userData.vz = 'Тучка'; if (o.material === M.string) o.userData.noInk = true; } });
   root.traverse(o => { if (o.userData.noInkTree) o.traverse(c => { c.userData.noInk = true; }); });
