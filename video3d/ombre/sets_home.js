@@ -6,7 +6,7 @@ import { grp, box, cyl, sph, mesh, room, windowOn, bed, table, chair, shelf, lam
 import { cl, smooth, seg } from '../part2/pose.js';
 
 const DAY = { bg: 0xf8e8d0, sunDir: [.5, .8, .9], sunI: 1.6, sunC: 0xfff0d8, hemi: [0xfff4e8, 0xc8a080, 1.5], rimI: .4, exp: 1.05, shadowW: 5 };
-const NIGHT = { bg: 0x0a0c1c, sunDir: [-.4, .9, .5], sunI: .8, sunC: 0x8a9ae8, hemi: [0x7080c8, 0x302848, 1.05], rimI: .5, rimC: 0x7a8ae8, exp: 1.1, shadowW: 5 };
+const NIGHT = { bg: 0x3a3470, sunDir: [-.4, .9, .5], sunI: .8, sunC: 0x8a9ae8, hemi: [0x7080c8, 0x302848, 1.05], rimI: .5, rimC: 0x7a8ae8, exp: 1.1, shadowW: 5 };
 
 // ---------------- СПАЛЬНИ ----------------
 export function setHome(E) {
@@ -228,7 +228,7 @@ export function setAttic(E) {
   // свечение «Клик»
   const glow = new THREE.PointLight(0xfff0c0, 0, 6, 1.5); root.add(glow); S.glow = glow;
   const warm = new THREE.PointLight(0xffa860, 1.6, 7, 1.4); warm.position.set(.2, 1.6, -1.8); root.add(warm);
-  S.light = t => ({ bg: 0x2a1a10, sunDir: [-.15, .6, 1.0], sunI: 1.5 * (1 - .6 * seg(t, 66, 74)), sunC: 0xffb070, hemi: [0xffd0a0, 0x5a3a20, .85 - .3 * seg(t, 60.5, 61.5) * (1 - seg(t, 61.5, 62))], rimI: .5, rimC: 0xffa060, exp: 1.05, shadowW: 5 });
+  S.light = t => ({ bg: 0x7a5a48, sunDir: [-.15, .6, 1.0], sunI: 2.3 * (1 - .4 * seg(t, 66, 74)), sunC: 0xffb070, hemi: [0xffe0c0, 0xa07050, 1.4 - .5 * seg(t, 60.5, 61.5) * (1 - seg(t, 61.5, 62))], rimI: .5, rimC: 0xffa060, exp: 1.45, shadowW: 5 });
   S.update = t => {
     S.lid.rotation.x = -1.9 * smooth(seg(t, 32.2, 33.2));
     const on = (t > 43.08 && t < 60.4) || (t > 61.6 && t < 75);

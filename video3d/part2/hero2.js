@@ -168,13 +168,27 @@ export function makeHero(O = {}) {
   if (!kid) { const bh = [[0, .12, -.14, .13], [-.12, .08, -.12, .11], [.12, .08, -.12, .11], [0, -.02, -.19, .12], [-.15, -.03, -.1, .1], [.15, -.03, -.1, .1], [-.08, -.1, -.16, .09], [.08, -.1, -.16, .09], [-.19, .06, -.02, .085], [.19, .06, -.02, .085]];
     bh.forEach(([x, y, z, r]) => add(backHair, sph(r, 30, 22), M.cloud, 'облако', x, y, z, 1, .92, 1)); }
   else { M.hair = toon(O.hairCol || 0x3a2214, { soft: 1 });
-    const cap = add(backHair, new THREE.SphereGeometry(D.headR * 1.06, 48, 32, 0, Math.PI * 2, 0, Math.PI * .56), M.hair, 'волосы', 0, .01, -.025, 1.02, 1.08, 1.04); cap.rotation.x = -.42;
+    const st = O.hair;
+    if (st !== 'bald') { const cap = add(backHair, new THREE.SphereGeometry(D.headR * 1.06, 48, 32, 0, Math.PI * 2, 0, Math.PI * (st === 'bowl' ? .5 : .56)), M.hair, 'волосы', 0, .01, -.025, 1.02, 1.08, 1.04); cap.rotation.x = st === 'bowl' ? -.12 : -.42; }
+    if (st === 'bowl') { const b = add(backHair, new THREE.SphereGeometry(D.headR * 1.1, 48, 24, 0, Math.PI * 2, 0, Math.PI * .42), M.hair, 'волосы', 0, .035, .0, 1.04, 1.0, 1.06); b.rotation.x = .2;
+      const rim = add(backHair, new THREE.TorusGeometry(D.headR * .98, .03, 10, 48), M.hair, 'волосы', 0, .085, .03, 1.06, 1, 1.04); rim.rotation.x = Math.PI / 2 + .2; }
+    if (st === 'afro') { for (const [x, y, z, r] of [[0, .16, -.04, .19], [-.15, .08, -.06, .14], [.15, .08, -.06, .14], [0, .1, -.16, .16], [-.1, .2, .05, .1], [.1, .2, .05, .1]]) add(backHair, sph(r, 28, 20), M.hair, 'волосы', x, y, z); }
+    if (st === 'curly') { for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; add(backHair, sph(.06, 16, 12), M.hair, 'волосы', Math.sin(a) * .2, .1 + .07 * Math.cos(a * 3), Math.cos(a) * .17 - .03); } }
+    if (st === 'pony') { const t = add(backHair, cap(.055, .16, 14), M.hair, 'волосы', 0, .0, -.25); t.rotation.x = .5; add(backHair, sph(.04, 14, 10), toon(O.tie || 0xff3a8a), 'резинка', 0, .09, -.21); }
+    if (st === 'bald') { for (const sx of [-1, 1]) add(backHair, sph(.075, 20, 14), M.hair, 'волосы', sx * .19, -.02, -.07, .7, 1.1, 1.1); add(backHair, sph(.1, 20, 14), M.hair, 'волосы', 0, -.02, -.17, 1.5, .8, .7); }
     // чёлка и пряди
-    for (let i = -3; i <= 3; i++) { const st = add(backHair, new THREE.ConeGeometry(.05, .14, 10), M.hair, 'волосы', i * .045, .17 - Math.abs(i) * .012, .14 - Math.abs(i) * .012); st.rotation.set(2.5 + Math.abs(i) * .05, 0, -i * .18); }
+    if (st !== 'bald' && st !== 'bowl' && st !== 'afro') for (let i = -3; i <= 3; i++) { const st = add(backHair, new THREE.ConeGeometry(.05, .14, 10), M.hair, 'волосы', i * .045, .17 - Math.abs(i) * .012, .14 - Math.abs(i) * .012); st.rotation.set(2.5 + Math.abs(i) * .05, 0, -i * .18); }
     if (O.hair === 'bun') add(backHair, sph(.085, 24, 18), M.hair, 'волосы', 0, .2, -.13);
     if (O.hair === 'spiky') for (let i = 0; i < 6; i++) { const c = add(backHair, new THREE.ConeGeometry(.045, .13, 8), M.hair, 'волосы', -.12 + i * .05, .21, -.02 - (i % 2) * .05); c.rotation.z = (i - 2.5) * -.2; }
     if (O.hair === 'tails') for (const sx of [-1, 1]) { const t = add(backHair, sph(.07, 20, 14), M.hair, 'волосы', sx * .22, .02, -.08, .8, 1.4, .8); t.rotation.z = sx * -.4; }
   }
+  // аксессуары: усы, борода, очки, кепка
+  if (O.mustache) { const mm = toon(O.mustache); for (const sx of [-1, 1]) { const m = add(H, sph(.045, 18, 12), mm, 'усы', sx * .045, -.075, .2, 1.5, .55, .7); m.rotation.z = sx * .35; } }
+  if (O.beard) { add(H, sph(.15, 28, 20), toon(O.beard), 'борода', 0, -.16, .08, 1.15, .85, .9); }
+  if (O.glasses) { const gm = toon(O.glasses); for (const sx of [-1, 1]) add(H, new THREE.TorusGeometry(.05, .009, 8, 28), gm, 'очки', sx * .075, .02, .205); add(H, cap(.006, .04, 6), gm, 'очки', 0, .03, .215).rotation.z = Math.PI / 2; }
+  if (O.capCol) { const cm = toon(O.capCol); add(H, new THREE.SphereGeometry(D.headR * 1.08, 40, 20, 0, Math.PI * 2, 0, Math.PI * .45), cm, 'кепка', 0, .03, -.01); const br = add(H, new THREE.CylinderGeometry(.16, .16, .018, 32, 1, false, -Math.PI * .5, Math.PI), cm, 'кепка', 0, .1, .1, 1, 1, 1.1); br.rotation.y = Math.PI; }
+  if (O.freckles) { const fm = toon(0xc0703a); for (const [x, y] of [[-.1, -.04], [-.08, -.06], [-.12, -.065], [.1, -.04], [.08, -.06], [.12, -.065]]) add(H, sph(.008, 8, 6), fm, 'веснушки', x, y, .2); }
+  if (O.headS) head.scale.setScalar(O.headS);
   const cloudTop = joint('cloud', H, 0, .3, -.02); cloudTop.scale.setScalar(1.3); if (kid) cloudTop.visible = false;
   add(cloudTop, sph(.135, 40, 28), M.cloud, 'облако', 0, .01, 0, 1.25, .78, 1.1);
   J.tail = []; const P_ = [
@@ -222,7 +236,7 @@ export function makeHero(O = {}) {
   // контур: всё, кроме мелочей лица
   root.traverse(o => { if (o.isMesh) { o.userData.vz = 'Тучка'; if (o.material === M.string) o.userData.noInk = true; } });
   root.traverse(o => { if (o.userData.noInkTree) o.traverse(c => { c.userData.noInk = true; }); });
-  inkAll(root, .0045);
+  inkAll(root, O.ink ?? .0045);
   return { root, J, M };
 }
 

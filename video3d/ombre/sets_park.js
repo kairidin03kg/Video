@@ -24,7 +24,7 @@ export function setPark(E) {
   const top = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshToonMaterial({ color: 0x4e9a40 })); top.scale.set(1, .35, 1.1); top.position.set(TX - 14, 4.5, TZ); hill.add(top);
   const hb = new THREE.Mesh(new THREE.BoxGeometry(28, 4.6, 30), new THREE.MeshToonMaterial({ color: 0x4e9a40 })); hb.position.set(TX - 15, 2.3, TZ); hill.add(hb);
   // отверстие + арка
-  const hole = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 3.2), new THREE.MeshBasicMaterial({ color: 0x050407 })); hole.rotation.y = Math.PI / 2; hole.position.set(TX + .03, 1.6, TZ); hole.userData.noInk = true; hill.add(hole);
+  const hole = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 3.2), new THREE.MeshBasicMaterial({ color: 0x3e3472 })); hole.rotation.y = Math.PI / 2; hole.position.set(TX + .03, 1.6, TZ); hole.userData.noInk = true; hill.add(hole);
   const arch = new THREE.Mesh(new THREE.TorusGeometry(2.05, .22, 8, 24, Math.PI), M(0x7a7468)); arch.rotation.y = Math.PI / 2; arch.position.set(TX + .1, 1.2, TZ); hill.add(arch);
   for (const s of [-1, 1]) box(.4, 1.3, .44, 0x7a7468, TX + .1, .65, TZ + s * 2.05, hill);
   const sign = canvasTex(256, 96, (g, W, H) => { g.fillStyle = '#2a4aa0'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.font = 'bold 54px Arial'; g.textAlign = 'center'; g.fillText('TUNNEL', W / 2, 68); });
@@ -143,7 +143,7 @@ export function setPark(E) {
   S.light = (t, shot) => {
     const u1 = seg(t, 474, 482.2), night = t > 515.6;
     const sd = sunAt(t); const sunI = t < 479 ? 2.0 - 1.0 * seg(t, 380, 479) : Math.max(0, 1 - seg(t, 479, 480.5)) * 1.0;
-    const top = new THREE.Color(0x4a6ad0).lerp(new THREE.Color(0x2a1a5a), u1).lerp(new THREE.Color(0x0a0c24), seg(t, 500, 518));
+    const top = new THREE.Color(0x4a6ad0).lerp(new THREE.Color(0x2a1a5a), u1).lerp(new THREE.Color(0x2a2a62), seg(t, 500, 518));
     const mid = new THREE.Color(0xffa060).lerp(new THREE.Color(0xff6a40), seg(t, 470, 480)).lerp(new THREE.Color(0x8a4ab0), u1).lerp(new THREE.Color(0x1a1a40), seg(t, 500, 518));
     const bot = new THREE.Color(0xffd890).lerp(new THREE.Color(0xff8a50), seg(t, 470, 480)).lerp(new THREE.Color(0xb070c0), u1).lerp(new THREE.Color(0x2a2a50), seg(t, 500, 518));
     const L = { sky: [top.getHex(), mid.getHex(), bot.getHex()], fog: [bot.getHex(), 40, 150], sunDir: sd, sunI, sunC: t < 470 ? 0xffb070 : 0xff7a40, sunCol: t < 479 ? 0xffb060 : 0x000000,

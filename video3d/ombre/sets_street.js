@@ -11,7 +11,7 @@ export const BUSZ = -.4 - .17 - BUS.Wd / 2; const HW = BUS.Wd / 2; export const 
 export const bw = (x, y, z) => [x, ROADY + y, BUSZ + z]; // точка в осях автобуса → мир
 export const SEAT = (row, side, pos) => { const x = -BUS.L / 2 + .75 + row * .84 - .04; const zc = side * (HW - .5); return [x, BUSZ + zc + side * (pos === 'win' ? .22 : -.22)]; };
 const DAYL = { sky: [0x3d8fe6, 0x7dc0ff, 0xd8efff], fog: [0xcfe8ff, 60, 260], sunDir: [.45, .7, .55], sunI: 2.4, hemi: [0xcfe6ff, 0x86c860, 1.05], shadowW: 12 };
-const NIGHTL = { sky: [0x050818, 0x101a3a, 0x24305a], stars: 1, fog: [0x101830, 20, 140], sunDir: [-.3, .8, .4], sunI: .45, sunC: 0x8090e0, sunCol: 0x000000, hemi: [0x6a7ac8, 0x2a2a48, 1.0], rimI: .7, rimC: 0x8090f0, exp: 1.15, shadowW: 12 };
+const NIGHTL = { sky: [0x2a2a6a, 0x4a4a9a, 0x6a62b0], stars: 1, fog: [0x4a4a8a, 20, 140], sunDir: [-.3, .8, .4], sunI: .45, sunC: 0x8090e0, sunCol: 0x000000, hemi: [0x6a7ac8, 0x2a2a48, 1.0], rimI: .7, rimC: 0x8090f0, exp: 1.15, shadowW: 12 };
 
 // автобус: положение мира (смещение) по времени
 function busDrive(t) { const seg1 = (a, b, v) => { if (t <= a) return 0; const d = Math.min(t, b) - a; const acc = 2.5; const ta = v / acc; return d < ta ? .5 * acc * d * d : .5 * acc * ta * ta + v * (d - ta); };

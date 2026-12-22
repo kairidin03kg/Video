@@ -100,7 +100,7 @@ export const G = {
 export const CUR = { root: null }; export function stage(r) { CUR.root = r; }
 export function makeActor(spec, parent = CUR.root) {
   const A = spec.shadow ? makeShadow(spec) : makeHero(Object.assign({ noPack: true }, spec.model || {}));
-  parent.add(A.root); const k = spec.scale || 1; if (k !== 1) A.root.scale.setScalar(k);
+  parent.add(A.root); const k = spec.scale || 1; if (k !== 1) A.root.scale.setScalar(k); const tall = spec.model?.tall; if (tall) { A.root.scale.y *= tall; A.J.head.scale.y /= tall; }
   const path = (spec.path || [[0, 0, 0]]).slice().sort((a, b) => a[0] - b[0]);
   const PX = keyTrack(path.map(r => [r[0], r[1]])), PZ = keyTrack(path.map(r => [r[0], r[2]]));
   const t0 = path[0][0] - 1, t1 = path[path.length - 1][0] + 1;
@@ -177,7 +177,7 @@ export function makeActor(spec, parent = CUR.root) {
     if (t < (spec.from ?? -1e9) || t > (spec.to ?? 1e9)) p.hidden = true;
     return p;
   };
-    X.apply = (t, targets) => { const p = X.pose(t, targets); X.last = p; A.root.visible = !p.hidden; if (p.hidden) return p; applyPose(A, p); A.root.scale.setScalar(k); if (spec.post) spec.post(X, t, p); return p; };
+    X.apply = (t, targets) => { const p = X.pose(t, targets); X.last = p; A.root.visible = !p.hidden; if (p.hidden) return p; applyPose(A, p); A.root.scale.setScalar(k); if (tall) A.root.scale.y = k * tall; if (spec.post) spec.post(X, t, p); return p; };
   // голова в мире (для взглядов других)
   X.head = t => { if (X.lastT !== undefined && Math.abs(X.lastT - t) < .25 && A.root.visible !== false) { const v = new THREE.Vector3(); A.J.head.getWorldPosition(v); return [v.x, v.y + .12 * k, v.z]; } const [x, z] = posAt(t); const fl = typeof spec.floor === 'function' ? spec.floor(x, z, t) : (spec.floor || 0); const v = new THREE.Vector3(x, fl + (yK ? yK(t) : 0) + 1.12 * k, z); return v.toArray(); };
   X.hand = (side = 'R') => { const v = new THREE.Vector3(); A.J['wrist' + side].getWorldPosition(v); return v; };
@@ -186,16 +186,16 @@ export function makeActor(spec, parent = CUR.root) {
 const DIMH = 0.665;
 
 // ---------- Тень: тёмный силуэт героини с двумя светящимися глазами
-const SHM = new THREE.MeshBasicMaterial({ color: 0x120c1c, transparent: true, opacity: .9, depthWrite: true });
+const SHM = new THREE.MeshBasicMaterial({ color: 0x3e2e96 });
 export function makeShadow(spec) {
   const A = makeHero({ noPack: true });
   const rm = []; A.root.traverse(o => { if (o.isMesh) { if (o.userData.ink) rm.push(o); else { o.material = SHM; o.castShadow = false; o.receiveShadow = false; } } });
   rm.forEach(o => o.parent.remove(o));
   // глаза-светлячки
-  const eyeM = new THREE.MeshBasicMaterial({ color: 0xfff6d8 }); A.eyes = [];
+  const eyeM = new THREE.MeshBasicMaterial({ color: 0xfffbe0 }); A.eyes = [];
   for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.034, 16, 12), eyeM); e.position.set(sx * .075, .02, .2); e.scale.set(1, 1.35, .4); A.J.face.add(e); A.eyes.push(e); }
   // мягкое свечение-ореол (контур сумерек)
-  const halo = new THREE.MeshBasicMaterial({ color: 0x6a4aa0, transparent: true, opacity: .18, side: THREE.BackSide, depthWrite: false });
+  const halo = new THREE.MeshBasicMaterial({ color: 0xb08cff, transparent: true, opacity: .42, side: THREE.BackSide, depthWrite: false });
   A.root.traverse(o => { if (o.isMesh && o.material === SHM && !A.eyes.includes(o)) { const h = new THREE.Mesh(o.geometry, halo); h.scale.setScalar(1.06); h.userData.ink = true; o.add(h); } });
   A.isShadow = true; return A;
 }
