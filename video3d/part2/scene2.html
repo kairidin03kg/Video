@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Тучка в автобусе — часть 2</title><style>html,body{margin:0;background:#111}canvas{width:100%;height:auto;display:block}</style>
+<script type="importmap">{"imports":{"three":"../three/three.module.js","three/addons/":"../three/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three'; import { createScene } from './scene2.js';
+const q = new URLSearchParams(location.search);
+const S = createScene(document.getElementById('c'), { width: +(q.get('w') || 1920), height: +(q.get('h') || 1080), sub: +(q.get('sub') || 4) });
+window.renderFrame = n => S.renderFrame(n); window.S = S;
+window.sceneReady = true;
+</script></body></html>
