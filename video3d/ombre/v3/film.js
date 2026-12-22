@@ -54,7 +54,7 @@ export async function createFilm(canvas, W, H, story) {
     const hb = (sh.hand ?? 1) * .006; cam.position.x += Math.sin(t * .9) * hb; cam.position.y += Math.sin(t * 1.3 + 1) * hb * .7; tmpL.x += Math.sin(t * .7 + 2) * hb * .5;
     if (sh.shake) { const k = typeof sh.shake === 'function' ? sh.shake(t) : sh.shake; cam.position.x += Math.sin(t * 61) * k; cam.position.y += Math.sin(t * 47 + 1) * k; }
     cam.lookAt(tmpL); if (c.roll) cam.rotateZ(c.roll); cam.fov = c.fov || 36; cam.updateProjectionMatrix();
-    for (const n in cast) { const a = cast[n]; if (!a) continue; const X = actor(st, n); X.visible = true; X.pos.set(a.x, a.y || 0, a.z); X.yaw = a.yaw ?? 0; X.sitY = a.sitY ?? null; X.flat = a.flat || 0; X.alpha = a.alpha ?? 1; X.pull = a.pull ?? 0; X.scale = a.scale ?? 1; X.blobOn = a.blob ?? true; X.shadowCast = a.cast ?? true;
+    for (const n in cast) { const a = cast[n]; if (!a) continue; const X = actor(st, n); X.visible = true; X.pos.set(a.x, a.y || 0, a.z); X.yaw = a.yaw ?? 0; X.sitY = a.sitY ?? null; X.flat = a.flat || 0; X.alpha = a.alpha ?? 1; X.pull = a.pull ?? 0; X.scale = a.scale ?? 1; X.blobOn = a.blob ?? true; X.shadowCast = a.cast ?? true; X.flatYaw = a.fy ?? null;
       const P = { t, ...(a.P || {}) }; if (a.turn != null) P.turn = a.turn; X.mat.color.set(a.tint ?? L.tint ?? 0xffffff); X.update(P, cam); }
     for (const n in st.actors) if (!st.actors[n].visible) st.actors[n].root.visible = false;
     if (st.S.tick) st.S.tick(t, cam, ctx, sh); if (sh.tick) sh.tick(t, ctx);

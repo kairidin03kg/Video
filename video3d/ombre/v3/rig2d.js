@@ -238,7 +238,7 @@ export const DOG = { headR: 60, torsoH: 120, legLen: 90, bodyW: 200, fur: '#e8a8
 export function drawDog(g, C, P) {
   g._ink = C.ink || INK; const sh = C.shadow; const fur = sh ? C.fill : C.fur, furD = sh ? dark(C.fill, .2) : C.furD, ear = sh ? dark(C.fill, .25) : C.ear;
   const dir = (P.turn ?? 1) >= 0 ? 1 : -1, t = P.t || 0, run = P.run || 0, ph = t * (6 + run * 10);
-  g.save(); g.scale(dir * 1.6, 1.6); g.translate(0, -(Math.abs(Math.sin(ph)) * 10 * run));
+  g.save(); g.translate(0, 104); g.scale(dir * 1.6, 1.6); g.translate(0, -(Math.abs(Math.sin(ph)) * 10 * run));
   const legs = [[-60, 0], [-40, 1], [50, 1], [70, 0]];
   for (const [x, k] of legs) { const a = Math.sin(ph + k * Math.PI) * (.25 + run * .6); g.save(); g.translate(x, -70); g.rotate(a); rr(g, -12, 0, 24, 74, 12); g.fillStyle = k ? furD : fur; g.fill(); stroke(g, 5); rr(g, -14, 62, 30, 16, 8); g.fillStyle = sh ? dark(C.fill, .1) : '#fff4e0'; g.fill(); stroke(g, 4); g.restore(); }
   // хвост
@@ -262,7 +262,7 @@ export function drawDog(g, C, P) {
   g.restore();
 }
 // кот соседей (только тень на газоне)
-export function drawCat(g, C, P) { g._ink = C.ink || INK; const dir = (P.turn ?? 1) >= 0 ? 1 : -1, t = P.t || 0, ph = t * 16; g.save(); g.scale(dir * 1.4, 1.4); g.translate(0, -Math.abs(Math.sin(ph)) * 12);
+export function drawCat(g, C, P) { g._ink = C.ink || INK; const dir = (P.turn ?? 1) >= 0 ? 1 : -1, t = P.t || 0, ph = t * 16; g.save(); g.translate(0, 112); g.scale(dir * 1.4, 1.4); g.translate(0, -Math.abs(Math.sin(ph)) * 12);
   for (const [x, k] of [[-40, 0], [-25, 1], [35, 1], [50, 0]]) { g.save(); g.translate(x, -50); g.rotate(Math.sin(ph + k * Math.PI) * .8); rr(g, -8, 0, 16, 52, 8); g.fillStyle = C.fill; g.fill(); g.restore(); }
   g.beginPath(); g.ellipse(0, -80, 70, 30, 0, 0, 7); g.fillStyle = C.fill; g.fill(); g.beginPath(); g.arc(70, -110, 30, 0, 7); g.fill(); g.beginPath(); g.moveTo(52, -130); g.lineTo(58, -160); g.lineTo(72, -136); g.moveTo(78, -136); g.lineTo(92, -160); g.lineTo(96, -128); g.fill();
   g.lineWidth = 12; g.strokeStyle = C.fill; g.lineCap = 'round'; g.beginPath(); g.moveTo(-66, -90); g.quadraticCurveTo(-110, -120, -96, -170 + Math.sin(t * 6) * 10); g.stroke(); g.restore(); }

@@ -26,7 +26,7 @@ export function makeCut(C, height, o = {}) {
       root.position.copy(this.pos); if (this.sitY != null) root.position.y = this.sitY - hipY0 * this.scale + (P.sitDrop || 0);
       blob.visible = this.sitY == null && this.flat < .05 && this.blobOn; blob.material.opacity = .22 * this.alpha;
       const dx = cam.position.x - this.pos.x, dz = cam.position.z - this.pos.z, L = Math.hypot(dx, dz) || 1;
-      yawG.rotation.y = Math.atan2(dx, dz);
+      yawG.rotation.y = this.flatYaw ?? Math.atan2(dx, dz);
       const pl = Math.min(this.pull, L * .6), k = (L - pl) / L;
       piv.position.set(0, (1 - k) * (cam.position.y - root.position.y) + this.flat * .02, pl); piv.scale.setScalar(k * this.scale);
       piv.rotation.x = -this.flat * Math.PI / 2;

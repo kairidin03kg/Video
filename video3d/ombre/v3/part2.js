@@ -121,7 +121,7 @@ const pupDraw = (S0, t) => { const c = S0.pupC, g = c.getContext('2d'); g.clearR
 const clAct = t => ({ prof: prof(t), profShadow: profSh(t), hero: clHero(t), ines: clInes(t), shadow: clShadow(t), ...clKids(t) });
 const clTick = (t, ctx) => pupDraw(ctx.S, t);
 const CL = (t0, cam, o = {}) => shot(t0, 'class', cam, clAct, { tick: clTick, ...o });
-const pupHud = (g, t, W, H) => { const words = [[153.54, 'UN LAPIN'], [154.4, 'UN CANARD'], [155.52, 'UN DINOSAURE !']]; for (const [tt, s] of words) { const a = outBack(seg(t, tt, tt + .25)) * (1 - seg(t, tt + .85, tt + 1.0)); if (a > 0) { g.save(); g.translate(W * .3, H * .15); g.scale(a, a); g.font = 'bold 60px "Arial Black"'; g.textAlign = 'center'; g.lineWidth = 10; g.strokeStyle = '#211a5a'; g.strokeText(s, 0, 0); g.fillStyle = '#fff'; g.fillText(s, 0, 0); g.restore(); } } };
+const pupHud = (g, t, W, H) => { const words = [[153.54, 'UN LAPIN'], [154.4, 'UN CANARD'], [155.52, 'UN DINOSAURE !']]; for (const [tt, s] of words) { const a = outBack(seg(t, tt, tt + .25)) * (1 - seg(t, tt + .85, tt + 1.0)); if (a > 0) { g.save(); g.translate(W * .5, H * .13); g.scale(a, a); g.font = 'bold 60px "Arial Black"'; g.textAlign = 'center'; g.lineWidth = 10; g.strokeStyle = '#211a5a'; g.strokeText(s, 0, 0); g.fillStyle = '#fff'; g.fillText(s, 0, 0); g.restore(); } } };
 CL(144.4, dolly([2.8, 2.2, 3.4], [-.2, 1.2, -1.5], [2.3, 2.0, 2.9], [-.1, 1.2, -1.6], 40), { fadeIn: .4 });
 CL(147.6, dolly([-1.0, 1.4, -.6], [.4, 1.45, -2.9], [-.8, 1.38, -.8], [.4, 1.45, -2.9], 36));
 CL(149.6, dolly([2.6, 1.0, .6], [1.85, .85, -.15], [2.45, .98, .5], [1.85, .85, -.15], 32));
@@ -144,12 +144,12 @@ NO(170.8, dolly([1.6, 1.5, 2.2], [-.5, .6, -1.0], [1.3, 1.4, 1.9], [-.5, .6, -1.
 NO(173.4, dolly([.2, .55, -.3], [-.2, .12, -1.1], [.15, .5, -.45], [-.2, .12, -1.1], 30, 28));
 NO(178.9, dolly([.6, 1.15, .9], [-.5, .8, -.7], [.5, 1.1, .7], [-.5, .8, -.7], 32));
 NO(181.6, dolly([-.2, 1.0, .5], [-1.4, .9, -.8], [-.3, .98, .3], [-1.4, .9, -.8], 32));
-NO(184.4, dolly([.0, 1.1, .6], [-1.6, .9, -1.3], [-.2, 1.05, .4], [-1.6, .9, -1.3], 34), { hud: (g, t, W, H) => { [186.7, 187.1, 187.5].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .25 + i * .1, .3 + i * .06, '#ffd23a', 70)); } });
+NO(184.4, dolly([.0, 1.1, .6], [-1.6, .9, -1.3], [-.2, 1.05, .4], [-1.6, .9, -1.3], 34), { hud: (g, t, W, H) => { [186.7, 187.1, 187.5].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .2 + i * .17, .25 + i * .07, '#ffd23a', 70)); } });
 // ответ героя (его комната, ночь)
 const hHero = t => { const knock = (a) => t > a && t < a + 1.2 ? Math.abs(Math.sin((t - a) * 8 * PI / 3)) : 0; const k = Math.max(knock(190.6), knock(200.0)); const P = stand(t, 1, { armR: [1.6 - k * .25, -.5 + k * .3], face: face(t, 1, { smile: .7, lookX: 1 }) }); return { x: -1.62, z: -1.55, sitY: .6, yaw: .9, P }; };
-shot(190.0, 'bedroomN', dolly([.3, 1.1, .2], [-1.4, .95, -1.7], [.15, 1.08, 0], [-1.4, .95, -1.7], 34), t => ({ hero: hHero(t) }), { hud: (g, t, W, H) => { [190.7, 191.1, 191.5].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .65 + i * .08, .3 + i * .06, '#9af0ff', 70)); } });
-NO(195.0, dolly([1.2, 1.6, 1.8], [-1.0, .7, -1.2], [1.0, 1.5, 1.6], [-1.0, .7, -1.2], 38), { lightN: 1, hud: (g, t, W, H) => { [197.2, 197.75, 198.3].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .25 + i * .1, .3, '#ffd23a', 66)); } });
-shot(199.6, 'bedroomN', dolly([.4, 1.15, .4], [-1.4, .95, -1.7], [.25, 1.1, .2], [-1.4, .95, -1.7], 34), t => ({ hero: hHero(t) }), { fadeOut: .4, hud: (g, t, W, H) => { [200.1, 200.9, 201.7].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .65 + i * .08, .3, '#9af0ff', 66)); } });
+shot(190.0, 'bedroomN', dolly([.3, 1.1, .2], [-1.4, .95, -1.7], [.15, 1.08, 0], [-1.4, .95, -1.7], 34), t => ({ hero: hHero(t) }), { hud: (g, t, W, H) => { [190.7, 191.1, 191.5].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .5 + i * .17, .25 + i * .07, '#9af0ff', 70)); } });
+NO(195.0, dolly([1.2, 1.6, 1.8], [-1.0, .7, -1.2], [1.0, 1.5, 1.6], [-1.0, .7, -1.2], 38), { lightN: 1, hud: (g, t, W, H) => { [197.2, 197.75, 198.3].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .2 + i * .17, .25, '#ffd23a', 66)); } });
+shot(199.6, 'bedroomN', dolly([.4, 1.15, .4], [-1.4, .95, -1.7], [.25, 1.1, .2], [-1.4, .95, -1.7], 34), t => ({ hero: hHero(t) }), { fadeOut: .4, hud: (g, t, W, H) => { [200.1, 200.9, 201.7].forEach((tt, i) => sfxWord(g, W, H, t, tt, 'TOC', .5 + i * .17, .25, '#9af0ff', 66)); } });
 
 // ================= МАРДИ: прыжки с огня на огонь 202.8–213.7
 const jumpSh = t => { const pts = [[-10, .2, 4.6], [-6.5, 1.0, -5.3], [-2.0, 1.0, -5.3], [5.5, .8, -1.5], [9.5, .2, 4.6]]; const tt = [203.8, 206.6, 209.0, 211.1, 213.0, 213.7];

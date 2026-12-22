@@ -35,7 +35,7 @@ export function makeBus(p, x, z, ry = 0) {
 // ===== УЛИЦА: тротуар, дорога, остановка, дома, лавки с витриной, фонари, деревья
 export function buildStreet() {
   const root = new THREE.Group(); const S = { root };
-  sky(root, '#58b4ff', '#dff4ff', 90);
+  S.skyM = sky(root, '#58b4ff', '#dff4ff', 90);
   plane(80, 60, std(0x7cc45a, { r: .95 }), 0, -.03, 0, root, 0, -Math.PI / 2);
   const asph = ctex(256, 256, (g, w, h) => { g.fillStyle = '#5a5c66'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.06)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [20, 2]);
   plane(60, 6, std(0xffffff, { map: asph, r: .85 }), 0, 0, 0, root, 0, -Math.PI / 2);
@@ -73,12 +73,13 @@ export function buildStreet() {
     for (const wx of [-1.1, 1.1]) for (const sz of [-1, 1]) { const w = cyl(.32, .32, .25, std(0x22222a), wx, .32, sz * .75, c, 20); w.rotation.x = Math.PI / 2; } for (const sz of [-.5, .5]) { const h = cyl(.1, .1, .05, std(0xfff8d0, { emissive: 0xfff0b0, ei: .2 }), 1.71, .7, sz, c, 12); h.rotation.z = Math.PI / 2; } contact(4, 2.2, 0, 0, c, .8); return c; };
   S.car1 = car(-9, -1.4, 0xe84a4a); S.car2 = car(12, -1.5, 0x3ab0a8, Math.PI);
   S.bus = makeBus(root, 0, 1.6);
-  cloud(-15, 18, -40, 3, root); cloud(10, 22, -45, 4, root); cloud(30, 17, -38, 3, root);
+  S.clouds = [cloud(-15, 18, -40, 3, root), cloud(10, 22, -45, 4, root), cloud(30, 17, -38, 3, root)];
   S.shadowBox = 12; S.sun = { pos: [-8, 14, 9], target: [0, 0, 1] };
   S.light = { bg: 0x8acfff, sunI: 4.8, sunC: 0xfff0d8, hemi: [0xdff2ff, 0x7aa858, .9], key: .5, exposure: .92 };
   S.lightNight = { bg: 0x141a38, sunI: .5, sunC: 0x6a7ad8, sunPos: [10, 14, -6], hemi: [0x4a5aa8, 0x1a1a2a, .45], key: .15, keyC: 0x8a9ae0, exposure: 1.0, tint: 0x9aa0d0, env: .1 };
   S.lightEve = { bg: 0xff9a6a, sunI: 3.5, sunC: 0xff9a50, sunPos: [-14, 4, 6], hemi: [0xffc8a0, 0x6a4a6a, .7], key: .4, keyC: 0xffb890, exposure: .95, tint: 0xffe8d8 };
-  S.night = on => { for (const L of S.lamps) L.bulb.material.emissiveIntensity = on ? 3 : .2; if (!S._glows) { S._glows = S.lamps.map(L => glow(root, ...L.pos, 1.6)); } S._glows.forEach(g => g.visible = on); for (const v of S.vitrines) v.material.emissiveIntensity = on ? 1.1 : 0; };
+  S.skyTint = c => { S.skyM.material.color.set(c); };
+  S.night = on => { S.skyTint(on ? 0x262c66 : 0xffffff); S.clouds.forEach(c => c.visible = !on); for (const L of S.lamps) L.bulb.material.emissiveIntensity = on ? 3 : .2; if (!S._glows) { S._glows = S.lamps.map(L => glow(root, ...L.pos, 1.6)); } S._glows.forEach(g => g.visible = on); for (const v of S.vitrines) v.material.emissiveIntensity = on ? 1.1 : 0; };
   return S;
 }
 
@@ -163,7 +164,7 @@ export function buildNoeRoom() {
   const ns = grp(-.65, 0, -1.75, root); rbox(.4, .45, .36, .04, wd, 0, .225, 0, ns); S.lampN = grp(-.65, .47, -1.75, root); const ln = S.lampN; cyl(.06, .07, .03, std(0x6a8ae0), 0, .015, 0, ln); cyl(.01, .01, .2, std(0x6a8ae0), 0, .12, 0, ln); lathe([[.05, .2], [.11, .33], [.06, .36]], std(0xfff0c0, { emissive: 0xffe0a0, ei: .8 }), 0, 0, 0, ln).material.side = THREE.DoubleSide;
   const shelf = grp(-.2, 1.35, -D / 2 + .01, root); rbox(1.1, .035, .2, .01, wd, 0, 0, .1, shelf); books(-.5, .018, .1, 5, shelf);
   // половинки лунного ночника (сломан) на полу; целая луна — S.moonWhole
-  const moonM = std(0xfff2a8, { emissive: 0xffe680, ei: 0, r: .5 });
+  const moonM = std(0xfff2a8, { emissive: 0xffe680, ei: .25, r: .5 });
   const half = (x, z, ry) => { const h = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 16, 0, Math.PI), moonM); h.position.set(x, .12, z); h.rotation.set(0, ry, Math.PI / 2); h.castShadow = true; root.add(h); return h; };
   S.halves = [half(-.3, -1.2, .4), half(-.12, -1.0, 2.6)]; S.moonM = moonM;
   rug(root, 1.6, 1.1, .3, -.2, '#ffffff', '#6ac0ff', '#ffb030');
