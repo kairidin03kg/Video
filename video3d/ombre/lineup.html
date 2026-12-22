@@ -6,9 +6,13 @@ const W = 1920, H = 1080; const r = new THREE.WebGLRenderer({ canvas: document.g
 const sc = new THREE.Scene(); sc.background = new THREE.Color(0xbfe4ff); stage(sc);
 sc.add(new THREE.HemisphereLight(0xffffff, 0x9adf80, 1.4)); const d = new THREE.DirectionalLight(0xfff4e0, 2.4); d.position.set(3, 6, 8); sc.add(d);
 const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 10), new THREE.MeshToonMaterial({ color: 0x8adf6a })); fl.rotation.x = -Math.PI / 2; sc.add(fl);
-const list = [['hero', LOOK.hero, 1], ['shadow', null, 1.05], ['noe', LOOK.noe, SC.noe], ['ines', LOOK.ines, SC.ines], ['mom', LOOK.mom, SC.adult], ['dad', LOOK.dad, SC.adult], ['papi', LOOK.papi, SC.adult], ['prof', LOOK.prof, SC.adult], ...KIDLOOKS.slice(0, 5).map((m, i) => ['kid' + i, m, SC.kid])];
+let list = [['hero', LOOK.hero, 1], ['shadow', null, 1.05], ['noe', LOOK.noe, SC.noe], ['ines', LOOK.ines, SC.ines], ['mom', LOOK.mom, SC.adult], ['dad', LOOK.dad, SC.adult], ['papi', LOOK.papi, SC.adult], ['prof', LOOK.prof, SC.adult], ...KIDLOOKS.slice(0, 5).map((m, i) => ['kid' + i, m, SC.kid])];
 const q = new URLSearchParams(location.search); const back = q.get('back');
-const X = []; list.forEach(([n, m, k], i) => { const x = (i - (list.length - 1) / 2) * .78; const a = makeActor(m ? { model: m, scale: k, path: [[0, x, 0]], yaw: [[0, back ? Math.PI : 0]] } : { shadow: true, scale: k, path: [[0, x, 0]], yaw: [[0, back ? Math.PI : 0]] }); X.push(a); });
-const cam = new THREE.PerspectiveCamera(30, W / H, .1, 100); cam.position.set(0, 1.1, 13); cam.lookAt(0, .95, 0); cam.fov = 24; cam.updateProjectionMatrix();
+if (q.get('concepts')) { const base = { ...LOOK.hero }; delete base.hood; const A = { ...base, hair: 'short', hairCol: 0x6a3a1a, beanie: 0xff2a3a, beanieRim: 0xffffff, pom: 0xffd21a, hood: 0x2ab0ff, hoodD: 0x1a88e0, jog: 0x26306a, ink: .0085 };
+  const B = { ...base, hair: 'tuft', hairCol: 0x1a1420, hood: 0xff8a1a, hoodD: 0xe06a00, jog: 0x2a3a8a, headS: 1.12, ink: .0085 };
+  const C = { ...base, hair: 'spiky', hairCol: 0x1a1420, glasses: 0xff2a3a, hood: 0xff2a3a, hoodD: 0xd0102a, jog: 0x2a3a8a, headS: 1.08, ink: .0085 };
+  list.length = 0; for (const [m, n] of [[A, 'A'], [B, 'B'], [C, 'C']]) { list.push([n, m, 1], [n + 'q', m, 1, .7]); } list.push(['noe', LOOK.noe, SC.noe], ['shadow', null, 1.05]); }
+const X = []; const sp = q.get('concepts') ? 1.1 : .78; list.forEach(([n, m, k, yw], i) => { const x = (i - (list.length - 1) / 2) * sp; const y0 = (back ? Math.PI : 0) + (yw || 0); const a = makeActor(m ? { model: m, scale: k, path: [[0, x, 0]], yaw: [[0, y0]] } : { shadow: true, scale: k, path: [[0, x, 0]], yaw: [[0, y0]] }); X.push(a); });
+const cam = new THREE.PerspectiveCamera(30, W / H, .1, 100); cam.position.set(0, 1.1, 13); cam.lookAt(0, .95, 0); cam.fov = q.get('concepts') ? 20 : 24; cam.updateProjectionMatrix();
 X.forEach(a => { a.apply(1, {}); a.lastT = 1; }); r.render(sc, cam); window.sceneReady = true;
 </script></body></html>
