@@ -9,13 +9,14 @@ export function hero(){const sk=new Skeleton(HD),o=sk.o,A=new Actor(sk);
   A.part(...((m,p)=>[sdfGeo(m,p),m])(mesh([...trunk,...sh('L'),...sh('R')],{k:.02,grow:.010,cell:.0075,wk:.022,color:(x,y,z)=>y<.752||(Math.abs(x)<.12&&y>1.16)?mul(RED,.8):RED,
     cut:(x,y,z,d)=>{const a=(Math.abs(x)-.20)*dl[0]+(y-1.13)*dl[1]-.165;const hem=.735+.007*Math.sin(Math.atan2(z,x)*5)-y;const nk=y-(1.170-.4*Math.max(0,z)*.12);return Math.max(d,Math.abs(x)>.2?a:-1,hem,nk)}}),{lw:.0065}));
   const leg=s=>[cap('thigh'+s,o['thigh'+s],o['shin'+s],.080,.062),cap('shin'+s,o['shin'+s],o['foot'+s],.062,.057)];
-  A.part(...((m)=>[sdfGeo(m),m])(mesh([ell('pelvis',[0,.79,0],[.140,.085,.095]),...leg('L'),...leg('R')],{k:.012,grow:.004,cell:.0075,wk:.02,cut:(x,y,z,d)=>Math.max(d,.105-y),color:(x,y)=>y<.125?mul(NAVY,.7):NAVY})));
+  const both=(a,b)=>{const j=(k,T)=>{const o=new T(a[k].length+b[k].length);o.set(a[k]);o.set(b[k],a[k].length);return o},n=a.pos.length/3,bones=[...new Set([...a.bones,...b.bones])],wi=j('wi',Uint8Array);for(let i=0;i<wi.length;i++)wi[i]=bones.indexOf(i<a.wi.length?a.bones[a.wi[i]]:b.bones[b.wi[i-a.wi.length]]);const idx=j('idx',Uint32Array);for(let i=a.idx.length;i<idx.length;i++)idx[i]+=n;return{pos:j('pos',Float32Array),nor:j('nor',Float32Array),col:j('col',Float32Array),ww:j('ww',Float32Array),wi,idx,bones,rigid:false}};
+  const trousers=s=>(mesh([ell('pelvis',[0,.79,0],[.140,.085,.095]),...leg(s)],{k:.012,grow:.004,cell:.0075,wk:.034,cut:(x,y,z,d)=>Math.max(d,.105-y,y-.80),color:(x,y)=>y<.125?mul(NAVY,.7):NAVY}));A.part(...((m)=>[sdfGeo(m),m])(both(trousers('L'),trousers('R'))));
   const skin=()=>[1,1,1];
   A.part(...((m)=>[sdfGeo(m,{pat:9}),m])(mesh([cap('neck',[0,1.10,0],[0,1.30,0],.066,.062),ell('chest',[0,1.10,0],[.115,.066,.07])],{k:.02,cell:.006,color:skin,wk:.03})));
   for(const s of['L','R']){const F=sk.f[s],m=s==='L'?1:-1;const pr=[cap('uarm'+s,mixv(o['uarm'+s],o['farm'+s],.52),o['farm'+s],.040,.038),cap('farm'+s,o['farm'+s],o['hand'+s],.040,.029),box('hand'+s,F.P(.046,0,0),[.044,.037,.0155],.0145,[F.f,F.a,F.n]),
       cap('hand'+s,F.P(.012,.012,.002),F.P(.024,.032,.004),.017,.013)];
     for(const[b,p,q,i,j]of F.seg)pr.push(cap(b,p,q,i===4?.0118:.0098-j*.0004,i===4?.0105:.0094-j*.0004));
-    pr.slice(0,4).forEach(p=>p.wk=.02);A.part(...((m)=>[sdfGeo(m,{pat:9,lw:.0055}),m])(mesh(pr,{k:.0022,cell:.0034,wk:.007,color:(x,y,z)=>{const q=[x,y,z],d=[];for(let i=0;i<5;i++){let m=1;for(const[,a,b,fi]of F.seg)if(fi===i){const v=sub(b,a),w=sub(q,a);let h=dot(w,v)/dot(v,v);h=h<0?0:h>1?1:h;m=Math.min(m,len(sub(w,mul(v,h))))}d.push(m)}d.sort((a,b)=>a-b);const root=dot(sub(q,F.P(.082,0,0)),F.f);return[d[0]<.02?Math.min(1,Math.max((d[1]-d[0])/.009,-root/.01)):1,1,1]}})));
+    pr.slice(0,4).forEach(p=>p.wk=.034);A.part(...((m)=>[sdfGeo(m,{pat:9,lw:.0055}),m])(mesh(pr,{k:.0022,cell:.0034,wk:.007,color:(x,y,z)=>{const q=[x,y,z],d=[];for(let i=0;i<5;i++){let m=1;for(const[,a,b,fi]of F.seg)if(fi===i){const v=sub(b,a),w=sub(q,a);let h=dot(w,v)/dot(v,v);h=h<0?0:h>1?1:h;m=Math.min(m,len(sub(w,mul(v,h))))}d.push(m)}d.sort((a,b)=>a-b);const root=dot(sub(q,F.P(.082,0,0)),F.f);return[d[0]<.02?Math.min(1,Math.max((d[1]-d[0])/.009,-root/.01)):1,1,1]}})));
     A.part(...((m)=>[sdfGeo(m),m])(mesh([box('foot'+s,[m*HD.hipX,.042,.045],[.050,.040,.105],.036),cap('foot'+s,[m*HD.hipX,.07,-.005],[m*HD.hipX,.125,-.005],.06,.063)],{k:.02,cell:.0065,color:(x,y)=>y<.022?SOLE:SHOE,cut:(x,y,z,d)=>Math.max(d,-y,y-.135)})))}
   // head
   const g=new THREE.SphereGeometry(.225,72,48),B=new Batch();B.add(g,{pat:10,lw:.0125,bone:'head',m:new THREE.Matrix4().makeTranslation(...o.head)});const n=B.b.length;for(let i=0;i<n;i++)B.b[i]/=.225;
@@ -32,8 +33,8 @@ export function boulder(r,h){// angular block with a few flat faces
   const g=new THREE.BoxGeometry(h[0]*2,h[1]*2,h[2]*2,2,2,2),p=g.attributes.position,mp={};
   for(let i=0;i<p.count;i++){const v=[p.getX(i)/h[0],p.getY(i)/h[1],p.getZ(i)/h[2]],k=v.map(q=>Math.round(q)).join();const c=v.map(q=>Math.abs(Math.round(q))).reduce((a,b)=>a+b);
     if(!mp[k]){const s=(c===3?.80:c===2?.93:1.10);mp[k]=v.map(q=>q*s+(r()-.5)*.20)}p.setXYZ(i,mp[k][0]*h[0],mp[k][1]*h[1],mp[k][2]*h[2])}return g}
-export function guardian(){const sk=new Skeleton(GD),o=sk.o,r=rng(77),B=new Batch(),A=new Actor(sk);
-  const C=['#6d7590','#626a86','#777e97','#5a617c','#6a6f86'].map(hex);
+export function guardian(v={}){const sk=new Skeleton(GD),o=sk.o,r=rng(v.seed||77),B=new Batch(),A=new Actor(sk);
+  const C=(v.col||['#6d7590','#626a86','#777e97','#5a617c','#6a6f86']).map(hex);
   const M=(c,R)=>{const m=new THREE.Matrix4();if(R)m.makeBasis(...R.map(q=>new THREE.Vector3(...q)));m.setPosition(...c);return m};
   const bl=(bone,c,h,R,col)=>B.add(boulder(r,h),{m:M(c,R),bone,col:col||C[r()*5|0],pat:2,lw:.016,flat:1,snow:R?.93:.86});
   const limb=(bone,a,b,ra,rb,n,seed)=>{const d=norm(sub(b,a)),x=norm(cross(d,[0.1,.2,1])),z=cross(x,d);for(let i=0;i<n;i++){const t=(i+.5)/n,c=mixv(a,b,t),w=ra+(rb-ra)*t,l=len(sub(b,a))/n*.56;const q=axis(d,r()*.5-.25);const R=[mm(q,[x,d,z])[0],d,mm(q,[x,d,z])[2]];bl(bone,add(c,mul(x,(r()-.5)*.05)),[w*(.95+r()*.15),l,w*(.9+r()*.15)],R);
@@ -53,9 +54,9 @@ export function guardian(){const sk=new Skeleton(GD),o=sk.o,r=rng(77),B=new Batc
   bl('head',H(0,.20,0),[.25*s,.16*s,.25*s]);bl('head',H(0,.02,-.02),[.23*s,.14*s,.21*s],0,hex('#3b4058'));bl('head',H(.12,.125,.20),[.135*s,.05*s,.10*s],axis([0,0,1],.20));bl('head',H(-.12,.125,.20),[.135*s,.05*s,.10*s],axis([0,0,1],-.20));
   bl('head',H(0,.02,.23),[.05*s,.09*s,.06*s]);bl('head',H(.17,-.02,.14),[.07*s,.08*s,.10*s]);bl('head',H(-.17,-.02,.14),[.07*s,.08*s,.10*s]);bl('head',H(0,-.17,.10),[.21*s,.075*s,.18*s]);
   for(const x of[-.09,-.03,.03,.09])bl('head',H(x,-.085,.225),[.022*s,.035*s,.02*s],0,hex('#c9cfdd'));
-  const EY=new THREE.BoxGeometry(.10*s,.036*s,.04);for(const m of[1,-1])B.add(EY,{m:M(H(m*.105,.055,.195),axis([0,0,1],m*.16)),bone:'head',pat:5,col:hex('#ffb43d'),lw:.008});
+  const EY=new THREE.BoxGeometry(.10*s,.036*s,.04);for(const m of[1,-1])B.add(EY,{m:M(H(m*.105,.055,.195),axis([0,0,1],m*.16)),bone:'head',pat:5,col:hex(v.eye||'#ffb43d'),lw:.008});
   // two stone horns, a sacred rope with paper, a small pine on the shoulder
-  for(const m of[1,-1]){B.add(new THREE.ConeGeometry(.075*s,.36*s,5),{m:M(H(m*.21,.40,.02),axis([0,0,1],-m*.5)),bone:'head',col:C[3],pat:2,flat:1,lw:.012})}
+  for(const m of v.horn===1?[0]:[1,-1]){B.add(new THREE.ConeGeometry((v.horn===1?.10:.075)*s,(v.horn===1?.55:.36)*s,5),{m:M(v.horn===1?H(0,.48,.14):H(m*.21,.40,.02),v.horn===1?axis([1,0,0],.35):v.horn===3?axis([0,0,1],-m*1.25):axis([0,0,1],-m*.5)),bone:'head',col:C[3],pat:2,flat:1,lw:.012})}
   const T=new THREE.TorusGeometry(1,.17,10,44);{const p=T.attributes.position,u=T.attributes.uv;const m=M([0,1.53*s,.02],axis([1,0,0],Math.PI/2));m.scale(new THREE.Vector3(.53*s,.40*s,.5*s));const b0=B.v;B.add(T,{m,bone:'pelvis',col:hex('#d9c9a0'),pat:6,lw:.013});for(let i=0;i<p.count;i++){B.b[(b0+i)*3]=u.getX(i)*3;B.b[(b0+i)*3+1]=u.getY(i)*3}}
   for(const a of[-1.05,-.35,.35,1.05,2.2,-2.2]){const x=Math.sin(a)*.56*s,z=Math.cos(a)*.45*s+.03;for(let i=0;i<3;i++)B.add(new THREE.BoxGeometry(.11*s,.13*s,.012),{m:M([x+(i%2?.03:-.03)*s,(1.40-i*.12)*s,z],axis([0,1,0],a)),bone:'pelvis',col:hex('#eef0f6'),lw:.008})}
   const p0=add(o.uarmL,[.06*s,.30*s,-.16*s]);B.add(new THREE.CylinderGeometry(.02,.03,.2,6),{m:M(p0),bone:'chest',col:hex('#4a3340'),lw:.008});for(let i=0;i<3;i++)B.add(new THREE.ConeGeometry(.20-.05*i,.22,8),{m:M(add(p0,[.0,.16+i*.13,0])),bone:'chest',col:hex('#35566a'),flat:1,lw:.012,snow:.6});

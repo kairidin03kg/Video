@@ -1,7 +1,7 @@
 import {THREE,hex,Batch,pair,toon,sky,U} from './engine.js'; import {rng} from './geo.js'; import {boulder} from './cast.js';
 const T=(x,y,z,ry=0,rx=0,rz=0)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx,ry,rz,'YXZ')).setPosition(x,y,z);
 const Bx=(x,y,z)=>new THREE.BoxGeometry(x,y,z), SN=[.86,.91,.98], SNs=[.78,.84,.95];
-export function place(){const G=new THREE.Group(),B=new Batch(),r=rng(5);
+export function place(){const G=new THREE.Group(),r=rng(5);let B=new Batch();
   const s=new THREE.Mesh(new THREE.IcosahedronGeometry(400,3),sky);s.frustumCulled=false;s.renderOrder=-10;s.userData.noshadow=1;G.add(s);
   {const F=new Batch(),g=new THREE.PlaneGeometry(170,170,4,4);F.add(g,{m:T(0,0,0,0,-Math.PI/2),pat:3,lw:0});G.add(pair(F.geo(),toon,false))}
   const wood=hex('#7a4650'),woodD=hex('#5a3546'),roofC=hex('#46547a'),stone=hex('#8189a4'),paper=hex('#ffd08a');
@@ -41,7 +41,16 @@ export function place(){const G=new THREE.Group(),B=new Batch(),r=rng(5);
   for(const[x,z,a,h]of[[-7.2,-1.6,1.6,.42],[-6.6,-6,2.8,.7],[-7,10,2.6,.6],[6.8,1.5,2.4,.5],[7.4,-6,3,.8],[7,9,3,.7],[-3.5,-12.6,3.5,.8],[6.5,-12.6,3.4,.8],[-5,19.8,4,.9],[6,19.8,4,.9]]){const g=new THREE.SphereGeometry(1,26,12,0,6.2832,0,1.5708),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=Math.atan2(p.getX(i),p.getZ(i)),f=1+.16*Math.sin(t*3+x)+.08*Math.sin(t*7+z);p.setXYZ(i,p.getX(i)*f*a,p.getY(i)*h-.04,p.getZ(i)*f*a*.7)}g.computeVertexNormals();B.add(g,{col:SN,lw:.016,m:T(x,0,z)})}
   for(let i=0;i<16;i++){const a=r()*6.28,R=5.2+r()*4,k=.12+r()*.34;if(Math.cos(a)>.35)continue;B.add(boulder(r,[k*1.3,k,k]),{col:stone,pat:2,flat:1,lw:.014,snow:.7,m:T(Math.cos(a)*R,k*.5,2+Math.sin(a)*R,r()*6)})}
   // broom leaning, buckets, weapon rack near the lens side
-  G.add(pair(B.geo()));
+  G.yard=pair(B.geo());G.add(G.yard);
+  // open country: a road between pines, drifts, stones and a far gate
+  B=new Batch();{const q=rng(41);for(let i=0;i<46;i++){const sd=i%2?1:-1,z=-44+i*2.1+q()*1.4,x=sd*(5.2+q()*q()*13);pine(x,z,4.6+q()*6)}
+    const drift=(x,z,a,h)=>{const g=new THREE.SphereGeometry(1,26,12,0,6.2832,0,1.5708),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=Math.atan2(p.getX(i),p.getZ(i)),f=1+.16*Math.sin(t*3+x)+.08*Math.sin(t*7+z);p.setXYZ(i,p.getX(i)*f*a,p.getY(i)*h-.04,p.getZ(i)*f*a*.7)}g.computeVertexNormals();B.add(g,{col:SN,lw:.016,m:T(x,0,z)})};
+    for(let i=0;i<26;i++)drift((i%2?1:-1)*(3.9+q()*3),-42+i*3.4+q(),1.2+q()*1.6,.3+q()*.5);for(let i=0;i<40;i++){const k=.12+q()*.4;B.add(boulder(q,[k*1.3,k,k]),{col:stone,pat:2,flat:1,lw:.014,snow:.7,m:T((i%2?1:-1)*(2.6+q()*3),k*.5,-42+i*2.2,q()*6)})}
+    gate(34,5.2)}
+  G.field=pair(B.geo());G.field.visible=false;G.add(G.field);
+  // frozen lake: pines on a far shore
+  B=new Batch();{const q=rng(52);for(let i=0;i<52;i++){const a=i/52*6.283,R=17+q()*9;pine(Math.cos(a)*R,Math.sin(a)*R,5+q()*6)}for(let i=0;i<22;i++){const a=i/22*6.283+q()*.2,R=13.5+q()*2;const k=.2+q()*.5;B.add(boulder(q,[k*1.4,k,k]),{col:stone,pat:2,flat:1,lw:.016,snow:.6,m:T(Math.cos(a)*R,k*.4,Math.sin(a)*R,q()*6)})}}
+  G.lake=pair(B.geo());G.lake.visible=false;G.add(G.lake);
   // mountains: two rings of ridges
   const M=new Batch();[[150,46,hex('#93a5cb'),3,1],[250,92,hex('#b3bfdc'),8,2]].forEach(([R,H,c,sd])=>{const nu=150,nv=7,g=new THREE.PlaneGeometry(1,1,nu,nv),p=g.attributes.position,q=rng(sd),ph=[...Array(9)].map(()=>q()*6.28);const f=a=>{let v=0,m=1;for(let k=0;k<6;k++){v+=m*(1-Math.abs(Math.sin(a*(2.5+k*3.1)+ph[k])));m*=.52}return v/2};
     for(let i=0;i<p.count;i++){const u=p.getX(i)+.5,v=p.getY(i)+.5,a=Math.round(u*nu)%nu/nu*6.2832,h=f(a)*H*(.75+.35*Math.sin(a*2+sd));const rr=R+(1-v)*-45+Math.sin(a*47+v*9)*9*(1-v);p.setXYZ(i,Math.sin(a)*rr,h*Math.pow(v,1.15)*(1+.12*Math.sin(a*61+v*17)*(1-v))-3,-Math.cos(a)*rr)}

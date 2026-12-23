@@ -16,6 +16,7 @@ export class Skeleton{
     for(const s of['L','R']){const A=P['arm'+s],F=this.f[s];
       if(A){B['uarm'+s]={R:I3,p:add(this.at('chest',o['uarm'+s]),A.sh||[0,0,0])};this.limb('uarm'+s,'farm'+s,A.wrist,A.pole,D.ua,D.fa,F.f,[0,0,-1]);
         const h=frame(A.f,A.a),h0=frame(F.f,F.a);B['hand'+s]={R:mm(h,mt(h0)),p:B['wrist']};
+        if(D.hs===1){const ax=norm(mv(B['farm'+s].R,F.f)),pr=v=>norm(sub(v,mul(ax,dot(v,ax)))),u=pr(mv(B['farm'+s].R,F.a)),q=pr(mv(B['hand'+s].R,F.a)),an=Math.atan2(dot(cross(u,q),ax),dot(u,q));B['farm'+s].R=mm(axis(ax,an*.55),B['farm'+s].R)}
         const cu=A.curl||[.3,.3,.3,.3,.3];this.fingers(s,cu)}
       const L=P['leg'+s];if(L){B['thigh'+s]={R:I3,p:this.at('pelvis',o['thigh'+s])};this.limb('thigh'+s,'shin'+s,L.ankle,L.pole||[0,0,1],D.th,D.sh,[0,-1,0],[0,0,1]);B['foot'+s]={R:L.R||I3,p:B['wrist']}}}
     return this}
@@ -31,7 +32,7 @@ export class Skeleton{
 }
 export function skin(m,sk,pos,nor){const n=m.pos.length/3,T=m.bones.map(b=>{const t=sk.B[b],o=sk.o[b];return[t.R,sub(t.p,mv(t.R,o))]}),P=m.pos,N=m.nor,S=m.smo,so=m.smoOut;
   for(let v=0;v<n;v++){let a=0,b=0,c=0,d=0,e=0,f=0,g=0,h=0,k=0;const x=P[v*3],y=P[v*3+1],z=P[v*3+2],p=N[v*3],q=N[v*3+1],r=N[v*3+2];
-    for(let i=0;i<4;i++){const w=m.ww[v*4+i];if(w<.004)continue;const[R,t]=T[m.wi[v*4+i]];
+    for(let i=0;i<4;i++){const w=m.ww[v*4+i];if(w===0)continue;const[R,t]=T[m.wi[v*4+i]];
       a+=w*(R[0][0]*x+R[1][0]*y+R[2][0]*z+t[0]);b+=w*(R[0][1]*x+R[1][1]*y+R[2][1]*z+t[1]);c+=w*(R[0][2]*x+R[1][2]*y+R[2][2]*z+t[2]);
       d+=w*(R[0][0]*p+R[1][0]*q+R[2][0]*r);e+=w*(R[0][1]*p+R[1][1]*q+R[2][1]*r);f+=w*(R[0][2]*p+R[1][2]*q+R[2][2]*r);
       if(S){const u=S[v*3],l=S[v*3+1],j=S[v*3+2];g+=w*(R[0][0]*u+R[1][0]*l+R[2][0]*j);h+=w*(R[0][1]*u+R[1][1]*l+R[2][1]*j);k+=w*(R[0][2]*u+R[1][2]*l+R[2][2]*j)}}

@@ -5,7 +5,7 @@ export const hex=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&25
 export const INK=hex('#0d0a17');
 export const U={uSun:{value:new THREE.Vector3(.75,.62,.22).normalize()},uShadow:{value:null},uSM:{value:new THREE.Matrix4()},uFog:{value:new THREE.Color(...hex('#6c80ae'))},uFogK:{value:.02},
   uLamp:{value:[...Array(8)].map(()=>new THREE.Vector4(0,-99,0,0))},uFlat:{value:new THREE.Vector4(0,0,0,0)},uTint:{value:new THREE.Vector3(.60,.59,.76)},uH:{value:1080},uFace:{value:null},
-  uCrack:{value:0},uPlow:{value:new THREE.Vector4(0,0,0,0)},uPlowX:{value:new THREE.Vector2(9,9)},uT:{value:0},uWash:{value:0},uEnv:{value:new THREE.Vector3(.62,.67,.81)}};
+  uCrack:{value:0},uPlow:{value:new THREE.Vector4(0,0,0,0)},uPlowX:{value:new THREE.Vector2(9,9)},uT:{value:0},uWash:{value:0},uGnd:{value:0},uCr:{value:[...Array(8)].map(()=>new THREE.Vector3(0,0,0))},uEnv:{value:new THREE.Vector3(.62,.67,.81)}};
 const NOISE=`
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+3.7));}
@@ -26,7 +26,7 @@ vec4 w=M*vec4(position,1.);vW=w.xyz;vN=mat3(M)*normal;vC=aCol;
 vC*=instanceColor;
 #endif
 vB=aBind;vP=aPat;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FRAG=`precision highp float;varying vec3 vW,vN,vC,vB;varying float vP;uniform vec3 uSun,uFog,uTint;uniform float uFogK,uCrack,uT,uWash;uniform vec3 uEnv;uniform vec4 uFlat,uLamp[8],uPlow;uniform vec2 uPlowX;uniform sampler2D uShadow,uFace;uniform mat4 uSM;
+const FRAG=`precision highp float;varying vec3 vW,vN,vC,vB;varying float vP;uniform vec3 uSun,uFog,uTint;uniform float uFogK,uCrack,uT,uWash,uGnd;uniform vec3 uCr[8];uniform vec3 uEnv;uniform vec4 uFlat,uLamp[8],uPlow;uniform vec2 uPlowX;uniform sampler2D uShadow,uFace;uniform mat4 uSM;
 ${NOISE}
 float shadow(vec3 w,vec3 n){vec4 p=uSM*vec4(w+n*.026,1.);vec3 q=p.xyz*.5+.5;if(q.x<.01||q.x>.99||q.y<.01||q.y>.99||q.z>1.)return 1.;float s=0.;
  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)s+=step(q.z-.0012,texture2D(uShadow,q.xy+vec2(i,j)*.00045).r);return smoothstep(.3,.7,s/9.);}
@@ -55,13 +55,15 @@ void main(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
   s+=.17*smoothstep(1.6,2.4,p.y)*(1.-smoothstep(4.6,6.,p.y));
   float sn=st(.52,s)*(1.-plow),sn2=st(.555,s)*(1.-plow);b=mix(stone,vec3(.70,.76,.89),sn);b=mix(b,vec3(.86,.91,.98),sn2);b=mix(b,vec3(.80,.86,.95),sn2*st(.6,n2));
   b=mix(b,vec3(.24,.25,.36),plow*st(.35,n2));
+  if(uGnd>.5){float a=fbm(p*vec2(.35,.9)+3.),e=vedge(p*.42+a*.5),e2=vedge(p*1.3+7.);b=mix(vec3(.50,.68,.80),vec3(.62,.79,.88),st(.5,a));b=mix(b,vec3(.80,.91,.96),(1.-st(.012,e))*.9+(1.-st(.010,e2))*.35);b=mix(b,vec3(.88,.93,.98),st(.60,n*.7+n2*.3+smoothstep(7.,13.,length(p))*.5));}
+  {float cc=0.;float e=vedge(p*3.4+11.),e2=vedge(p*8.+3.);for(int k=0;k<8;k++){float R=uCr[k].z;if(R<=0.)continue;float r=length(p-uCr[k].xy)+(.5-n2)*.3*R;cc=max(cc,max(1.-st(.05*(1.5-r/R),e),(1.-st(.07,e2))*(1.-st(R*.5,r)))*(1.-st(R,r)));}b=mix(b,uGnd>.5?vec3(.16,.30,.42):vec3(.10,.09,.17),cc);}
   if(uCrack>0.){float r=length(p)+(.5-n2)*.3;float e=vedge(p*2.6+11.),e2=vedge(p*6.+3.);float in1=1.-st(uCrack,r);float c=max((1.-st(.035*(1.6-r/uCrack),e)),(1.-st(.05,e2))*(1.-st(uCrack*.45,r)));b=mix(b,vec3(.10,.09,.17),c*in1);}
   bias=.05;}
  float lit=st(bias,dot(N,uSun))*sh;
  vec3 c=mix(b*tint,b,lit);
  if(P==13){float d=dot(N,uSun);c=mix(vec3(.50,.55,.74),vec3(.70,.76,.90),st(-.28,d));c=mix(c,vec3(.93,.96,1.),st(.22,d));}
  if(P==11)c=mix(b*vec3(.60,.50,.66),b,lit);
- if(P==9)c=mix(vec3(.70,.66,.82),vec3(.973,.965,.949),lit)*mix(vec3(.13,.11,.20),vec3(1.),st(.17,vC.r));else c*=P==11?vec3(.98,.95,.98):P==13?vec3(.80,.84,.95):uEnv*(D<9.&&P!=3?1.12:1.);
+ if(P==9)c=mix(vec3(.70,.66,.82),vec3(.973,.965,.949),lit)*mix(vec3(.13,.11,.20),vec3(1.),st(.17,vC.r));else c*=P==11?vec3(.98,.95,.98):P==13?mix(vec3(dot(uEnv,vec3(.3333))),uEnv,.55)*1.28/max(1.,dot(uEnv,vec3(.3333))*1.28):uEnv*(D<9.&&P!=3?1.12:1.);
  if(P!=3&&P!=9&&P!=13&&P!=11){vec3 mo=normalize(vec3(-.55,.30,-.78));float k=st(.42,dot(N,mo))*(1.-lit);c=mix(c,b*vec3(.86,.94,1.18)*uEnv*1.18,k*.75);}
  for(int i=0;i<8;i++){vec4 L=uLamp[i];vec3 d=L.xyz-vW;float r=length(d);float n=P==3?(fbm(vW.xz*1.8+uLamp[i].z)-.5)*.9:0.;float a=L.w/(1.+r*r)*(.35+.65*max(dot(N,d/r),0.));a*=1.+n;
   float q=st(.10,a)*.30+st(.22,a)*.28+st(.45,a)*.3;c=mix(c,(P==9?vec3(.75):b)*vec3(1.55,.86,.42)+vec3(.08,.02,0.),q*(P==9?.25:.62));}
