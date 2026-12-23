@@ -1,0 +1,22 @@
+<!doctype html><link rel=icon href="data:,"><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+import {state,DURATION,CUTS} from './tl.js'; import {VS,GB,CP} from './shader.js'; import {overlay} from './overlay.js';
+const q=new URLSearchParams(location.search),W=1920,H=1080,SS=+(q.get('ss')||2),RS=+(q.get('rs')||1),w=W*RS,h=H*RS,c=document.getElementById('c');c.width=w;c.height=h;
+const out=Object.assign(document.createElement('canvas'),{width:w,height:h}),o=out.getContext('2d'),ov=Object.assign(document.createElement('canvas'),{width:W,height:H}),og=ov.getContext('2d');
+const g=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});g.getExtension('EXT_color_buffer_float');
+const prog=f=>{const p=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,f]]){const sh=g.createShader(k);g.shaderSource(sh,s);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(sh));g.attachShader(p,sh);}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))console.error('link',g.getProgramInfoLog(p));return p;};
+const A=prog(GB),B=prog(CP),fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb);
+[0,1].forEach(i=>{const t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);g.texStorage2D(g.TEXTURE_2D,1,g.RGBA32F,w*SS,h*SS);for(const k of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.NEAREST);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0+i,g.TEXTURE_2D,t,0);});
+g.drawBuffers([g.COLOR_ATTACHMENT0,g.COLOR_ATTACHMENT1]);const L={},u=n=>L[n]??(L[n]=g.getUniformLocation(A,n));window.DURATION=DURATION;
+const pad=(a,n)=>{const f=new Float32Array(n*4);a.slice(0,n).forEach((v,i)=>f.set(v,i*4));return f;};
+const one=(t,al)=>{const S=state(t);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.useProgram(A);g.viewport(0,0,w*SS,h*SS);g.uniform2f(u('R'),w*SS,h*SS);
+  g.uniform4fv(u('J'),pad(S.J,16));g.uniform4fv(u('DU'),pad(S.du,16));g.uniform4fv(u('FP'),pad(S.fp,16));g.uniform4fv(u('P'),pad(S.props,3));
+  for(const k of['bF','bU','hF','hU','gF'])g.uniform3fv(u(k),S[k]);g.uniform3fv(u('cP'),S.cam.pos);g.uniform3fv(u('cA'),S.cam.at);
+  for(const k of['blink','eyeW','mouth','squash'])g.uniform1f(u(k),S[k]);g.uniform1f(u('fov'),S.cam.fov);
+  g.enable(g.SCISSOR_TEST);const N=RS<1?4:16,px=new Float32Array(4);for(let i=0;i<N;i++){const y0=Math.floor(i*h*SS/N);g.scissor(0,y0,w*SS,Math.floor((i+1)*h*SS/N)-y0);g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,1,1,g.RGBA,g.FLOAT,px);}g.disable(g.SCISSOR_TEST);
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(B);g.viewport(0,0,w,h);const b=n=>g.getUniformLocation(B,n);g.uniform1i(b('A'),0);g.uniform1i(b('B'),1);g.uniform2f(b('R'),w,h);g.uniform1f(b('SS'),SS);g.drawArrays(g.TRIANGLES,0,3);
+  o.globalAlpha=al;o.drawImage(c,0,0);};
+// motion blur: average sub-frames only while the camera moves fast; never across a cut
+const side=(t,s)=>{for(const k of CUTS)if((t<k)!==(s<k))return t<k?k-.001:k+.001;return s;};
+window.renderAt=(t,clean)=>{const N=+(q.get('mb')||3);for(let i=0;i<N;i++)one(side(t,t+(N>1?(i/N-.5)*.5/30:0)),1/(i+1));o.globalAlpha=1;if(!clean){overlay(og,t,state(t));o.drawImage(ov,0,0,w,h);}return out.toDataURL('image/jpeg',.95).slice(23);};
+window.ready=1;
+</script>
