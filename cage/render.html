@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Anton'; src: url('fonts/anton.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 800; src: local('Inter ExtraBold'), local('Inter-ExtraBold'), url('file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: local('Inter Bold'), local('Inter-Bold'), url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf'); }
+html, body { margin: 0; background: #000; }
+canvas { display: block; }
+</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine.js"></script>
+<script src="world.js"></script>
+<script src="scene.js"></script>
+<script>
+const cv = document.getElementById('c');
+const g = cv.getContext('2d');
+setCtx(g);
+initSprites(); initScene();
+window.render = function (t) {
+  g.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  renderFrame(t);
+};
+window.ready = Promise.all([document.fonts.load('120px Anton'), document.fonts.load('800 40px Inter'), document.fonts.load('700 40px Inter')]).then(() => true);
+</script>
+</body></html>
