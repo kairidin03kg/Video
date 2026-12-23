@@ -1,28 +1,30 @@
 import {THREE,hex,INK,Batch,Actor,sdfGeo,pair} from './engine.js';
 import {add,sub,mul,norm,cross,dot,mesh,cap,ell,box,rng,axis,mixv,mm,len} from './geo.js'; import {Skeleton} from './body.js';
-const RED=hex('#d8402f'),NAVY=hex('#2f3558'),SHOE=hex('#e9b23c'),SOLE=hex('#f3ead8');
+const RED0=hex('#d8402f'),NAVY0=hex('#2f3558'),SHOE0=hex('#e9b23c'),SOLE=hex('#f3ead8');
 export const HD={s:1,hipY:.75,waistY:.86,neckY:1.17,headY:1.475,shX:.20,shY:1.13,ua:.26,fa:.24,hs:1,hipX:.078,th:.34,sh:.35};
-export function hero(){const sk=new Skeleton(HD),o=sk.o,A=new Actor(sk);
+// v: shirt, pants, shoe colours; face = cell of the face atlas; low = coarser mesh for people in the back; long = long sleeves; coat; hair (see hair.js)
+export function hero(v={}){const sk=new Skeleton(HD),o=sk.o,A=new Actor(sk),q=v.low||1,RED=v.shirt?hex(v.shirt):RED0,NAVY=v.pants?hex(v.pants):NAVY0,SHOE=v.shoe?hex(v.shoe):SHOE0,LG=v.long||v.coat,HEM=v.coat?.30:.735,SL=LG?.475:.165;
   const trunk=[ell('pelvis',[0,.80,0],[.150,.10,.104]),ell('chest',[0,.90,0],[.130,.13,.089]),ell('chest',[0,1.07,0],[.165,.125,.098])];
-  const sh=s=>{const m=s==='L'?1:-1;return[cap('chest',[m*.10,1.115,0],[m*.17,1.125,0],.055,.052),cap('uarm'+s,o['uarm'+s],o['farm'+s],.053,.041)]};
+  const sh=s=>{const m=s==='L'?1:-1;return[cap('chest',[m*.10,1.115,0],[m*.17,1.125,0],.055,.052),cap('uarm'+s,o['uarm'+s],o['farm'+s],.053,LG?.046:.041),...(LG?[cap('farm'+s,o['farm'+s],o['hand'+s],.046,.040)]:[])]};if(v.coat)trunk.push(cap('pelvis',[0,.84,0],[0,.36,0],.118,.200));
   const dl=sk.f.L.f;
-  A.part(...((m,p)=>[sdfGeo(m,p),m])(mesh([...trunk,...sh('L'),...sh('R')],{k:.02,grow:.010,cell:.0075,wk:.022,color:(x,y,z)=>y<.752||(Math.abs(x)<.12&&y>1.16)?mul(RED,.8):RED,
-    cut:(x,y,z,d)=>{const a=(Math.abs(x)-.20)*dl[0]+(y-1.13)*dl[1]-.165;const hem=.735+.007*Math.sin(Math.atan2(z,x)*5)-y;const nk=y-(1.170-.4*Math.max(0,z)*.12);return Math.max(d,Math.abs(x)>.2?a:-1,hem,nk)}}),{lw:.0065}));
+  A.part(...((m,p)=>[sdfGeo(m,p),m])(mesh([...trunk,...sh('L'),...sh('R')],{k:.02,grow:.010,cell:(v.coat?.009:.0075)*q,wk:.022,color:(x,y,z)=>v.coat?(y>.875&&y<.915&&Math.abs(x)<.2||y<.335||(Math.abs(x)<.12&&y>1.15)?mul(RED,.72):RED):y<.752||(Math.abs(x)<.12&&y>1.16)?mul(RED,.8):RED,
+    cut:(x,y,z,d)=>{const a=(Math.abs(x)-.20)*dl[0]+(y-1.13)*dl[1]-SL;const hem=HEM+.007*Math.sin(Math.atan2(z,x)*5)-y;const nk=y-(1.170-.4*Math.max(0,z)*.12);return Math.max(d,Math.abs(x)>.2&&(!v.coat||y>.7)?a:-1,hem,nk)}}),{lw:.0065}));
   const leg=s=>[cap('thigh'+s,o['thigh'+s],o['shin'+s],.080,.062),cap('shin'+s,o['shin'+s],o['foot'+s],.062,.057)];
   const both=(a,b)=>{const j=(k,T)=>{const o=new T(a[k].length+b[k].length);o.set(a[k]);o.set(b[k],a[k].length);return o},n=a.pos.length/3,bones=[...new Set([...a.bones,...b.bones])],wi=j('wi',Uint8Array);for(let i=0;i<wi.length;i++)wi[i]=bones.indexOf(i<a.wi.length?a.bones[a.wi[i]]:b.bones[b.wi[i-a.wi.length]]);const idx=j('idx',Uint32Array);for(let i=a.idx.length;i<idx.length;i++)idx[i]+=n;return{pos:j('pos',Float32Array),nor:j('nor',Float32Array),col:j('col',Float32Array),ww:j('ww',Float32Array),wi,idx,bones,rigid:false}};
-  const trousers=s=>(mesh([ell('pelvis',[0,.79,0],[.140,.085,.095]),...leg(s)],{k:.012,grow:.004,cell:.0075,wk:.034,cut:(x,y,z,d)=>Math.max(d,.105-y,y-.80),color:(x,y)=>y<.125?mul(NAVY,.7):NAVY}));A.part(...((m)=>[sdfGeo(m),m])(both(trousers('L'),trousers('R'))));
+  const trousers=s=>(mesh([ell('pelvis',[0,.79,0],[.140,.085,.095]),...leg(s)],{k:.012,grow:.004,cell:.0075*q,wk:.034,cut:(x,y,z,d)=>Math.max(d,.105-y,y-.80),color:(x,y)=>y<.125?mul(NAVY,.7):NAVY}));A.part(...((m)=>[sdfGeo(m),m])(both(trousers('L'),trousers('R'))));
   const skin=()=>[1,1,1];
-  A.part(...((m)=>[sdfGeo(m,{pat:9}),m])(mesh([cap('neck',[0,1.10,0],[0,1.30,0],.066,.062),ell('chest',[0,1.10,0],[.115,.066,.07])],{k:.02,cell:.006,color:skin,wk:.03})));
+  A.part(...((m)=>[sdfGeo(m,{pat:9}),m])(mesh([cap('neck',[0,1.10,0],[0,1.30,0],.066,.062),ell('chest',[0,1.10,0],[.115,.066,.07])],{k:.02,cell:.006*q,color:skin,wk:.03})));
   for(const s of['L','R']){const F=sk.f[s],m=s==='L'?1:-1;const pr=[cap('uarm'+s,mixv(o['uarm'+s],o['farm'+s],.52),o['farm'+s],.040,.038),cap('farm'+s,o['farm'+s],o['hand'+s],.040,.029),box('hand'+s,F.P(.046,0,0),[.044,.037,.0155],.0145,[F.f,F.a,F.n]),
       cap('hand'+s,F.P(.012,.012,.002),F.P(.024,.032,.004),.017,.013)];
     for(const[b,p,q,i,j]of F.seg)pr.push(cap(b,p,q,i===4?.0118:.0098-j*.0004,i===4?.0105:.0094-j*.0004));
-    pr.slice(0,4).forEach(p=>p.wk=.034);A.part(...((m)=>[sdfGeo(m,{pat:9,lw:.0055}),m])(mesh(pr,{k:.0022,cell:.0034,wk:.007,color:(x,y,z)=>{const q=[x,y,z],d=[];for(let i=0;i<5;i++){let m=1;for(const[,a,b,fi]of F.seg)if(fi===i){const v=sub(b,a),w=sub(q,a);let h=dot(w,v)/dot(v,v);h=h<0?0:h>1?1:h;m=Math.min(m,len(sub(w,mul(v,h))))}d.push(m)}d.sort((a,b)=>a-b);const root=dot(sub(q,F.P(.082,0,0)),F.f);return[d[0]<.02?Math.min(1,Math.max((d[1]-d[0])/.009,-root/.01)):1,1,1]}})));
-    A.part(...((m)=>[sdfGeo(m),m])(mesh([box('foot'+s,[m*HD.hipX,.042,.045],[.050,.040,.105],.036),cap('foot'+s,[m*HD.hipX,.07,-.005],[m*HD.hipX,.125,-.005],.06,.063)],{k:.02,cell:.0065,color:(x,y)=>y<.022?SOLE:SHOE,cut:(x,y,z,d)=>Math.max(d,-y,y-.135)})))}
+    pr.slice(0,4).forEach(p=>p.wk=.034);A.part(...((m)=>[sdfGeo(m,{pat:9,lw:.0055}),m])(mesh(pr,{k:.0022,cell:.0034*(q>1?1.6:1),wk:.007,color:(x,y,z)=>{const q=[x,y,z],d=[];for(let i=0;i<5;i++){let m=1;for(const[,a,b,fi]of F.seg)if(fi===i){const v=sub(b,a),w=sub(q,a);let h=dot(w,v)/dot(v,v);h=h<0?0:h>1?1:h;m=Math.min(m,len(sub(w,mul(v,h))))}d.push(m)}d.sort((a,b)=>a-b);const root=dot(sub(q,F.P(.082,0,0)),F.f);return[d[0]<.02?Math.min(1,Math.max((d[1]-d[0])/.009,-root/.01)):1,1,1]}})));
+    A.part(...((m)=>[sdfGeo(m),m])(mesh([box('foot'+s,[m*HD.hipX,.042,.045],[.050,.040,.105],.036),cap('foot'+s,[m*HD.hipX,.07,-.005],[m*HD.hipX,.125,-.005],.06,.063)],{k:.02,cell:.0065*q,color:(x,y)=>y<.022?SOLE:SHOE,cut:(x,y,z,d)=>Math.max(d,-y,y-.135)})))}
   // head
-  const g=new THREE.SphereGeometry(.225,72,48),B=new Batch();B.add(g,{pat:10,lw:.0125,bone:'head',m:new THREE.Matrix4().makeTranslation(...o.head)});const n=B.b.length;for(let i=0;i<n;i++)B.b[i]/=.225;
+  const g=new THREE.SphereGeometry(.225,72,48),B=new Batch();B.add(g,{pat:10,lw:.0125,bone:'head',col:[1-(v.face||0)/16,1,1],m:new THREE.Matrix4().makeTranslation(...o.head)});const n=B.b.length;for(let i=0;i<n;i++)B.b[i]/=.225;
   // his own mark: a two-leaf sprout, ink, rooted inside the ball
   const h=o.head,t=(x,y,z)=>add(h,[x,y,z]);
   const k=B.sk();A.part(k.geo,k.m);
+  if(v.hair){for(const[pr,op]of v.hair(h))A.part(...((m)=>[sdfGeo(m,{lw:.0075,pat:11}),m])(mesh(pr,op)));return A}
   const LM=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,s,0],[-s,c,0],[0,0,1]]};
   A.part(...((m)=>[sdfGeo(m,{lw:.003,pat:11}),m])(mesh([cap('head',t(0,.20,0),t(.004,.275,0),.013,.010),ell('head',t(.052,.312,0),[.058,.021,.026],LM(.55)),ell('head',t(-.036,.302,0),[.042,.017,.022],LM(-.62))],{k:.006,cell:.004,color:()=>hex('#1d2a35')})));
   return A}
