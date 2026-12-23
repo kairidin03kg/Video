@@ -87,21 +87,25 @@ pulls in a diaphragm,
 releases the lever,
 
 23
-00:00:26,250 --> 00:00:27,700
-and the valve snaps shut.
+00:00:26,250 --> 00:00:26,720
+and the valve
 
 24
+00:00:26,720 --> 00:00:27,700
+snaps shut.
+
+25
 00:00:28,100 --> 00:00:28,750
 That pull is
 
-25
+26
 00:00:28,750 --> 00:00:30,100
 the Venturi effect.
 
-26
+27
 00:00:30,380 --> 00:00:31,000
 The fuel
 
-27
+28
 00:00:31,000 --> 00:00:32,000
 stopped itself.
