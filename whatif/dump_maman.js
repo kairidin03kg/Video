@@ -1,0 +1,2 @@
+// node dump_maman.js out.json : voice times, sound cues and shots of every chapter
+const{open}=require('./page'),fs=require('fs');(async()=>{const C=[1,3,4,5,6,9,7,8,10],R={};for(const c of C){const x=await open(160,'maman&ch='+c);R[c]=await x.p.evaluate('({frames:film.frames,voice:film.voice,dur:film.lines.map(l=>l.dur),sfx:film.sfx,events:film.events,shots:film.shots.map(s=>({name:s.name,t0:s.t0,t1:s.t1,whip:s.whip?1:0}))})');await x.close()}fs.writeFileSync(process.argv[2],JSON.stringify({order:C,ch:R}))})();

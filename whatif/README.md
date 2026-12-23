@@ -23,3 +23,16 @@ Sound effects come from the vidIQ library and are not stored here: put them in `
 - `check60.js`: contacts, ground, shot lengths. `mix60.py`: voice, effects, drum bed made in code. `loud.sh`: -14 LUFS
 - `voice60.py`: Kokoro-82M, voice `am_michael` (Apache-2.0), runs locally
 - Extra effects in `assets/sfx`: drum, gong, chair, ice, ice2, runs, rock, whip, whip2, riser, splash, creak, ring, drops
+
+# Et si ta mère te cachait ta vraie force ? (French, 9 min 54 s)
+
+    pip install scipy soundfile numpy piper-tts
+    python3 maman/voice.py fr_FR-upmc-medium.onnx     # narration -> maman/voice
+    ./build_maman.sh /tmp/maman out.mp4                # check, render (about 2 h 20 min on 4 cores), sound, assembly
+
+- `src/maman.js`: people, faces, shot list and drawing; `src/maman/c1 c3 c4 c5 c6 c9 c7 c8 c10`: the chapters in playing order
+- `src/sets.js`, `src/sets2.js`: places and props; `src/hair.js`: hair
+- `check_maman.js`: poses every frame, looks for script errors and overlapping lines. `render_maman.sh` can be stopped and started again
+- `mix_maman.py`: voice, effects, and music written and synthesised in code. `check_mix.py`: clarity of each line
+- Voice: Piper `fr_FR-upmc-medium`, speaker Pierre, **CC BY-SA 4.0: credit it in the video description**
+- The recorded effects in `assets/sfx` come from the vidIQ library; their licence for publishing has not been checked
