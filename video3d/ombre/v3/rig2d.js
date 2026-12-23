@@ -76,7 +76,9 @@ function face(g, C, F, R, turn) {
   for (const sx of [-1, 1]) {
     const far = turn * sx < 0, k = far ? 1 - at * .55 : 1 - at * .1; if (far && at > .82) continue;
     const ex = ox + sx * R * .34 * (1 - at * .35), ey = -R * .02, w = R * .16 * k, h = R * .24;
-    if (F.happy) { g.beginPath(); g.arc(ex, ey + h * .3, w * 1.1, Math.PI * 1.1, Math.PI * 1.9); stroke(g, LW * 1.3); }
+    if (F.shock) { const W2 = w * 1.45, H2 = h * 1.25; g.beginPath(); g.ellipse(ex, ey - h * .1, W2, H2, 0, 0, 7); g.fillStyle = sh ? '#fff6c0' : '#ffffff'; g.fill(); stroke(g, LW * 1.1);
+      const px = ex + (F.lookX || 0) * W2 * .35, py = ey - h * .1 + (F.lookY || 0) * H2 * .35; g.beginPath(); g.arc(px, py, W2 * .32, 0, 7); g.fillStyle = sh ? '#2a1a60' : '#120a34'; g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px + W2 * .1, py - W2 * .12, W2 * .1, 0, 7); g.fill(); }
+    else if (F.happy) { g.beginPath(); g.arc(ex, ey + h * .3, w * 1.1, Math.PI * 1.1, Math.PI * 1.9); stroke(g, LW * 1.3); }
     else {
       g.save(); g.beginPath(); g.ellipse(ex, ey, w, h, 0, 0, 7); g.clip();
       const ig = g.createLinearGradient(0, ey - h, 0, ey + h);
@@ -91,8 +93,12 @@ function face(g, C, F, R, turn) {
   }
   if (!sh) { g.strokeStyle = 'rgba(240,110,150,.75)'; g.lineWidth = 3.5; for (const sx of [-1, 1]) { if (turn * sx < -.5) continue; for (let k = 0; k < 3; k++) { const bx = ox + sx * R * .56 * (1 - at * .3) + k * 7 - 7, by = R * .2; g.beginPath(); g.moveTo(bx - 3, by + 6); g.lineTo(bx + 3, by - 6); g.stroke(); } } }
   const sm = F.smile ?? .3, op = F.open || 0, mx = ox * 1.2, my = R * .4;
-  if (op > .12) { g.fillStyle = sh ? '#1a1040' : '#3a1238'; g.beginPath(); g.ellipse(mx, my, R * (.07 + op * .03), R * (.04 + op * .09), 0, 0, 7); g.fill(); stroke(g, 4); if (!sh && op > .4) { g.fillStyle = '#ff7a8a'; g.beginPath(); g.ellipse(mx, my + R * (.02 + op * .05), R * .05, R * .025, 0, 0, 7); g.fill(); } }
+  if (F.scream) { const mw = R * (F.screamW ?? .3) * F.scream, mh = R * (F.screamH ?? .34) * F.scream; g.save(); g.beginPath(); g.moveTo(mx - mw, my - mh * .35); g.quadraticCurveTo(mx, my - mh * .6, mx + mw, my - mh * .35); g.quadraticCurveTo(mx + mw * 1.05, my + mh, mx, my + mh); g.quadraticCurveTo(mx - mw * 1.05, my + mh, mx - mw, my - mh * .35); g.closePath(); g.fillStyle = sh ? '#1a1040' : '#5a1030'; g.fill(); g.clip();
+    if (!sh) { g.fillStyle = '#ffffff'; g.fillRect(mx - mw, my - mh * .6, mw * 2, mh * .32); g.fillStyle = '#ff6a7a'; g.beginPath(); g.ellipse(mx, my + mh * .85, mw * .6, mh * .4, 0, 0, 7); g.fill(); } g.restore();
+    g.beginPath(); g.moveTo(mx - mw, my - mh * .35); g.quadraticCurveTo(mx, my - mh * .6, mx + mw, my - mh * .35); g.quadraticCurveTo(mx + mw * 1.05, my + mh, mx, my + mh); g.quadraticCurveTo(mx - mw * 1.05, my + mh, mx - mw, my - mh * .35); g.closePath(); stroke(g, LW); }
+  else if (op > .12) { g.fillStyle = sh ? '#1a1040' : '#3a1238'; g.beginPath(); g.ellipse(mx, my, R * (.07 + op * .03), R * (.04 + op * .09), 0, 0, 7); g.fill(); stroke(g, 4); if (!sh && op > .4) { g.fillStyle = '#ff7a8a'; g.beginPath(); g.ellipse(mx, my + R * (.02 + op * .05), R * .05, R * .025, 0, 0, 7); g.fill(); } }
   else { g.beginPath(); g.moveTo(mx - R * .11, my - sm * 7); g.quadraticCurveTo(mx, my + sm * 17, mx + R * .11, my - sm * 7); stroke(g, LW * .8); }
+  if (F.tongue) { g.save(); g.translate(mx + R * .05, my + 6); g.rotate(.15); g.beginPath(); g.ellipse(0, R * .05, R * .07, R * .09, 0, 0, Math.PI); g.lineTo(-R * .07, 0); g.fillStyle = '#ff7aa0'; g.fill(); stroke(g, 4.5); g.beginPath(); g.moveTo(0, 2); g.lineTo(0, R * .08); stroke(g, 3); g.restore(); }
   if (F.chew) { const c = Math.sin(F.chew * 14) * .5 + .5; g.beginPath(); g.ellipse(mx, my, R * .08, R * (.015 + c * .05), 0, 0, 7); g.fillStyle = '#3a1238'; g.fill(); stroke(g, 4); }
   if (C.mustache && !sh) { g.fillStyle = C.mustache; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(mx + sx * R * .1, my - R * .1, R * .13, R * .055, sx * .25, 0, 7); g.fill(); stroke(g, 4); } }
   if (F.sweat) for (const [x, y, s] of [[R * .48, -R * .5, 1], [R * .64, -R * .25, 1.3]]) { g.beginPath(); g.moveTo(x, y - 18 * s); g.quadraticCurveTo(x + 11 * s, y, x, y + 7 * s); g.quadraticCurveTo(x - 11 * s, y, x, y - 18 * s); g.fillStyle = '#8fd8ff'; g.fill(); stroke(g, 3.5); }

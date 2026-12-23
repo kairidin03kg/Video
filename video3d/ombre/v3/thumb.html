@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ombre — превью</title><style>html,body{margin:0;background:#111}canvas{display:block;width:100%;height:auto}</style>
+<script type="importmap">{"imports":{"three":"../../three/three.module.js","three/addons/":"../../three/addons/"}}</script></head><body><canvas id="out"></canvas>
+<script type="module">
+// Превью YouTube 1920×1080: 3D-улица на закате (размыта) + крупные рисованные герой и тень.
+// Сюжет-хук: «перетягивание» — тень убегает к садящемуся солнцу, герой изо всех сил тянет её назад.
+import { createFilm, still } from './film.js';
+import { drawRig, CHARS, shadowOf } from './rig2d.js';
+const q = new URLSearchParams(location.search), V = q.get('v') || 'a';
+const W = 1920, H = 1080;
+const bgc = document.createElement('canvas');
+const story = { sets: { s: () => { const { buildStreet } = window.__sb; const S = buildStreet(); S.light = { ...S.lightEve, sunI: 3.2, exposure: 1.0 }; return S; } },
+  shots: [{ t0: 0, set: 's', hand: 0, cam: still([12, 1.4, .3], [-20, 3.4, -.6], 58), act: () => ({}), tick: (t, c) => { c.S.night(false); c.S.skyTint(0xffb890); if (c.S.bus) c.S.bus.g.visible = false; } }], start: 0, end: 1 };
+window.__sb = await import('./sets_b.js');
+const F = await createFilm(bgc, W, H, story); F.render(.5);
+
+const out = document.getElementById('out'); out.width = W; out.height = H; const g = out.getContext('2d');
+// 1) фон: размытая 3D-сцена, чуть теплее и насыщеннее
+g.filter = 'blur(5px) saturate(1.6) brightness(1.1) contrast(1.05)'; g.drawImage(bgc, -20, -20, W + 40, H + 40); g.filter = 'none';
+// тёплая виньетка-свечение от солнца
+const SX = 1060, SY = 560;
+let gr = g.createRadialGradient(SX, SY, 40, SX, SY, 900); gr.addColorStop(0, 'rgba(255,220,120,.85)'); gr.addColorStop(.35, 'rgba(255,170,80,.35)'); gr.addColorStop(1, 'rgba(255,120,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+// 2) огромное садящееся солнце с лучами
+g.save(); g.translate(SX, SY); for (let i = 0; i < 18; i++) { g.rotate(Math.PI * 2 / 18); g.beginPath(); g.moveTo(-40, 0); g.lineTo(0, -760); g.lineTo(40, 0); g.fillStyle = i % 2 ? 'rgba(255,235,160,.22)' : 'rgba(255,200,110,.14)'; g.fill(); } g.restore();
+g.save(); g.beginPath(); g.rect(0, 0, W, SY + 90); g.clip();
+gr = g.createRadialGradient(SX - 50, SY - 60, 20, SX, SY, 230); gr.addColorStop(0, '#fff8c0'); gr.addColorStop(.55, '#ffc23a'); gr.addColorStop(1, '#ff7a2a'); g.fillStyle = gr; g.beginPath(); g.arc(SX, SY, 190, 0, 7); g.fill(); g.lineWidth = 12; g.strokeStyle = '#211a5a'; g.stroke(); g.restore();
+// линия горизонта, за которую садится солнце
+
+
+// утилита: персонаж в отдельный слой + белая обводка + свечение
+function layer(drawFn) { const c = document.createElement('canvas'); c.width = W; c.height = H; drawFn(c.getContext('2d')); return c; }
+function tint(c, col) { const t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d'); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, W, H); return t; }
+function stamp(c, outline = '#ffffff', ow = 14, glow = null) { const w = tint(c, outline);
+  if (glow) { g.save(); g.shadowColor = glow; g.shadowBlur = 60; for (let k = 0; k < 2; k++) g.drawImage(w, 0, 0); g.restore(); }
+  for (let a = 0; a < 24; a++) { const an = a / 24 * Math.PI * 2; g.drawImage(w, Math.cos(an) * ow, Math.sin(an) * ow); }
+  g.drawImage(c, 0, 0); }
+
+// позиции
+const HERO = { x: 430, y: 670, k: .92 }, SHD = { x: 1450, y: 660, k: .98 };
+const heroHands = [790, 455];
+
+// 3) тень: милая, хитрая, бежит вправо к солнцу и оглядывается, машет «пока»
+const shadowL = layer(x => { x.translate(SHD.x, SHD.y); x.scale(SHD.k, SHD.k); x.rotate(.12);
+  drawRig(x, shadowOf(CHARS.hero), { t: 1, turn: -.3, lean: .12, headTilt: -.12, headDX: -14,
+    legL: .75, legR: .45, legLLift: 90, armL: Object.assign([2.5, .45, 0], { open: true }), armR: Object.assign([2.75, .25, 0], { open: true }), face: { shock: 1, smile: 1.2, tongue: 1, brow: -.2, browIn: -.9, lookX: -1, lookY: .3 } });
+  x.restore?.(); });
+// полоса тени: от ног тени — к рукам героя (натянута) — к ногам героя (провисла)
+function band() { g.save(); g.lineCap = 'round'; const A = [SHD.x - 60, SHD.y + 330], B = heroHands, C = [HERO.x + 30, HERO.y + 330];
+  const path = () => { g.beginPath(); g.moveTo(...A); g.quadraticCurveTo(1080, 720, ...B); };
+  g.shadowColor = '#b48cff'; g.shadowBlur = 40; path(); g.strokeStyle = '#ffffff'; g.lineWidth = 78; g.stroke(); g.shadowBlur = 0;
+  path(); g.strokeStyle = '#211a5a'; g.lineWidth = 64; g.stroke(); path(); g.strokeStyle = '#5a4aa0'; g.lineWidth = 50; g.stroke(); path(); g.strokeStyle = '#7a68c8'; g.lineWidth = 14; g.setLineDash([60, 40]); g.stroke(); g.setLineDash([]);
+  // провисший хвост к ногам героя
+  g.beginPath(); g.moveTo(...B); g.quadraticCurveTo(760, 980, ...C); g.strokeStyle = '#ffffff'; g.lineWidth = 56; g.stroke(); g.strokeStyle = '#211a5a'; g.lineWidth = 44; g.stroke(); g.strokeStyle = '#5a4aa0'; g.lineWidth = 32; g.stroke();
+  // трещины натяжения
+  g.strokeStyle = '#ffffff'; g.lineWidth = 9; for (const [x, y, a] of [[1180, 820, -.3], [1215, 880, .5], [1250, 850, -.8]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 46, y + Math.sin(a) * 46); g.stroke(); }
+  g.restore(); }
+
+// 4) герой: откинулся назад, тянет полосу обеими руками, в шоке
+const heroL = layer(x => { x.translate(HERO.x, HERO.y); x.scale(HERO.k, HERO.k);
+  drawRig(x, CHARS.hero, { t: 1, turn: .3, lean: -.12, headTilt: -.08, headDX: -16, legL: .35, legR: .45, armL: [-1.5, -.05, 0], armR: [1.35, .05, 0], face: { shock: 1, scream: 1, screamW: .17, screamH: .42, brow: 1.4, browIn: .9, lookX: 1, lookY: -.2 } }); });
+
+band();
+for (const [x,y,w] of [[SHD.x - 40, SHD.y + 320, 170], [HERO.x + 20, HERO.y + 312, 150]]) { g.save(); g.fillStyle = 'rgba(70,50,150,.85)'; g.strokeStyle = '#211a5a'; g.lineWidth = 8; g.beginPath(); g.ellipse(x, y, w, 30, 0, 0, 7); g.fill(); g.stroke(); g.restore(); }
+stamp(shadowL, '#ffffff', 13, '#c09aff');
+stamp(heroL, '#ffffff', 13);
+// капли пота и линии шока у героя
+function drop(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, -34); g.quadraticCurveTo(22, 0, 0, 14); g.quadraticCurveTo(-22, 0, 0, -34); g.fillStyle = '#6ad0ff'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#211a5a'; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-6, -2, 4, 8, 0, 0, 7); g.fill(); g.restore(); }
+drop(170, 200, 1.5); drop(640, 170, 1.3); drop(690, 270, .95);
+g.strokeStyle = '#211a5a'; g.lineWidth = 12; g.lineCap = 'round'; for (const [x, y, a] of [[200, 330, -2.6], [185, 410, 3.0], [215, 255, -2.2]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 60, y + Math.sin(a) * 60); g.stroke(); }
+// линии скорости за тенью и искры
+g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 10; for (let i = 0; i < 5; i++) { const y = 420 + i * 70; g.beginPath(); g.moveTo(1230 - i * 10, y); g.lineTo(1130 - i * 30, y); g.stroke(); }
+function star(x, y, r, col = '#fff6b0') { g.save(); g.translate(x, y); g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .3 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fillStyle = col; g.fill(); g.restore(); }
+star(1700, 330, 34); star(1610, 260, 20); star(1760, 470, 22); star(1120, 640, 26);
+
+// 5) таймер-плашка у солнца: «1 MIN» — до заката
+g.save(); g.translate(1060, 330); g.rotate(-.06); g.fillStyle = '#211a5a'; g.beginPath(); g.roundRect(-170, -70, 340, 140, 40); g.fill(); g.fillStyle = '#ff3a3a'; g.beginPath(); g.roundRect(-158, -58, 316, 116, 32); g.fill();
+g.fillStyle = '#fff'; g.beginPath(); g.arc(-92, 0, 38, 0, 7); g.fill(); g.strokeStyle = '#211a5a'; g.lineWidth = 7; g.stroke(); g.beginPath(); g.moveTo(-92, 0); g.lineTo(-92, -24); g.moveTo(-92, 0); g.lineTo(-74, 8); g.stroke();
+g.font = '900 78px "Arial Black", Impact, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('1 MIN', -40, 6); g.restore();
+
+// 6) главный текст
+function bigText(txt, x, y, size, rot, fill = '#ffe02a') { g.save(); g.translate(x, y); g.rotate(rot); g.font = `900 ${size}px "Arial Black", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.fillStyle = '#d81e2a'; g.fillText(txt, 10, 14); g.lineWidth = size * .28; g.strokeStyle = '#140c3a'; g.strokeText(txt, 10, 14); g.strokeText(txt, 0, 0);
+  const tg = g.createLinearGradient(0, -size / 2, 0, size / 2); tg.addColorStop(0, '#fff6a0'); tg.addColorStop(.5, fill); tg.addColorStop(1, '#ffb000'); g.fillStyle = tg; g.fillText(txt, 0, 0); g.restore(); }
+const T = { a: 'REVIENS !', b: 'ELLE S\'ENFUIT !', c: 'MON OMBRE ?!' }[V];
+bigText(T, 1150, 140, T.length > 10 ? 150 : 190, -.04);
+window.sceneReady = true;
+</script></body></html>
