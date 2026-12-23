@@ -1,0 +1,2 @@
+// node still.js out.jpg width "js that sets the state and camera"
+const{open,save}=require('./page');(async()=>{const[,,w,...a]=process.argv;const x=await open(+w);for(let i=0;i<a.length;i+=2){const t=Date.now();const r=await x.p.evaluate(`(async()=>{${a[i+1]};return shot()})()`).catch(e=>console.log(String(e).slice(0,900)));if(r)save(a[i],r);console.log(a[i],Date.now()-t,'ms')}await x.close()})();

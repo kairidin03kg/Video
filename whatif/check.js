@@ -1,0 +1,10 @@
+// numbers that are allowed to say "no"
+const{open}=require('./page');(async()=>{const x=await open(320);const r=await x.p.evaluate(()=>{const out=[],G2=G,w=world;const ok=(n,v,p)=>out.push((p?'PASS ':'FAIL ')+n+': '+v);
+ const mm=v=>(v*1000).toFixed(1)+' mm';W.state(w,0);const rdist=(p)=>{const v=G2.sub(p,w.butt),h=Math.max(0,Math.min(3.35,G2.dot(v,w.rd)));return G2.len(G2.sub(v,G2.mul(w.rd,h)))-W.RR0};
+ const near=(g,f)=>{let m=1e9;const a=g.attributes.position.array;for(let i=0;i<a.length;i+=3)m=Math.min(m,f([a[i],a[i+1],a[i+2]]));return m};const H=w.hero.parts.map(p=>p[0]);
+ const neck=near(H[2],rdist);ok('staff to neck skin',mm(neck),neck<.003&&neck>-.006);ok('staff to shirt',mm(near(H[0],rdist)),near(H[0],rdist)>-.006);ok('staff to head',mm(near(H[H.length-2],rdist)),near(H[H.length-2],rdist)>-.002);
+ for(const[n,t,o]of[['cup at rest',-1,{}],['cup while drinking',2.6,{sip:1}]]){W.state(w,t,o);const m=w.cup.matrix.clone().invert();const f=p=>{const v=new THREE.Vector3(...p).applyMatrix4(m);return Math.max(Math.hypot(v.x,v.z)-.0375*1.28,Math.abs(v.y)-.055)};const d=near(H[3],f);ok('hand to '+n,mm(d),d<.003&&d>-.006);ok('arm reach, '+n,mm(w.hWarn),w.hWarn<.004)}
+ let hm=1e9;for(let t=.001;t<.4;t+=.01){W.state(w,t);const h=w.hero.sk.at('head',w.hero.sk.o.head);for(const[o,a,b]of[[w.rB,1.55,2.75],[w.rC,2.75,3.35]])for(let y=a;y<=b;y+=.03){const p=new THREE.Vector3(0,y,0).applyMatrix4(o.matrix);hm=Math.min(hm,Math.hypot(p.x-h[0],p.y-h[1],p.z-h[2])-.225-W.RR0)}}ok('broken pieces to head',mm(hm),hm>-.006);
+ let wm=0;for(let t=-3;t<2;t+=.05){W.state(w,t);wm=Math.max(wm,w.gWarn)}ok('guardian arms and legs reach',mm(wm),wm<.03);
+ const S=film.shots,L=S.filter(s=>!s.drawn).map(s=>s.t1-s.t0).sort((a,b)=>a-b);ok('median shot',L[L.length>>1].toFixed(2)+' s',L[L.length>>1]<1.5);ok('longest shot',L[L.length-1].toFixed(2)+' s',L[L.length-1]<3.5);
+ ok('neighbours differ in size',S.length,S.every((s,i)=>!i||s.size!==S[i-1].size));return out});console.log(r.join('\n'));await x.close()})();
