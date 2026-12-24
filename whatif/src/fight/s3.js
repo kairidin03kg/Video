@@ -1,0 +1,46 @@
+// 5 down from the roof, up his own arm, a boot in the face - and a hand of stone round the leg.  Through the wall.
+import {W,A,U,F,THREE,GD,add,sub,mul,norm,len,mix,mixv,clamp,ss,rng,PI,E,K,out,at,act,mir,hero,guard,G,H,ATT,HITL,FIST,OPEN,SC,shot,cam,cr,fx,teaAt,gring,sring,tr,I,mat4,axis,euler,mm,mv,wallAt,WALL,CS} from './core.js';
+let KJ=null;const lin=at,GZ=2.35,FP=[0,.16,.18];// both fists land here at t=0
+const TT=.62,TK=1.28,TG=1.62;// he stands on the fist, his boot arrives, he is caught
+const onArm=(w,u)=>{const sk=w.gu.sk,S=add(sk.B.uarmR.p,[0,.30,0]),e=add(sk.B.farmR.p,[.02,.24,0]),h=add(sk.B.handR.p,[0,.17,-.02]);return u<.5?mixv(h,e,u*2):mixv(e,S,u*2-1)};
+SC.smash=(w,t)=>{const y=t<0?9.0*Math.max(0,-t-.02)+1.2*ss(0,-.2,t):0;const p=[0,0,GZ];
+  const hit={...G.fling,hk:.94,lean:-.35,p:[0,0,GZ+.45],lL:[.30,0,0,.1],lR:[-.45,0,0,.1],head:[.30,-1.0,.1],aL:{w:[.70,.05,.40],f:[.5,.3,.6],a:[0,.9,-.1],curl:OPEN},aR:{w:[.62,-.10,.45],f:[.5,.3,.6],a:[0,.9,-.1],curl:OPEN}};
+  const g=t<TK?act([[-.7,{...G.up,lean:-.45,lL:[.25,.25,.2,.1],lR:[-.25,.35,.6,.1],p}],[-.13,{...G.up,lean:-.55,lL:[.35,.2,.1,.1],lR:[-.15,.3,.5,.1],p}],[0,{...G.smash,p},'in'],[.10,{...G.smash,hk:.60,p},'out'],[.9,{...G.smash,hk:.64,lean:1.0,head:[0,-.10,0],p}],[TK-.05,{...G.smash,hk:.72,lean:.90,head:[0,-.35,0],p}]],t,{}):act([[TK,{...G.smash,hk:.72,lean:.90,head:[0,-.35,0],p}],[TK+.12,hit,'out'],[TG-.12,hit],[TG,{...hit,lean:-.05,twist:.35,p:[0,0,GZ+.35],head:[0,-.35,0]}],[TG+.4,{...hit,lean:.05,twist:.35,p:[0,0,GZ+.35],head:[0,-.25,0]}]],t,HITL);
+  g.y=y;const pins=t<TK?[{b:'armL',tip:add(FP,[-.20,0,0]),f:[-.05,-.8,-.6],a:[-1,.1,0],k:ss(-.05,0,t)*(1-ss(TK-.06,TK,t)),pole:[-.8,.6,.2]},{b:'armR',tip:add(FP,[.20,0,0]),f:[.05,-.8,-.6],a:[1,.1,0],k:ss(-.05,0,t)*(1-ss(TK,TK+.08,t)),pole:[.8,.6,.2]}]:[];
+  // hero in the air after the blow: over the head, then the leg stops
+  if(!KJ&&t>TK-.3){guard(w,{...G.smash,hk:.72,lean:.90,head:[0,-.35,0],p});KJ=w.gJ}const J=KJ||[0,1.8,1.2],B0=[J[0]+.06,J[1]-.42,J[2]-.70],air=q=>add(B0,[0,2.6*q-4.9*q*q,-.45*q]);let P,pin=[];
+  if(t>=TK){const q=t-TK,c=air(Math.min(q,TG-TK+.03*0));w.catchP=add(c,[.02,.55,.30]);pins.push({b:'armR',p:add(w.catchP,[.0,.0,.25]),f:[0,-.05,-1],a:[-.2,1,0],k:ss(TG-.12,TG,t),curl:t>TG-.02?[1.0,1.0,1.0,1.0,.8]:[.2,.2,.2,.2,.1],pole:[.8,-.4,.2]})}
+  guard(w,g,pins);
+  if(t<TT){const u=clamp((t+.16)/(TT+.16)),a=[0,0,-.05],b=onArm(w,0);P={...act([[-.7,{...H.stand,head:[.6,-.45,0]}],[-.16,{...H.crouch,hk:.60},'out'],[.02,{...H.stand,hk:.80,lL:[.12,.30,.3],lR:[-.05,.42,.7],lean:.15,head:[.55,.35,0]}],[TT-.08,{...H.stand,hk:.84,lL:[.10,.10,.2],lR:[-.02,.18,.4],head:[.55,.35,0]}],[TT,{...H.crouch,hk:.80,lean:.2,head:[.6,-.1,0]}]],t,{}),cup:true};const q=t<-.16?0:u;P.p=[mix(a[0],b[0],q),t<-.16?0:mix(0,b[1],q)+1.75*4*q*(1-q)*.62,mix(a[2],b[2],q)]}
+  else if(t<TK){const u=clamp((t-TT-.22)/(TK-TT-.36)),v=E(clamp(u*.9+.1*u*u)),b=onArm(w,v*.80),lp=ss(TK-.16,TK,t);const r=A.run((t-TT)*4.4+.2,{}),st={...H.stand,head:[.6,.18,0],hk:.93};const rr={...r,cup:true,lean:.42,head:[.55,-.15,0]};P=u<=0?{...st,p:b}:{...rr,p:b};
+    if(lp>0){const k={...H.kick,lean:-.30,lR:[.80,.55,-.7,0],lL:[-.30,.25,.9]};P={...act([[0,P],[1,k]],lp,{}),cup:true,p:mixv(P.p,sub(B0,[0,.79,0]),lp)};pin.push({b:'legR',p:add(J,[.02,-.02,-.13]),pitch:-.9,k:ss(.6,1,lp)})}}
+  else{const q=t-TK,cc=air(Math.min(q,TG-TK)),fl=Math.min(1,q/.3);w.boot=w.gJ;P={...H.stand,cup:true,hk:.93,lean:-.15,rx:-.55*fl,lL:[-.12,.12,.5],lR:[mix(.95,.55,fl),mix(.75,.50,fl),-.8,0],head:[.85,t>TG?-.10:.12,0],aR:{w:[.7,.05,.1],f:[.9,.3,.1],a:[0,.3,1],curl:OPEN},p:sub(cc,[0,.79,0])};pin.push({b:'legR',p:t<TK+.05?add(J,[.02,-.02,-.13]):w.catchP,k:t<TK+.05?1-ss(0,.05,q):ss(TG-.06,TG,t)})}
+  hero(w,P,pin);if(t>-.02){cr(0,0,.2,2.6*out((t+.02)*18));cr(1,.1,.3,1.1*out((t+.02)*30))}
+  fx(w,t,[{k:'puff',t:0,p:[0,0,.2],n:130,r:3.0,r0:.6,s:.20,h:.4,life:.85,seed:91},{k:'plate',t:0,p:[0,.02,.2],n:110,v:2.4,up:5.4,s:.13,r0:1.0,life:2.2,seed:92},{k:'puff',t:TK,p:[.05,1.75,1.15],n:36,r:.8,r0:.1,s:.10,h:.4,d:[0,.4,1.0],life:.5,seed:93},{k:'plate',t:TK,p:[.05,1.8,1.2],n:18,v:1.8,up:2.6,d:[0,.6,1.2],s:.05,r0:.1,life:1.4,seed:94}])};
+shot('from above',15,{size:'low wide',sc:'smash',m:lin(-.62,-.10),face:'bored',whip:1,cam:(w,u)=>W.setCam(w,[.85-.1*u,.35,-2.3+.2*u],[.05,1.55+.52*(w.gP[1]-1.2),1.9],25,-.05+.09*u),lines:u=>u>.4?2:0,snd:[['fall',0,-4]]});
+shot('smash',4,{size:'side',sc:'smash',m:()=>.001,face:'bored',imp:{at:()=>FP,r:170},cam:cam([5.2,1.0,.7],[5.2,1.0,.7],[0,1.35,1.15],[0,1.35,1.15],25),snd:[['landbig',0,2]]});
+shot('smash slow',13,{size:'wide side',sc:'smash',m:(u,k)=>.004+k/24*.72,face:'bored',shake:2.6,wash:.4,cam:cam([5.2,1.0,.7],[5.6,1.35,.4],[0,1.35,1.15],[0,1.50,.90],25,24,0,-.05),post:(w,c,t,u,k)=>gring(w,c,[0,.03,.2],.5+8*Math.sqrt(k/12),30*(1-k/12),1-k/13)});
+shot('tap',15,{size:'close low',sc:'smash',m:lin(TT-.06,TT+.20),face:u=>u<.3?'calm':'bored',cam:cam([2.35,.80,-.55],[2.05,.95,-.45],[.10,1.32,.60],[.10,1.42,.60],31,33,.05,-.02),shakeC:.1,snd:[['step',2,-4],['growl',7,-7]]});
+shot('arm run',13,{size:'side tracking',sc:'smash',m:lin(TT+.22,TK-.10),face:'angry',smear:[-.35,.5],gh:[2,.012],cam:(w,u)=>{const h=w.hP;W.setCam(w,[3.3-.3*u,h[1]+.35,h[2]-.55],[0,h[1]+.25,h[2]+.35],25,.05-.10*u)},shakeC:.5,snd:[['steps',0,-3]]});
+shot('boot',4,{size:'side',sc:'smash',m:()=>TK+.0005,face:'angry',imp:{at:()=>add(KJ,[.05,0,-.06]),r:120},cam:cam([3.6,1.5,.5],[3.6,1.5,.5],[0,1.75,1.05],[0,1.75,1.05],25),snd:[['hitbig',0,0]]});
+shot('boot slow',12,{size:'side slow',sc:'smash',m:(u,k)=>TK+.002+k/24*.52,face:'pleased',shake:1.8,wash:.35,burst:()=>add(KJ,[.05,0,-.06]),cam:cam([3.6,1.5,.5],[3.9,1.7,.6],[0,1.75,1.05],[0,2.0,1.35],25,24,0,.05),post:(w,c,t,u,k)=>sring(w,c,add(KJ,[.05,0,-.06]),k/8)});
+shot('caught',14,{size:'close',sc:'smash',m:lin(TG-.10,TG+.14),face:u=>u<.42?'pleased':'wow',cam:cam([2.75,1.45,.75],[2.45,1.55,.75],[.05,1.62,.45],[.05,1.68,.42],27,29,-.05,.03),shakeT:TG,snd:[['grab',5,0]]});
+// ---- the hammer throw. released at 0 towards -z
+const w0=9.5;
+SC.throwh=(w,t)=>{const a=t<0?-(-t*w0+ (t<-.55?0:0)):0,gy=t<0?a:.9*out(t*5);const base={...G.fight,hk:.80,lean:.22,p:[0,0,GZ+.35],lL:[.30,0,0,.16],lR:[-.24,0,0,.16],twist:.1};
+  const psi=PI+gy,d=[Math.sin(psi),0,Math.cos(psi)],hand=add([0,1.85+.25*Math.sin(a*1.0),GZ+.35],mul(d,2.0));guard(w,{...base,yaw:gy},[{b:'armR',p:hand,f:d,a:[0,1,0],curl:t<0?[1,1,1,1,.8]:OPEN,pole:[0,-1,0]},{b:'armL',p:add(hand,[-.2*d[2],-.10,.2*d[0]]),f:d,a:[0,1,0],curl:t<0?[1,1,1,1,.8]:OPEN,pole:[0,-1,0]}]);
+  if(t<0){const c=add(hand,mul(d,1.05));hero(w,{hk:.98,cup:true,hold:[.18,1.12,.24],yaw:psi,rx:1.5,p:sub(c,[0,.78,0]),lL:[.04,0,.6],lR:[-.05,0,.6],head:[.3,-.4,0],aR:{w:[.3,.9,.1],f:[.1,1,.1],a:[0,0,1],curl:OPEN}})}
+  else{const z0=GZ+.35-3.05,v=19;const c=[0,1.85-.6*t*1.2,z0-v*t];w.fly=c;hero(w,{...H.fly,yaw:0,rx:-.75,rz:.2,p:sub(c,[0,.7,0]),lL:[.75,.35,-.4,.04],lR:[.55,.25,-.3,.03]});cupFly(w,t)}
+  cr(0,0,.2,2.6);fx(w,t,[{k:'puff',t:-.7,p:[0,0,GZ+.35],n:70,r:2.2,r0:1,s:.16,life:1.2,seed:101}])};
+// the cup leaves him: one path for all three scenes, T = seconds since the throw
+const C0=[.25,1.95,-1.2];export const cupPath=T=>{const q=Math.min(T,2.6),z=mix(C0[2],-11.35,1-Math.exp(-q*2.4)),y=C0[1]+6.9*q-2.72*q*q;return[mix(C0[0],.35,ss(0,1.2,q)),y,z]};
+export const cupRot=T=>mm(axis(norm([1,.2,.35]),-5.2*T),I);
+export function cupFly(w,T,spill=1){const c=cupPath(T),R=cupRot(T);w.cup.visible=true;mat4(w.cup,c,R);w.cupP=c;const r=rng(11);if(spill)for(let i=0;i<14;i++){const a=r()*6.28,b=r(),k=r(),g=ss(0,.35,T);const d=[Math.cos(a)*(.05+.20*b)*g,(.05+.34*k)*g+.02*Math.sin(T*9+i),Math.sin(a)*(.05+.20*b)*g];teaAt(w,i,add(c,d),(i<3?.034:.010+.014*r())*g,1+.25*Math.sin(T*14+i*2))}}
+shot('hammer',18,{size:'wide high',sc:'throwh',m:lin(-.92,-.03),face:'wow',gh:[3,.018],cam:cam([5.4,2.6,-1.2],[4.8,2.0,-1.6],[0,1.55,2.0],[0,1.6,1.7],22,23,-.06,.08),shakeC:.6,lines:u=>u>.5?2:0,snd:[['spin',0,-1],['growl',3,-6]]});
+shot('let go',9,{size:'side tracking',sc:'throwh',m:(u)=>.015+.24*u,face:'wow',smear:[0,.75],cam:(w,u,t)=>{const c=mixv(w.fly,w.cupP,.35);W.setCam(w,[c[0]+3.6,c[1]+.1,c[2]+1.0],[c[0],c[1]+.15,c[2]+.2],25,.08)},lines:1,snd:[['bigwhoosh',0,0]]});
+// ---- through the wall: contact at 0
+const TW=.30;
+SC.thru=(w,t)=>{w.gu.g.visible=false;const q=Math.max(0,t),fl=.32,z=t<0?WALL+.2-17*t*1:Math.max(-11.2,WALL+.2-9.5*q+0),y0=1.45,yy=t<0?y0+.3*-t:Math.max(fl,y0+1.0*q-4.9*q*q),land=ss(.40,.62,q),zz=t<0?z:WALL+.2-6.6*(1-Math.exp(-q*2.1))/1.0*.62;
+  hero(w,{...H.fly,yaw:0,rx:mix(-.8,-1.42,ss(0,.4,q))-(land>0?0:0),p:[mix(0,-.55,ss(0,.6,q)),yy-.70,zz],lL:[.6-.4*land,.3-.25*land,-.3,.05],lR:[.45-.35*land,.2-.18*land,-.2,.05]});wallAt(w,t,-1,[0,1.35,WALL],.92);cupFly(w,t+TW,1);
+  fx(w,t,[{k:'puff',t:0,p:[0,1.2,WALL-.2],n:46,r:1.8,r0:.4,s:.18,h:.7,d:[0,.3,-1.6],life:.62,seed:111},{k:'puff',t:.02,p:[0,.05,WALL-.3],n:60,r:2.8,r0:1.0,s:.16,h:.25,life:1.2,seed:112},{k:'plate',t:0,p:[0,1.35,WALL-.2],n:80,v:3.0,up:3.6,d:[0,.4,-5],s:.11,r0:1.0,life:2.4,seed:113}])};
+shot('through',21,{size:'low wide',sc:'thru',m:(u,k)=>-.02+k/24*(k<5?.5:1)-(k<5?0:5/24*.5),face:'wow',cam:cam([1.9,.75,-14.6],[1.5,1.05,-13.4],[.1,1.7,WALL],[.0,1.6,WALL],23,24,.05,-.03),shake:2.4,wash:.35,sh:[0,0,-9],snd:[['wall',0,1]]});

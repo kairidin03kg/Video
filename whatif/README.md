@@ -42,3 +42,15 @@ Sound effects come from the vidIQ library and are not stored here: put them in `
 `src/punch.js` is one punch after the seven rules of the `anime-fight` skill: 14 frames of wind-up, 2 of strike, 4 of stop.
 Foot, hip, shoulder and fist each have their own track and start one after the other; the guardian answers head first, feet last.
 `./build_punch.sh workdir out.mp4` renders, mixes (`mix_punch.py`, needs `assets/sfx`) and joins it. `FILM=punch` for the other tools.
+
+## The one-minute fight
+
+`src/fight.js` + `src/fight/` (1440 frames, 60 s): *Il a renversé son thé*. He fights with a cup of tea in one hand; a drop he loses in the first four seconds decides the end, and the last shot runs into the first one, so the video loops.
+
+- `core.js`: poses by key (`act`, with a lag per part of the body), exact contacts (`pin`: a hand or a foot put on a point in the yard), props, moods, and the shot options (`imp` two drawn frames, `gh` ghosts, `smear`, `shake`, `txt`, `snd`).
+- `s1.js` the finger, the dodges, the body blow. `s2.js` the lantern, the roof. `s3.js` the arm run, the throw, the wall. `s4.js` the cup in the air, the frozen drop. `s5.js` the cup is put down, the clash. `s6.js` the slip, the flick, the end.
+- Every shot carries its own sound events; `mix_fight.py` makes the drums, the koto and most of the effects.
+
+    ./build_fight.sh workdir out.mp4
+
+The three spoken lines (`assets/voice_fight`) are Piper `fr_FR-upmc-medium`, speaker 1 (CC BY-SA 4.0: name it in the video description). `?film=fight&ch=5` opens one part only.
