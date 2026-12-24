@@ -83,6 +83,7 @@ _m=sosfiltfilt(_f,bed,axis=0);bed=bed-_m+_m*_g;out=vo*.80+bed
 for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR))[:,None]
 pk=abs(out).max();sf.write(sys.argv[2],out/pk*.9,SR);print('peak',round(pk,2))
 if len(sys.argv)>3:# how far each line stands above the rest, 300-4000 Hz
+    sf.write(sys.argv[3],bed/pk*.9,SR)
     f=butter(4,(300,4000),'band',fs=SR,output='sos');b=sosfilt(f,bed,axis=0);a=sosfilt(f,vo*.8,axis=0);E=lambda x:(x**2).mean()+1e-12
     for c,j in J:
         for i,l in enumerate(json.load(open(f'dino/voice/{c}/lines.json'))):
