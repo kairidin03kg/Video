@@ -71,7 +71,15 @@ for q in MUS:
     else:music(s0,e0,k,q.get('prog',['Am','F']),q.get('bpm',100),db)
 # ---- the voice comes first: everything else steps back while somebody speaks
 k=int(.09*SR);w=np.hanning(2*k);w/=w.sum();on=fftconvolve((p>.02).astype(float),w,'same').clip(0,1)[:,None]
-fx=np.tanh(fx*.9)/.9;bed=fx*.62*10**(-on*8.5/20)+mu*.60*10**(-on*6.0/20);out=vo*.80+bed
+fx=np.tanh(fx*.9)/.9;bed=fx*.62*10**(-on*8.5/20)+mu*.60*10**(-on*6.0/20)
+# where the voice lives (300-4000 Hz) the bed always stays 14 dB under the word being said; the lows and the sparkle stay
+from scipy.signal import sosfiltfilt
+from scipy.ndimage import maximum_filter1d,uniform_filter1d
+_f=butter(3,(260,4400),'band',fs=SR,output='sos');_H=48;_n=N//_H*_H
+def _e(x,ms):e=(sosfiltfilt(_f,x,axis=0)[:_n]**2).mean(1).reshape(-1,_H).mean(1);return np.sqrt(uniform_filter1d(e,ms)+1e-12)
+_v=maximum_filter1d(_e(vo*.80,60),260);_b=maximum_filter1d(_e(bed,40),60);_o=on[:_n:_H,0][:len(_v)]
+_g=np.clip(_v*10**(-14/20)/_b,.05,1);_g=1-(1-_g)*np.clip(_o*3,0,1);_g=uniform_filter1d(_g,70);_g=np.interp(np.arange(N),np.arange(len(_g))*_H+_H/2,_g)[:,None]
+_m=sosfiltfilt(_f,bed,axis=0);bed=bed-_m+_m*_g;out=vo*.80+bed
 for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR))[:,None]
 pk=abs(out).max();sf.write(sys.argv[2],out/pk*.9,SR);print('peak',round(pk,2))
 if len(sys.argv)>3:# how far each line stands above the rest, 300-4000 Hz
