@@ -24,7 +24,7 @@ export function vallee(){const G=new THREE.Group(),B=new Batch(),F=new Batch(),r
   for(let i=0;i<26;i++){const a=i*2.4+.5,q=24+r()*32,x=Math.sin(a)*q*1.25,z=Math.cos(a)*q;if(Math.abs(z-RIV)<10||(z<0&&Math.abs(x)<12))continue;i%3?conifer(B,x,z,19+r()*11,i,q>44):palm(B,x,z,9+5*r(),i)}
   for(const[x,z,h,k]of[[-10.5,-7,26,1],[12,-10,23,2],[-14,9,29,4],[13.5,8,25,5],[-19,-17,30,7],[21,-20,27,8]])conifer(B,x,z,h,k);for(const[x,z,h,k]of[[-7.2,-10.5,10,3],[8.6,-6.6,9,6],[9.4,4.6,11,9],[-8.8,4.2,9.5,12]])palm(B,x,z,h,k);
   for(let i=0;i<20;i++){const a=i*2.4,q=5.6+r()*13;const x=Math.sin(a)*q,z=Math.cos(a)*q;if(z<-3&&Math.abs(x)<3.4)continue;i%4===0?cycad(B,x,z,.8+.6*r(),i):fern(B,x,z,.9+.8*r(),i,LEAF[i%3])}
-  for(let i=0;i<16;i++){const a=i*2.4+1,q=5.2+r()*24,x=Math.sin(a)*q,z=Math.cos(a)*q,k=.25+.55*r();if(z<-9&&z>-32&&Math.abs(x)<8.5)continue;rock(B,x,z,k,i)}
+  for(let i=0;i<16;i++){const a=i*2.4+1,q=5.2+r()*24,x=Math.sin(a)*q,z=Math.cos(a)*q,k=.25+.55*r();if(z<-3.5&&z>-32&&Math.abs(x)<8.5)continue;rock(B,x,z,k,i)}
   // far tree line, hills, the volcano
   for(let i=0;i<54;i++){const x=-150+i*5.6+r()*3,z=-66-r()*34;conifer(F,x,z,15+r()*14,i,1)}for(let i=0;i<40;i++){const a=.9+i/39*4.5,q=74+r()*26;conifer(F,Math.sin(a)*q,Math.cos(a)*q,17+r()*13,i+90,1)}
   mountain(F,-120,-230,95,64,'#8aa3b8',3);mountain(F,130,-250,120,78,'#93a7c2',5);mountain(F,215,-190,80,46,'#8fae9e',8);mountain(F,-215,-160,85,52,'#8fae9e',9);mountain(F,20,-270,92,92,'#7f7f9e',2,{top:.10});F.add(new THREE.CircleGeometry(9,20),{col:H('#ff9a4a'),pat:5,lw:0,m:T(20,86,-270,0,-Math.PI/2)});
