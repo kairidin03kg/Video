@@ -7,7 +7,7 @@ export const PR=(n,mk,p,R,s=1,mov=1)=>{const g=prop(n,mk,mov);W.mat4(g,p,R||M.I3
 // ---- beasts: one function each; the pose is described in rex.js and beasts.js
 const bst=(n,mk,ps)=>{const get=()=>prop(n,()=>{const a=mk();a.g.A=a;return a.g}).A,f=q=>{const a=get();ps(a,q);return a};f.a=get;return f},tyr=(n,v)=>bst(n,()=>rex(v),posed);
 export const MA=tyr('mere',REX.mum),BO=tyr('borgne',REX.borgne),CR=tyr('croc',REX.croc),MI=tyr('miette',REX.miette),CR2=tyr('croc2',{...REX.croc,s:.92,head:1.04}),MI2=tyr('miette2',{...REX.miette,s:.70,head:1.12,snout:.92,eye:1.35,cell:1.05}),CR0=tyr('croc0',{...REX.croc,s:.20,head:1.6,leg:.85,eye:1.6,snout:.80,pupil:.85,cell:1.6}),MI0=tyr('miette0',{...REX.miette,s:.155,head:1.7,eye:1.8,snout:.76,cell:1.8});
-export const RA=[0,1,2,3,4,5].map(i=>bst('rap'+i,()=>Bs.raptor(i?{col:['#cf7a45','#c9853f','#b9693f','#d08a55','#bf7a50','#c4703a'][i],seed:i+3}:{}),posed));
+export const RA=[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>bst('rap'+i,()=>Bs.raptor(i?{col:['#cf7a45','#c9853f','#b9693f','#d08a55','#bf7a50','#c4703a'][i%6],seed:i+3}:{}),posed));
 export const TR=bst('trike',()=>Bs.trike(),Bs.posedQ),TR2=bst('trike2',()=>Bs.trike({col:'#a9744c'}),Bs.posedQ),AN=bst('anky',()=>Bs.anky(),Bs.posedQ),QU=bst('quetz',()=>Bs.quetz(),Bs.posedF);
 // a point of the drawing of a head (metres of the mother), on the head as it is now
 export const hd=(f,b,x,y,z)=>{const a=f.a(),k=(a.v.head||1)*1.24,o=[0,4.72,3.10];return mul(a.sk.at(b,add(o,mul(sub([x,y,z],o),k))),a.S)};
@@ -47,3 +47,16 @@ export const DOOR=(t,p,s,k=1,R,sp=1)=>{if(k<=.01)return;const G=PR('portail',Cor
 export const dim=(m,k)=>{if(typeof m==='string')m=MOOD[m];return{...m,env:mul(m.env,1-.42*k),fogRGB:mul(m.fogRGB||Core.hex(m.fog),1-.30*k)}};
 // ---- the tunnel of time round the lens, running past at v metres a second
 export const TUN=(x,z=0,roll=0)=>{const k=((x%12.5)+12.5)%12.5;const g=PR('tunnel',Core.S_.tunnel,[0,0,z-k],axis([0,0,1],roll),1,0);return g};
+
+// ---- the nest and what lies in it
+export const E1=[-1.30,.50,.42],E2=[-.42,.50,-1.05],SHELL=[1.15,.12,-.30],MID=[-.72,.10,-.22];
+export const nest=(shell=1)=>{PR('nid',Core.S_.nid,[0,0,0],null,1,0);if(shell)PR('coq',Core.S_.coquilleD,SHELL,euler(.7,.10,.12),1.15)};
+// a point on a four-legged beast or on the flyer
+export const qp=(f,b,x,y,z)=>mul(f.a().sk.at(b,[x,y,z]),f.a().S);
+export const BEAK=f=>qp(f,'head',0,1.92,3.72),CLUB=f=>qp(f,'tail4',0,.96,-4.05);
+export const reachQ=(f,q,tgt,pt=BEAK)=>{const k=Core.FLAGS.skip,o={neck:.5,...q};Core.FLAGS.skip=1;let p=[...(q.p||[0,0])];for(let i=0;i<6;i++){f({...o,p});const d=sub(tgt,pt(f));p=[p[0]+d[0],p[1]+d[2]];const y0=o.y||0;o.y=clamp(y0+d[1]*.5,q.ymin??-.55,.05);o.neck=clamp(o.neck-(d[1]-(o.y-y0))*.38,-.6,1.5)}Core.FLAGS.skip=k;return f({...o,p})};
+// somebody pushing with both hands against the point c (the hands w to each side); k = how hard, d = way he looks
+export const PUSH=(n,t,c,yaw,k,o={},fc='strain',x)=>{const S=SC(n),d=[Math.sin(yaw),0,Math.cos(yaw)],r=[d[2],0,-d[0]],wd=.13*S,h=q=>add(add(c,mul(r,q*wd)),mul(d,-.03*S)),st=o.step||0,p=add([c[0],0,c[2]],mul(d,-(.72+.13*k)*S));return P(n,{p,yaw,hk:mix(.95,.72,k),lean:mix(.05,.52,k),lL:[mix(.1,.16,k)+.08*Math.sin(t*(o.v||19))*k*st,.05*k*st*Math.max(0,Math.sin(t*(o.v||19))),0],lR:[mix(-.1,-.60,k)-.10*Math.sin(t*(o.v||19))*k*st,.05*k*st*Math.max(0,-Math.sin(t*(o.v||19))),.35*k],aL:L.hand('L',h(1),add([0,1,0],mul(d,.25)),d,[.12,.1,.1,.12,.1]),aR:L.hand('R',h(-1),add([0,1,0],mul(d,.25)),d,[.12,.1,.1,.12,.1]),head:[o.turn||0,mix(0,.10,k)+(o.nod||0),.04*Math.sin(t*29)*k*(o.shake??1)]},fc,x)};
+// running raptor; f = -1..1 how it snaps
+export const RUNR=(i,t,p,yaw=0,o={})=>{const g=gait((o.rate||2.5)*t+i*.37,3.1,.95,1);return RA[i]({...g,p,yaw,neck:.55,pitch:.10,head:-.02,jaw:.18+.18*Math.sin(t*17+i*2),lid:.05,brow:.55,arms:.5+.2*Math.sin(t*13+i),wag:.35,...o,y:g.y+(o.y||0)})};
+export const RIDE={hk:.44,hz:-.02,lean:.16,lL:[.02,.06,.5,.20],lR:[.02,.06,.5,.20]};
