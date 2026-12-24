@@ -39,3 +39,7 @@ export const feuD=()=>{const G=new THREE.Group();G.v=[0,1,2].map(j=>{const B=new
     sh(1.28,5.4,13,'#d8402f',0);sh(1.10,4.0,11,'#f0803a',.03);sh(.88,2.7,9,'#ffc24a',.06);sh(.62,1.5,7,'#fff3c8',.09);const g=pair(B.geo(),undefined,false);G.add(g);return g});G.tick=i=>G.v.forEach((g,j)=>g.visible=(((i|0)%3)+3)%3===j);return noSh(G)};
 // small fixed stars all round, thinner towards the horizon
 export const astres=()=>{const B=new Batch(),r=rng(12);for(let i=0;i<260;i++){const a=r()*6.283,y=.10+.88*r(),q=Math.sqrt(1-y*y),p=new THREE.Vector3(Math.cos(a)*q,y,Math.sin(a)*q),m=new THREE.Matrix4().lookAt(new THREE.Vector3(),p,new THREE.Vector3(0,1,.01)).setPosition(p.clone().multiplyScalar(330));const s=.35+1.1*r()*r();B.add(new THREE.CircleGeometry(s,16),{col:H(i%5?'#e8eefc':'#ffe3b8'),pat:5,lw:0,m})}return noSh(pair(B.geo(),undefined,false))};
+// the star, one evening after another
+const etl=(x,y,R)=>[...Array(9)].map((_,i)=>{const a=Math.PI/2+i*Math.PI/4,q=i%2?R*.34:R;return[x+Math.cos(a)*q,y+Math.sin(a)*q]});
+export const ETS=[etl(-1.62,.06,.055),etl(-1.28,.06,.10),etl(-.74,.06,.18),etl(.06,.06,.30)];
+export const craieEts=craie(ETS,'#fff6d8',.028);
