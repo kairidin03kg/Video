@@ -43,3 +43,7 @@ export const astres=()=>{const B=new Batch(),r=rng(12);for(let i=0;i<260;i++){co
 const etl=(x,y,R)=>[...Array(9)].map((_,i)=>{const a=Math.PI/2+i*Math.PI/4,q=i%2?R*.34:R;return[x+Math.cos(a)*q,y+Math.sin(a)*q]});
 export const ETS=[etl(-1.62,.06,.055),etl(-1.28,.06,.10),etl(-.74,.06,.18),etl(.06,.06,.30)];
 export const craieEts=craie(ETS,'#fff6d8',.028);
+// the sun of every day, and stones from the sky (the tail points up +y)
+export const soleil=()=>{const B=new Batch();[[1.7,'#ffdf9a'],[1.32,'#ffe9b4'],[1,'#fff6d8']].forEach(([r,c],i)=>B.add(new THREE.CircleGeometry(r,40),{col:H(c),pat:5,lw:0,m:T(0,0,i*.01)}));return pair(B.geo(),undefined,false)};
+export const bolide=()=>{const G=new THREE.Group(),B=new Batch(),F=new Batch(),r=rng(14);B.add(new THREE.DodecahedronGeometry(1,1),{col:H('#5a4a55'),pat:11,flat:1,lw:.03});for(let i=0;i<9;i++){const a=i*2.4,y=1-2*(i+.5)/9,q=Math.sqrt(1-y*y);B.add(new THREE.DodecahedronGeometry(.30+.16*r(),0),{col:H(i%3?'#6b5560':'#43364a'),flat:1,lw:.02,m:T(Math.cos(a)*q*.86,y*.86,Math.sin(a)*q*.86)});B.add(new THREE.SphereGeometry(.15,8,6),{col:H('#ffb347'),pat:5,lw:0,m:T(Math.cos(a+1.1)*q*.96,y*.94,Math.sin(a+1.1)*q*.96)})}
+  for(const[R,L,c]of[[1.30,5.4,'#e8502c'],[.98,4.1,'#ff8a3a'],[.66,2.8,'#ffd27a']])F.add(new THREE.ConeGeometry(R,L,9,1,true),{col:H(c),pat:5,lw:0,m:T(0,L*.5-.15,0)});G.f=pair(F.geo(),undefined,false);G.f.children.forEach(c=>c.userData.noshadow=1);G.f.matrixAutoUpdate=true;G.add(pair(B.geo()),G.f);return G};
