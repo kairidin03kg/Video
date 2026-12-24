@@ -1,6 +1,6 @@
 // "Et si ta mère te cachait ta vraie force": shared core. Chapters live in src/maman/cN.js and are rendered one by one.
 import * as W from './world.js'; import * as A from './anim.js'; import * as F from './film.js'; import * as M from './geo.js'; import * as S1 from './sets.js'; import * as S2 from './sets2.js'; import * as S3 from './dino/pre.js'; import * as S4 from './dino/door.js'; import * as S5 from './dino/things.js';import * as S6 from './dino/human.js';const S_={...S1,...S2,...S3,...S4,...S5,...S6}; import * as Hr from './hair.js';
-import {U,THREE,hex,Batch,pair,toon,ink,sdfGeo,Renderer,FLAGS,sharp} from './engine.js'; import {hero,HD,cup} from './cast.js';
+import {CUT,U,THREE,hex,Batch,pair,toon,ink,sdfGeo,Renderer,FLAGS,sharp} from './engine.js'; import {hero,HD,cup} from './cast.js';
 const{add,sub,mul,norm,cross,dot,len,mix,mixv,clamp,ss,rng,axis,euler,mv,mm,I3,mesh,cap,ell,box}=M;
 export const FPS=24;const PR=new URLSearchParams(location.search),CH=PR.get('ch')||'1',FILM=PR.get('film')||'maman',POST=FILM==='dino';
 export const lines=await(await fetch(`./${FILM}/voice/${CH}/lines.json`)).json();const D=lines.map(l=>l.dur),f=x=>Math.round(x*FPS)/FPS;
@@ -106,7 +106,7 @@ const label=(c,[a,b],loc,L)=>{words(c,a,loc,{x:.05,y:.14,al:'left',size:150,len:
 const shotAt=t=>shots.find(q=>t<q.t1)||shots[shots.length-1];
 export function pose(i,s=shotAt(i/FPS+1e-6)){const t=i/FPS+1e-6,loc=Math.max(0,t-s.t0),u=clamp(loc/(s.t1-s.t0-1/FPS));
   for(const k in w.sets)w.sets[k].visible=false;for(const k in w.props)w.props[k].visible=false;for(const k in act){act[k].g.visible=false;act[k].fx=null}w.cup.visible=w.bag.g.visible=w.bag.worn.visible=false;w.heroG.visible=true;w._fx=w._snow=w._rain=w._ember=0;w.fx.visible=false;w.puff.visible=true;
-  mood(s.mood);if(s.set)set(s.set);w.tg=[0,1,0];s.go?.(t,loc,u);if(s.cam){const q=s.cam(u,loc,t);cam(...q)}return{t,s,loc,u}}
+  mood(s.mood);CUT.value.set(0,0,0,-1e9);if(s.set)set(s.set);w.tg=[0,1,0];s.go?.(t,loc,u);if(s.cam){const q=s.cam(u,loc,t);cam(...q)}return{t,s,loc,u}}
 const VP=()=>w.cam.projectionMatrix.clone().multiply(w.cam.matrixWorldInverse);
 function lens(s,t,loc,i,v1,v0){const c=w.cam.position,F=s.focus?(typeof s.focus==='function'?s.focus(t,loc):s.focus):Math.max(.3,Math.hypot(w.tg[0]-c.x,w.tg[1]-c.y,w.tg[2]-c.z)),mm_=10.125/Math.tan(w.cam.fov*Math.PI/360),uv=p=>{const[x,y]=W.project(w,p);return[x/w.W,1-y/w.H]};let imp=0,impC=[.5,.5];
   for(const[a,p,n=2]of s.impact||[]){const k=Math.round((t-a)*FPS);if(k>=0&&k<n){imp=k%2?2:1;if(p)impC=p.length===3?uv(p):p}}const g=s.glow&&(typeof s.glow==='function'?s.glow(t,loc):s.glow);

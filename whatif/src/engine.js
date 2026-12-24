@@ -26,7 +26,7 @@ vec4 w=M*vec4(position,1.);vW=w.xyz;vN=mat3(M)*normal;vC=aCol;
 vC*=instanceColor;
 #endif
 vB=aBind;vP=aPat;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FRAG=`precision highp float;varying vec3 vW,vN,vC,vB;varying float vP;uniform vec3 uSun,uFog,uTint;uniform float uFogK,uCrack,uT,uWash,uGnd;uniform vec3 uCr[8];uniform vec3 uEnv;uniform vec4 uFlat,uLamp[8],uPlow;uniform vec2 uPlowX;uniform sampler2D uShadow,uFace,uSign;uniform float uFaceN,uPost,uHero,uShade;uniform vec3 uDust;uniform mat4 uSM;
+const FRAG=`precision highp float;varying vec3 vW,vN,vC,vB;varying float vP;uniform vec3 uSun,uFog,uTint;uniform float uFogK,uCrack,uT,uWash,uGnd;uniform vec3 uCr[8];uniform vec3 uEnv;uniform vec4 uFlat,uLamp[8],uPlow;uniform vec2 uPlowX;uniform sampler2D uShadow,uFace,uSign;uniform float uFaceN,uPost,uHero,uShade;uniform vec3 uDust;uniform mat4 uSM;uniform vec4 uCut;
 ${NOISE}
 float shadow(vec3 w,vec3 n){vec4 p=uSM*vec4(w+n*.026,1.);vec3 q=p.xyz*.5+.5;if(q.x<.01||q.x>.99||q.y<.01||q.y>.99||q.z>1.)return 1.;float s=0.;
  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)s+=step(q.z-.0012,texture2D(uShadow,q.xy+vec2(i,j)*.00045).r);return smoothstep(.3,.7,s/9.);}
@@ -82,15 +82,15 @@ void main0(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
   float q=st(.10,a)*.30+st(.22,a)*.28+st(.45,a)*.3;c=mix(c,(P==9?vec3(.75):b)*vec3(1.55,.86,.42)+vec3(.08,.02,0.),q*(P==9?.25:.62));}
  c=mix(c,c*vec3(1.25,1.05,.85)+vec3(.1,.06,.02),uWash);
  float fg=1.-exp(-max(D-14.,0.)*uFogK);c=mix(c,uFog,clamp(fg,0.,.86));gl_FragColor=vec4(c,1.);}
-void main(){main0();if(uPost>.5&&uFlat.a<.5)gl_FragColor.a=.5*uHero+.49/(1.+distance(cameraPosition,vW)*.1);}`;
-const OV=`attribute vec3 aOut;attribute float aLW;uniform float uH;uniform vec4 uFlat;varying float vD;void main(){mat4 M=modelMatrix;
+void main(){if(uHero>.5&&dot(vW,uCut.xyz)<uCut.w)discard;main0();if(uPost>.5&&uFlat.a<.5)gl_FragColor.a=.5*uHero+.49/(1.+distance(cameraPosition,vW)*.1);}`;
+const OV=`attribute vec3 aOut;attribute float aLW;uniform float uH;uniform vec4 uFlat;varying float vD;varying vec3 vWo;void main(){mat4 M=modelMatrix;
 #ifdef USE_INSTANCING
 M=M*instanceMatrix;
 #endif
-vec4 w=M*vec4(position,1.);vec3 n=normalize(mat3(M)*aOut);float z=-(viewMatrix*w).z;vD=z;if(aLW<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+vec4 w=M*vec4(position,1.);vec3 n=normalize(mat3(M)*aOut);float z=-(viewMatrix*w).z;vD=z;vWo=w.xyz;if(aLW<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
 float px=aLW*projectionMatrix[1][1]/max(z,.01)*uH*.5;w.xyz+=n*aLW*clamp(px,1.2,6.5)/px;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const OF=`precision highp float;uniform float uPost,uHero;uniform vec4 uFlat;uniform vec3 uFog;uniform float uFogK;varying float vD;void main(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}float fg=1.-exp(-max(vD-14.,0.)*uFogK);gl_FragColor=vec4(mix(vec3(.051,.039,.09),uFog,clamp(fg*1.05,0.,.86)),uPost>.5?.5*uHero+.49/(1.+vD*.1):1.);}`;
-const UB={...U,uHero:BGF},UH={...U,uHero:HEROF};export const toon=new THREE.ShaderMaterial({uniforms:UB,vertexShader:VERT,fragmentShader:FRAG});
+const OF=`precision highp float;varying vec3 vWo;uniform vec4 uCut;uniform float uPost,uHero;uniform vec4 uFlat;uniform vec3 uFog;uniform float uFogK;varying float vD;void main(){if(uHero>.5&&dot(vWo,uCut.xyz)<uCut.w)discard;if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}float fg=1.-exp(-max(vD-14.,0.)*uFogK);gl_FragColor=vec4(mix(vec3(.051,.039,.09),uFog,clamp(fg*1.05,0.,.86)),uPost>.5?.5*uHero+.49/(1.+vD*.1):1.);}`;
+export const CUT={value:new THREE.Vector4(0,0,0,-1e9)};U.uCut=CUT;const UB={...U,uHero:BGF},UH={...U,uHero:HEROF};export const toon=new THREE.ShaderMaterial({uniforms:UB,vertexShader:VERT,fragmentShader:FRAG});
 export const toon2=new THREE.ShaderMaterial({uniforms:UB,vertexShader:VERT,fragmentShader:FRAG,side:THREE.DoubleSide});
 export const ink=new THREE.ShaderMaterial({uniforms:UB,vertexShader:OV,fragmentShader:OF,side:THREE.BackSide});
 // the same materials for whoever must stay sharp while the place around them is blurred
