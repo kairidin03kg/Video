@@ -82,11 +82,11 @@ export function state(w,t,o={}){const A=w.hero,g=w.gu,q=o;U.uT.value=t;
   {const r=rng(12),I=w.chunk.a,tc=q.crackT,u=tc!=null?t-tc:-1;for(let j=0;j<14;j++){const an=j/14*6.283+r()*.3,R=.42+r()*.42,s=.10+r()*.13;if(u<=0)m4.makeScale(0,0,0);else{const k=1-Math.exp(-u*14);m4.compose(v3([Math.cos(an)*R,-.02+.06*k*r(),Math.sin(an)*R+(q.pz||0)]),qn.setFromEuler(eu.set((r()-.5)*.9*k,an,(r()-.3)*.7*k)),new THREE.Vector3(s*1.3,.09,s))}I.setMatrixAt(j,m4)}I.instanceMatrix.needsUpdate=true;U.uCrack.value=u>0?1.25*(1-Math.exp(-u*16)):0}
   w.t=t}
 export function setCam(w,p,tg,mm_=35,roll=0){const c=w.cam;c.fov=2*Math.atan(10.125/mm_)*180/Math.PI;c.position.set(...p);c.up.set(0,1,0);c.lookAt(...tg);c.rotateZ(roll);c.updateProjectionMatrix();c.updateMatrixWorld()}
-export function draw(w,ctx,{pass=1,smear=null,shC}={}){const R=w.R;const J=pass===1?[[0,0]]:[[.25,.12],[-.25,-.12]];
+export function draw(w,ctx,{pass=1,smear=null,shC,post=null}={}){const R=w.R;U.uPost.value=post?1:0;const J=pass===1?[[0,0]]:[[.25,.12],[-.25,-.12]];
   for(let i=0;i<J.length;i++){w.cam.setViewOffset(w.W,w.H,J[i][0],J[i][1],w.W,w.H);if(!i)R.shadow(w.S,null,shC);
     if(smear){const vis=[w.heroG,w.gu.g,w.rodG,w.fx];const v=vis.map(x=>x.visible);vis.forEach(x=>x.visible=false);R.r.setRenderTarget(R.bg);R.r.setClearColor(0x8899bb,1);R.r.clear();R.r.render(w.S,w.cam);vis.forEach((x,j)=>x.visible=v[j]);R.qu.uDir.value=smear.dir;R.qu.uLen.value=smear.len;R.qu.uSeed.value=smear.seed;
       R.r.setRenderTarget(R.rt);R.r.clear();R.quad(R.smear,R.bg.texture,R.rt);R.r.clearDepth();w.bg.visible=false;R.r.setRenderTarget(R.rt);R.r.render(w.S,w.cam);w.bg.visible=true}
     else{R.r.setRenderTarget(R.rt);R.r.setClearColor(0x8899bb,1);R.r.clear();R.r.render(w.S,w.cam)}
-    R.r.setRenderTarget(null);R.quad(R.copy,R.rt.texture,null);ctx.globalAlpha=i?.5:1;ctx.drawImage(R.r.domElement,0,0);ctx.globalAlpha=1}
-  w.cam.clearViewOffset()}
+    R.r.setRenderTarget(null);if(post)R.post(w.cam,post);else R.quad(R.copy,R.rt.texture,null);ctx.globalAlpha=i?.5:1;ctx.drawImage(R.r.domElement,0,0);ctx.globalAlpha=1}
+  w.cam.clearViewOffset();U.uPost.value=0}
 export const project=(w,p)=>{const v=new THREE.Vector3(...p).project(w.cam);return[(v.x*.5+.5)*w.W,(.5-v.y*.5)*w.H,v.z]};

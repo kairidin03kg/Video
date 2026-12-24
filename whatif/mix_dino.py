@@ -1,12 +1,16 @@
-# python3 mix_dino.py workdir/timeline.json out.wav [bed.wav] : voice, effects and music of a dinosaur chapter (dino/voice/1). Borrows its tools from the two older mixers.
+# python3 mix_dino.py workdir out.wav [bed.wav] [chapters, e.g. 1 or 1,2,3] : voice, effects and music of the dinosaur film.
+# workdir/N/timeline.json comes from render.js; the voice is one recording, dino/voice/film.wav, cut by dino/voice/film.json.
 import json,sys,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve
-J=json.load(open(sys.argv[1]));SR=48000;rg=np.random.default_rng(7);TOT=J['frames']/24;N=int(TOT*SR);CHAP='1'
+FJ=json.load(open('dino/voice/film.json'));CH_=[int(c) for c in(sys.argv[4] if len(sys.argv)>4 else '1,2,3,4,5,6,7,8,9,10,11').split(',')];SR=48000;rg=np.random.default_rng(7)
+START={int(k):v/24 for k,v in FJ['start'].items()};START[max(START)+1]=FJ['end']/24;J=[];OFF={};n=0
+for c in CH_:
+    j=json.load(open(f'{sys.argv[1]}/{c}/timeline.json'));OFF[c]=n;n+=j['frames']/24;J.append((c,j))
+TOT=n;N=int(TOT*SR)
 def lib(f):s=open(f).read().split('\n');return s,lambda p:next(i for i,l in enumerate(s) if l.startswith(p))
 fx=np.zeros((N,2));mu=np.zeros((N,2));vo=np.zeros((N,2))
 s,ix=lib('mix_maman.py');exec('\n'.join(s[ix('def load('):ix("S={# name")]));exec('\n'.join(s[ix('def hz('):ix('v=lambda c')]))
 s,ix=lib('mix_fight.py');exec('\n'.join(s[ix('bn=lambda'):ix('def saw(')+1]));exec('\n'.join(s[ix('def boom('):ix('def plip(')]));exec(s[ix('def rise(')])
-S={q['name']:q['t0'] for q in J['shots']};V=J['voice'];DU=[l['dur'] for l in json.load(open(f'dino/voice/{CHAP}/lines.json'))]
 def chalk(d=.5,n=5):
     r=np.random.default_rng(int(d*100)+n);return L(*[(i*d/n,L((0,bn(d/n*.85,1700,6500,.01,.05),-3),(0,tone(r.uniform(1500,2300),.03,80),-9),(0,bn(.012,900,5000,.0005,.011),0)),-3*r.random()) for i in range(n)])
 def snore():
@@ -22,37 +26,49 @@ A={'HIT':(lambda:L((0,hit(.9),0),(0,land(),-1)),4),'crumble':(lambda:F('gravel')
 'craie':(lambda:chalk(.5,5),-9),'craieboum':(lambda:L((0,rate(F('fist'),1.8)[:int(.2*SR)],0),(0,bn(.05,1200,8000,.0005,.045),0),(0,boom(150,.35,9),-3)),-3),'eponge':(lambda:L((0,bn(.5,500,5200,.06,.12),0),(.05,F('whoosh')[:int(.5*SR)],-6)),-7),
 'tablecasse':(lambda:L((0,F('chair'),0),(.02,F('crack2'),-1),(0,rate(F('crack'),.8),-2),(.12,rate(F('chair'),.75),-5),(.34,rate(F('step'),.9),-7)),-1),'riser':(lambda:F('riser'),-9),'etoile':(lambda:L((0,bell(2093,1.8),0),(.07,bell(3136,1.6),-4),(.16,bell(4186,1.5),-8)),-14),
 'crickets':(crickets,-27),'ignite':(lambda:L((0,rise(.3,80,4),-6),(.0,bn(1.3,90,1800,.02,1.1),-2),(.02,boom(110,1.2,3),0)),-3),'rumble':(lambda:st(bp(noise(2.5),None,110)*np.exp(-T(2.5)*.8)),-3),'gemit':(moan,-8)}
-LOOP={'wind','crowd','crickets'};M={};miss=set()
-for q in J['sfx']:
-    n=q['n']
-    if n not in A:miss.add(n);continue
+# more sounds of the later chapters live in mix_dino_more.py
+try:exec(open('mix_dino_more.py').read())
+except FileNotFoundError:pass
+LOOP={'wind','crowd','crickets','rain'};M={};miss=set()
+def snd(n):
     if n not in M:M[n]=nz(np.asarray(A[n][0]()))
-    x=M[n];e=q.get('end')
-    if n in LOOP and e and e-q['t']>len(x)/SR:x=np.concatenate([x]*(int((e-q['t'])*SR/len(x))+1))
-    put(fx,x,q['t'],A[n][1]+q.get('db',0),.12 if n in LOOP else 0,.25 if n in LOOP else .05,.2*np.sin(q['t']*7.3) if n not in('HIT','roar') else 0,e)
+    return M[n]
+def loop(x,d):
+    k=int(.4*SR);f=np.linspace(0,1,k)[:,None];y=x
+    while len(y)<d*SR:y=np.concatenate([y[:-k],y[-k:]*(1-f)+x[:k]*f,x[k:]])
+    return y
+MUS=[]
+for c,j in J:
+    o=OFF[c]
+    for q in j['sfx']:
+        n=q['n'];e=q.get('end');e=None if e is None else o+e;t=o+q['t']
+        if n=='mus':MUS.append({**q,'t':t,'end':e});continue
+        if n not in A:miss.add(f'{c}:{n}');continue
+        x=snd(n);r=q.get('r') or 1;x=rate(x,r) if r!=1 else x
+        if n in LOOP and e and e-t>len(x)/SR:x=loop(x,e-t)
+        put(fx,x,t,A[n][1]+q.get('db',0),.12 if n in LOOP else 0,.35 if n in LOOP else .05,.2*np.sin(t*7.3) if n not in('HIT','roar') else 0,e)
 if miss:sys.exit('no sound for '+', '.join(sorted(miss)))
-# ---- voice
-for i,t in enumerate(V):
-    a,r=sf.read(f'dino/voice/{CHAP}/{i}.wav');k=int(len(a)*SR/r);a=np.interp(np.arange(k)*r/SR,np.arange(len(a)),a);put(vo,st(a),t,0,.004,.02)
-vo=bp(vo,85);vo=vo+.35*bp(vo,2800,7500);p=np.sqrt(fftconvolve(vo[:,0]**2,np.ones(int(.12*SR))/int(.12*SR),'same').clip(1e-9));th=np.percentile(p[p>.01],60);g=np.where(p>th,(p/th)**-.45,1);vo*=g[:,None];vo/=abs(vo).max()
-# ---- music: drums for the mother, plucked notes for school, nothing before the desk, piano for the nest, drums again for the title
-z=lambda i:V[i]+DU[i]
+# ---- voice: one recording, so only its level is touched
+a,r=sf.read('dino/voice/film.wav')
+if a.ndim>1:a=a.mean(1)
+for c,j in J:
+    s0,s1=START[c],START[c+1];x=a[int(s0*r):int(s1*r)];k=int(len(x)*SR/r);x=np.interp(np.arange(k)*r/SR,np.arange(len(x)),x) if r!=SR else x;put(vo,st(x),OFF[c],0,.003,.003)
+vo=bp(vo,75);vo=vo+.25*bp(vo,2800,7500);p=np.sqrt(fftconvolve(vo[:,0]**2,np.ones(int(.12*SR))/int(.12*SR),'same').clip(1e-12));vo/=np.percentile(p,97);p/=np.percentile(p,97);th=np.percentile(p[p>.08],55);g=np.where(p>th,(p/th)**-.45,1);vo*=g[:,None];vo=np.tanh(vo*.33)*2.2;vo/=abs(vo).max()
+# ---- music, as the chapters ask for it
 def drums(s,e,bpm=132,db=0):
-    b=60/bpm;t=s;i=0
+    b=60/bpm;t=s
     while t<e-.05:
         for h,v in((0,0),(.75,-5),(1.5,-3),(2,0),(2.5,-6),(3,-2),(3.5,-4)):
             if t+h*b<e:put(mu,tom,t+h*b,-9+v+db,pan=.25*np.sin(h*3),end=e+.3)
         for h in(0,2):
             if t+h*b<e:put(mu,kick,t+h*b,-5+db)
-        t+=4*b;i+=1
-drums(3*1/24,S['ecole']-.05,132,1);music(3/24,S['ecole']-.05,'tense',['Am','F','E'],132,2)
-music(S['ecole']+4/24,S['prof']-.05,'play',['C','Am','F','G'],126,1)
-put(mu,drone(6,55),S['prof'],-19,.3,.25,0,S['yeux']+.9)
-put(mu,drone(6,49),S['silence'],-17,.4,.5,0,S['etoile'])
-music(S['etoile'],S['feu']+.30,'warm',['F','C'],78,1)
-drums(S['feu']+.32,S['ecran'],120,-3);put(mu,drone(6,41),S['feu']+.3,-13,.2,.2,0,S['ecran']+.4)
-music(S['seule'],S['ecran'],'sad',['Am','F'],80,2)
-drums(S['titre']+.10,S['titre']+1.55,132,2);music(S['titre']+.10,TOT-.15,'tense',['Am'],132,4);put(mu,F('gong'),S['titre']+.10,-12)
+        t+=4*b
+for q in MUS:
+    k=q['kind'];s0,e0,db=q['t'],q['end'],q.get('db',0)
+    if k=='drums':drums(s0,e0,q.get('bpm',132),db)
+    elif k=='drone':put(mu,drone(e0-s0+.6,q.get('f',55)),s0,-16+db,.3,.4)
+    elif k=='gong':put(mu,F('gong'),s0,-12+db)
+    else:music(s0,e0,k,q.get('prog',['Am','F']),q.get('bpm',100),db)
 # ---- the voice comes first: everything else steps back while somebody speaks
 k=int(.09*SR);w=np.hanning(2*k);w/=w.sum();on=fftconvolve((p>.02).astype(float),w,'same').clip(0,1)[:,None]
 fx=np.tanh(fx*.9)/.9;bed=fx*.62*10**(-on*8.5/20)+mu*.60*10**(-on*6.0/20);out=vo*.80+bed
@@ -60,5 +76,7 @@ for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int
 pk=abs(out).max();sf.write(sys.argv[2],out/pk*.9,SR);print('peak',round(pk,2))
 if len(sys.argv)>3:# how far each line stands above the rest, 300-4000 Hz
     f=butter(4,(300,4000),'band',fs=SR,output='sos');b=sosfilt(f,bed,axis=0);a=sosfilt(f,vo*.8,axis=0);E=lambda x:(x**2).mean()+1e-12
-    for i,t in enumerate(V):
-        i0,i1=int(t*SR),int(z(i)*SR);W=int(.1*SR);D=[10*np.log10(E(a[j:j+W])/E(b[j:j+W])) for j in range(i0,max(i0+1,i1-W),W) if E(a[j:j+W])>.0004];print(i,round(10*np.log10(E(a[i0:i1])/E(b[i0:i1])),1),'dB, under 3 dB:',round(100*np.mean(np.array(D)<3)),'%')
+    for c,j in J:
+        for i,l in enumerate(json.load(open(f'dino/voice/{c}/lines.json'))):
+            i0,i1=int((OFF[c]+l['t'])*SR),int((OFF[c]+l['t']+l['dur'])*SR);W=int(.1*SR);D=[10*np.log10(E(a[k:k+W])/E(b[k:k+W])) for k in range(i0,max(i0+1,i1-W),W) if E(a[k:k+W])>.0004];q=100*np.mean(np.array(D or [99])<3);v=10*np.log10(E(a[i0:i1])/E(b[i0:i1]))
+            if q>20 or v<8:print(f'chapter {c} line {i}: {v:.1f} dB above the rest, {q:.0f} % of it under 3 dB')
