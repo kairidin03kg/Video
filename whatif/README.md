@@ -36,3 +36,9 @@ Sound effects come from the vidIQ library and are not stored here: put them in `
 - `mix_maman.py`: voice, effects, and music written and synthesised in code. `check_mix.py`: clarity of each line
 - Voice: Piper `fr_FR-upmc-medium`, speaker Pierre, **CC BY-SA 4.0: credit it in the video description**
 - The recorded effects in `assets/sfx` come from the vidIQ library; their licence for publishing has not been checked
+
+## One punch (test, 5 s)
+
+`src/punch.js` is one punch after the seven rules of the `anime-fight` skill: 14 frames of wind-up, 2 of strike, 4 of stop.
+Foot, hip, shoulder and fist each have their own track and start one after the other; the guardian answers head first, feet last.
+`./build_punch.sh workdir out.mp4` renders, mixes (`mix_punch.py`, needs `assets/sfx`) and joins it. `FILM=punch` for the other tools.
