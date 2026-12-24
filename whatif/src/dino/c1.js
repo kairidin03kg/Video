@@ -107,7 +107,7 @@ cue(PU,'thud',0);cue(PU+.12,'strain',2);cue(PU+.62,'strain',1,{r:1.1});cue(F0,'H
 cue(D3,'craie',2);cue(D3+.48,'craie',0);cue(D3+.98,'craie',-1);mus('play',D3+.05,T(7)-.1,{prog:['F','G'],bpm:120,db:0});cue(BO0-.30,'whoosh',1);cue(BO0,'craieboum',4);cue(BO0+.30,'craie',1);cue(BO0+.80,'craie',1);
 mus('drone',TU,SM,{f:49,db:3});cue(TU,'whip2',3);cue(WI-.03,'eponge',5);cue(T(9)-.05,'boomfar',2);cue(T(9)+.42,'heart',0);cue(T(9)+.88,'heart',1);
 cue(SM-.18,'whoosh',2);cue(SM,'HIT',4);cue(SM,'tablecasse',4);cue(SM+.45,'crumble',-8);
-cue(E1+.02,'riser',-2);cue(IG,'ignite',3);cue(IG+.1,'fire',2);mus('drone',E1,T(12)-.1,{f:41,db:4});cue(E1+1.0,'whooshmid',2);cue(T(12)-.13,'suck',3);
-cue(T(12)-.10,'etoile',1);cue(T(12)-.05,'crickets',4,{end:LU});mus('warm',T(12)-.1,LU-.1,{prog:['F','C'],bpm:78,db:2});cue(DN,'whooshlong',5);cue(DN+.53,'thud',2);
-cue(LU,'ignite',4);cue(LU+.05,'rumble',3);cue(LU+.12,'fire',3);cue(LU+.42,'growl',0);mus('drums',LU+.2,LEN,{bpm:120,db:1});mus('drone',LU,LEN+.5,{f:41,db:3});
+cue(E1+.02,'riser',-3);cue(IG,'ignite',1);cue(IG+.1,'fire',-1);mus('drone',E1,T(12)-.1,{f:41,db:2});cue(E1+1.0,'whooshmid',2);cue(T(12)-.13,'suck',3);
+cue(T(12)-.10,'etoile',1);cue(T(12)-.05,'crickets',4,{end:LU});mus('warm',T(12)-.1,LU-.1,{prog:['F','C'],bpm:78,db:2});cue(DN,'whooshlong',1);cue(DN+.53,'thud',0);
+cue(LU-.10,'ignite',2);cue(LU+.05,'rumble',-4);cue(LU+.12,'fire',-3);cue(LU+.95,'growl',-1);mus('drums',LU+.2,LEN,{bpm:120,db:-2});mus('drone',LU,LEN+.5,{f:41,db:-1});
 cue(now()-1.0,'whooshlong',2);cue(now()-1.5,'wind',3,{end:LEN});cue(now()-.75,'gemit',0);

@@ -32,3 +32,18 @@ export const RUN=(ph,o)=>A.run(ph,{...o,p:add(o.p,[0,.03*Math.max(0,Math.cos(12.
 export const reach=(f,q,tgt,pt=NOSE)=>{const k=Core.FLAGS.skip,o={neck:.4,y:0,...q};Core.FLAGS.skip=1;let p=[...(q.p||[0,0])];for(let i=0;i<7;i++){f({...o,p});const n=pt(f),d=sub(tgt,n),S=f.a().S;p=[p[0]+d[0],p[1]+d[2]];const y=clamp(o.y+d[1]/S*.8,q.ymin??-2.2,q.ymax??.10);const left=d[1]/S-(y-o.y);o.y=y;o.neck=clamp(o.neck-left*.33,-1.0,1.55)}Core.FLAGS.skip=k;return f({...o,p})};
 // held by the scruff: arms and legs hang; sw = swing
 export const HANG=(sw=0,c=0)=>({hk:mix(.98,.80,c),lean:.10+.12*c,lL:[.10+.35*c+.12*sw,.02+.28*c,.35,.02],lR:[.02+.30*c-.10*sw,.02+.22*c,.40,.02],aL:{w:[.30,-.86,.16+.1*sw],f:[.2,-1,.2],a:[-.2,.1,1],curl:[.5,.55,.6,.6,.4]},aR:{w:[.30,-.86,.12-.1*sw],f:[.2,-1,.2],a:[-.2,.1,1],curl:[.5,.55,.6,.6,.4]},head:[0,.12,0]});
+
+// ---- people of this film
+const SC=n=>Core.CAST[n].S;
+// somebody in the air, turned about the middle of the body: c = middle, R = turn
+export const float=(n,c,R,o,fc,x)=>P(n,{...o,p:sub(c,mv(R,[0,.88*SC(n),0])),R0:R,yaw:0},fc,x);
+export const spin=(a,b,c)=>euler(a,b,c);
+export const TUMBLE=t=>({hk:.80,lL:[.30+.2*Math.sin(t*7),.25,.2],lR:[.05-.2*Math.sin(t*7),.15,.5],aL:{w:[.55,.15+.2*Math.sin(t*9),.15],f:[.9,.3,.2],a:[-.2,.3,-.9],pole:[.4,-.6,-.6]},aR:{w:[.55,.2-.2*Math.sin(t*9+1),.15],f:[.9,.3,.2],a:[-.2,.3,-.9],pole:[.4,-.6,-.6]},head:[.1*Math.sin(t*5),-.06,.1*Math.sin(t*6)]});
+export const SITF={...L.SIT,hk:.24,lL:[.60,.12,-.3,.05],lR:[.66,0,-.2,.05],lean:-.02,aL:{w:[.26,-.72,.20],f:[.2,-.6,.8],a:[-.3,.2,.9],pole:[.6,.1,-1]},aR:{w:[.26,-.72,.20],f:[.2,-.6,.8],a:[-.3,.2,.9],pole:[.6,.1,-1]}};
+export const BEB=(t,p,yaw,o={},fc='calm',x)=>P('bebe',{...SITF,p,yaw,...o},fc,x);
+// ---- the door through time. s = radius in metres, k = how far it is open
+export const DOOR=(t,p,s,k=1,R,sp=1)=>{if(k<=.01)return;const G=PR('portail',Core.S_.portail,p,R,s*k*(1+.012*Math.sin(t*31)),0);Core.S_.whirl(G,t*sp);return G};
+// light that dims: a big shadow over everything
+export const dim=(m,k)=>{if(typeof m==='string')m=MOOD[m];return{...m,env:mul(m.env,1-.42*k),fogRGB:mul(m.fogRGB||Core.hex(m.fog),1-.30*k)}};
+// ---- the tunnel of time round the lens, running past at v metres a second
+export const TUN=(x,z=0,roll=0)=>{const k=((x%12.5)+12.5)%12.5;const g=PR('tunnel',Core.S_.tunnel,[0,0,z-k],axis([0,0,1],roll),1,0);return g};

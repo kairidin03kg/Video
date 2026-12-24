@@ -12,3 +12,4 @@ A.update({'rain':(rainy,-19),'thunder':(thunder,-7),'growl':(growl,-9),'stomp':(
  'chomp':(lambda:L((0,rate(F('fist'),1.35)[:int(.22*SR)],0),(0,rate(F('crack2'),1.4)[:int(.3*SR)],-4),(0,boom(140,.3,9),-2)),-3),
  'drip':(lambda:verb(gl(900,1700,.07,22),.9,.6),-14),'suck':(lambda:st(env(nz(bp(noise(.45),300,3500))*T(.45)**2,.02,.02)),-8),
  'fire':(lambda:L((0,bn(2.2,60,900,.05,1.6),0),*[(.1+i*.13,bn(.03,1500,7000,.001,.028),-9-4*rg.random()) for i in range(14)]),-8)})
+A.update({'creak':(lambda:verb(rate(F('creak'),.8),.6,.2),-9),'slurp':(lambda:L((0,rate(F('sip'),.7),0),(.05,bn(.5,300,1800,.08,.3),-8)),-8)})
