@@ -1,0 +1,64 @@
+# python3 mix_dino.py workdir/timeline.json out.wav [bed.wav] : voice, effects and music of a dinosaur chapter (dino/voice/1). Borrows its tools from the two older mixers.
+import json,sys,subprocess,numpy as np,soundfile as sf
+from scipy.signal import butter,sosfilt,fftconvolve
+J=json.load(open(sys.argv[1]));SR=48000;rg=np.random.default_rng(7);TOT=J['frames']/24;N=int(TOT*SR);CHAP='1'
+def lib(f):s=open(f).read().split('\n');return s,lambda p:next(i for i,l in enumerate(s) if l.startswith(p))
+fx=np.zeros((N,2));mu=np.zeros((N,2));vo=np.zeros((N,2))
+s,ix=lib('mix_maman.py');exec('\n'.join(s[ix('def load('):ix("S={# name")]));exec('\n'.join(s[ix('def hz('):ix('v=lambda c')]))
+s,ix=lib('mix_fight.py');exec('\n'.join(s[ix('bn=lambda'):ix('def saw(')+1]));exec('\n'.join(s[ix('def boom('):ix('def plip(')]));exec(s[ix('def rise(')])
+S={q['name']:q['t0'] for q in J['shots']};V=J['voice'];DU=[l['dur'] for l in json.load(open(f'dino/voice/{CHAP}/lines.json'))]
+def chalk(d=.5,n=5):
+    r=np.random.default_rng(int(d*100)+n);return L(*[(i*d/n,L((0,bn(d/n*.85,1700,6500,.01,.05),-3),(0,tone(r.uniform(1500,2300),.03,80),-9),(0,bn(.012,900,5000,.0005,.011),0)),-3*r.random()) for i in range(n)])
+def snore():
+    t=T(.75);p=np.cumsum(70+18*np.sin(np.pi*t/.75))/SR;x=((p%1)*2-1)*(.5+.5*np.sin(2*np.pi*27*t))+.25*rg.normal(size=len(t));return st(env(bp(x,140,1500),.25,.3))
+def moan():
+    t=T(1.15);p=np.cumsum(150*(1+.35*np.sin(np.pi*np.minimum(1,t/.8))-.18*t))/SR;x=((p%1)*2-1)+.4*((p*.5%1)*2-1)+.12*rg.normal(size=len(t));o=sum(g*sosfilt(butter(2,[a*.85,a*1.2],'band',fs=SR,output='sos'),x) for a,g in((300,1),(620,.8),(1300,.3)));return verb(st(env(o,.18,.5)),2.0,.6)
+def deep(d=1.7,f=58):return L((0,roar(d,f),0),(.02,roar(d*.9,f*1.5),-7),(0,F('boom'),-6))
+A={'HIT':(lambda:L((0,hit(.9),0),(0,land(),-1)),4),'crumble':(lambda:F('gravel')[:int(1.2*SR)],-10),'whoosh':(lambda:F('whoosh'),-7),'whooshlong':(lambda:F('whooshlong'),-8),'whooshmid':(lambda:F('whooshmid'),-9),'whip2':(lambda:F('whip2'),-11),'roar':(deep,1),
+'clac':(lambda:L((0,rate(F('crack'),1.7)[:int(.2*SR)],-4),(0,tone(420,.09,40),0),(0,boom(130,.3,9),-1)),-4),'snore':(snore,-11),'heavy':(lambda:L((0,boom(92,.4,8),0),(0,rate(F('step'),.6),-5),(.01,rate(F('rock'),.9),-12)),-4),'wind':(lambda:F('wind'),-13),
+'boom':(lambda:L((0,F('boom'),0),(0,boom(120,.7,5),0)),-3),'boomfar':(lambda:bp(rate(F('boom'),.6),None,260),-4),'stone':(lambda:F('stone'),-6),'crowd':(lambda:crowd(4,0),-17),'bell':(lambda:L((0,bell(1320,1.4),0),(.22,bell(1050,1.6),-1)),-16),'thud':(lambda:rate(F('fist'),1.2)[:SR//2],-4),
+'strain':(lambda:st((lambda t:voicey(150,.55,((420,1),(900,.5),(2200,.15)),4)*(.7+.3*np.sin(2*np.pi*19*t)))(T(.55))),-11),'slide':(lambda:F('slide')[:int(.6*SR)],-9),'cris':(lambda:verb(st(gl(520,900,.75,1.1)[:,0]*0+voicey(560,.75,AH,3)),.8,.3),-10),
+'panier':(lambda:L((0,rate(F('chair'),1.2)[:int(.6*SR)],-3),(0,sum(tone(f,.8,8)*g for f,g in((311,1),(803,.6),(1377,.4))),-4),(.03,bn(.35,1500,7000,.03,.25),-10)),-2),'boing':(lambda:st(env(np.sin(2*np.pi*(180*T(.6)+9*np.sin(2*np.pi*11*T(.6))*np.exp(-T(.6)*4))),.004,.3)),-10),
+'craie':(lambda:chalk(.5,5),-9),'craieboum':(lambda:L((0,rate(F('fist'),1.8)[:int(.2*SR)],0),(0,bn(.05,1200,8000,.0005,.045),0),(0,boom(150,.35,9),-3)),-3),'eponge':(lambda:L((0,bn(.5,500,5200,.06,.12),0),(.05,F('whoosh')[:int(.5*SR)],-6)),-7),
+'tablecasse':(lambda:L((0,F('chair'),0),(.02,F('crack2'),-1),(0,rate(F('crack'),.8),-2),(.12,rate(F('chair'),.75),-5),(.34,rate(F('step'),.9),-7)),-1),'riser':(lambda:F('riser'),-9),'etoile':(lambda:L((0,bell(2093,1.8),0),(.07,bell(3136,1.6),-4),(.16,bell(4186,1.5),-8)),-14),
+'crickets':(crickets,-27),'ignite':(lambda:L((0,rise(.3,80,4),-6),(.0,bn(1.3,90,1800,.02,1.1),-2),(.02,boom(110,1.2,3),0)),-3),'rumble':(lambda:st(bp(noise(2.5),None,110)*np.exp(-T(2.5)*.8)),-3),'gemit':(moan,-8)}
+LOOP={'wind','crowd','crickets'};M={};miss=set()
+for q in J['sfx']:
+    n=q['n']
+    if n not in A:miss.add(n);continue
+    if n not in M:M[n]=nz(np.asarray(A[n][0]()))
+    x=M[n];e=q.get('end')
+    if n in LOOP and e and e-q['t']>len(x)/SR:x=np.concatenate([x]*(int((e-q['t'])*SR/len(x))+1))
+    put(fx,x,q['t'],A[n][1]+q.get('db',0),.12 if n in LOOP else 0,.25 if n in LOOP else .05,.2*np.sin(q['t']*7.3) if n not in('HIT','roar') else 0,e)
+if miss:sys.exit('no sound for '+', '.join(sorted(miss)))
+# ---- voice
+for i,t in enumerate(V):
+    a,r=sf.read(f'dino/voice/{CHAP}/{i}.wav');k=int(len(a)*SR/r);a=np.interp(np.arange(k)*r/SR,np.arange(len(a)),a);put(vo,st(a),t,0,.004,.02)
+vo=bp(vo,85);vo=vo+.35*bp(vo,2800,7500);p=np.sqrt(fftconvolve(vo[:,0]**2,np.ones(int(.12*SR))/int(.12*SR),'same').clip(1e-9));th=np.percentile(p[p>.01],60);g=np.where(p>th,(p/th)**-.45,1);vo*=g[:,None];vo/=abs(vo).max()
+# ---- music: drums for the mother, plucked notes for school, nothing before the desk, piano for the nest, drums again for the title
+z=lambda i:V[i]+DU[i]
+def drums(s,e,bpm=132,db=0):
+    b=60/bpm;t=s;i=0
+    while t<e-.05:
+        for h,v in((0,0),(.75,-5),(1.5,-3),(2,0),(2.5,-6),(3,-2),(3.5,-4)):
+            if t+h*b<e:put(mu,tom,t+h*b,-9+v+db,pan=.25*np.sin(h*3),end=e+.3)
+        for h in(0,2):
+            if t+h*b<e:put(mu,kick,t+h*b,-5+db)
+        t+=4*b;i+=1
+drums(3*1/24,S['ecole']-.05,132,1);music(3/24,S['ecole']-.05,'tense',['Am','F','E'],132,2)
+music(S['ecole']+4/24,S['prof']-.05,'play',['C','Am','F','G'],126,1)
+put(mu,drone(6,55),S['prof'],-19,.3,.25,0,S['yeux']+.9)
+put(mu,drone(6,49),S['silence'],-17,.4,.5,0,S['etoile'])
+music(S['etoile'],S['feu']+.30,'warm',['F','C'],78,1)
+drums(S['feu']+.32,S['ecran'],120,-3);put(mu,drone(6,41),S['feu']+.3,-13,.2,.2,0,S['ecran']+.4)
+music(S['seule'],S['ecran'],'sad',['Am','F'],80,2)
+drums(S['titre']+.10,S['titre']+1.55,132,2);music(S['titre']+.10,TOT-.15,'tense',['Am'],132,4);put(mu,F('gong'),S['titre']+.10,-12)
+# ---- the voice comes first: everything else steps back while somebody speaks
+k=int(.09*SR);w=np.hanning(2*k);w/=w.sum();on=fftconvolve((p>.02).astype(float),w,'same').clip(0,1)[:,None]
+fx=np.tanh(fx*.9)/.9;bed=fx*.62*10**(-on*8.5/20)+mu*.60*10**(-on*6.0/20);out=vo*.80+bed
+for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR))[:,None]
+pk=abs(out).max();sf.write(sys.argv[2],out/pk*.9,SR);print('peak',round(pk,2))
+if len(sys.argv)>3:# how far each line stands above the rest, 300-4000 Hz
+    f=butter(4,(300,4000),'band',fs=SR,output='sos');b=sosfilt(f,bed,axis=0);a=sosfilt(f,vo*.8,axis=0);E=lambda x:(x**2).mean()+1e-12
+    for i,t in enumerate(V):
+        i0,i1=int(t*SR),int(z(i)*SR);W=int(.1*SR);D=[10*np.log10(E(a[j:j+W])/E(b[j:j+W])) for j in range(i0,max(i0+1,i1-W),W) if E(a[j:j+W])>.0004];print(i,round(10*np.log10(E(a[i0:i1])/E(b[i0:i1])),1),'dB, under 3 dB:',round(100*np.mean(np.array(D)<3)),'%')

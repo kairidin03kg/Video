@@ -1,5 +1,5 @@
 // Poses and camera moves shared by the chapters
-import {w,A,M,FPS,put,at,head,palm,talk,blink,cam,crack,E,K,f} from '../maman.js';
+import {mood as setMood,w,A,M,FPS,put,at,head,palm,talk,blink,cam,crack,E,K,f} from '../maman.js';
 const{add,sub,mul,norm,cross,len,mix,mixv,clamp,ss,euler,mv}=M;
 export const dir=y=>[Math.sin(y),0,Math.cos(y)];
 // arm to a place in the world: p = where the middle of the palm is, fw = where fingers point, n = where the palm looks
@@ -21,5 +21,6 @@ export const lin=u=>u,punch=u=>.72*K(u*3.2)+.28*u,late=u=>u*u*u;
 // camera in front of somebody's head: a = angle round it, r = distance, h = height above it
 export const front=(p,yaw,a,r,h=0)=>add(p,[Math.sin(yaw+a)*r,h,Math.cos(yaw+a)*r]);
 export const cf=(p,yaw,a0,a1,r0,r1,h=0,m=40,m2=m,ez=lin,dy=0)=>u=>{const k=ez(u);return[front(p,yaw,mix(a0,a1,k),mix(r0,r1,k),h),add(p,[0,dy,0]),mix(m,m2,k),0]};
+export {setMood};
 export const talkF=(e,i,t,o={})=>[{},{talk:talk(i,t),...o}];
 export {add,sub,mul,norm,cross,len,mix,mixv,clamp,ss,euler,mv};
