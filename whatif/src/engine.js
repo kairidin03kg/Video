@@ -60,6 +60,9 @@ void main(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
   {float cc=0.;float e=vedge(p*3.4+11.),e2=vedge(p*8.+3.);for(int k=0;k<8;k++){float R=uCr[k].z;if(R<=0.)continue;float r=length(p-uCr[k].xy)+(.5-n2)*.3*R;cc=max(cc,max(1.-st(.05*(1.5-r/R),e),(1.-st(.07,e2))*(1.-st(R*.5,r)))*(1.-st(R,r)));}b=mix(b,uGnd>.5?vec3(.16,.30,.42):vec3(.10,.09,.17),cc);}
   if(uCrack>0.){float r=length(p)+(.5-n2)*.3;float e=vedge(p*2.6+11.),e2=vedge(p*6.+3.);float in1=1.-st(uCrack,r);float c=max((1.-st(.035*(1.6-r/uCrack),e)),(1.-st(.05,e2))*(1.-st(uCrack*.45,r)));b=mix(b,vec3(.10,.09,.17),c*in1);}
   bias=.05;}
+ // 20 hide: vP carries how far up the back the point is; belly, back, dark stripes, scales near the lens
+ if(P==20){float k=(vP-19.55)/.9,g=fbm(vB.zy*1.7+vB.x*.6),e=k+(g-.5)*.22;vec3 be=mix(b,vec3(.95,.86,.68),.72);float s1=sin(vB.z*5.2+g*5.5+vB.y*1.1)*.5+.5;float str=st(.60+.30*(1.-smoothstep(.50,.95,k)),s1)*step(.5,k);vec3 bk=mix(b,b*vec3(.60,.62,.72),str);bk=mix(bk,b*1.10,st(.66,vn(vB.zy*2.3+7.))*.5*(1.-str));b=mix(be,bk,st(.36,e));
+  float ed=vedge(vB.zy*7.+vB.x*4.);b*=1.-.14*(1.-st(.05,ed))*(1.-smoothstep(5.,16.,D))*step(.45,vn(vB.zy*1.4+3.));}
  // 15 asphalt, 16 floor boards, 17 paving tiles, 18 grass, 19 plaster
  if(P>=15&&P<=19){vec2 p=P==19?vec2(vW.x+vW.z,vW.y):vW.xz;float n=fbm(p*.7),n2=fbm(p*3.1+9.);
   if(P==15)b*=1.-.10*st(.55,n)+.07*st(.62,n2);
