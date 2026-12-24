@@ -46,7 +46,7 @@ void main0(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
  if(P==2){float g=fbm(vB.xy*2.6+vB.z*3.1);b*=1.+.10*st(.52,g)-.10*st(.62,1.-g);float e=vedge(vB.xz*1.1+vB.y*.7+g);b*=1.-.35*(1.-st(.018,e))*st(.45,g);}
  if(P==4){float sn=vB.y*.33+fbm(vec2(vB.x*.55,vB.y*.9))*1.5;float s1=st(1.42,2.-sn+.35*vn(vec2(vB.x*2.3,1.)));float r=fract(vB.x*3.2);b*=1.-.38*(1.-st(.16,r))-.18*(1.-st(.12,fract(vB.y*2.6)));b=mix(b,vec3(.72,.78,.91),st(1.34,2.-sn+.35*vn(vec2(vB.x*2.3,1.))));b=mix(b,vec3(.86,.91,.98),s1);}
  if(P==6){float r=fract(vB.x*14.+vB.y*2.);b*=1.-.35*(1.-st(.25,r));}
- if(P==7){float g=vn(vec2(atan(vB.x,vB.z)*2.4,vB.y*5.));b*=1.-.25*st(.6,g);}
+ if(P==7){float g=abs(N.y)>.8?vn(vec2(vB.x*2.6,vB.z*30.)):vn(vec2(atan(vB.x,vB.z)*2.4,vB.y*5.));b*=1.-(abs(N.y)>.8?.13:.25)*st(.6,g);}
  if(P==9){float g=fbm(vec2(vB.x*9.+vB.z*5.,vB.y*5.));b*=1.-.0*g;}
  if(P==3){vec2 p=vW.xz;float n=fbm(p*.55),n2=fbm(p*2.7+9.);float row=floor(p.x/.92),off=h1(vec2(row,3.));vec2 tc=vec2(p.x/.92,p.y/1.35+off);vec2 id=floor(tc),f=fract(tc);
   float gap=min(min(f.x,1.-f.x)*.92,min(f.y,1.-f.y)*1.35)+(.5-n2)*.02;float tone=h1(id+1.7);
