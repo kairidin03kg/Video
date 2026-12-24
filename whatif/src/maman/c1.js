@@ -63,7 +63,7 @@ shot('travaux',end(14)+.16,{set:'stairs',mood:'hall',cam:cf([-.2,1.44,2.3],.55,-
 say(15,now()+.08);
 const CLS=t=>{[['k1',0],['k2',2],['samir',3],['k3',5],['hugo',6],['k4',8]].forEach(([n,i],j)=>{const[x,z]=S_.DESK[i];put(n,{...SIT,p:[x,-.02,z+.60],yaw:Math.PI,aL:L.TABLE,aR:L.TABLE,head:[.12*Math.sin(t*1.1+j*2),.12,0]},['calm','smile','happy','calm','mock','calm'][j])})};
 const SEATED=(t,o={},fc='calm',x)=>HERO({...SIT,p:[0,.0,1.62],yaw:Math.PI,aL:L.TABLE,aR:L.TABLE,...o},fc,x);
-shot('chaises',mid(15,.62),{set:'classroom',mood:'room',cam:mv2([-3.7,.32,2.95],[-.95,.34,2.85],[-2.2,.36,1.7],[-.05,.38,1.6],34,36,E),go(t){CLS(t);SEATED(t)}});cue(now()-.9,'whooshmid',-14);
+shot('chaises',mid(15,.62),{set:'classroom',mood:'room',cam:mv2([-3.7,.32,2.75],[-.95,.34,2.62],[-2.2,.36,1.7],[-.05,.38,1.6],34,36,E),go(t){CLS(t);SEATED(t)}});cue(now()-.9,'whooshmid',-14);
 shot('acier',end(15)+.10,{set:'classroom',mood:'room',cam:mv2([1.55,.62,3.25],[1.3,.62,3.0],[0,.52,1.7],[0,.50,1.7],37,42,punch),go(t){CLS(t);SEATED(t)},over:(c,t,l)=>words(c,'ACIER',l-.10,{x:.24,y:.24,size:170,col:'#cfe3ff'})});cue(mid(15,.62)+.1,'clang',-5);
 say(16,now()+.06);
 shot('demande',end(16)+.22,{set:'classroom',mood:'room',cam:cf([0,1.10,1.62],Math.PI,.42,.20,1.35,1.12,.05,40,44),go(t,l){CLS(t);const k=ss(.7,.9,l)*(1-ss(1.35,1.6,l));SEATED(t,{head:[0,.05,.12*k],aL:B(L.TABLE,PALMUP,k),aR:B(L.TABLE,PALMUP,k)},'calm',{blink:blink(l,.3,1.2)})}});
