@@ -29,6 +29,10 @@ A={'HIT':(lambda:L((0,hit(.9),0),(0,land(),-1)),4),'crumble':(lambda:F('gravel')
 # more sounds of the later chapters live in mix_dino_more.py
 try:exec(open('mix_dino_more.py').read())
 except FileNotFoundError:pass
+def splash():return L((0,bn(.95,280,6500,.004,.75),0),(0,boom(92,.5,7),-3),(.10,bn(1.2,900,8500,.12,1.0),-7),(.45,bn(.9,1600,9000,.2,.6),-14))
+def bulles_():r=np.random.default_rng(5);return verb(L(*[(i*.055+.02*r.random(),gl(r.uniform(260,520),r.uniform(620,1250),.075,20),-6*r.random()) for i in range(11)]),.7,.3)
+def cles_():r=np.random.default_rng(3);return verb(L(*[(q,L(*[(0,tone(f*r.uniform(.98,1.02),.35,13),g) for f,g in((2650,-2),(4130,-4),(5870,-7),(7420,-11))]),-5*r.random()) for q in(0,.045,.11,.15,.24,.31,.42,.50)]),1.4,.35)
+A.update({'splash':(splash,-6),'bulle':(bulles_,-17),'cles7':(cles_,-19)})
 LOOP={'wind','crowd','crickets','rain'};M={};miss=set()
 def snd(n):
     if n not in M:M[n]=nz(np.asarray(A[n][0]()))
