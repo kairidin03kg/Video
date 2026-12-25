@@ -49,3 +49,11 @@ export const RONDS=(p,d,s=1,n=3)=>{for(let i=0;i<n;i++){const e=d-i*.16;const g=
 export const MURZ=(z,o={})=>PR('murz'+(o.n||''),S_.pierre7,[o.x||0,o.y||0,z],euler(o.yaw||0,0,0),[1.82,1.19,1]);
 export const ECLATE=(t0,z,o={})=>[{k:'plate',t:t0,p:[0,1.2,z],n:70,v:3.2,up:3.4,d:[0,.6,o.d??5],r0:1.1,s:.26,life:2.2,seed:3},{k:'puff',t:t0,p:[0,.9,z],n:70,r:2.2,r0:.6,s:.42,h:1.1,d:[0,.3,o.d?o.d*.5:2.4],life:1.4,seed:4},{k:'plate',t:t0,p:[0,1.6,z],n:40,v:2.2,up:2.0,d:[0,.4,o.d??6],r0:.9,s:.14,life:2,seed:9}];
 export const BLOCS=(q,z,seed=1,n=16,v=6)=>{const r=M.rng?M.rng(seed):null;for(let i=0;i<n;i++){const a=(Math.sin(i*12.9+seed)*43758.5)%1,b=(Math.sin(i*78.2+seed)*12543.1)%1,c=(Math.sin(i*37.7+seed)*9871.3)%1,x=a*1.3,y0=1.15+b*1.0,vz=v*(.5+.5*Math.abs(c)),vy=1.6+2.2*Math.abs(b);let y=y0+vy*q-4.9*q*q,T_=q;if(y<.13){T_=(vy+Math.sqrt(vy*vy+19.6*(y0-.13)))/9.8;y=.13}PR('bl'+i,S_.caisse7,[x+a*2.4*T_,y,z+vz*T_],euler(a*7*T_,b*9*T_+.2,c*6*T_),.75+.45*Math.abs(c))}};
+
+// ---- hands and small poses the chapters share
+export const TEND=(y=.0,z=.60,x=.02)=>({w:[x,y,z],f:[0,.05,1],a:[0,1,0],pole:[.7,-.7,-.1],curl:G}),OUVR=(y=.0,z=.55,x=.05)=>({w:[x,y,z],f:[0,.2,1],a:[1,.2,0],pole:[.7,-.7,-.1],curl:[.1,.1,.1,.15,.1]}),HAUT=(x=.10,c=.1)=>({w:[x,.66,.10],f:[0,1,.1],a:[-1,.1,.1],pole:[.9,-.1,-.3],curl:[c,c,c,c,c]});
+export const WK=(t,p,yaw=0,r=1.4,o={},S_=1)=>L.walkTo(t,0,p,yaw,r,S_,o).P,WI=(t,p,yaw=0,r=1.4,o={})=>A.walk(t*r,{...o,p,yaw}),DANSE=(t,i=0)=>{const a=t*9.4+i*1.3,k=Math.abs(Math.sin(a/2));return{hk:.86+.12*k,hz:0,yaw:.5*Math.sin(a*.5+i),roll:.10*Math.sin(a),lL:[.25*Math.max(0,Math.sin(a)),.22*Math.max(0,Math.sin(a)),.1,.06],lR:[.25*Math.max(0,-Math.sin(a)),.22*Math.max(0,-Math.sin(a)),.1,.06],aL:{...UP,w:[.22,.55+.2*Math.sin(a),.12]},aR:{...UP,w:[.22,.55-.2*Math.sin(a),.12]},head:[.12*Math.sin(a),0,.14*Math.sin(a)]}};
+export const TALK=(i,t,o={})=>({talk:talk(i,t),...o});
+// a cube of light and warmth for a night-light, a pan of the lens past a flat thing
+export const VEIL=(p,on=1,s=1.4)=>{PR(on?'veilA':'veilE',on?S_.veilleuse:S_.veilleE,p,null,s,0);if(on)LUM('vl',add(p,[0,.13*s,-.05]),.60*s,'#ff9a4a',.62*on)};
+export const PLAF=(q)=>q;
