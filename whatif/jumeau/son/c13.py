@@ -1,0 +1,10 @@
+# Sound score of chapter 13: the judge, the sea rescuers, the seal in the bath, four plates, the cell.
+lieu('foule',0,1.62,-19,.01,.1);e(1.34,'marteau2',0,w=.4);e(1.72,'montre',-8,end=2.84)
+z('Inventing_Flight',10,2.86,9.15,0,snap=1);lieu('mer',2.84,5.7,-20,.05,.1);S(2.9,motor([(0,1.0),(2.8,1.12)]),-9,5.62,fi=.05,fo=.1);e(3.2,'eclab',-7,.3);e(4.4,'plonge',-7,r=.95,end=5.6);e(4.8,'goeland',-13,-.4,end=5.7)
+v(5.75,'ronfle',-3,r=.62,w=.3);v(7.45,'ronfle2',-4,r=.62,w=.3);e(6.8,'plouf',-13,r=1.3)
+z('Night_Vigil',86,9.22,15.1,3)
+for i in range(5):e(9.22+i*.27,'assiette',-6+i*.3,-.4+i*.2,r=1+.035*i,w=.1)
+e(10.75,'assiette2',-3,.1,r=.9,w=.2);lieu('poele',9.2,15.1,-24)
+e(15.2,'grille2',-1,-.2,w=.4,r=.9);boum(15.22,-6);z('Think_About_It',46,15.6,25.6,2,fi=.3)
+v(17.0,'inspire',-7);v(17.55,'inspire',-9,r=1.12);e(18.3,'marche',-9,.4,w=.4);e(18.8,'marche',-9,.3,w=.4);v(19.3,'inspire',-6,r=1.1);v(19.75,'inspire',-7,r=1.2);boum(20.6,-8,r=.42)
+e(23.95,'veste',-9);e(24.4,'tissu',-8);e(24.9,'zip',-6,.1,r=1.1,end=25.6);boum(25.62,0,r=.42);e(25.62,'grille',-2,w=.5)

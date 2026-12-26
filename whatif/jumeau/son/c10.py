@@ -1,0 +1,20 @@
+# Sound score of chapter 10: the same evening as the first picture, and this time the door opens.
+lieu('pluie',0,26.8,-22,.03,.4);e(1.1,'eclair',-5,.2,end=3.1,fo=.6);z('Think_About_It',10,3.1,26.0,1);e(3.1,'inspire',-8);boum(3.42,-5)
+e(6.1,'tonnerre2',-8,-.2,end=8.4,fo=.8);e(7.8,'eclair',-6,.2,end=9.7,fo=.6);v(8.9,'ricane',-6,r=.8,end=9.6)
+lieu('poele',9.6,12.7,-22,.05,.05);e(9.75,'chaise',-9);e(10.9,'pose',-12,.2);e(11.6,'tissu',-10)
+e(12.72,'grince',-9,d=.5);e(12.85,'eclair',-4,-.2,end=15.0,fo=.7);boum(12.8,-3);e(13.5,'pas',-9);e(15.05,'tissu',-10,.2);e(17.0,'veste',-10,-.2);e(18.6,'veste',-12)
+e(20.45,'marche',-9,w=.1);e(22.9,'marche',-8,w=.1);e(24.36,'horloge',-13,end=26.0);boum(25.2,-4,r=.42)
+e(26.4,'grince',-3,r=1.1,end=27.7);e(27.35,'cogne',-7,r=.8);lieu('poele',26.4,LEN,-23)
+z('Managing_Mischief',62,27.74,34.8,2);e(27.8,'pas',-8);e(28.1,'pas',-8,.1);v(28.4,'hoquet',-7,-.3);e(29.1,'chaise',-9,.3);e(30.0,'chaise',-10,-.3,r=1.1)
+e(31.15,'veste',-5,r=.85);v(32.0,'sanglot',-4,.1,end=33.5);v(33.7,'sanglot',-6,.1,r=1.05,end=34.6)
+z('Gothamlicious',0,34.88,53.4,0);e(35.0,'chaise',-3,r=.75,w=.2,end=36.4);e(36.3,'pas',-7,r=.75);e(37.0,'pas',-7,r=.75);boum(37.8,-6);e(38.8,'papier',-9,end=40.0);e(40.7,'papier2',-11,end=41.7)
+e(42.1,'veste',-7);e(43.42,'veste',-7,.2);boum(44.9,-6)
+for i in range(3):e(47.3+i*.9,'horloge',-14,.3,end=48.1+i*.9)
+e(50.1,'table',-6);e(51.6,'cuillere',-13)
+# the dog: the music stops, claws on the floor
+z('Night_Vigil',86,56.9,63.1,3,fi=.4)
+for i in range(7):e(53.7+i*.40,'marche',-12,.4-.1*i,r=1.5)
+e(54.8,'flaire',-7,.1,end=56.7);
+for i in range(4):e(57.0+i*.36,'marche',-12,.2-.1*i,r=1.5)
+e(58.7,'galet',-10,r=.8);e(59.1,'gemit',-10,r=.8,end=60.3);v(60.7,'ricane',-14,r=.8,end=61.2);e(61.8,'horloge',-13,end=63.1)
+z('Think_About_It',46,63.12,LEN,3);e(63.3,'pas',-8,r=.8);e(64.36,'menotte',-1,-.1);e(64.75,'menotte',-1,.15,r=1.08);boum(64.4,-4)

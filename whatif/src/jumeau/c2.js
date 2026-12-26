@@ -53,7 +53,7 @@ S('pas',26.02,'lande9','jour9',{dof:.7,cam:(u)=>[[mix(-.62,.30,E(u)),mix(.42,.60
 S('dunez',27.10,'lande9','jour9',{dof:1.0,cam:(u)=>[[mix(.18,.01,E(u)),mix(.36,.54,E(u)),mix(.72,.46,punch(u))],[0,mix(.55,.60,u),.0],mix(36,34,punch(u)),mix(.10,.0,E(u))],
  go(t,l){const s=.045*sin(l*30)*ss(.1,.3,l);CHIEN(t,[0,0,-.32],0,{head:[0,-.10+s,.03*sin(l*13)],wag:1,jaw:.12})}});
 // 14. today you are eighteen: two children jump, two young men land
-S('dixhuit',29.12,'lande9','jour9',{dof:.35,shake:[[28.46,.7]],cam:(u,l)=>{const a=mix(-.9,.75,E(u)),r=mix(3.1,2.9,u);return[[r*sin(a),mix(.35,.75,u),r*cos(a)],[0,mix(.95,1.25,ss(.3,.6,u)),0],mix(26,28,u),mix(-.14,.10,E(u))]},
+S('dixhuit',29.12,'lande9','jour9',{dof:.35,shake:[[28.46,.7]],cam:(u,l)=>{const a=mix(-.76,.75,E(u)),r=mix(3.1,2.9,u);return[[r*sin(a),mix(.35,.75,u),r*cos(a)],[0,mix(.95,1.25,ss(.3,.6,u)),0],mix(26,28,u),mix(-.14,.10,E(u))]},
  go(t,l){const j=clamp((l-.35)/1.01),y=1.05*4*j*(1-j)*(l>.35?1:0),g=l>.86,o={...stand(t),aL:JOIE,aR:JOIE,hk:j>0&&j<1?.86:.90,lL:[.18*sin(l*9),.1*(y>.05),.3],lR:[-.18*sin(l*9),.1*(y>.05),.3]};if(l>.80&&l<.98)LUM('jm',[0,1.0+y*.6,.1],2.2,'#fff4dc',.9*(1-Math.abs(l-.88)/.10));P(g?'toi':'toiE',{...o,p:[-.45,y*.8,0],yaw:.10},'happy');P(g?'hugo':'hugoE',{...o,p:[.45,y*.8,0],yaw:-.10},'happy');if(l>1.35)fx(t,[{k:'puff',t:28.46,p:[0,.05,0],n:30,r:1.1,r0:.4,s:.09,h:.3,life:.6,seed:8}])}});
 // 15. tomorrow you start with the sea rescuers
 S('sauveteur',31.62,'port9','jour9',{dof:.35,shC:[-9.6,2.4,-4],shQ:5,cam:(u)=>[path([[0,[-6.4,PY+.55,-1.4]],[.45,[-9.0,PY+1.35,-1.5]],[1,[-10.0,PY+1.55,-2.0]]],u),[mix(-10.2,-10.0,u),mix(PY+2.6,PY+1.62,E(u)),mix(-5.3,-4.2,E(u))],mix(24,30,E(u)),mix(.14,-.04,E(u))],
@@ -75,7 +75,7 @@ S('levieux',40.18,'chambre9','pieceJ',{dof:.35,cam:(u)=>[[mix(.10,.0,u),mix(1.55
 // 20. at the door your mother asks, like every day
 const LJ=()=>{LAMPES(.8);PR('bat',S_.battant9,[-1.95,0,-.12],euler(1.45))},MER=(t,o={},f='doux',x)=>P('mere',{...stand(t),p:[-1.45,.0,-.22],yaw:0,...o},f,x);
 S('porte',42.98,'maisonO','jourM',{dof:.35,shQ:4.5,shC:[-1.2,1,1],cam:(u)=>[path([[0,[3.4,.45,5.6]],[.5,[.9,1.0,4.2]],[1,[-.75,1.42,2.5]]],E(u)),[mix(-.6,-1.42,E(u)),mix(1.2,1.42,u),mix(.6,-.1,u)],mix(26,33,u),mix(.12,-.05,E(u))],
- go(t,l){LJ();MER(t,{aR:{w:[-.05,-.30,.30],f:[-1,.1,.2],a:[0,1,0],pole:[.7,-.7,0],curl:G},aL:{w:[-.02,-.38,.26],f:[-1,.1,.2],a:[0,1,0],pole:[.7,-.7,0],curl:G},head:[.3*sin(l*1.3),.05,0]},'sourire');COURT('hugo',t,40.18,[-1.1,0,.9],.55,3.0,{},'grin');COURT('toi',t,40.18,[-1.5,0,.15],.40,2.7,{ph:.3},'happy')}});
+ go(t,l){LJ();MER(t,{aR:{w:[-.05,-.30,.30],f:[-1,.1,.2],a:[0,1,0],pole:[.7,-.7,0],curl:G},aL:{w:[-.02,-.38,.26],f:[-1,.1,.2],a:[0,1,0],pole:[.7,-.7,0],curl:G},head:[.3*sin(l*1.3),.05,0]},'sourire');COURT('hugo',t,40.18,[-1.1,0,.9],1.0,3.0,{},'grin');COURT('toi',t,40.18,[-1.4,0,.25],.92,2.8,{ph:.3},'happy')}});
 S('question',44.26,'maisonO','jourM',{dof:.75,focus:NET(.13),shQ:3,shC:[-1.4,1,0],cam:(u)=>[[mix(-1.05,-1.30,E(u)),mix(1.34,1.42,E(u)),mix(1.35,.78,punch(u))],[-1.45,1.42,-.18],mix(36,44,punch(u)),mix(.08,-.02,E(u))],
  go(t,l){LJ();MER(t,{lean:.06,head:[.08,-.03,.07],aR:{w:[.02,.02,.42],f:[0,1,.3],a:[-1,0,.2],pole:[.8,-.7,0],curl:[.2,.3,.4,.5,.3]}},'parle',{open:.012+.050*talk(15,t),m:.18})}});
 // 21. no! shouts Hugo, and does not look round

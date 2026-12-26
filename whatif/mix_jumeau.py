@@ -1,12 +1,12 @@
 # python3 mix_jumeau.py workdir out.wav [bed.wav] [chapters, e.g. 1 or 1,2,3] : voice, effects and music of the twin film.
 # What is heard, and when, is written in jumeau/son/cN.py; the recordings are listed in jumeau/son/SOURCES.md.
-# workdir/N/timeline.json comes from render.js; the voice is one recording, jumeau/voice/film.wav, cut by jumeau/voice/film.json.
+# The voice is one recording, jumeau/voice/film.wav, cut by jumeau/voice/film.json.
 import json,sys,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve
 FJ=json.load(open('jumeau/voice/film.json'));CH_=[int(c) for c in(sys.argv[4] if len(sys.argv)>4 else '1').split(',')];SR=48000;rg=np.random.default_rng(7)
 START={int(k):v/24 for k,v in FJ['start'].items()};START[max(START)+1]=FJ['end']/24;J=[];OFF={};n=0
 for c in CH_:
-    j=json.load(open(f'{sys.argv[1]}/{c}/timeline.json'));OFF[c]=n;n+=j['frames']/24;J.append((c,j))
+    j={'frames':(FJ['start'].get(str(c+1)) or FJ['end'])-FJ['start'][str(c)]};OFF[c]=n;n+=j['frames']/24;J.append((c,j))
 TOT=n;N=int(TOT*SR)
 def lib(f):s=open(f).read().split('\n');return s,lambda p:next(i for i,l in enumerate(s) if l.startswith(p))
 fx=np.zeros((N,2));mu=np.zeros((N,2));vo=np.zeros((N,2))
@@ -15,10 +15,17 @@ s,ix=lib('mix_fight.py');exec('\n'.join(s[ix('bn=lambda'):ix('def saw(')+1]));ex
 
 # ---- real recordings. A sound is levelled by its loudest tenth of a second, so that dB in the score means dB against the voice
 def lev(x):k=int(.1*SR);m=(x**2).mean(1);return np.sqrt(fftconvolve(m,np.ones(k)/k,'same').max()+1e-12) if len(x)>k else np.sqrt(m.mean()+1e-12)
-RC={}
+RC={};PLACE=('mer','ressac','pluie','poele','moteur','torche','long','gravats','explose','foule')
+def clean(x,w=2048):# the hiss of the room it was recorded in: what is there in the quietest tenth of the recording is taken away everywhere
+    from scipy.signal import stft,istft
+    if len(x)<w*4:return x
+    o=[]
+    for c in x.T:
+        _,_,z=stft(c,SR,nperseg=w,noverlap=w*3//4);m=abs(z);fl=np.percentile(m,10,axis=1)[:,None]*1.9;g=np.clip((m-fl)/(m+1e-12),.06,1);g=(g+np.roll(g,1,1)+np.roll(g,-1,1))/3;_,y=istft(z*g,SR,nperseg=w,noverlap=w*3//4);y=y[:len(c)];o.append(np.pad(y,(0,len(c)-len(y))))
+    return np.stack(o,1)
 def R(n,a=0,b=None,lo=None,hi=None,r=1):
-    if n not in RC:RC[n]=load(f'assets/sfx/vrai/{n}.wav')
-    x=RC[n];i0,i1=max(0,int((a-.05)*SR)),len(x) if b is None else int(b*SR);x=bp(x[i0:i1],lo,hi)[int(a*SR)-i0:];return rate(x,r) if r!=1 else x
+    if n not in RC:RC[n]=load(f'assets/sfx/vrai/{n}.wav') if n in PLACE else clean(load(f'assets/sfx/vrai/{n}.wav'))
+    x=RC[n];i0,i1=max(0,int((a-.05)*SR)),len(x) if b is None else int(b*SR);x=bp(x[i0:i1],lo,hi)[int(a*SR)-i0:];return rate(np.concatenate([x,x[-1:],x[-1:]]),r) if r!=1 else x
 def wide(x,d=.61):# one recording read twice, so that a place surrounds the listener
     k=int(d*SR)%max(1,len(x));y=np.concatenate([x[k:],x[:k]]);q=int(.05*SR);j=len(x)-k;y[j-q:j]*=np.linspace(1,0,q)[:,None];y[j:j+q]*=np.linspace(0,1,q)[:,None];m=x.mean(1);z=y.mean(1);return np.stack([m+.35*z,z+.35*m],1)
 def room(x,d=.45,m=.16):return verb(x,d,m)
@@ -29,13 +36,19 @@ def motor(pts):# the outboard: its own recording, driven at a changing speed
     return o
 BOOM=L((0,F('boom'),0),(0,boom(110,.7,5),-1))
 def heart():return L((0,gl(78,46,.16,16),0),(.27,gl(70,42,.18,15),-4))
-am=np.zeros((N,2));fr=np.zeros((N,2));MUS=[]
+am=np.zeros((N,2));fr=np.zeros((N,2));mz=np.zeros((N,2));MUS=[];MZ={}
+def attaque(n,a,w=.7):# the nearest strong attack of the music, so that it comes in on the picture
+    x=MZ[n].mean(1);i0=max(0,int((a-w)*SR));y=x[i0:int((a+w)*SR)];k=int(.01*SR);m=len(y)//k;q=np.log10((y[:m*k].reshape(m,k)**2).mean(1)+1e-7);d=q[4:]-q[:-4];return (i0+max(0,int(d.argmax())+2)*k)/SR if m>8 else a
+exec(open('jumeau/son/commun.py').read())
 for c,j in J:
     o=OFF[c];LEN=j['frames']/24
     def S(t,x,db,end=None,pan=0,fi=.006,fo=.06,b=None):put(fx if b is None else b,x/lev(x),o+t,db,fi,fo,pan,None if end is None else o+end)
     def V(t,x,db,end=None,pan=0,fi=.004,fo=.2):S(t,x,db,end,pan,fi,fo,fr)
     def B(t,x,db,end=None,pan=0,fi=.15,fo=.15):S(t,x,db,end,pan,fi,fo,am)
     def M(kind,t,end,**q):MUS.append({'kind':kind,'t':o+t,'end':o+end,**q})
+    def z(n,a,t,end,db=0,fi=.02,fo=.5,snap=1,lo=None,hi=None):# real music from its second a, levelled by its own loud moments
+        if n not in MZ:MZ[n]=load(f'assets/sfx/musique/{n}.mp3')
+        a=attaque(n,a) if snap else a;x=MZ[n][int(a*SR):int((a+end-t+.1)*SR)];x=bp(x,lo,hi) if lo or hi else x;m=(x**2).mean(1);k=int(.4*SR);l=np.sqrt(np.percentile(fftconvolve(m,np.ones(k)/k,'same').clip(1e-12),85));put(mz,x/l,o+t,-15+db,fi,fo,0,o+end)
     exec(open(f'jumeau/son/c{c}.py').read())
 # ---- voice: one recording, so only its level is touched
 a,r=sf.read('jumeau/voice/film.wav')
@@ -63,15 +76,17 @@ for q in MUS:
 from scipy.signal import sosfiltfilt
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 k=int(.09*SR);w=np.hanning(2*k);w/=w.sum();on=fftconvolve((p>.02).astype(float),w,'same').clip(0,1)[:,None]
-vo*=.8;VL=np.percentile(np.sqrt(fftconvolve((vo**2).mean(1),np.ones(int(.1*SR))/int(.1*SR),'same').clip(1e-12)),95);fx*=VL;am*=VL;fr*=VL
+vo*=.8;VL=np.percentile(np.sqrt(fftconvolve((vo**2).mean(1),np.ones(int(.1*SR))/int(.1*SR),'same').clip(1e-12)),95);fx*=VL;am*=VL;fr*=VL;mz*=VL
 _f=butter(3,(260,4400),'band',fs=SR,output='sos');_H=48;_n=N//_H*_H
 def _e(x,ms):e=(sosfiltfilt(_f,x,axis=0)[:_n]**2).mean(1).reshape(-1,_H).mean(1);return np.sqrt(uniform_filter1d(e,ms)+1e-12)
 _v=maximum_filter1d(_e(vo,60),260);_o=on[:_n:_H,0][:len(_v)]
 def under(x,duck,gap):
     x=x*10**(-on*duck/20);b=maximum_filter1d(_e(x,40),60);g=np.clip(_v*10**(-gap/20)/b,.05,1);g=1-(1-g)*np.clip(_o*3,0,1);g=np.interp(np.arange(N),np.arange(len(g))*_H+_H/2,uniform_filter1d(g,70))[:,None];m=sosfiltfilt(_f,x,axis=0);return x-m+m*g
-fr=under(fr,0,4.5);fx=under(fx,0,6.5);am=under(am,2,10);mu=under(mu*.60,5,16);bed=fr+fx+am+mu;out=vo+bed
-for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR))[:,None]
-pk=abs(out).max();sf.write(sys.argv[2],out/pk*.9,SR);print('peak',round(pk,2))
+fr=under(fr,0,6);fx=under(fx,0,7.5);am=under(am,3,12);mu=under(mu*.60,5,16);mz=under(mz,4,14.5);bed=under(fr+fx+am+mu+mz,0,8.5);out=vo+bed
+FE=.04 if __import__('os').environ.get('SEG') and CH_[-1]!=13 else .25
+for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int(FE*SR):]*=np.linspace(1,0,int(FE*SR))[:,None]
+import os
+pk=1.8 if os.environ.get('SEG') else abs(out).max();sf.write(sys.argv[2],out/pk*.9,SR,subtype='FLOAT' if os.environ.get('SEG') else None)# SEG: one chapter of a longer film, at the level all chapters share;print('peak',round(pk,2))
 if len(sys.argv)>3:# how far each line stands above the rest, 300-4000 Hz
     sf.write(sys.argv[3],bed/pk*.9,SR)
     f=butter(4,(300,4000),'band',fs=SR,output='sos');b=sosfilt(f,bed,axis=0);a=sosfilt(f,vo,axis=0);E=lambda x:(x**2).mean()+1e-12
