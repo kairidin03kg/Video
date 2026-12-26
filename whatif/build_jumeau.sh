@@ -4,7 +4,7 @@
 set -e; cd "$(dirname "$0")"; W=$1; C=${3:-1}; mkdir -p "$W"
 for c in $C; do P=1; [ "$c" = 1 ] && P=2; FILM="jumeau&ch=$c" N=${N:-4} RESUME=1 node render.js "$W/$c" 1920 $P; done
 python3 mix_jumeau.py "$W" "$W/raw.wav" "$W/bed.wav" "$(echo $C | tr ' ' ,)"; LIM=${LIM:-0.70} ./loud.sh "$W/raw.wav" "$W/m.wav"
-# finishing colour: deeper shadows, quiet turquoise. Whole film measures chroma .16, luma .50 (the model channel: .18 and .46)
+# finishing colour: deeper shadows, quiet turquoise. The test measures chroma .15, luma .51 (the model channel: .18 and .46)
 GRADE="format=gbrp,curves=master='0/0 0.12/0.05 0.26/0.175 0.5/0.49 0.75/0.765 1/0.985',huesaturation=saturation=-0.35:colors=c:strength=3,format=yuv444p,eq=saturation=1.12,format=yuv420p"
 # one numbered run of frames, whatever the chapters
 rm -rf "$W/all"; mkdir "$W/all"; n=0
