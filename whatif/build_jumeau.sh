@@ -1,6 +1,6 @@
 #!/bin/bash
 # build_jumeau.sh workdir out.mp4 ["1"] : draw (resumes where it stopped), mix and join the chapters of the twin film.
-# Needs the narration in jumeau/voice/film.wav (not in git). Chapter 1, the hook, is drawn at double size.
+# Needs the narration in jumeau/voice/film.wav (not in git) and the real sounds: jumeau/son/fetch.sh. Chapter 1, the hook, is drawn at double size.
 set -e; cd "$(dirname "$0")"; W=$1; C=${3:-1}; mkdir -p "$W"
 for c in $C; do P=1; [ "$c" = 1 ] && P=2; FILM="jumeau&ch=$c" N=${N:-4} RESUME=1 node render.js "$W/$c" 1920 $P; done
 python3 mix_jumeau.py "$W" "$W/raw.wav" "$W/bed.wav" "$(echo $C | tr ' ' ,)"; LIM=${LIM:-0.70} ./loud.sh "$W/raw.wav" "$W/m.wav"

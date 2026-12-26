@@ -1,6 +1,6 @@
 // The hook of the twin film. The fist stops a finger from the door. The window. Supper: mother, father, sister, a man nobody named, and on your chair, you.
 // He lifts his eyes. He smiles. Ten years earlier: "lend me your jacket, one minute".
-import {w,W,A,M,U,S_,THREE,prop,put,face,fx,rain,talk,cue,mus,E,K,T,LEN,SH,P,PR,V,LAMPES,HALOS,ECLAIR,LUM,ASSIS,DOOR,WIN,TAB,PLACES,PH,QY,GAL,FOND,way,fast,lin,path,add,sub,mul,norm,mix,mixv,clamp,ss,euler,hand,G,br,DOWN,FISTDN,PI,H2,out,back,setMood,MOOD,moodMix,orb,dol,punch,rush,late,stand,palm,at,head} from './kit.js';
+import {w,W,A,M,U,S_,THREE,prop,put,face,fx,rain,talk,E,K,T,LEN,SH,P,PR,V,LAMPES,HALOS,ECLAIR,LUM,ASSIS,DOOR,WIN,TAB,PLACES,PH,QY,GAL,FOND,way,fast,lin,path,add,sub,mul,norm,mix,mixv,clamp,ss,euler,hand,G,br,DOWN,FISTDN,PI,H2,out,back,setMood,MOOD,moodMix,orb,dol,punch,rush,late,stand,palm,at,head} from './kit.js';
 const S=SH,yT=TAB[1],zT=TAB[2],xH=PLACES.hugo[0],zH=PLACES.hugo[1];
 // ---- where a head is, for cameras
 const HY=1.41,HD_=(k,y=HY)=>[PLACES[k][0],y,PLACES[k][1]];
@@ -99,12 +99,4 @@ S('minute',LEN,'mer','mer9',{shQ:4,shC:[0,1.8,.4],dof:.75,vig:.18,cam:(u,l)=>{co
  go(t,l){const i=t<AN[1]?0:t<AN[2]?1:2,d=t*2.0,s=.5+.5*Math.cos(d*6.283*(i<2?1:.35)),n=i<2?ss(.25,.75,s):.0;setMood(i<2?moodMix('nuitM',i?'soir9':'mer9',n):MOOD.soir9);if(i<2){const a=d*6.283;U.uSun.value.set(Math.sin(a)*.8,.55,.45).normalize()}U.uFoam.value.set(0,-10.5,11.2,0);
   const c=[.05,QY,.45],bz={...stand(t),p:c,yaw:mix(-.35,-.05,ss(.45,.6,l/2.8))};if(i===0)P('toiB',{...bz,lean:.03},'worried');else if(i===1)P('toi5',{...bz,lean:.05,head:[-.25,0,0]},'cold');else{const q=ss(31.95,32.25,t);P('toi10',{...bz,head:[mix(-.45,-.06,q),mix(.12,-.02,q),0]},['calm','angry',ss(32.0,32.4,t)],{lx:mix(-.12,.0,q),lid:mix(.4,.10,q)})}
   if(i<2)rain(t,[0,QY+1.4,1],{n:Math.round(240*(1-n))+1,wind:[3,.6]})}});
-// ================================================================ sounds: [second, name, loudness]
-mus('drone',0,3.3,{f:46,db:3});cue(0,'rain',3,{end:T0});cue(T0,'rain',-6,{end:1.35});cue(1.35,'rain',2,{end:2.55});cue(0,'wind',0,{end:T0});cue(0,'riser',-3,{end:T0});cue(.12,'whooshmid',2);cue(T0,'boom',1);cue(T0,'heart',5);cue(.92,'heart',2);cue(1.32,'whip2',1);cue(1.60,'thunder',-1,{end:3.2});cue(1.62,'heart',2);cue(2.10,'whooshlong',4);cue(2.66,'glass',-14);
-mus('warm',2.75,7.05,{prog:['F','C'],bpm:96,db:1});cue(2.70,'fire',-7,{end:13.2});cue(3.40,'whip2',0);cue(3.55,'pour',0);cue(4.30,'plate',-4);cue(4.64,'whip2',2);cue(4.74,'laughs',-3,{end:5.5});cue(5.54,'whip2',1);cue(5.98,'whooshmid',1);cue(6.35,'etoile',-4);
-mus('drone',7.0,13.28,{f:44,db:3});cue(7.02,'whooshlong',2);cue(8.10,'heart',0);cue(8.52,'strain',-9);cue(8.60,'heart',1);cue(9.18,'boomfar',0);cue(9.25,'heart',2);cue(10.08,'whooshmid',2);cue(10.35,'whooshlong',1);[10.9,11.55,12.2,12.8].forEach((q,i)=>cue(q,'heart',i));cue(12.35,'riser',-4,{end:13.30});cue(13.29,'HIT',-5);cue(13.55,'gong',-3);
-cue(14.28,'whip2',1);cue(EC,'thunder',4,{end:17});cue(EC,'boom',0);cue(14.3,'rain',0,{end:15.24});cue(14.86,'boomfar',0);cue(15.22,'whip2',2);[15.35,15.85,16.3].forEach(q=>cue(q,'heart',3));mus('drone',15.2,16.65,{f:41,db:5});cue(15.45,'riser',-1,{end:16.66});
-cue(16.64,'whooshlong',4);cue(16.66,'splash',0);mus('warm',16.7,27.0,{prog:['F','C','Dm','Bb'],bpm:112,db:-2});cue(16.66,'engine',-7,{end:18.5});cue(16.7,'water',-5,{end:30.3});cue(17.4,'splash',-6);cue(18.0,'splash',-7);cue(18.54,'whip2',1);cue(18.85,'etoile',-8);cue(20.22,'whooshmid',2);cue(20.42,'whooshlong',1);cue(21.22,'snap',-3);cue(21.60,'whip2',1);cue(21.95,'bell',-4);
-cue(22.98,'whooshmid',2);cue(23.90,'thud',2);cue(23.92,'splash',2);cue(24.15,'engine',0,{end:27.0});cue(24.3,'whooshlong',1);cue(25.40,'whip2',1);cue(25.9,'splash',-7);cue(26.6,'splash',-8);
-mus('drone',27.0,30.4,{f:49,db:3});cue(27.02,'whip2',0);cue(27.1,'wind',4,{end:33.1});cue(27.5,'whooshlong',4);cue(29.0,'gong',-5);
-cue(30.34,'boom',0);cue(30.36,'thunder',-3,{end:32});cue(30.40,'rain',2,{end:31.7});AN.forEach(q=>cue(q,'whooshmid',2));mus('drums',30.36,LEN,{bpm:132,db:0});cue(31.6,'riser',-2,{end:32.36});cue(32.34,'HIT',0);cue(32.36,'heart',4);cue(32.85,'heart',3);
+// the sounds of this chapter are in jumeau/son/c1.py
