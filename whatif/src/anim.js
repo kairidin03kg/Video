@@ -1,7 +1,7 @@
 // Poses for anyone built on Skeleton. Lengths are in units of the owner's own leg or arm, so one run fits man and giant.
-import {THREE,U,hex,Batch,pair,toon,sdfGeo} from './engine.js'; import {HD,GD,CS} from './cast.js';
+import {THREE,U,hex,Batch,pair,toon,sdfGeo} from './engine.js'; import {HD,GD,CS} from './cast.js'; import {PD} from './jumeau/dims.js';
 import {add,sub,mul,norm,cross,dot,len,mix,mixv,clamp,ss,rng,axis,euler,mv,mm,I3,mesh,cap,ell} from './geo.js'; import {mat4,pose} from './world.js';
-const K={h:{D:HD,A:HD.ua+HD.fa,L:HD.th+HD.sh,ah:.06,fx:.092,s:1},g:{D:GD,A:GD.ua+GD.fa,L:GD.th+GD.sh,ah:.134,fx:.43,s:GD.s}};
+const K={h:{D:HD,A:HD.ua+HD.fa,L:HD.th+HD.sh,ah:.06,fx:.092,s:1},p:{D:PD,A:PD.ua+PD.fa,L:PD.th+PD.sh,ah:.08,fx:.10,s:1},g:{D:GD,A:GD.ua+GD.fa,L:GD.th+GD.sh,ah:.134,fx:.43,s:GD.s}};
 const REST={w:[.15,-.95,.09],f:[.12,-1,.14],a:[-.15,.12,1],curl:[.42,.46,.52,.58,.35]};
 export const FIST=[1.35,1.4,1.4,1.4,1.0];
 // o: p ground point, R0 whole-body turn, yaw, hk hip height, lean, twist, head [yaw,pitch,roll], lL/lR leg [z,y,pitch,x], aL/aR arm
@@ -12,7 +12,7 @@ export function body(act,kind,o){const k=K[kind],D=k.D,sk=act.sk,R0=o.R0?mm(o.R0
   for(const s of['L','R']){const m=s==='L'?1:-1,l=o['l'+s]||[s==='L'?.03:-.04,0,0];pre['leg'+s]={ankle:Lo([m*(k.fx+(l[3]||0)*k.L),k.ah+l[1]*k.L,l[0]*k.L]),R:mm(R0,euler(m*.16,(l[2]||0)*(kind==='g'?.45:1))),pole:Di([m*(.12+(l[4]||0)),0,1])};
     const a=o['a'+s]||REST;if(a.world){pre['arm'+s]={...a.world,curl:a.curl||[.15,.12,.12,.15,.1]};continue}
     const C=sk.B.chest.R,f=norm(a.f),sh=sk.o['uarm'+s],W=sk.at('chest',add(sh,[m*a.w[0]*k.A,a.w[1]*k.A,a.w[2]*k.A]));const mr=v=>mv(C,[m*v[0],v[1],v[2]]);pre['arm'+s]={wrist:W,f:mr(f),a:mr(a.a),pole:mr(a.pole||[.35,-.1,-1]),curl:a.curl||REST.curl}}
-  sk.solve(pre);if(kind==='h'){let again=0;for(const s of['L','R']){if((o['a'+s]||REST).world)continue;const A=pre['arm'+s],d=mv(sk.B['farm'+s].R,sk.f[s].f);if(dot(d,A.f)<.93){A.f=norm(mixv(A.f,d,.72));again=1}}if(again)sk.solve(pre)}act._w=sk.warn;return{pre,Lo,Di,sk}}
+  sk.solve(pre);if(kind!=='g'){let again=0;for(const s of['L','R']){if((o['a'+s]||REST).world)continue;const A=pre['arm'+s],d=mv(sk.B['farm'+s].R,sk.f[s].f);if(dot(d,A.f)<.93){A.f=norm(mixv(A.f,d,.72));again=1}}if(again)sk.solve(pre)}act._w=sk.warn;return{pre,Lo,Di,sk}}
 // hero, optionally with the cup in the left hand
 export function heroAt(w,o){const h=w.hero;const r=body(h,'h',o);w.cup.visible=!!o.cup;
   if(o.cup){const sip=o.sip||0,mouth=h.sk.at('head',add(h.sk.o.head,[0,-.052,.219])),tl=sip*.62,cu=r.Di([0,Math.cos(tl),-Math.sin(tl)]);const cp=mixv(h.sk.at('chest',[.150,1.005,.262]),add(mouth,add(mul(cu,-.041*CS),r.Di([0,0,.040*CS]))),sip);
