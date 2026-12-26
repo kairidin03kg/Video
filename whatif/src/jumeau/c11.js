@@ -70,7 +70,7 @@ S('su',32.86,'maisonO','souperF',{dof:.85,focus:NET(.12),shake:[[31.7,.2]],cam:(
 // 13. but if she spoke, he would be silent; and he alone knew where you were
 S('taisait',34.62,'maisonO','souperF',{dof:.60,cam:(u)=>{const k=ss(.42,.60,u);return[[mix(-1.75,-1.62,E(u)),1.50,mix(-1.62,-1.50,u)],[mix(-.80,-1.05,k),1.47,mix(-1.95,-.78,k)],mix(37,41,u),mix(-.06,.05,k)]},
  go(t,l){LN();LJ();const k=ss(.12,.3,l)-ss(.5,.7,l);P('mere',{...stand(t),p:[-.78,0,-1.95],yaw:-.45,head:[0,.02,0],aR:{w:[-.06,mix(-.5,-.02,ss(.45,.8,l)),.30],f:[-.4,1,.2],a:[-.2,0,-1],pole:[.8,-.5,0],curl:G}},'grave',{open:.03*k});P('hugoR',{...stand(t),p:[-1.05,0,-.72],yaw:PI+.35,aL:DOWN,aR:DOWN},'calm',SMILE(ss(.8,1.2,l)))}});
-S('savait',37.08,'mer','nuitM',{dof:.12,bloom:.9,cam:(u)=>[[mix(-17,-9,E(u)),mix(4.2,7.0,E(u)),mix(46,36,E(u))],[mix(-1,.5,u),mix(13,15.5,E(u)),-10.5],mix(41,38,u),mix(.10,-.04,E(u))],
+S('savait',37.08,'mer','nuitM',{dof:.12,bloom:.9,cam:(u)=>[[mix(-17,-9,E(u)),mix(4.2,7.0,E(u)),mix(46,36,E(u))],[mix(-1,.5,u),mix(14,17.5,E(u)),-10.5],mix(41,38,u),mix(.10,-.04,E(u))],
  go(t,l){const o=[0,28.3,-10.5],a=mix(-1.2,.9,E(l/2.4));LUM('ll',o,3.4,'#ffe9b0',.95);RAY('b1',o,norm([sin(a),-.045,cos(a)]),200,.055,.75,'#ffe9b0');RAY('b2',o,norm([-sin(a),-.03,-cos(a)]),120,.055,.40,'#ffe9b0');P('toiN',{...stand(t),p:[1.2,1.45,.9],yaw:.15,aL:DOWN,aR:DOWN},'sad')}});
 // 14. so for ten years she asked the same question, and she waited for a mistake
 S('dixans',39.62,'maison','souper',{dof:.75,focus:NET(.15),cam:(u,l)=>CS(Math.min(4,Math.floor(l/.508))+0,l%.508,.508),go(t,l){const i=Math.min(4,Math.floor(l/.508));chaises();SOIR(t,l,i,{f:i>2?'calme':'parle'})}});
