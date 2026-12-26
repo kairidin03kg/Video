@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><link rel=icon href="data:,"><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+const q=new URLSearchParams(location.search),W=+(q.get('w')||1920),H=Math.round(W*9/16),SS=+(q.get('ss')||1),MB=+(q.get('mb')||1),c=document.getElementById('c');
+try{const {Engine}=await import('./engine.js');const {overlay}=await import('./overlay.js');const {build,frame,DURATION,CUTS}=await import('./film.js');
+const E=new Engine(c,W,H,SS),S=await build(),out=Object.assign(document.createElement('canvas'),{width:W,height:H}),o=out.getContext('2d');window.DURATION=DURATION;window.CUTS=CUTS;
+const side=(t,s)=>{for(const k of CUTS)if((t<k)!==(s<k))return t;return s;};
+window.renderAt=t=>{const f=frame(S,t,W/H),n=f.mb?MB:1;if(n===1){E.render(f.scene,f.cam,f.L,t);o.drawImage(c,0,0);}else for(let i=0;i<n;i++){const s=side(t,Math.max(0,t+(i/n-.5)*.5/24)),h=frame(S,s,W/H);E.render(h.scene,h.cam,h.L,t);o.globalAlpha=1/(i+1);o.drawImage(c,0,0);}o.globalAlpha=1;overlay(o,t,W,H);return out.toDataURL('image/jpeg',.95).slice(23);};
+window.renderAt(0);window.ready=1;}catch(e){console.log('FATAL',e.stack);window.ready=1;window.bad=1;}
+</script>

@@ -1,0 +1,9 @@
+// node render.mjs stills|frames dir W ss mb  t1,t2..| fps from to   (frames skips finished files)
+import puppeteer from 'puppeteer-core';import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
+const[mode,dir,W,ss,mb,a,b,z]=process.argv.slice(2),ROOT=import.meta.dirname;fs.mkdirSync(dir,{recursive:true});
+const srv=http.createServer((q,r)=>fs.readFile(path.join(ROOT,q.url.split('?')[0]),(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':/\.js$/.test(q.url.split('?')[0])?'text/javascript':/woff2/.test(q.url)?'font/woff2':'text/html'});r.end(d);})).listen(0,'127.0.0.1');await new Promise(r=>srv.once('listening',r));
+const br=await puppeteer.launch({executablePath:process.env.CHROME,headless:true,protocolTimeout:600000}),pg=await br.newPage();pg.on('console',m=>/GPU stall/.test(m.text())||console.log(m.text()));pg.on('pageerror',e=>console.log('ERR',e.message));
+await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&ss=${ss}&mb=${mb}`,{timeout:600000});await pg.waitForFunction('window.ready',{timeout:600000});if(await pg.evaluate('window.bad'))process.exit(1);
+const J=[];if(mode==='stills'){const cuts=a==='mid'||a==='two'?await pg.evaluate('[0,...CUTS,DURATION]'):0;(cuts?cuts.slice(0,-1).flatMap((c,i)=>(a==='two'?[.12,.88]:[.6]).map(f=>c+(cuts[i+1]-c)*f)):a.split(',').map(Number)).forEach((t,i)=>J.push([t,`${dir}/${String(i).padStart(3,'0')}.jpg`]));}
+else{const n=Math.min(+z,Math.round(await pg.evaluate('DURATION')*+a));for(let i=+b;i<n;i++)J.push([i/+a,`${dir}/${String(i).padStart(5,'0')}.jpg`]);}
+const s=Date.now();for(const[t,f]of J){if(fs.existsSync(f)&&mode==='frames')continue;fs.writeFileSync(f+'.tmp',Buffer.from(await pg.evaluate(t=>window.renderAt(t),t),'base64'));fs.renameSync(f+'.tmp',f);}console.log(J.length,'frames',(Date.now()-s)/1000,'s');await br.close();srv.close();

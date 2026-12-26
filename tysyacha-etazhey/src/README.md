@@ -1,0 +1,1 @@
+Движок: AgentCut1/agentcut-kits, channel-cartoon-copy (engine.js, ball.js изменены/использованы). Шрифты Russo One и Caveat: SIL OFL. Рендер: npm i; CHROME=... node render.mjs frames fr 1920 1.35 3 24 0 1511
