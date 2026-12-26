@@ -74,7 +74,7 @@ export function barbe(A,sk,k,r=.225){const h=sk.o.head,rg=rng(3),pr=[],col=H('#2
 // ---------------------------------------------------------------- the twins: a ball for a head on the body of a man. age 0: twenty years old, 1: some years on the rock, 2: ten years
 export const HV={...HD,shX:.255,hipX:.092};
 export function jumeau(v){const g=v.age||0,D=g===2?HV:{...HD,shX:g?.212:HD.shX},sk=new Skeleton(D),A=new Actor(sk),f=[1,1.2,1.6][g],nk=[1,1.1,1.42][g];hands(A,sk,LAV);
-  if(!v.veste||v.sl){torse(A,sk,LAV,f,v.sl||0);debardeur(A,sk,'#b8443a',f,g)}else for(const s of['L','R'])piece(A,[cap('farm'+s,mixv(sk.o['farm'+s],sk.o['hand'+s],.7),sk.o['hand'+s],.026,.0225)],{cell:.0055,color:()=>LAV},{pat:25,lw:.005,cr:0});
+  if(!v.veste||v.sl){torse(A,sk,LAV,f,v.sl||0);debardeur(A,sk,v.deb||'#b8443a',f,g)}else for(const s of['L','R'])piece(A,[cap('farm'+s,mixv(sk.o['farm'+s],sk.o['hand'+s],.7),sk.o['hand'+s],.026,.0225)],{cell:.0055,color:()=>LAV},{pat:25,lw:.005,cr:0});
   piece(A,[cap('neck',[0,D.neckY-.05,-.008],[0,D.neckY+.13,0],.056*nk,.052*nk),...two((s,m)=>[cap('neck',[m*.050*nk,D.neckY+.085,-.012],[m*.014,D.neckY-.040,.046*nk],.014,.010)])],{k:.0085,cell:.0056,wk:.028,color:()=>LAV},{pat:25,lw:.0050,ca:26,cb:40});
   legs(A,sk,g===2?{col:'#3f4a63',hem:.27,torn:1,feet:'bare',fold:.008,r:1.14}:g===1?{col:'#3f4a63',hem:.20,torn:1,feet:'bare',r:1.05}:{col:'#3f4a63',hem:.085,shoe:'#d9d0be',sole:'#ece5d6'});
   if(v.veste)veste(A,sk,v.veste,v.sl?{sl:v.sl,hem:v.hem,arm:1.12,cut:(x,y,z)=>{const t=armD(sk,x,y,z),e=.030*n3(Math.atan2(z,y)*5,x>0?2:9,1);return Math.max(Math.abs(x)>D.shX&&y>.75?t-v.sl-e:-1,v.hem+.05*n3(Math.atan2(z,x)*5,4,2)-y)}}:{});
