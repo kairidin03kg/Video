@@ -30,7 +30,13 @@ export const box=(bone,c,h,rd,M)=>({t:'box',bone,c,h,rd,M});
 export function field(prims,k,grow=0,cut){return(x,y,z)=>{let s=0,m=1e9;const d=[];for(const q of prims){const v=prim(q,x,y,z);d.push(v);if(v<m)m=v}
   if(k>0){for(const v of d){const e=(m-v)/k;if(e>-12)s+=Math.exp(e)}m-=k*Math.log(s)}m-=grow;return cut?cut(x,y,z,m):m}}
 // surface nets
-export function mesh(prims,{k=.012,grow=0,cut,cell=.008,wk=.018,pad=.05,color=()=>[1,1,1]}={}){
+// a person is sculpted once: the server of page.js keeps the result under the version of the source files (?mc=) and the order of the pieces
+const MCV=typeof location!=='undefined'&&new URLSearchParams(location.search).get('mc');
+export const MC={n:null,i:0};
+export function mesh(prims,o={}){if(!MCV||!MC.n)return mesh_(prims,o);let h=5381;for(const c of JSON.stringify([prims,o.k,o.cell,o.pad,o.grow]))h=(h*33^c.charCodeAt(0))>>>0;const url=`/meshcache/${MCV}/${MC.n}-${MC.i++}-${h.toString(36)}`;
+  try{const x=new XMLHttpRequest();x.open('GET',url,false);x.overrideMimeType('text/plain; charset=x-user-defined');x.send();if(x.status===200){const s=x.responseText,b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const d=new DataView(b.buffer),L=d.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+L)));let q=4+L;const N=H.N,f=n=>{const r=new Float32Array(b.buffer.slice(q,q+n*4));q+=n*4;return r},pos=f(N*3),nor=f(N*3),ww=f(N*4),col=f(N*3),idx=new Uint32Array(b.buffer.slice(q,q+H.I*4));q+=H.I*4;return{pos,nor,idx,bones:H.bones,wi:b.slice(q,q+N*4),ww,col,rigid:false}}}catch(e){}
+  const m=mesh_(prims,o),head=new TextEncoder().encode(JSON.stringify({N:m.pos.length/3,I:m.idx.length,bones:m.bones})),l=new Uint8Array(4);new DataView(l.buffer).setUint32(0,head.length,true);fetch(url,{method:'POST',body:new Blob([l,head,m.pos,m.nor,m.ww,m.col,m.idx,m.wi])}).catch(()=>{});return m}
+function mesh_(prims,{k=.012,grow=0,cut,cell=.008,wk=.018,pad=.05,color=()=>[1,1,1]}={}){
   const f=field(prims,k,grow,cut),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
   for(const q of prims){const ps=q.t==='cap'?[[q.a,q.ra],[q.b,q.rb]]:[[q.c,q.t==='ell'?Math.max(...q.r):len(q.h)]];
     for(const[p,r]of ps)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]-r-grow);hi[i]=Math.max(hi[i],p[i]+r+grow)}}

@@ -41,7 +41,7 @@ if(JUM){const Q=(n,S,v)=>CAST[n]={S,v,mk:gens,gens:1},RO='#c2483f',BL='#46719f';
  Q('juge',1.02,{cell:0,w:1.0,jaw:1.0,chin:1.05,nose:1.12,nw:1.05,skin:'#dcae90',hair:'meche',seed:4,hc:'#c4c0c4',hc2:'#dad6d8',browC:'#a8a2a8',iris:'#5f7f98',age:1,brow:.040,habit:HABITS.robe,bas:{col:'#23222c',shoe:'#1f1a24'}});
  Q('champ',1.04,{cell:1,w:1.0,jaw:1.06,chin:1.05,nose:1.0,skin:'#c98f6c',hair:'ras',hc:'#33291f',iris:'#5f7f98',age:.3,brow:.040,habit:HABITS.pullC('#27406a'),bas:{col:'#27406a',shoe:'#1f2a3a'}});
  Q('gardien',1.05,{cell:3,w:1.02,jaw:1.08,chin:1.1,nose:1.0,skin:'#a8744f',hair:'ras',hc:'#1f1a1e',iris:'#4a3428',age:.5,brow:.044,habit:HABITS.uniforme('#8fa3b8','#8fa3b8'),bas:{col:'#33405a',shoe:'#1f1a24'}})}
-function person(n){if(!act[n]){const c=CAST[n];if(c.v.coat)c.v.shirt=c.v.coat;const a=c.mk?c.mk(c.v):hero(c.v);a.S=c.S;a.n=n;a.g.scale.setScalar(c.S);act[n]=a;w.heroG.add(a.g);if(POST)sharp(a.g)}return act[n]}
+function person(n){if(!act[n]){const c=CAST[n];if(c.v.coat)c.v.shirt=c.v.coat;M.MC.n=n;M.MC.i=0;const a=c.mk?c.mk(c.v):hero(c.v);M.MC.n=null;a.S=c.S;a.n=n;a.g.scale.setScalar(c.S);act[n]=a;w.heroG.add(a.g);if(POST)sharp(a.g)}return act[n]}
 // put somebody somewhere. o is a pose from anim.js, p in metres; fc is a face name or face numbers
 export function put(n,o,fc){const a=person(n),q={...o};if(q.p)q.p=mul(q.p,1/a.S);for(const s of['aL','aR'])if(q[s]?.world)q[s]={world:{...q[s].world,wrist:mul(q[s].world.wrist,1/a.S)},curl:q[s].curl};A.body(a,a.kind||'h',q);if(q.grip)for(const s in q.grip)a.sk.fingers(s,q.grip[s]);a.update();a.g.visible=true;a.pose=q;if(fc)face(a,fc);return a}
 export const at=(a,b,p)=>mul(a.sk.at(b,p),a.S),head=a=>mul(a.sk.B.head.p,a.S);
