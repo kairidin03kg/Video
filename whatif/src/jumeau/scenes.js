@@ -60,3 +60,20 @@ export const mouettes=(t,c,n=4,r=6,s=1.2)=>{for(let i=0;i<n;i++){const a=t*.5+i*
 export const SURTETE=(n,mk,g,o,R=[0,0,0],k=1)=>{const h=g.parts.h;h.updateMatrix();const q=prop(n,mk,1),m=new THREE.Matrix4().multiplyMatrices(g.matrix,h.matrix);m.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(R[1],R[0],R[2],'YXZ')).setPosition(...o));m.multiply(new THREE.Matrix4().makeScale(k,k,k));q.matrixAutoUpdate=false;q.matrix.copy(m);return q};
 // the kiss on the forehead. p = her feet, yaw = where she looks, k = 0..1
 export const BISOU=(t,n,p,yaw,k,o={})=>{const s=SC(n),d=[sin(yaw),0,cos(yaw)],e=o.d??.50;P('mere',{...stand(t),p,yaw,lean:.0,head:[0,o.hm??-.04*k,0],aL:{w:[.02,-.52,.18],f:[-.8,-.3,.4],a:[-.2,.4,.8],pole:[.8,-.4,-.3],curl:G.map(v=>v*.4)},aR:{w:[.02,-.52,.18],f:[-.8,-.3,.4],a:[-.2,.4,.8],pole:[.8,-.4,-.3],curl:G.map(v=>v*.4)},...o.m},o.fm||['sourire','doux',k],{lid:mix(.3,.95,k),...o.xm});return P(n,{...stand(t),p:add(p,mul(d,e*s+.30*(1-k))),yaw:yaw+PI,lean:mix(.02,o.lean??.14,k),head:[0,mix(0,o.hd??.10,k),0],aL:{w:[mix(.1,-.02,k),mix(-.6,-.10,k),mix(.2,.44,k)],f:[-.1,.2,1],a:[0,1,0],pole:[.8,-.7,0],curl:OUV},aR:{w:[mix(.1,-.02,k),mix(-.6,-.10,k),mix(.2,.44,k)],f:[-.1,.2,1],a:[0,1,0],pole:[.8,-.7,0],curl:OUV},...o.q},o.f||'happy',o.x)};
+// the smile of the hook, always the same: k = 0..1
+export const SMILE=(k=1)=>({lid:mix(.12,.36,k),in:mix(0,-.05,k),up:mix(0,.01,k),m:mix(.08,.185,k),bend:.075*k,ly:.02});
+// a sheet of paper held in both hands at the height of the chest (or nearer the eyes)
+export const LIT=(a,mk,n='li',s=1,d=[0,.10,.02],roll=0)=>{const h=add(mixv(palm(a,'L'),palm(a,'R'),.5),d),R=a.sk?.B?.head?.p||add(h,[0,.3,-.5]);return FEUILLE(n,mk,h,[2*h[0]-0+(R[0]-h[0]),R[1]+.05,R[2]],s,roll)};
+export const FURCH=(a,R,o=[0,0,0],k=1.75,n='fo')=>{const h=palm(a,'R',.060,.02);return PR(n,S_.fourchette,add(h,o),R,k)};
+// the round room of the lighthouse: door leaf turned by a (0 = shut), blanket, stove; a jet of water through the door
+export const PHI=(t,a=0,k=1,o={})=>{PR('po',S_.porteP,[-.56,0,2.62],euler(-a));if(o.couv!==0)PR('couv',S_.couverture9,o.cp||[-1.75,.50,-.1],o.cr||null,o.cs||1);POELE(t,k)};
+export const JET=(t,n,p,yaw,pitch,s=1)=>PR('jet'+n,S_.jet9,p,euler(yaw,pitch,t*7+n),[s,s,s*(1+.25*sin(t*31+n))]);
+// the current: white lines along x, v metres a second; CRL = thick ones for the views from high up
+export const CR=(t,z=60,v=6,x0=0,n='',s=1)=>PR('cour'+n,S_.courant9,[x0+((((t*v)%30)+30)%30)-15,.035,z],null,[s,1,1]);
+export const CRL=(x,z=60,n='')=>PR('courL'+n,S_.courantL,[(((x%30)+30)%30)-15,.05,z],null,1);
+export const ECUME=(r=11.6)=>U.uFoam.value.set(0,-10.5,r,0);
+// a splash where somebody dives in at time T0
+export const PLOUF=(T0,p,s=1)=>[{k:'puff',t:T0,p,n:44,r:1.4*s,r0:.3,s:.13*s,h:1.5*s,life:.8,seed:3},{k:'drop',t:T0,p:add(p,[0,.1,0]),n:36,v:2.4*s,up:4.2*s,r0:.2,s:.030,life:.9,seed:5}];
+// he dives from a to b; j = 0..1
+export const SAUT=(n,j,a,b,h=1.05,fc='angry')=>{const p=mixv(a,b,j);p[1]=mix(a[1],b[1],j)+h*sin(PI*j)*(1-.2*j);const y=REG(a,b);return float(n,p,euler(y,mix(.9,2.45,j)),{hk:.98,lL:[.02,0,-.4],lR:[-.02,0,-.4],aL:{w:[-.10,.90,.16],f:[0,1,.1],a:[-1,0,0],pole:[1,0,-.2],curl:OUV},aR:{w:[-.10,.90,.16],f:[0,1,.1],a:[-1,0,0],pole:[1,0,-.2],curl:OUV},head:[0,-.2,0]},fc)};
+export const GRIMPE=(n,t,k,o={},fc,x)=>{const q=S_.marche(k),f=Math.floor(k),e=k-f;return P(n,{...stand(t),p:[q.p[0],(f+ss(.25,.85,e))*S_.HM,q.p[2]],yaw:q.yaw,hk:.90,lean:.30,lL:[.12*sin(k*PI),.12*Math.max(0,sin(k*PI)),.2],lR:[-.12*sin(k*PI),.12*Math.max(0,-sin(k*PI)),.2],...o},fc,x)};

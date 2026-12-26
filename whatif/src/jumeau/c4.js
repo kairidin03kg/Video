@@ -1,0 +1,90 @@
+// The first night. The sea knocks like a lorry. A laser on a rig. A sheet of paper folded in four: twelve lines, all ticked. He forgot one.
+import {w,W,A,M,U,S_,prop,fx,rain,talk,E,K,T,LEN,P,PR,LUM,RAY,lampe,ECLAIR,way,path,add,sub,mul,norm,mix,mixv,clamp,ss,euler,G,br,DOWN,PI,H2,out,back,setMood,MOOD,moodMix,punch,stand,palm,at,S,NET,OUV,LAP,POING,DOIGT,MONTRE,JOIE,TIENS,POCHE,FROID,TBL,bateau,gerbe,VB,eclat,tete,CHIEN,COURT,MARCHE,SC,PY,QY,PH,GAL,sin,cos,REG,FEUILLE,LIT,FURCH,ASSIS,HIP,LAMPES,HALOS,famille,chaises,vapeur,TAB,PLACES,yT,zT,VAGUE,POELE,SMILE,float,TUMBLE,FALL} from './scenes.js';
+const FO=()=>U.uFoam.value.set(0,-10.5,13,0);
+// the round room: door leaf turned by a (0 = shut), blanket, stove
+const PHI=(t,a=0,k=1,o={})=>{PR('po',S_.porteP,[-.56,0,2.62],euler(-a));if(!o.nu)PR('couv',S_.couverture9,[-1.75,.50,-.1],null);POELE(t,k)};
+const JET=(t,n,p,yaw,pitch,s=1)=>PR('jet'+n,S_.jet9,p,euler(yaw,pitch,t*7+n),[s,s,s*(1+.25*sin(t*31+n))]);
+// 1. night, storm, the tower in the middle of it
+S('nuit',1.34,'mer','tempete',{dof:.12,vig:.2,eclat:eclat(.35,.2),shakeC:.5,shake:[[.95,1.1]],cam:(u)=>[[mix(-20,-11,E(u)),mix(2.2,5.5,E(u)),mix(13,10,E(u))],[mix(1,.3,u),mix(9,6,E(u)),-10.5],mix(20,24,u),mix(-.18,.08,E(u))],
+ go(t,l){FO();ECLAIR(t,[.10],1);const k=ss(0,.95,l);VAGUE([4,-.6,mix(-40,-21,k)],.15,[10,mix(9,15,k),10]);rain(t,[-10,6,6],{n:420,wind:[6,.8]});LUM('fen',[1.0,6.9,-7.2],.9,'#ffb868',.7);if(l>.9)fx(t,[{k:'puff',t:.92,p:[1,6,-9],n:130,r:9,r0:3,s:.8,h:6,d:[0,3,5],life:1.4,seed:4}])}});
+// 2. inside: three polite knocks. You go and listen
+S('porte',2.68,'phareI','phareN',{dof:.5,vig:.24,shake:[[1.72,.35],[1.98,.35],[2.24,.4]],cam:(u)=>[[mix(-.9,.25,E(u)),mix(1.05,1.30,u),mix(-1.5,.35,E(u))],[mix(.1,.05,u),mix(1.15,1.18,u),2.6],mix(20,29,E(u)),mix(.10,-.04,E(u))],
+ go(t,l){const kn=[1.72,1.98,2.24].reduce((a,q)=>a+(t>q?Math.exp(-(t-q)*14):0),0);PHI(t,.012*kn);P('toiB',{...stand(t),p:[1.05,0,mix(.9,1.1,ss(.4,1.2,l))],yaw:-.45,lean:.05,aL:FROID(t),aR:FROID(t+.1),head:[-.15,0,0]},'puzzled');for(const q of[1.72,1.98,2.24])if(t>q)fx(t,[{k:'puff',t:q,p:[0,1.3,2.5],n:10,r:.5,r0:.4,s:.04,h:.3,life:.5,seed:q*10|0}])}});
+// 3. not like a neighbour: an ear on the wood
+S('voisin',3.86,'phareI','phareN',{dof:.8,vig:.22,focus:NET(.2),cam:(u)=>[[mix(1.15,.95,u),mix(1.52,1.45,u),mix(1.05,1.25,E(u))],[-.05,1.40,2.12],mix(34,42,punch(u)),mix(.06,-.05,E(u))],
+ go(t,l){PHI(t);P('toiB',{...stand(t),p:[.0,0,1.98],yaw:mix(.2,1.15,ss(0,.35,l)),lean:.06,roll:.05,head:[.25,-.02,-.16*ss(.1,.4,l)],aL:{w:[.18,.10,.34],f:[.2,1,.1],a:[1,0,.2],pole:[.8,-.5,0],curl:OUV},aR:{w:[.05,.06,.26],f:[-.5,.8,.1],a:[0,.3,-1],pole:[.8,-.6,0],curl:OUV}},l>.45?'calm':'puzzled',{lx:.35*ss(.3,.5,l)})}});
+// 4. like a lorry
+const CO=4.06;
+S('camion',4.96,'phareI','phareN',{dof:.35,vig:.2,shake:[[CO,2.0],[CO+.16,1.1]],shakeC:.5,eclat:(t,l)=>t>CO&&t<CO+.22?[.86,.95,1,.75*(1-(t-CO)/.22)]:null,cam:(u,l)=>[[mix(-1.5,-1.0,u),mix(1.35,1.05,E(u)),mix(-1.9,-1.35,E(u))],[mix(.15,.25,u),mix(1.25,1.0,u),mix(2.0,1.2,E(u))],mix(17,20,u),mix(.04,-.20,E(u))],
+ go(t,l){const e=t-CO,h=e>0;PHI(t,h?-.0+.55*ss(0,.05,e)-.35*ss(.12,.5,e)+.05*sin(e*30)*Math.exp(-e*5):0);if(!h)P('toiB',{...stand(t),p:[0,0,1.98],yaw:1.15,head:[.25,0,-.16],aL:{w:[.18,.10,.34],f:[.2,1,.1],a:[1,0,.2],curl:OUV}},'calm');else{const q=Math.min(1,e/.62),p=[mix(.0,.35,q),.95+.75*sin(PI*Math.min(1,q))*.9-.25*q,mix(1.75,-1.3,out(q*1.6)/.8*.95)];float('toiB',p,euler(.2,-.9-1.3*q,.25*q),TUMBLE(t*2),'scared');for(let i=0;i<5;i++)JET(t,i,[-.45+.24*i,.35+.42*((i*2)%4),2.45],PI+.12*(i-2)+PI,-.05*i,mix(.4,2.0,ss(0,.12,e))*(1-.5*ss(.4,.9,e)));
+  fx(t,[{k:'puff',t:CO,p:[0,1.0,2.3],n:120,r:2.2,r0:.4,s:.22,h:1.5,d:[0,.6,-3.6],life:.9,seed:3},{k:'drop',t:CO,p:[0,1.2,2.3],n:70,v:4,up:2.4,d:[0,.4,-5],r0:.5,s:.028,life:.9,seed:5},{k:'plate',t:CO,p:[0,1.2,2.4],n:12,v:3,up:2.5,d:[0,.4,-4],r0:.4,s:.08,life:1,seed:9}])}}});
+// 5. for centuries the sailors told of it (the father tells it best)
+const TAV=(t,o)=>{LAMPES(.9);HALOS();famille(t,{mere:0,hugo:0,cuil:0,...o});vapeur(t,.6)};
+S('siecles',6.16,'maison','souper',{dof:.65,cam:(u)=>[[mix(1.7,1.05,E(u)),mix(1.05,1.32,E(u)),mix(-1.35,-1.75,E(u))],[-.02,mix(1.22,1.30,u),-2.35],mix(30,38,punch(u)),mix(-.10,.05,E(u))],
+ go(t,l){const k=back(clamp((l-.15)/.4));TAV(t,{soeur:0,inconnu:0,pere:{f:'choc',q:{lean:-.05,head:[-.15,-.12-.03*sin(t*9),0],aL:{w:[.34,mix(-.1,.42,k),.34],f:[0,1,.2],a:[-.8,0,.5],pole:[1,-.4,0],curl:OUV},aR:{w:[.34,mix(-.1,.42,k),.34],f:[0,1,.2],a:[-.8,0,.5],pole:[1,-.4,0],curl:OUV}}}})}});
+// ... of waves like houses: a boat goes up the wall of water
+S('recit',9.10,'merX','tempete',{dof:.12,vig:.2,shakeC:.6,cam:(u,l)=>[[90+mix(-17,-13,E(u)),mix(2.4,7,E(u)),mix(9,6,E(u))],[90+mix(0,1,u),mix(3,14,E(u)),mix(-6,-14,E(u))],mix(19,21,u),mix(-.16,.12,E(u))],
+ go(t,l){const u=l/2.94,k=E(clamp(l/2.6));ECLAIR(t,[6.55,8.2],1);const wz=mix(-34,-15,k),h=mix(14,27,k);VAGUE([90,-1,wz],.0,[14,h,16]);const cz=mix(-4,-9,k),cy=mix(0,6.5,k*k);PR('canot',S_.canot,[91,cy,cz],euler(PI,-.12-.75*k,.12*sin(t*3)),2.2);fx(t,[{k:'puff',t:7.0,p:[91,cy*.4,cz+4],n:50,r:4,r0:1,s:.4,h:2,life:1.6,seed:2},{k:'puff',t:8.0,p:[91,cy*.8,cz+3],n:50,r:4,r0:1,s:.4,h:2,life:1.6,seed:4}]);rain(t,[82,6,2],{n:420,wind:[6,1]})}});
+// ... and nobody believed them
+S('croyait',10.66,'maison','souper',{dof:.6,cam:(u)=>[[mix(.10,1.0,E(u)),mix(1.42,1.36,u),mix(-1.15,-1.45,E(u))],[mix(1.2,2.7,E(u)),1.16,mix(-3.0,-2.6,u)],mix(27,33,u),mix(.10,-.06,E(u))],
+ go(t,l){const r=.05*sin(t*17);TAV(t,{pere:{f:'triste',q:{head:[0,.12,0]}},soeur:{f:'rire',q:{lean:-.10+r,head:[.1,-.12+r,0],aR:{w:[-.05,-.10,.34],f:[-1,.2,.1],a:[0,0,-1],pole:[.8,-.6,0],curl:OUV}}},inconnu:{f:'rire2',q:{lean:-.12-r,head:[0,-.12-r,0],aL:{...TBL(.05,.74),w:[.05,-.36+.06*Math.abs(sin(t*13)),.74]}}}})}});
+// 6. 1995. A rig, a laser, and this time the sea is measured
+const RIG=(t,x=0,z=-62)=>PR('rig',S_.plateforme9,[x,0,z],euler(.35),1);
+S('laser',12.22,'merX','tempete',{dof:.10,vig:.18,cam:(u)=>[[mix(34,14,E(u)),mix(4,12,E(u)),mix(8,-4,E(u))],[mix(-2,0,u),mix(26,28,E(u)),-58],mix(19,22,u),mix(.14,-.07,E(u))],
+ go(t,l){RIG(t);ECLAIR(t,[10.95],1);rain(t,[20,10,0],{n:420,wind:[6,1]});VAGUE([-30,-1,-95],.2,[20,12,16])}});
+S('mesure',14.00,'merX','tempete',{dof:.10,vig:.18,shake:[[13.10,.4],[13.75,1.2]],shakeC:.4,cam:(u)=>[[mix(20,24,u),mix(22,13,E(u)),mix(-24,-18,E(u))],[mix(6,2,u),mix(26,16,E(u)),-46],mix(20,18,u),mix(-.12,.10,E(u))],
+ go(t,l){RIG(t);const k=ss(.2,1.7,l),wz=mix(-96,-52,k),h=mix(12,26,k),L0=[6.0,26.4,-43.2];VAGUE([4,-1,wz-6],0,[16,h,16]);const b=ss(.35,.42,l);if(b>0){const y=mix(1,h*.8,ss(.9,1.7,l));RAY('las',L0,[0,-1,0],L0[1]-y,.060,1,'#ff3b2e');RAY('las2',[L0[0],y,L0[2]],[0,1,0],L0[1]-y,.045,1,'#ff5a4a');LUM('lp1',L0,1.4,'#ff5a4a',.9);LUM('lp2',[L0[0],y,L0[2]],1.8+.4*sin(t*40),'#ff5a4a',.9)}rain(t,[18,16,-24],{n:420,wind:[6,1]});if(l>1.35)fx(t,[{k:'puff',t:13.65,p:[4,20,-48],n:120,r:14,r0:4,s:1.2,h:8,d:[0,4,8],life:1.6,seed:8}])}});
+// almost twenty-six metres: eight floors
+S('immeuble',15.76,'rue9','jour9',{dof:.12,shakeC:.3,cam:(u)=>[[mix(-9,-6,u),mix(2.2,19,E(u)),mix(33,36,E(u))],[mix(2,3,u),mix(8,15,E(u)),2],mix(19,18,u),mix(.10,-.05,E(u))],
+ go(t,l){const k=E(clamp(l/1.35));VAGUE([15,-.5,mix(4,9,k)],-.55,[13,mix(3,26,k),14]);P('toiB',{...stand(t),p:[-1.6,0,24],yaw:PI-.5,head:[0,-.5*k,0],aL:DOWN,aR:DOWN},'wow')}});
+// 7. cold, fear, pockets
+S('froid',16.80,'phareI','phareN',{dof:.7,vig:.24,focus:NET(.2),cam:(u)=>[[mix(.95,.35,E(u)),mix(1.25,1.42,E(u)),mix(1.55,1.15,punch(u))],[0,1.38,-.45],mix(34,42,punch(u)),mix(-.10,.03,E(u))],
+ go(t,l){PHI(t);const j=.016*sin(t*60);P('toiB',{...stand(t),hk:.93,p:[j,0,-.45],yaw:.10,lean:.10,aL:FROID(t,1.3),aR:FROID(t+.06,1.3),head:[j*3,.08,0]},'worried',{r:0,open:.012*(1+sin(t*62)),m:.12});for(let i=0;i<3;i++){const u=((t*.9+i*.33)%1);LUM('ha'+i,[.05+.05*i,1.34+.10*u,-.02+.35*u],.05+.13*u,'#e8eef4',.35*(1-u))}}});
+S('peur',17.62,'phareI','phareN',{dof:.6,vig:.28,shake:[[17.02,1.1]],shakeC:.3,cam:(u)=>[[mix(-.75,-.35,E(u)),mix(1.75,1.60,u),mix(1.2,.75,punch(u))],[0,1.36,-.6],mix(28,38,punch(u)),mix(.16,-.08,E(u))],
+ go(t,l){const e=t-17.02;PHI(t,e>0?.10*Math.exp(-e*6):0);const k=e>0?ss(0,.10,e):0;P('toiB',{...stand(t),hk:mix(.93,.80,k),p:[0,.05*sin(PI*clamp(e/.25)),mix(-.45,-.75,k)],yaw:.10,lean:mix(.08,-.12,k),aL:k>.3?{w:[.10,.22,.34],f:[-.3,1,.1],a:[0,0,1],pole:[.9,-.3,0],curl:OUV}:FROID(t),aR:k>.3?{w:[.10,.22,.34],f:[-.3,1,.1],a:[0,0,1],pole:[.9,-.3,0],curl:OUV}:FROID(t),head:[0,-.05*k,0]},k>.3?'scared':'worried')}});
+S('poches',19.86,'phareI','phareN',{dof:.75,vig:.22,cam:(u)=>[[mix(1.05,.40,E(u)),mix(1.45,1.00,E(u)),mix(1.35,1.02,punch(u))],[.02,mix(1.28,.88,E(u)),-.40],mix(30,42,E(u)),mix(.10,-.05,E(u))],
+ go(t,l){PHI(t);const k=K(clamp((l-.55)/.4)),q=ss(1.35,1.65,l),p=o=>({w:[mix(.10,.05,k),mix(-.10,-.52,k)+.02*sin(t*14)*q,mix(.3,.22,k)],f:[-.3,mix(.2,-1,k),.2],a:[0,.2,-1],pole:[1,-.3,-.3],curl:POING.map(v=>v*.5)});P('toiB',{...stand(t),hk:.94,p:[0,0,-.45],yaw:.08,lean:.06,aL:p(),aR:p(),head:[0,mix(.05,.32,ss(1.2,1.6,l)),0]},q>.3?'puzzled':'worried')}});
+// 8. a sheet folded in four, and it opens
+S('feuille',21.74,'phareI','phareN',{dof:.8,vig:.22,cam:(u)=>[[mix(.92,.56,E(u)),mix(1.55,1.74,E(u)),mix(-.10,-.34,E(u))],[.02,mix(1.18,1.17,u),-.05],mix(32,37,E(u)),mix(-.12,.03,E(u))],
+ go(t,l){PHI(t);lampe(2,[.4,1.7,-.2],1.2);const o=ss(.75,1.25,l),h=(s)=>({w:[mix(-.06,.07,o)*1,mix(-.20,-.14,o),.42],f:[-.55,.55,.55],a:[-.3,-.2,1],pole:[.8,-.6,0],curl:[.5,.7,.8,.9,.4]});const a=P('toiB',{...stand(t),p:[0,0,-.45],yaw:0,lean:.02,aL:h(),aR:h(),head:[0,.30,0]},'puzzled');const c=add(mixv(palm(a,'L'),palm(a,'R'),.5),[0,.07,.03]);if(o<.5)PR('pl',S_.plie9,c,euler(PI+.2*(1-o),.95,.1),1.0+.3*o);else PR('li',S_.liste9,add(c,[0,.05,0]),euler(PI,.95,0),[mix(.55,1,ss(.5,1,o)),mix(.55,1,ss(.5,1,o)),1])}});
+// the list, big, in Hugo's hand
+const LI=(t,k=1)=>{lampe(0,[.35,1.6,1.2],1.8*k);PR('li',S_.liste9,[0,1.40,0],euler(.0,-.06,0),3.0)},yL=i=>1.40+.63-1.26*(.112+i*.068);
+const LIS=(n,to,cam,o={})=>S(n,to,'fond9','phareN',{dof:.25,vig:.24,cam,go(t,l){LI(t)},...o});
+LIS('ecriture',23.20,u=>[[mix(-.42,-.12,E(u)),mix(yL(4),yL(1.6),E(u)),mix(.85,.62,punch(u))],[mix(-.12,-.08,u),mix(yL(3),yL(1.5),E(u)),0],mix(38,42,u),mix(.10,-.03,E(u))]);
+// 9. one, his signature
+S('signature',24.86,'chambre9','pieceF',{dof:.6,cam:(u)=>[[mix(-.75,-.40,E(u)),mix(1.62,1.45,u),mix(-.55,-.72,E(u))],[mix(.12,.06,u),mix(1.36,1.32,u),-1.60],mix(27,33,E(u)),mix(-.10,.04,E(u))],
+ go(t,l){PR('ps',S_.psyche,[-.05,0,-1.75],euler(0),1);const n=Math.min(9,Math.floor(l*7.5));const g=PR('sg',S_.paraphe,[-.03,1.30,-1.700],null,1.9);g.children.forEach((c,i)=>c.visible=i<=n);const q=clamp(l*7.5/9),x=-.03+(-.15+q*.30)*1.9;P('hugo',{...stand(t),p:[.52,0,-1.05],yaw:PI+.45,lean:.06,aR:{w:[mix(-.02,.40,q),mix(.02,.06,.5+.5*sin(t*22)),.52],f:[0,.2,1],a:[0,-1,0],pole:[.9,-.4,0],curl:G},aL:HIP,head:[mix(.1,-.25,q),.06,0]},'grin')}});
+// two, his laugh. In the mirror it is you
+S('rire',26.36,'chambre9','pieceF',{dof:.55,focus:NET(.15),cam:(u)=>[[mix(-.95,.10,E(u)),mix(1.52,1.45,u),mix(.25,.02,punch(u))],[mix(.10,.0,u),1.38,-1.25],mix(28,36,punch(u)),mix(.10,-.05,E(u))],
+ go(t,l){const r=.035*sin(t*26),k=ss(.25,.4,l);PR('ps',S_.psyche,[0,0,-2.05],euler(0),1.05);const o=s=>({...stand(t),lean:-.10*k+r*k,head:[.05*s,-.14*k+r*k,.06*s*k],aL:{w:[.02,-.14,.30],f:[-.8,.4,.1],a:[0,.1,-1],pole:[.8,-.6,0],curl:OUV},aR:{w:[.02,-.14,.30],f:[-.8,.4,.1],a:[0,.1,-1],pole:[.8,-.6,0],curl:OUV}});P('hugo',{...o(1),p:[-.42,0,-1.05],yaw:.55},k>.3?'laugh':'calm');P('toi',{...o(-1),p:[.30,0,-1.90],yaw:-.12},k>.3?'laugh':'calm')}});
+// three, the way he holds his fork
+S('fourchette',28.80,'maison','souper',{dof:.7,cam:(u)=>[[mix(2.75,2.12,E(u)),mix(1.05,1.28,E(u)),mix(-1.75,-1.95,E(u))],[2.05,mix(1.12,1.18,u),-3.10],mix(33,42,punch(u)),mix(.12,-.04,E(u))],
+ go(t,l){const i=l<.62?0:l<1.18?1:2,ch=Math.exp(-((l-[0,.62,1.18][i])*9));LAMPES(.9);HALOS();famille(t,{mere:0,pere:0,soeur:0,inconnu:0,hugo:0});const q=[[[.02,.02,.44],[0,1,.2],[-1,0,.2],0],[[-.02,-.06,.46],[-1,.1,.2],[0,-1,0],1.5],[[.04,-.10,.48],[-.3,.35,.9],[0,1,-.2],-.7]][i];const a=P('hugo',ASSIS({p:[2.05,.10,-3.22],yaw:0,aL:TBL(.02,.78,-.30),aR:{w:add(q[0],[0,.05*ch,0]),f:q[1],a:q[2],pole:[.8,-.5,0],curl:G},lean:.05,head:[-.10,.12,[.10,-.12,.0][i]]}),['calm','puzzled','grin'][i]);FURCH(a,[euler(.2,.2,.1),euler(.2,1.2,1.4),euler(-.3,1.05,-.25)][i],[0,.0,.02],1.7)}});
+// 10. eleven, avoid the dog
+S('chien',30.70,'lande9','jour9',{dof:.40,shakeC:.2,shake:[[29.62,.5]],cam:(u,l)=>[[mix(-1.9,-1.2,E(u)),mix(.42,.62,u),mix(3.4,2.9,E(u))],[mix(.1,.35,u),mix(.75,.95,E(u)),mix(.2,.1,u)],mix(26,32,punch(u)),mix(-.12,.08,E(u))],
+ go(t,l){const g=ss(.45,.62,l),j=sin(PI*clamp((l-.60)/.32));CHIEN(t,[-.62,0,.85],.95,{jaw:.6*g*(.5+.5*sin(t*29)),crocs:g>.3,head:[.1,-.12*g+.03*sin(t*47)*g,0],tail:-.5*g});P('hugo',{...stand(t),hk:.88,p:[mix(.15,.75,ss(.6,.9,l)),.55*j,mix(.1,-.35,ss(.6,.9,l))],yaw:mix(-.2,-.75,g),lean:-.10*g,lL:[.2*g,.35*j,.2],lR:[-.1*g,.30*j,.1],aL:g>.4?{w:[.30,.36,.2],f:[.2,1,.1],a:[0,0,1],pole:[1,-.3,0],curl:OUV}:POCHE,aR:g>.4?{w:[.30,.36,.2],f:[.2,1,.1],a:[0,0,1],pole:[1,-.3,0],curl:OUV}:POCHE},g>.4?'scared':'calm')}});
+// 11. twelve, weep in the graveyard: he practises, he is pleased
+S('pleurer',32.80,'chambre9','pieceF',{dof:.6,focus:NET(.15),cam:(u)=>[[mix(.85,-.05,E(u)),mix(1.38,1.45,u),mix(.15,-.12,punch(u))],[mix(-.10,-.05,u),1.38,-1.25],mix(30,40,punch(u)),mix(-.10,.05,E(u))],
+ go(t,l){const k=ss(1.25,1.42,l),s=.02*sin(t*25)*(1-k);PR('ps',S_.psyche,[0,0,-2.05],euler(0),1.05);const o=q=>({...stand(t),lean:.10*(1-k),head:[.04*q,mix(.16,-.04,k)+s,.05*q*k],aL:k>.5?HIP:{w:[-.02,.20,.32],f:[-.3,.9,-.1],a:[0,0,-1],pole:[.9,-.4,0],curl:POING},aR:k>.5?DOIGT(.10,.40):{w:[.0,-.12,.28],f:[-.8,.4,.1],a:[0,.1,-1],pole:[.8,-.6,0],curl:OUV}});P('hugo',{...o(1),p:[.36,0,-1.05],yaw:-.50},k>.5?'grin':'cry');P('toi',{...o(-1),p:[-.34,0,-1.90],yaw:.10},k>.5?'grin':'cry')}});
+// 12. twelve lines, and every one is ticked: the ticks go by
+LIS('cochees',35.10,u=>[[mix(-.36,-.30,u),mix(yL(-.5),yL(11.3),E(u)),mix(.44,.50,u)],[mix(-.34,-.22,u),mix(yL(.2),yL(10.8),E(u)),0],mix(40,38,u),mix(-.14,.08,E(u))],{shakeC:.15});
+// 13. for months your brother practised being you
+S('entraine',36.70,'chambre9','pieceF',{dof:.55,focus:NET(.15),cam:(u)=>[[mix(-.75,.45,E(u)),mix(1.30,1.48,u),mix(.55,.15,E(u))],[mix(-.05,.05,u),1.32,-1.35],mix(26,33,punch(u)),mix(.12,-.05,E(u))],
+ go(t,l){PR('ps',S_.psyche,[0,0,-2.05],euler(0),1.05);const k=ss(.3,.6,l),o=()=>({...stand(t),aL:{w:[mix(.1,-.06,k),mix(-.5,-.02,k),.28],f:[-.5,.8,.1],a:[0,.2,-1],pole:[.9,-.4,0],curl:POING},aR:{w:[mix(.1,-.06,k),mix(-.5,-.02,k),.28],f:[-.5,.8,.1],a:[0,.2,-1],pole:[.9,-.4,0],curl:POING},head:[0,-.04*k,0]});P('hugoR',{...o(),p:[-.40,0,-1.0],yaw:.55},'calm',SMILE(k));P('toi',{...o(),p:[.30,0,-1.90],yaw:-.10},'calm',SMILE(k))}});
+// ... at night, over your bed
+S('nuitlit',38.24,'chambre9','nuitC',{dof:.45,vig:.30,cam:(u)=>[[mix(-.65,-.15,E(u)),mix(.92,1.12,u),mix(1.35,.95,E(u))],[mix(1.35,1.15,u),mix(.95,1.12,E(u)),-.95],mix(23,28,E(u)),mix(-.06,.04,E(u))],
+ go(t,l){const s=.012*sin(t*2.4);lampe(0,[0,1.8,-1.9],1.0);P('toi',{hk:.10,p:[1.55,.44,-.35],yaw:0,lean:-1.45,lL:[.0,0,-.0],lR:[0,0,0],aL:{w:[-.05,-.20,.18+s],f:[-1,0,.1],a:[0,0,-1],pole:[1,0,0],curl:G},aR:{w:[-.05,-.24,.18+s],f:[-1,0,.1],a:[0,0,-1],pole:[1,0,0],curl:G}},'yawn',{r:.02,m:.06});P('hugoR',{...stand(t),p:[.72,0,-1.05],yaw:1.25,lean:.20,head:[0,.22,.10],aL:DOWN,aR:DOWN},'calm',SMILE(ss(.4,1.0,l)))}});
+// 14. you read it ten times
+S('relis',39.70,'phareI','phareN',{dof:.8,vig:.26,focus:NET(.2),shake:[[39.05,.4]],cam:(u)=>[[mix(.62,.12,E(u)),mix(1.22,1.38,E(u)),mix(1.30,.92,punch(u))],[0,1.38,-.45],mix(36,45,punch(u)),mix(-.08,.03,E(u))],
+ go(t,l){PHI(t);lampe(2,[.1,1.0,.3],1.1);const e=((l*2.6)%1);const a=P('toiB',{...stand(t),p:[0,0,-.45],yaw:0,lean:.06,aL:{w:[.05,-.24,.46],f:[-.4,.6,.5],a:[-.3,-.2,1],pole:[.8,-.6,0],curl:G},aR:{w:[.05,-.24,.46],f:[-.4,.6,.5],a:[-.3,-.2,1],pole:[.8,-.6,0],curl:G},head:[mix(-.10,.10,e),mix(.18,.24,e),0]},'worried',{lx:mix(-.5,.5,e),ly:-.25});const c=add(mixv(palm(a,'L'),palm(a,'R'),.5),[0,.10,.0]);PR('li',S_.liste9,c,euler(PI,.45,0),1.0)}});
+// 15. all alone in the middle of the storm: from your face, through the wall, out to the tower in the waves
+S('seul',41.80,'mer','tempete',{dof:.10,vig:.24,shakeC:.35,shake:[[40.45,.9]],cam:(u)=>{const e=ss(0,1,u);return[[mix(2.2,30,e),mix(7.0,13,e),mix(-4.6,24,e)],[mix(.9,0,e),mix(6.95,11.5,e),mix(-7.6,-10.5,e)],mix(30,19,e),mix(.03,-.12,e)]},
+ go(t,l){FO();ECLAIR(t,[40.35,41.25],1);const k=ss(.0,.75,l);LUM('fen',[.95,6.95,-7.35],.85,'#ffb868',.85);VAGUE([-6,-1,mix(-40,-20,k)],.2,[12,18,13]);VAGUE;rain(t,[14,8,2],{n:460,wind:[6,1]});if(l>.7)fx(t,[{k:'puff',t:40.42,p:[-2,12,-12],n:150,r:12,r0:3,s:1.0,h:8,d:[2,4,6],life:1.6,seed:4}])}});
+// ... you begin to laugh
+S('ris',43.42,'phareI','phareN',{dof:.75,vig:.24,focus:NET(.2),cam:(u)=>[[mix(-.62,.18,E(u)),mix(1.52,1.40,E(u)),mix(1.20,.70,punch(u))],[0,1.40,-.45],mix(38,48,punch(u)),mix(.12,-.05,E(u))],
+ go(t,l){PHI(t);const k=ss(.25,.75,l),r=.045*sin(t*27)*k;const a=P('toiB',{...stand(t),p:[0,0,-.45],yaw:0,lean:-.10*k+r,aL:{w:[.12,-.30,.36],f:[-.3,.2,1],a:[0,1,0],pole:[.8,-.6,0],curl:G},aR:{w:[.0,-.16,.30],f:[-.8,.4,.1],a:[0,.1,-1],pole:[.8,-.6,0],curl:OUV},head:[0,mix(.12,-.16,k)+r,.10*k]},l<.3?'puzzled':l<.62?'smile':'laugh');PR('li',S_.liste9,add(palm(a,'L'),[.02,-.06,.06]),euler(.4,.6,.2),.95)}});
+// 16. he forgot a line: under the twelfth, blank paper
+LIS('oublie',44.96,u=>[[mix(.10,-.02,E(u)),mix(yL(9.2),yL(12.05),E(u)),mix(.70,.42,punch(u))],[mix(.0,-.04,u),mix(yL(10),yL(12.15),E(u)),0],mix(36,42,u),mix(.08,-.02,E(u))]);
+// one only
+S('seule',LEN,'phareI','phareN',{dof:.9,vig:.32,focus:NET(.2),cam:(u)=>[[mix(.16,-.02,E(u)),mix(1.42,1.45,u),mix(.62,.28,E(u))],[0,1.44,-.45],mix(44,54,E(u)),mix(.04,.0,u)],
+ go(t,l){PHI(t,0,.85);P('toiB',{...stand(t),p:[0,0,-.45],yaw:0,head:[0,mix(.10,-.02,ss(.1,.5,l)),0]},'calm',{...SMILE(ss(.35,.9,l)),lid:.24})}});

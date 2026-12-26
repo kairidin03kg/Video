@@ -20,3 +20,5 @@ export const billets9=P(B=>{const r=rng(4);for(let i=0;i<26;i++)I(B,Bx(.22,.003,
 export const herbe0=P(B=>{});
 // a hole in the trousers, the same scar in it on both; faces +z
 export const cicatrice9=P(B=>{I(B,Sp(16),'#ece8f2',S(T(0,0,0),.062,.070,.020),.006,26);I(B,Cy(.005,.005,.075,6),'#b8443a',T(0,0,.021,0,0,.55),.0015);for(let i=-1;i<2;i++)I(B,Cy(.0035,.0035,.030,5),'#b8443a',T(i*.017*-1,i*.021,.0215,0,0,.55+H2),.001)});
+// whiskers that stick out from under the blanket, and the tip of a nose
+export const moust9=P(B=>{I(B,Sp(14),'#4a4450',S(T(0,0,0),.075,.055,.05),.007);for(const s of[-1,1])for(let i=0;i<5;i++)I(B,Cy(.0022,.0030,.24,5),'#efe9e0',T(s*.13,-.02-.018*i,.03,s*.35,0,H2+s*(.12-.10*i)),0)});
