@@ -82,7 +82,7 @@ def _e(x,ms):e=(sosfiltfilt(_f,x,axis=0)[:_n]**2).mean(1).reshape(-1,_H).mean(1)
 _v=maximum_filter1d(_e(vo,60),260);_o=on[:_n:_H,0][:len(_v)]
 def under(x,duck,gap):
     x=x*10**(-on*duck/20);b=maximum_filter1d(_e(x,40),60);g=np.clip(_v*10**(-gap/20)/b,.05,1);g=1-(1-g)*np.clip(_o*3,0,1);g=np.interp(np.arange(N),np.arange(len(g))*_H+_H/2,uniform_filter1d(g,70))[:,None];m=sosfiltfilt(_f,x,axis=0);return x-m+m*g
-fr=under(fr,0,6);fx=under(fx,0,7.5);am=under(am,3,12);mu=under(mu*.60,5,16);mz=under(mz,4,14.5);bed=under(fr+fx+am+mu+mz,0,8.5);out=vo+bed
+fr=under(fr,0,6);fx=under(fx,0,7.5);am=under(am,3,12);mu=under(mu*.60,5,16);mz=under(mz,4,14.5);bed=under(fr+fx+am+mu+mz,2,9.5);out=vo+bed
 FE=.04 if __import__('os').environ.get('SEG') and CH_[-1]!=13 else .25
 for q in(out,bed):q[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];q[-int(FE*SR):]*=np.linspace(1,0,int(FE*SR))[:,None]
 import os
