@@ -97,3 +97,9 @@ const PAPI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror
 export const cadre=()=>{const B=new Batch(),G=new THREE.Group();for(const s of[-1,1]){I(B,Bx(.035,.555,.034),'#6b4a3c',T(s*.350,0,0),.006);I(B,Bx(.735,.035,.034),'#6b4a3c',T(0,s*.275,0),.006)}I(B,Bx(.69,.53,.012),'#4d352c',T(0,0,-.010),0);G.add(pair(B.geo()));if(PAPI){const p=tableau(.68,.524,(g,w,h)=>g.drawImage(PAPI,0,0,w,h),1300);p.position.z=.004;G.add(p)}return G};
 // the driver's door, hinged at its front edge
 export const portiere=P(B=>{const C='#2f6f7c';I(B,Bx(.06,1.24,1.18),'#3f7583',T(0,1.12,-.60),.014);for(const z of[-.03,-1.17])I(B,Bx(.05,.98,.06),'#3f7583',T(0,2.22,z),.010);I(B,Bx(.05,.06,1.18),'#3f7583',T(0,2.70,-.60),.010);I(B,Bx(.02,.90,1.0),'#4c5260',T(-.035,1.18,-.60),.006);I(B,Bx(.05,.05,.60),'#33363f',T(-.06,1.42,-.55),.006)});
+// leaves in the air, chalk dust on the fingers, a ball
+const feuille_=c=>()=>{const B=new Batch();I(B,Sp(7),c,S(T(0,0,0),.036,.0045,.021),.0022);I(B,Cy(.0022,.0022,.03,4),'#6a5a42',T(-.045,0,0,0,0,H2),0);return inst(B.geo(),64,toon,true)};
+export const feuilleI=feuille_('#8fa04e'),feuilleJ=feuille_('#cb9443');
+export const poudre=()=>{const B=new Batch();I(B,Sp(7),'#fbfaf6',T(0,0,0),0);return inst(B.geo(),40,toon,true)};
+export const ballon=P(B=>{I(B,Sp(24),'#b8493f',S(T(0,0,0),.115,.115,.115),.008);I(B,Tor(.1155,.010,30,6),'#f0e6d2',T(0,0,0,.4,0),0);I(B,Tor(.1155,.010,30,6),'#f0e6d2',T(0,0,0,H2,.5),0)});
+export const steto=P(B=>{I(B,Tor(.082,.006,26,6),'#2e3440',S(T(0,.0,.0,0,H2-.62),1,1.25,1),.002);I(B,Cy(.006,.006,.10,7),'#2e3440',T(0,-.108,.092),.002);I(B,Cy(.021,.021,.012,16),'#b4bac2',T(0,-.165,.096,0,H2),.003)});
