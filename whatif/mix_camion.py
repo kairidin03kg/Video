@@ -164,7 +164,7 @@ def son(n,t,db,end):
     elif n=='pas_cave':pasr(t,E,.52,'sol',db+2,0,.85,.3)
     elif n=='chanson':# the song Nina learned at school, hummed by a man of sixty-four
         x=cut('hum',.76)[:int((E-t)*SR)];put(fx,room(x/lev(x),.8,.12),t,db+2,.15,.5)
-    elif n=='souffle':e(t,'souB',db+1,0,.86*AGE);e(t+1.5,'souffle',db-3,0,.8)
+    elif n=='souffle':e(t,'souB',db+1,0,.86*AGE);k==10 and e(t+1.5,'souffle',db-3,0,.8)
     elif n=='coup':e(t,'cogne',db,0,.8,w=.2);e(t+.01,'fer',db-8,0,.5,w=.25);sub(t,db-6,90,45,.25)
     elif n=='pas_nus':
         q=[p for p in PI_[str(k)] if t-.05<=p[0]<=E and p[1][0]=='z']
@@ -219,11 +219,13 @@ MU={(1,'suspendu'):('Ice_and_Snow',6,-3,.8,2.0),(2,'tendre'):('Lovely_Piano_Song
 (8,'labeur2'):('Stunted_Adventure',50,-5,.2,.8),(8,'regard'):('Pond',0,-3,.6,2.2),(9,'attente'):('Go_On_Without_Me',86,-4,.8,.5),(9,'tendre2'):('Shining_Stars',38,-3,.1,.6),(9,'tension'):('The_Drama',20,-3.5,.2,1.5),(10,'labeur3'):('The_Range',0,-4,.4,.8),(10,'dernier'):('Emotional_Blockbuster_2',None,-1.5,.6,.05),
 (11,'reveil'):('Travelers_Notebook',60,-5,.8,.05),(11,'large2'):('Emotional_Blockbuster_2',95.5,-4,.4,.8),(12,'nina'):('Painting_Room',0,-3,.3,.8),(12,'calin'):('Romantic_Inspiration',43.6,-2,.05,1.6),(13,'chauffeur'):('Nostalgic_Piano',60,-4,.6,1.6),(13,'maison'):('Lovely_Piano_Song',55,-3.5,.2,1.6),
 (14,'annees'):('Shining_Stars',0,-4,.1,.6),(14,'arret2'):('Ice_and_Snow',6,-4,.5,1.0),(14,'vieux'):('Piano_Magic_Motive',0,-3,.1,.7),(14,'trois'):('Romantic_Inspiration',43.6,-1.5,.03,2.6)}
+def extra(c):
+    if c==7:z('Shining_Stars',58,41.6,LEN+.6,-4,.5,1.2,0)# "Tu croyais que ce bus pesait douze tonnes"
 def musique(kind,t,end):
     n,a,db,fi,fo=MU[(C_,kind)]
     if a is None:# the great return of the theme falls on "Les livres"
         if n not in MZ:MZ[n]=load(f'assets/sfx/musique/{n}.mp3')
-        m=np.sqrt((MZ[n][int(36*SR):int(46*SR)]**2).mean(1));k=int(.05*SR);g=m[:len(m)//k*k].reshape(-1,k).mean(1);j=int(np.argmax([g[i:i+6].mean()/(g[max(0,i-6):i].mean()+1e-6) if i>6 else 0 for i in range(len(g)-6)]));a=36+j*.05-(47.30-t);print('theme at',round(36+j*.05,2));z(n,a,t,end,db,fi,fo,0);return
+        m=np.sqrt((MZ[n][int(36*SR):int(46*SR)]**2).mean(1));k=int(.05*SR);g=m[:len(m)//k*k].reshape(-1,k).mean(1);j=int(np.argmax([g[i:i+6].mean()/(g[max(0,i-6):i].mean()+1e-6) if i>6 else 0 for i in range(len(g)-6)]));a=36+j*.05-(47.30-t);print('theme at',round(36+j*.05,2));z(n,a,t,47.28,db-1.5,fi,.02,0);z(n,a+47.28-t,47.28,end,db+3,.02,fo,0);return
     z(n,a,t,end,db,fi,fo,0 if fi>.35 else 1)
 # ---- the voice, one recording: only its level is touched
 V_,r=sf.read('camion/voice/film.wav');V_=V_.mean(1) if V_.ndim>1 else V_
