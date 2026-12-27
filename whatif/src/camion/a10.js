@@ -10,7 +10,7 @@ cue(T(1)+.1,'pas_nus',-9,{end:T(1)+1.1});cue(T(2)+.15,'dos_metal',-6);
 const FC=(a,b,dy=0,mm_=28)=>cam([0,[-.30,1.20+dy,2.55],[-.42,1.10+dy,-.1],mm_,0],[a,[-.34,1.18+dy,2.55-b],[-.44,1.10+dy,-.1],mm_+1,0]);
 // over her shoulder: his face, his bent legs, the metal behind him
 const F2=(a,b,dy=0,mm_=31)=>cam([0,[-2.20,1.22+dy,1.70],[-.42,.90+dy,-.02],mm_,0],[a,[-2.20+b,1.20+dy,1.70-b*.9],[-.42,.90+dy,-.02],mm_+1,0]);
-Q('j2',T(2)-.06,'rue',{dof:.25,cam:FC(1.2,.10,.06),go:(t,l)=>{R(60,{vide:p=>Math.abs(p[2])<.75&&p[0]<1.3&&p[0]>-1.2});const k=sm(l/1.15),x=mix(.62,XH(60),k),w_=l*5.2;const c=Math.sin(w_),d=1-k;DOSM('z60',60,l,{px:x,prise:sm((l-.6)/.5),dz:mix(.20,.135,k),yaw:-.35,lL:[.06,Math.max(0,c)*.07*d,0,.07+.10*c*d],lR:[.03,Math.max(0,-c)*.07*d,0,-.06-.10*c*d],po:{roll:.05*Math.sin(w_)*d}},ZF)}});
+Q('j2',T(2)-.06,'rue',{dof:.25,cam:FC(1.2,.10,.06),go:(t,l)=>{R(60,{vide:p=>Math.abs(p[2])<.75&&p[0]<1.3&&p[0]>-1.2});const k=sm(l/1.15),x=mix(.62,XH(60),k),w_=l*5.2;const c=Math.sin(w_),d=1-k;DOSM('z60',60,l,{px:x,prise:sm((l-.6)/.5),dz:mix(.20,.135,k),yaw:-.35,lL:[.06,0,0,.07],lR:[.03,0,0,.06],po:{roll:.05*Math.sin(w_)*d}},ZF)}});
 Q('j3',T(3)-.20,'rue',{dof:.4,cam:F2(3.6,.26,.08,30),go:(t,l)=>{R(60);const k=sm((l-.7)/.9);DOSM('z60',60,l,{bas:.55*k,head:[mix(-.15,-1.02,sm((l-1.2)/.7)),.08,0]},{...DOUX,lid:.40},{blink:K.clin(l,2.6)})}});
 // push
 cue(T(3)+.05,'effort',-5);cue(T(3)+1.7,'glisse',-10,{end:T(3)+2.3});cue(T(3)+.4,'metal_lent',-9,{end:T(4)-.4});
