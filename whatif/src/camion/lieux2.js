@@ -84,3 +84,7 @@ export const chezM=()=>maison({porte:0,table:0});
 export const tableM=P(B=>{I(B,Bx(2.1,.050,1.0),'#9a6f50',T(0,.725,0),.010);for(const a of[-.94,.94])for(const b of[-.40,.40])I(B,Bx(.075,.70,.075),'#855e44',T(a,.35,b),.009);I(B,Bx(1.5,.008,.72),'#dfe4dc',T(0,.754,0),.005);for(const s of[-1,1])I(B,Bx(1.5,.004,.03),'#6f93a8',T(0,.7595,s*.31),0)});
 export const chapeauF=P(B=>{I(B,new THREE.ConeGeometry(.075,.19,20),'#6d92a8',T(0,.095,0),.005);for(let i=0;i<3;i++)I(B,Tor(.060-.017*i,.0065,20,6),'#f0e6d2',T(0,.036+i*.045,0,0,H2),0);I(B,Sp(10),'#d8ac45',S(T(0,.195,0),.017,.017,.017),.003)});
 export const eclatI=()=>{const B=new Batch();I(B,Bx(1,.12,.7),'#cfe2ea',T(0,0,0),0,5);return inst(B.geo(),60,toon,false)};
+// a piece of a white chalk arrow on the road, one step long
+export const fleche=()=>{const B=new Batch();I(B,Bx(.16,.004,.30),'#efe9dc',T(0,0,0),0,5);return inst(B.geo(),40,toon,false)};
+// the brake pedal: wide steel, rubber ribs, an arm that goes up under the dashboard
+export const pedale=()=>{const B=new Batch();I(B,Bx(.36,.030,.17),'#b9c0ca',T(0,0,0),.008,5);for(let i=0;i<5;i++)I(B,Bx(.32,.012,.014),'#4a4f5c',T(0,.018,-.062+i*.031),0,5);I(B,Bx(.05,.05,.50),'#8f97a4',T(0,.10,.29,0,-.42),.008);I(B,Cy(.032,.032,.12,12),'#c4574c',T(0,-.05,.0),.006);return pair(B.geo())};
