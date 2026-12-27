@@ -7,7 +7,7 @@ R,W=sys.argv[1:3];os.makedirs(W,exist_ok=True);CU=json.load(open(os.path.join(os
 CV={'n':'0/0 0.12/0.06 0.26/0.17 0.5/0.395 0.75/0.645 0.9/0.85 1/0.97','m':'0/0 0.10/0.065 0.23/0.20 0.45/0.42 0.68/0.64 0.86/0.83 1/0.965','d':'0/0 0.08/0.07 0.2/0.23 0.4/0.45 0.6/0.63 0.8/0.81 1/0.96'}
 END="huesaturation=saturation=-0.12:colors=c:strength=3,format=yuv444p,eq=saturation=1.25,format=yuv420p"
 # memories: pictures of the film that come back later. chapter -> [first frame, last frame, chapter they come from, first frame there]
-BACK={10:[(1123,1218,3,509),(1419,1444,5,226),(1445,1467,5,1100),(1468,1491,7,960),(1492,1560,5,80)],12:[(81,117,6,1253)]}
+BACK={10:[(1123,1218,3,509),(1419,1444,5,226),(1445,1467,5,1100),(1468,1491,7,960),(1492,1560,5,80)],12:[(81,124,6,1253)]}
 def src(c,i):
     for a,b,k,j in BACK.get(c,[]):
         if a<=i<=b:return f'{R}/{k}/{j+i-a:04d}.jpg'
