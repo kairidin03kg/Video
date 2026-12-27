@@ -10,7 +10,7 @@ const kids=t=>{PASSANT('e1',[10.6,GA,-1.1],-H-.10,.95,t);PASSANT('e2',[11.0,GA,.
 Q('b2',T(2)-.15,'rue',{cam:cam([0,[11.6,2.3,.8],[17.4,4.75,-.6],33,0],[1.3,[11.9,2.35,.7],[17.4,4.8,-.6],35,0]),go:(t,l)=>{AVANT(t,{gc:[14.5,2.5,0]});CLK([17.36,5.25,-.6],euler(-H),16,32,l*1+3,2.3)}});
 // out of the gate
 const R0=ROUTE([[11.6,GA,-.55],[8.4,GA,-.55],[7.4,GA,-1.4],[7.0,GA,-6]],1.12);
-Q('b3',T(3)-.20,'rue',{cam:cam([0,[5.9,1.55,-4.4],[10.3,1.15,-.5],26,0],[2.7,[5.7,1.5,-4.6],[8.9,1.1,-.7],28,0]),go:(t,l)=>{AVANT(t,{gc:[8,1.2,-1.5]});kids(l+.4);PP('ami',CLIP('attend',l+2,{p:[8.55,GA,2.6],yaw:H+.5}),{lid:.15,m:.08,bend:.02});const r=R0.at(l+.5);DUO(r.p,r.yaw,r.d,{zf:SOUR,zo:{head:[.18,.05,0]},no:{head:[-.35,-.25,0]},nf:SN})}});
+Q('b3',T(3)-.20,'rue',{cam:cam([0,[5.9,1.55,-4.4],[10.3,1.15,-.5],26,0],[2.7,[5.7,1.5,-4.6],[8.9,1.1,-.7],28,0]),go:(t,l)=>{AVANT(t,{gc:[8,1.2,-1.5]});kids(l+.4);PP('ami',CLIP('regarde',l+1,{p:[8.55,GA,2.6],yaw:H+.5,head:[.35,.05,0]}),{lid:.15,m:.08,bend:.02});const r=R0.at(l+.5);DUO(r.p,r.yaw,r.d,{zf:SOUR,zo:{head:[.18,.05,0]},no:{head:[-.35,-.25,0]},nf:SN})}});
 Q('b4',T(4)-.18,'rue',{dof:.6,cam:(u,l)=>{const r=R0.at(l+3.6);return[add(r.p,[-.95,1.22,-2.35+.15*u]),add(r.p,[.10,1.08,0]),35,0]},go:(t,l)=>{AVANT(t,{gc:[7.5,1.2,-2.5]});const r=R0.at(l+3.6);DUO(r.p,r.yaw,r.d,{zf:{...SOUR,lx:.10,ly:-.06},zo:{head:[.40,.16,-.04]},no:{head:[-.50,-.38,.05]},nf:{...SN,lx:-.25,ly:.25},zx:{blink:K.clin(l,1.0)}})}});
 // the hand
 const SER=(t,a,b)=>{let k=0;for(let i=0;i<3;i++)k=Math.max(k,Math.sin(PI*clamp((t-a-i*(b-a)/3)/((b-a)/3*.85))));return k};

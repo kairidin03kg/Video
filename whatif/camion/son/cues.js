@@ -1,0 +1,2 @@
+// node camion/son/cues.js : writes camion/son/cues.json, what is to be heard and when, as the chapters say it (no pictures)
+const{open}=require('../../page');(async()=>{const o={};for(let c=1;c<15;c++){const x=await open(320,'camion&ch='+c);o[c]=JSON.parse(await x.p.evaluate('JSON.stringify({frames:film.frames,sfx:film.sfx,shots:film.shots.map(s=>[s.name,+s.t0.toFixed(3),+s.t1.toFixed(3)])})'));await x.close()}require('fs').writeFileSync(__dirname+'/cues.json',JSON.stringify(o))})();
