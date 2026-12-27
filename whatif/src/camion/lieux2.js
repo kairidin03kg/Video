@@ -92,3 +92,8 @@ export const pedale=()=>{const B=new Batch();I(B,Bx(.36,.030,.17),'#b9c0ca',T(0,
 export const rond=()=>{const B=new Batch();I(B,Tor(.05,.0035,18,4),'#dfe8ee',T(0,0,0,0,H2),0,5);return inst(B.geo(),260,toon,false)};
 // the voucher, as it comes out of a fist that has been closed for a hundred years
 export const froisse=()=>{const B=new Batch(),r=rng(17),g=new THREE.IcosahedronGeometry(.030,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.78+.34*Math.abs(Math.sin(x*190+y*140)*Math.cos(z*170+x*90));p.setXYZ(i,x*k*1.2,y*k*.72,z*k)}g.computeVertexNormals();I(B,g,'#f6f0de',T(0,0,0),.003);I(B,Bx(.022,.004,.004),'#4f7f9a',T(.004,.0235,.002,.4,0,.1),0);I(B,Bx(.014,.004,.004),'#c4473c',T(-.010,.0225,.010,-.5,0,0),0);return pair(B.geo())};
+// the photograph of the grandfather with the pram, framed
+const PAPI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='./camion/photo_papi.jpg'});
+export const cadre=()=>{const B=new Batch(),G=new THREE.Group();for(const s of[-1,1]){I(B,Bx(.035,.555,.034),'#6b4a3c',T(s*.350,0,0),.006);I(B,Bx(.735,.035,.034),'#6b4a3c',T(0,s*.275,0),.006)}I(B,Bx(.69,.53,.012),'#4d352c',T(0,0,-.010),0);G.add(pair(B.geo()));if(PAPI){const p=tableau(.68,.524,(g,w,h)=>g.drawImage(PAPI,0,0,w,h),1300);p.position.z=.004;G.add(p)}return G};
+// the driver's door, hinged at its front edge
+export const portiere=P(B=>{const C='#2f6f7c';I(B,Bx(.06,1.24,1.18),'#3f7583',T(0,1.12,-.60),.014);for(const z of[-.03,-1.17])I(B,Bx(.05,.98,.06),'#3f7583',T(0,2.22,z),.010);I(B,Bx(.05,.06,1.18),'#3f7583',T(0,2.70,-.60),.010);I(B,Bx(.02,.90,1.0),'#4c5260',T(-.035,1.18,-.60),.006);I(B,Bx(.05,.05,.60),'#33363f',T(-.06,1.42,-.55),.006)});
