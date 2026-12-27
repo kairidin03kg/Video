@@ -5,7 +5,7 @@ const{PP,PR,INS,N,add,sub,mul,norm,mix,mixv,clamp,ss,euler,mv,mm,axis,hand,w,W,U
 export const T=Core.T,Z=Core.Z,LEN=Core.LEN,CAST=Core.CAST,FLAGS=Core.FLAGS,TALK=Core.talk,at=Core.at,palm=Core.palm,headOf=Core.head,cue=Core.cue,rain=Core.rain,H2=PI/2;
 export const lin=u=>u,sm=u=>{u=clamp(u);return u*u*(3-2*u)},out=u=>1-Math.pow(1-clamp(u),3),inn=u=>u*u*u;
 // ---------------------------------------------------------------- shots. m = light, everything else goes to shot()
-export const Q=(name,to,m,o)=>{m=m||'rue';if((m==='rue'||m==='pluie')&&!o.sol){try{const[a,b]=o.cam(.5,(to-now())/2,now()+(to-now())/2);m+='ABCD'[(a[0]<b[0]?2:0)+(a[2]<b[2]?1:0)]}catch(e){}}else if(o.sol)m+=o.sol;return shot(name,to,{mood:m,dof:.35,shQ:9,...o})};
+export const Q=(name,to,m,o)=>{m=m||'rue';if(/^(rue|pluie|mer|passe)$/.test(m)&&!o.sol){try{const[a,b]=o.cam(.5,(to-now())/2,now()+(to-now())/2);m+='ABCD'[(a[0]<b[0]?2:0)+(a[2]<b[2]?1:0)]}catch(e){}}else if(o.sol)m+=o.sol;return shot(name,to,{mood:m,dof:.35,shQ:9,...o})};
 export const cam=(...n)=>way(...n);
 // ---------------------------------------------------------------- the truck
 const GA=[[0,1],[60,.40],[70,.31],[80,.25],[90,.215],[99,.195],[100,.19]];
@@ -77,3 +77,11 @@ export const L1=(y,k)=>INS('traits',S_.traitG,[{p:[.52,.0045,-GAP(y-1)],r:[0,.02
 export const CARL=h=>{const a=Math.asin(clamp(h/3.28,0,.5));const g=PR('autoD',S_.autoD,[3.9,1.3*Math.sin(a),18.6-1.3*(1-Math.cos(a))],euler(PI,a),1,0);for(const q of[g.a,g.b]){q.matrixAutoUpdate=true;q.rotation.set(0,0,0);q.position.set(0,0,0)}return g};
 // he stands on the bumper of the truck, face to the driver
 export const SURPC=(n,l,o={},fc,y=25)=>{const g=GAP(y),p=[-.42,.60,-g+.16];return PP(n,{p,yaw:PI+.12,hk:.93,lean:.10,hz:-.03,lL:[.03,0,0,.05],lR:[-.02,0,0,.05],head:[.1,0,0],...o},fc,[['L',hand('L',[-.76,1.78,-g+.03],[.1,1,-.15],[0,.1,-1],[.12,.10,.12,.18,.2],[-.8,-.8,.2]),1],['R',hand('R',[-.04,1.80,-g+.03],[-.1,1,-.15],[0,.1,-1],[.12,.10,.12,.18,.2],[.8,-.8,.2]),1]])};
+// he writes with a piece of chalk: its point is at tip; the other hand rests on the knee (g = point) if given
+export const CRAIE=(n,clip,t,o,tip,fc,x={})=>{const f=dirY(o.yaw||0),dn=x.mur?[0,-.25,0]:[0,-.80,0],fw=norm(add(mul(f,x.mur?.9:.60),dn)),nn=norm(add(mul(f,x.mur?-.25:-.80),[0,x.mur?-.9:-.60,0])),c=add(tip,x.mur?mul(f,-.030):add([0,.030,0],mul(f,-.016))),p=add(c,add(mul(fw,-.066),mul(nn,-.030))),pi=[['R',hand('R',p,fw,nn,[.72,.78,1.15,1.25,.62],[-.5,-.9,.0]),x.k??1]];if(x.g)pi.push(['L',hand('L',x.g,add(f,[0,-.35,0]),[0,-1,0],[.35,.35,.4,.45,.3],[.7,-.6,.1]),1]);
+  const A=PP(n,CLIP(clip,t,o),fc,pi,x.x),d=norm(add(mul(sub(c,tip),1),[.35*lef(o.yaw||0)[0]*-1,0,.35*lef(o.yaw||0)[2]*-1].map(v=>v*.05))),b=norm(M_cross(d,[.3,.1,1])),e=M_cross(d,b);PR('craie',S_.craie,add(tip,mul(d,.040)),[d,b,e],1.1);return A};
+const M_cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+export const ORTH=(y,z)=>{z=norm(z);const x=norm(M_cross(y,z));return[x,M_cross(z,x),z]};
+// a telephone in his right hand: at the ear (k=1) or low in front of him (k=0); a first pass finds the head
+export const PHONE=(n,ps,fc,k,bas,x)=>{const A=PP(n,ps,fc,[],x),h=headOf(A),B=A.sk.B.head.R,q=v=>mv(B,v),ear=add(h,q([-.235,-.045,.03])),ez=q([1,0,0]),ey=q([.10,.92,-.38]),f=[B[2][0],0,B[2][2]],lz=add(mul(norm(f),-.75),[0,.8,0]),p=add(mixv(bas,ear,k),mul(q([-1,0,.6]),.10*Math.sin(k*PI))),R=ORTH(mixv(add(mul(norm(f),.8),[0,.55,0]),ey,k),mixv(lz,ez,k)),tr=R[2];
+  const a=PP(n,ps,fc,[['R',hand('R',add(p,add(mul(tr,-.014),mul(R[1],-.012))),add(mul(R[1],.86),mul(R[0],k>.5?.30:-.35)),tr,[.38,.42,.48,.52,.28],add(mul(q([-1,0,0]),.8),[0,-1,0])),1]],x);PR('telephone',S_.telephone,p,R,1.2);PR('telE',S_.telE,add(p,mv(R,[0,.012,.0095])),R,1.2);return a};

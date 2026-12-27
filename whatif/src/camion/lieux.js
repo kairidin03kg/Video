@@ -121,4 +121,4 @@ export const MOODC={
   mer:{env:[1.02,1.0,.98],fog:'#c0d2da',tint:[.60,.62,.76],sun:[-.50,.52,-.60],sky:1,fogK:.0050,rimD:[.5,.3,.7],rim:[1,.97,.88,.6],key:[1.45,1.05,.72]}};
 
 // the same light from four sides: the sun stands behind the lens, a little to one side
-for(const k of['rue','pluie'])for(const[n,x,z]of[['A',1,1],['B',1,-1],['C',-1,1],['D',-1,-1]]){const m=MOODC[k];MOODC[k+n]={...m,sun:[.60*x,.60,.53*z],rimD:[-.5*x,.3,-.6*z]}}
+for(const k of['rue','pluie','mer','passe'])for(const[n,x,z]of[['A',1,1],['B',1,-1],['C',-1,1],['D',-1,-1]]){const m=MOODC[k];MOODC[k+n]={...m,sun:[.60*x,.60,.53*z],rimD:[-.5*x,.3,-.6*z]}}
