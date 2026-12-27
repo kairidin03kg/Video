@@ -77,7 +77,7 @@ void main0(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
   bias=.05;}
 
  // ---- the look of the twin film. 24 a real face, 25 skin, 26 cloth, 27 hair, 28 the hero's ball, 29 the sea, 30 painted things, 31 rubble wall, 32 wet concrete, 33 steel panels
- if(P>=24&&P<=33){float cr=clamp((vP-float(P)+.4)/.8,0.,1.),nl=dot(N,uSun),sf=shadow(vW,N),lit;vec3 c;vec3 q=vB;
+ if(P>=24&&P<=33||P==37){float cr=clamp((vP-float(P)+.4)/.8,0.,1.),nl=dot(N,uSun),sf=shadow(vW,N),lit;vec3 c;vec3 q=vB;
   if(P==29){vec2 p=vW.xz;float d=smoothstep(4.,150.,D);vec2 w=vec2(fbm(p*.35+uT*.12),fbm(p*.35-uT*.10+7.));float f1=vedge(p*.55+w*1.6+vec2(uT*.10,0.)),f2=vedge(p*1.5+w*2.2-vec2(0.,uT*.16));float big=fbm(p*.09+uT*.02);
    c=mix(uSeaA,uSeaB,clamp(d+(big-.5)*.7,0.,1.));c*=1.-.13*st(.52,fbm(p*vec2(.5,1.3)+w));c=mix(c,c*1.22+.05,st(.60,fbm(p*vec2(.7,2.1)-w))*.7);float k=1.-smoothstep(8.,46.,D);c=mix(c,vec3(.90,1.,.99),(1.-st(.030,f1))*st(.46,w.x)*.75*k+(1.-st(.035,f2))*st(.52,w.y)*.35*k);
    if(uFoam.z>0.){float r=length(p-uFoam.xy)-uFoam.z+(w.x-.5)*1.6+.18*sin(uT*2.2);float g=(1.-st(.35,r))+(1.-st(.12,abs(r-.95-.25*sin(uT*1.6))))*st(.42,w.y)*.9;c=mix(c,vec3(.95,1.,1.),clamp(g,0.,1.));}
@@ -92,6 +92,9 @@ void main0(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
   if(P==32){vec2 p=vW.xz;float n=fbm(p*vec2(.34,.20)+3.7),n2=fbm(p*1.7+9.),pu=st(.505,n+.16*(n2-.5)),ed=st(.480,n+.16*(n2-.5));vec2 g=abs(fract(p/3.4)-.5);float sm=st(.4945,max(g.x,g.y));b*=.93+.13*st(.52,n2);b*=1.-.30*sm*(1.-pu);b=mix(b,b*.80,ed);
    vec3 we=mix(b*vec3(.40,.43,.54),uFog*.62,.30);float rf=vn(vec2(p.x*1.15,p.y*.16+4.))+.35*vn(vec2(p.x*3.3,p.y*.7));we=mix(we,we*1.55+.045,st(.80,rf));we=mix(we,we*1.9+.09,st(1.02,rf)*.8);b=mix(b,we,pu);
    float cc=0.,e=vedge(p*3.4+11.),e2=vedge(p*8.+3.);for(int k=0;k<8;k++){float R=uCr[k].z;if(R<=0.)continue;float r=length(p-uCr[k].xy)+(.5-n2)*.3*R;cc=max(cc,max(1.-st(.05*(1.5-r/R),e),(1.-st(.07,e2))*(1.-st(R*.5,r)))*(1.-st(R,r)));}b=mix(b,vec3(.07,.07,.13),cc);wf=0.;}
+  if(P==37){vec2 p=vW.xz;float n=fbm(p*vec2(.42,.17)+3.7),n2=fbm(p*1.7+9.),g=vn(p*75.),k=1.-smoothstep(3.,12.,D),pu=st(.555,n+.16*(n2-.5)),ed=st(.525,n+.16*(n2-.5));b*=.95+.11*st(.55,g)*k;b*=1.-.10*st(.56,n2);b=mix(b,b*.84,ed);
+   vec3 we=mix(b*vec3(.58,.62,.72),uFog*.92,.46);float rf=vn(vec2(p.x*1.15,p.y*.16+4.))+.35*vn(vec2(p.x*3.3,p.y*.7));we=mix(we,uFog*1.03,st(.86,rf)*.75);b=mix(b,we,pu);
+   float cc=0.,e=vedge(p*3.4+11.),e2=vedge(p*8.+3.);for(int k=0;k<8;k++){float R=uCr[k].z;if(R<=0.)continue;float r=length(p-uCr[k].xy)+(.5-n2)*.3*R;cc=max(cc,max(1.-st(.05*(1.5-r/R),e),(1.-st(.07,e2))*(1.-st(R*.5,r)))*(1.-st(R,r)));}b=mix(b,vec3(.12,.11,.17),cc);wf=0.;}
   if(P==33){float n2=fbm(q.xy*vec2(1.3,.55)+2.),x=q.x/1.55,y=q.y/2.7;float t=h1(vec2(floor(x),floor(y)+3.));vec2 g=vec2(min(fract(x),1.-fract(x))*1.55,min(fract(y),1.-fract(y))*2.7);b*=.90+.17*t;b*=1.-.10*st(.56,n2);b*=1.-.10*st(.60,vn(vec2(q.x*5.,q.y*.45)));b=mix(b,b*.45,1.-st(.022,min(g.x,g.y)));b*=1.+.18*(1.-st(.055,min(g.x,g.y)))*st(.022,min(g.x,g.y));
    float hz=1.+q.z*2.2,fr=(q.y/hz+.9*fbm(vec2(q.x*1.5,q.y*1.1)/hz)-1.35);vec3 fz=q.z>.5?vec3(.80,.17,.19):uFog;b=mix(b,mix(b,fz*1.22+.03,.42),1.-st(.0,fr));b=mix(b,mix(b,fz*1.30+.05,.40),1.-st(-.45,fr));wf=(n2-.5)*.2;}
   // light

@@ -7,3 +7,6 @@ jumeau/voice/film.wav
 .meshcache/
 __pycache__/
 assets/voix/
+camion/voice/film.wav
+camion/voice/*.wav
+camion/voice/90/

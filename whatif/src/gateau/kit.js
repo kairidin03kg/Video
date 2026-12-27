@@ -7,7 +7,7 @@ export const FP=30,SI=(name,to,set,mood,o)=>shot(name,to,{set,mood,dof:.45,...o}
 export const dirY=y=>[Math.sin(y),0,Math.cos(y)],lef=y=>[Math.cos(y),0,-Math.sin(y)];
 // whole body turned about the hips: rx forward, rz to the side, y = height above the floor, everything in metres
 export const RT=(n,o)=>{if(!(o.rx||o.rz||o.y||o.ry))return o;const a=CAST[n],S=a.S,k=A.KIND[act_(n)],hj=(k.ah+k.L*(o.hk??.985)+.04*k.s)*S,R0=mm(euler(o.yaw||0),euler(o.ry||0,o.rx||0,o.rz||0)),q={...o,R0,yaw:0,p:add(add(o.p||[0,0,0],[0,o.y||0,0]),sub([0,hj,0],mv(R0,[0,hj,0])))};delete q.rx;delete q.rz;delete q.y;delete q.ry;return q};
-const act_=n=>n==='zi'?'z':n==='fille'?'e':'p';
+const act_=n=>CAST[n].k?CAST[n].k:n==='zi'?'z':n==='fille'?'e':'p';
 // legs of somebody in metres; phase of a gait after d metres
 export const JAMBE=n=>A.KIND[act_(n)].L*CAST[n].S,PH=(n,g,d)=>d/MV.foulee(g,JAMBE(n));
 // a pose, then hands that must be in an exact place: pins = [side, result of hand(), how far 0..1]
