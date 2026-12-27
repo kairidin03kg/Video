@@ -35,7 +35,7 @@ export const LT=.335;// from the wrist to the knuckles of the giant
 const loc3=(g,R,p)=>add(g,mv(R,p));
 export const ARME=(n,i,p,yaw,o={},fc,x)=>{const d=dirY(yaw),l=lef(yaw),S=CAST[n].S,rec=o.rec||0,R=euler(yaw+(o.dy||0),-(o.up||0)-.05*rec,0),g=add(add(p,[0,(o.h??1.40)*S,0]),add(mul(d,(o.f??.46)-.06*rec),mul(l,o.l??-.10)));PR('fu'+i,S_.fusil,g,R,1.12);
   return[PP(n,{p,yaw,hk:.92,lean:.14,twist:-.25,lL:[.26,0,0,.05],lR:[-.24,0,.1,.05],head:[.12,.06,-.10],...(o.pose||{})},fc,[['R',hand('R',loc3(g,R,[-.01,-.10,-.11]),add(mul(d,1),[0,.25,0]),l,[1.0,1.2,1.3,1.3,.7],add(mul(l,-.7),[0,-1,0]))],['L',hand('L',loc3(g,R,[.0,-.045,.36]),add(mul(d,.7),add(mul(l,-.6),[0,.1,0])),[0,1,0],[.7,.8,.8,.9,.6],add(mul(l,.7),[0,-1,0]))]],x),loc3(g,R,[0,.013,.95]),d]};
-export const FEU=(n,p,s,r=0,k=1)=>{const g=prop('feu'+n,S_.eclat,0);w.bill.push([g,p,s*k,r]);LUM('fe'+n,p,s*2.6*k,'#ffc070',.8)};
+export const FEU=(n,p,s,r=0,k=1,h=1)=>{const g=prop('feu'+n,S_.eclat,0);w.bill.push([g,p,s*k,r]);if(h>0)LUM('fe'+n,p,s*2.6*k*Math.sqrt(h),'#ffc070',.8*h)};
 // shots of a gun: seconds between shots -> time since the last one
 export const RAF=(t,t0,t1,per,ph=0)=>{const q=t-t0-ph;if(q<0||t>t1)return 9;return q%per};
 // ---------------------------------------------------------------- many small things
@@ -47,3 +47,16 @@ export const ETIN=(t,L)=>{const o=[];L.forEach(([a,p,d,n=14,v=6,z=1],j)=>{const 
 export const PF=(t,p,o={})=>({k:'puff',t,p,n:26,r:1.0,r0:.15,s:.16,h:.35,life:1.1,...o}),PL=(t,p,o={})=>({k:'plate',t,p,n:22,v:2.6,up:3.0,s:.13,life:2.4,...o});
 export const CLK=(p,R,h,m,s,k=1)=>{const g=PR('horloge',S_.horloge,p,R,k);const z=a=>axis([0,0,1],-a);W.mat4(g.h,[0,0,0],z((h%12+m/60)/12*2*PI));W.mat4(g.m,[0,0,0],z((m+s/60)/60*2*PI));W.mat4(g.s,[0,0,0],z(s/60*2*PI));return g};
 export const XY=(p,yaw,x,y,z)=>add(p,add(mul(lef(yaw),x),add([0,y,0],mul(dirY(yaw),z))));
+// ---------------------------------------------------------------- the blade: p = the middle of the grip, d = where the point looks, e = where the edge looks (made square to d)
+export const LAME=1.42;export const SAB=(p,d,e,pole=[-.7,-.5,.2],s='R')=>{d=norm(d);const q=norm(sub(e,mul(d,e[0]*d[0]+e[1]*d[1]+e[2]*d[2]))),n=s==='R'?cross(d,q):cross(q,d);PR('sabre',S_.sabre,p,[cross(mul(q,-1),d),mul(q,-1),d],1);return[s,{world:{wrist:sub(sub(p,mul(q,.080)),mul(n,.034)),f:q,a:d,pole},curl:[1.35,1.4,1.45,1.45,.9]}]};
+// the white wake of a point that moves fast: f(time) -> place; radii from grip to point
+export const SIL=(t,f,o={})=>{const L=[],n=o.n||7,dt=o.dt||1/60;for(const r of o.r||[.62,.80,1])for(let i=0;i<n;i++){const a=f(t-i*dt,r),b=f(t-(i+1)*dt,r),d=sub(a,b),l=Math.hypot(...d);if(l<.02)continue;const k=(1-i/n)*(o.k||1);L.push({p:a,d,s:[k,k,l*1.02]})}return L};
+// put somebody so that a point of the head lies exactly at c; the legs bend until the feet are on the floor (o.vol: they hang)
+export const TETE=(n,o,c,off=[0,0,0],pins=[],fc,x)=>{const q={...o,p:o.p||[0,0,0]};for(let i=0;i<4;i++){const a=PP(n,q,fc,pins,x),d=sub(c,C.at(a,'head',add(a.sk.o.head,off)));q.p=[q.p[0]+d[0],q.p[1]+(o.vol?d[1]:0),q.p[2]+d[2]];if(!o.vol)q.hk=clamp((q.hk??.985)+d[1]/(.82*CAST[n].S),.22,1.0)}return PP(n,q,fc,pins,x)};
+export const HALL=()=>{const g=C.set('halle');W.mat4(g,[0,-.004,-48],C.M.I3);return g};
+// stars that always look at the lens: [[place, size, turn], ...]
+export const ETO=(n,mk,L,o_={})=>{const c=w.cam.position,o=[];for(const[p,s]of L){const d=sub([c.x,c.y,c.z],p);if(Math.hypot(...d)<(o_.min||0))continue;o.push({p:add(p,mul(norm(d),.15*s+(o_.av||0))),d,s:[s,s,s]})}INS(n,mk,o,0)};
+// a ring that opens at p for a few frames, e = seconds since the blow
+export const ANN=(n,p,e,s=.3)=>{if(e<0||e>.16)return;const g=prop('ann'+n,S_.anneau,0);w.bill.push([g,p,s*(.35+.65*Math.sqrt(e/.16)),0])};
+// head angles for a body turned by R0, so that the face looks along F in the world and its top is near U
+export const TETEW=(R0,F,U=[0,1,0])=>{F=norm(F);const X=norm(cross(U,F)),Y=cross(F,X),t=v=>R0.map(c=>c[0]*v[0]+c[1]*v[1]+c[2]*v[2]),a=t(X),b=t(Y),c=t(F);return[Math.atan2(c[0],c[2]),Math.asin(clamp(-c[1],-1,1)),Math.atan2(a[1],b[1])]};

@@ -44,3 +44,10 @@ The other recordings and all the music are those of the twin film: `jumeau/son/S
 | gru2 | 256603 | dev | Male Grunts | Kodack |
 | gru3 | 218894 | dev | human grunts 2 | Halgrimm |
 | gru4 | 218895 | dev | human grunts 3 | Halgrimm |
+| lam1 | 387957 | dev | Metal sound 9 (knife unsheathed) | giddster |
+| rac3 | 319531 | dev | metal-knife-scrape-01.wav | Vehicle |
+| cla1 | 326800 | dev | Sword_Clash (50).wav | JohnBuhr |
+| cla2 | 326841 | dev | Sword_Clash (2).wav | JohnBuhr |
+| cla3 | 326782 | dev | Sword_Clash (12).wav | JohnBuhr |
+| cla4 | 178079 | dev | knife cling | sgarrison2127 |
+| rac1 | 392055 | dev | METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav | Alexbuk |
