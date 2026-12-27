@@ -31,4 +31,4 @@ for c in map(int,sys.argv[3:]):
         G[k].append((a,b-1));log.append(f'{a}:{l:.0f}{k}')
     print(c,' '.join(log),flush=True);T=f'{W}/s{c}';shutil.rmtree(T,ignore_errors=True);os.makedirs(T);[os.symlink(os.path.abspath(f),f'{T}/{i:05d}.jpg') for i,f in enumerate(F)]
     vf='format=gbrp,'+','.join(f"lut3d=file='{cube(k)}':enable='"+'+'.join(f'between(n\\,{a}\\,{b})' for a,b in v)+"'" for k,v in G.items() if v)+',format=yuv420p'
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',T+'/%05d.jpg','-vf',vf,'-c:v','libx264','-preset','medium','-tune','animation','-crf',os.environ.get('CRF','22'),'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','15360',f'{W}/{c}.mp4'],check=True);shutil.rmtree(T)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',T+'/%05d.jpg','-vf',vf,'-c:v','libx264','-preset','faster','-tune','animation','-crf',os.environ.get('CRF','23.5'),'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','15360',f'{W}/{c}.mp4'],check=True);shutil.rmtree(T)
