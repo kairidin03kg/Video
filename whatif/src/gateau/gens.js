@@ -1,7 +1,12 @@
-// The people of "Le gâteau": Ziko the strong, the iron giant, three guards with real faces, a little girl in a paper crown.
+// The people of "Le gâteau": Ziko, the iron giant, three guards with real faces, a little girl in a paper crown.
 import {hex,Actor} from '../engine.js'; import {add,sub,mul,mix,mixv,norm,cross,ss,clamp,cap,ell,box,axis,mm} from '../geo.js';
-import {Skeleton} from '../body.js'; import {PD,ED} from '../jumeau/dims.js'; import {piece,top,legs,arm,n3,armD,jumeau} from '../jumeau/corps.js'; import {gens,HABITS,HC} from '../jumeau/gens.js';
+import {Skeleton} from '../body.js'; import {PD,ED} from '../jumeau/dims.js'; import {piece,top,legs,arm,n3,armD,torse,debardeur,hands,balle,LAV} from '../jumeau/corps.js'; import {KIND} from '../anim.js'; import {gens,HABITS,HC} from '../jumeau/gens.js';
 const H=hex,PI=Math.PI,two=f=>[['L',1],['R',-1]].flatMap(([s,m])=>f(s,m)),rx=a=>axis([1,0,0],a),rz=a=>axis([0,0,1],a),ry=a=>axis([0,1,0],a);
+// ---------------------------------------------------------------- Ziko: an ordinary man of thirty with a ball for a head. Long legs, narrow shoulders, thin arms, no muscles to show
+export const ZD={...PD,neckY:1.43,headY:1.700,headZ:.004,shX:.170,shY:1.395,hipX:.080};KIND.z={D:ZD,A:ZD.ua+ZD.fa,L:ZD.th+ZD.sh,ah:.08,fx:.10,s:1,cl:1};KIND.p.cl=KIND.e.cl=1;
+export function ziko(v={}){const D=ZD,sk=new Skeleton(D),A=new Actor(sk),f=.72;hands(A,sk,LAV);torse(A,sk,LAV,f,0,{waist:1.04});debardeur(A,sk,v.deb,f,0,{waist:1.12,fold:.0034,lisse:1,cell:.0044,yb:D.waistY-.03,more:[ell('pelvis',[0,D.hipY+.075,0],[D.shX*.84,.12,D.shX*.60]),ell('chest',[0,D.neckY-.070,0],[.115,.055,.066]),...two((s,m)=>[cap('chest',[m*.018,D.neckY-.048,.050],[m*D.shX*.80,D.shY+.018,.018],.0085,.0085),cap('chest',[m*.030,D.neckY+.012,-.030],[m*D.shX*.86,D.shY+.016,-.020],.034,.032)])]});
+  piece(A,[cap('neck',[0,D.neckY-.05,-.008],[0,D.neckY+.12,.002],.052,.048),...two((s,m)=>[cap('neck',[m*.046,D.neckY+.080,-.010],[m*.013,D.neckY-.036,.042],.011,.008)])],{k:.0085,cell:.0056,wk:.028,color:()=>LAV},{pat:25,lw:.0050,ca:26,cb:40});
+  legs(A,sk,{col:'#3f4a63',hem:.385,torn:1,feet:'bare',fold:.0065,r:.94});balle(A,sk,v.face,.200);A.kind='z';return A}
 // ---------------------------------------------------------------- the iron giant: black rubber, plates of dark steel, one slit of light
 export const TD={...PD,shX:.315,shY:1.41,hipX:.132,hs:1.62,neckY:1.43,headY:1.505,headZ:.060};
 function gants(A,sk,col,ct){const h=sk.D.hs;for(const s of['L','R']){const F=sk.f[s],pr=[box('hand'+s,F.P(.046,0,0),[.046*h,.041*h,.021*h],.018*h,[F.f,F.a,F.n]),cap('hand'+s,F.P(.012,.012,.002),F.P(.024,.032,.004),.020*h,.016*h),cap('farm'+s,mixv(sk.o['farm'+s],sk.o['hand'+s],.93),sk.o['hand'+s],.040,.036)];
@@ -67,7 +72,7 @@ const bas={col:'#2f384c',shoe:'#23232c',boot:.22,sole:'#16161c'};
 const petitpull=PC=>(A,sk,D,b)=>{const C=H(PC);top(A,sk,{col:PC,more:b,waist:1.02,neck:-.004,loose:-.004,fold:.0042,grow:.012,hem:D.hipY-.045,nr:.058,arm:.86,color:(x,y,z,t,q)=>t>D.ua+D.fa-.045||(t<0&&y<D.hipY-.012)?mul(q,.84):t<0&&y>D.waistY+.045&&y<D.waistY+.075||t<0&&y>D.waistY+.095&&y<D.waistY+.110?H('#efe4d2'):q});const pr=[];for(let i=0;i<18;i++){const a=i/18*2*PI,e=(i+1)/18*2*PI,p=q=>[Math.sin(q)*.050,D.neckY-.004-.010*Math.cos(q),Math.cos(q)*.050-.008];pr.push(cap('chest',p(a),p(e),.0145))}piece(A,pr,{k:.006,cell:.0050,wk:.03,color:()=>mul(C,.90)},{lw:.0048,ca:40,cb:60})};
 // ---------------------------------------------------------------- a paper crown on a head that is not round
 const couronne=(A,sk,v)=>{const c=HC(sk),w=v.w||1,C=H('#e3b04f');piece(A,[ell('head',add(c,[0,.085,-.014]),[.094*w,.090,.112])],{k:0,cell:.0040,color:(x,y,z)=>y<c[1]+.086?H('#c4574c'):C,cut:(x,y,z,d)=>{const a=Math.atan2(x-c[0],z-c[2]+.014),k=Math.abs(((a*7/(2*PI))%1+1)%1-.5)*2,y0=c[1]+.074;const q=Math.hypot((x-c[0])/(.094*w),(z-c[2]+.014)/.112);return Math.max(Math.abs(q-1)*.10-.0026,y0-y,y-(y0+.030+.044*k))}},{pat:30,lw:.0046,cr:0,off:c})};
-export function troupe(C){C.zi={S:1.10,mk:jumeau,v:{face:0,age:2,f:2.35,D:{shX:.285,hipX:.096},deb:'#cf3a30'}};C.titan={S:2.02,mk:titan,v:{}};C.lame={S:1.26,mk:lame,v:{}};
+export function troupe(C){C.zi={S:.956,mk:ziko,v:{face:0,deb:'#cf3a30'}};C.titan={S:2.02,mk:titan,v:{}};C.lame={S:1.26,mk:lame,v:{}};
   const Q=(n,S,v)=>C[n]={S,v,mk:gens,gens:1};
   Q('g1',1.07,{cell:0,w:1.02,jaw:1.08,chin:1.12,nose:1.06,nw:1.10,skin:'#c48f6e',hair:'ras',hc:'#3a2a24',bc:'#4a3226',bc2:'#6a4a36',iris:'#4a3a2c',age:.7,brow:.046,habit:garde('#4a566c','#2b3448'),bas,plus:COIFFE.bonnet,cc:'#a5463a'});
   Q('g2',.97,{cell:1,fem:1,w:.95,chin:.84,jaw:.90,skin:'#dcae8c',hair:'attache',hc:'#5a3528',iris:'#5b7f6e',brow:.028,lips:'#bd6a62',habit:garde('#55607a','#343d52',{echarpe:'#c99a45'}),bas,frange:7});

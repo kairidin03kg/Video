@@ -34,6 +34,11 @@ exec('\n'.join(l for l in src.split('\n') if l.startswith('AMB=')));k=src.index(
 def pas(t0,t1,per,db,n=('marche','marche2'),pan=0,r=.92,w=.12,grow=0):# bare feet
     t=t0;i=0
     while t<t1:e(t,n[i%len(n)],db+rg.uniform(-1.5,1)+grow*(t-t0)/(t1-t0),pan,r*rg.uniform(.94,1.06),w=w);t+=per;i+=1
+PIED=json.load(open('gateau/son/pieds.json'))# [second, who, foot, speed of fall m/s]: every moment a foot really lands in the picture (gateau/mouv/pieds.py)
+def pieds(t0,t1,db,n=('marche','marche2'),who='zi',pan=0,r=.92,w=.14,grow=0,gap=.06):
+    q=-9
+    for i,(t,k,f,v) in enumerate(p for p in PIED if p[1]==who and t0<=p[0]<=t1):
+        if t-q>gap:q=t;e(max(t0,t-.004),n[i%len(n)],db+min(2.5,max(-3,2.2*np.log2(max(.2,v)/1.6)))+rg.uniform(-.7,.7)+grow*(t-t0)/(t1-t0),pan+(-.06 if f=='L' else .06),r*rg.uniform(.95,1.05),w=w)
 FR={'mz':mz,'fx':fx,'am':am}
 exec(open('gateau/son/film.py').read())
 def comp(x,th,ra):m=np.sqrt(fftconvolve((x**2).mean(1),np.hanning(int(.06*SR))/np.hanning(int(.06*SR)).sum(),'same').clip(1e-12));g=np.where(m>th,(m/th)**(1/ra-1),1);return x*g[:,None]

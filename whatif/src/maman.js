@@ -44,7 +44,7 @@ if(JUM){const Q=(n,S,v)=>CAST[n]={S,v,mk:gens,gens:1},RO='#c2483f',BL='#46719f';
 if(GAT)Gt.troupe(CAST);
 function person(n){if(!act[n]){const c=CAST[n];if(c.v.coat)c.v.shirt=c.v.coat;M.MC.n=n;M.MC.i=0;const a=c.mk?c.mk(c.v):hero(c.v);M.MC.n=null;a.S=c.S;a.n=n;a.g.scale.setScalar(c.S);act[n]=a;w.heroG.add(a.g);if(POST)sharp(a.g)}return act[n]}
 // put somebody somewhere. o is a pose from anim.js, p in metres; fc is a face name or face numbers
-export function put(n,o,fc){const a=person(n),q={...o};if(q.p)q.p=mul(q.p,1/a.S);for(const s of['aL','aR'])if(q[s]?.world)q[s]={world:{...q[s].world,wrist:mul(q[s].world.wrist,1/a.S)},curl:q[s].curl};A.body(a,a.kind||'h',q);if(q.grip)for(const s in q.grip)a.sk.fingers(s,q.grip[s]);a.update();a.g.visible=true;a.pose=q;if(fc)face(a,fc);return a}
+export function put(n,o,fc){const a=person(n);let q={...o};if(q.p)q.p=mul(q.p,1/a.S);for(const s of['aL','aR'])if(q[s]?.world)q[s]={world:{...q[s].world,wrist:mul(q[s].world.wrist,1/a.S)},curl:q[s].curl};if(FLAGS.soft)q=FLAGS.soft(n,q);A.body(a,a.kind||'h',q);if(q.grip)for(const s in q.grip)a.sk.fingers(s,q.grip[s]);a.update();a.g.visible=true;a.pose=q;if(fc)face(a,fc);return a}
 export const at=(a,b,p)=>mul(a.sk.at(b,p),a.S),head=a=>mul(a.sk.B.head.p,a.S);
 export const palm=(a,s,x=.055,n=.02)=>mul(a.sk.at('hand'+s,a.sk.f[s].P(x,0,n)),a.S);
 // ---------------------------------------------------------------- faces: one cell each in a wide texture
@@ -129,7 +129,7 @@ function speed(c,mode,i){const r=rng(i*13+5),q=w.H/1080,Wd=w.W,H=w.H;c.save();if
 export function words(c,txt,loc,o={}){const q=w.H/1080,n=loc*FPS;if(n<0)return;const left=(o.len??99)-loc,al=clamp(left*FPS/3);if(al<=0)return;const k=n<1?1.4:n<2?1.16:n<3?.95:1;c.save();c.globalAlpha=al;c.translate((o.x??.5)*w.W,(o.y??.5)*w.H);c.scale(k*q,k*q);c.rotate(o.a??-.035);c.lineJoin='round';c.textAlign=o.al||'center';c.textBaseline='middle';const z=o.size||150;c.font=`${z}px Anton`;c.lineWidth=z*.18;c.strokeStyle='#0d0a17';c.strokeText(txt,0,0);c.fillStyle=o.col||'#fffaf0';c.fillText(txt,0,0);c.restore()}
 const label=(c,[a,b],loc,L)=>{words(c,a,loc,{x:.05,y:.14,al:'left',size:150,len:L});if(b)words(c,b,loc-.125,{x:.052,y:.262,al:'left',size:92,col:'#ffc93f',len:L-.125})};
 const bq=new THREE.Quaternion(),bz=new THREE.Vector3(0,0,1),bv=new THREE.Vector3(),bs=new THREE.Vector3();const shotAt=t=>shots.find(q=>t<q.t1)||shots[shots.length-1];
-export function pose(i,s=shotAt(i/FPS+1e-6)){const t=i/FPS+1e-6,loc=Math.max(0,t-s.t0),u=clamp(loc/(s.t1-s.t0-1/FPS));
+export function pose(i,s=shotAt(i/FPS+1e-6)){FLAGS.pre?.(i,s);const t=i/FPS+1e-6,loc=Math.max(0,t-s.t0),u=clamp(loc/(s.t1-s.t0-1/FPS));
   for(const k in w.sets)w.sets[k].visible=false;for(const k in w.props)w.props[k].visible=false;for(const k in act){act[k].g.visible=false;act[k].fx=null}w.cup.visible=w.bag.g.visible=w.bag.worn.visible=false;w.heroG.visible=true;w._fx=w._snow=w._rain=w._ember=0;w.fx.visible=false;w.puff.visible=true;
   U.uT.value=t;mood(s.mood);CUT.value.set(0,0,0,-1e9);if(s.set)set(s.set);w.tg=[0,1,0];w.bill=[];s.go?.(t,loc,u);if(s.cam){const q=s.cam(u,loc,t);cam(...q)}for(const[g,p,z,r]of w.bill){bq.setFromAxisAngle(bz,r||0).premultiply(w.cam.quaternion);g.matrixAutoUpdate=false;g.matrix.compose(bv.set(...p),bq,bs.set(...(Array.isArray(z)?[...z,1]:[z,z,z])));g.matrixWorldNeedsUpdate=true}return{t,s,loc,u}}
 const VP=()=>w.cam.projectionMatrix.clone().multiply(w.cam.matrixWorldInverse);

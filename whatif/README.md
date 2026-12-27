@@ -62,6 +62,8 @@ The three spoken lines (`assets/voice_fight`) are Piper `fr_FR-upmc-medium`, spe
 - `gens.js` the black swordsman, the giant, three guards, the little girl. `lieux.js` the hall, the corridor, the round hall of guns, the small room, the cake and its flame. `kit.js` poses by key, contacts, the plate, bursts and sparks.
 - `a.js` 0-11.6 s, `b.js` 11.6-30.6 s, `c.js` 30.6-60 s: 35 shots.
 - Version 2: the first 30 s are staged after the model channel (one run towards the lens, the blade, the glass wall, the smoke, three guards from behind, the body as a shield, the view from above, the hall where every gun fires, the dive in slow motion). `SAB` puts a blade in a hand, `TETE` hangs a body from its head, `TETEW` turns a face to the lens whatever the body does, `ETO` draws the stars of the guns, `ANN` the ring of a stopped ball.
+- Version 3: everybody moves like a person. `mouvdata.js` holds the runs, walks and standing of real people; `mouv.js` puts them on a body by distance covered, so that a foot on the ground stays there, and lets hips, chest, head, arms and hands follow every keyed pose through soft springs. Ziko has an ordinary body (`ZD`, `ziko` in `gens.js`). `gateau/mouv/`: `get.sh` and `mk.py` make the tables again, `joints.js` + `doux.py` list jerks, bad reaches and sliding feet, `pieds.py` finds every footfall for the sound.
+  The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 - `gateau/son/film.py` is the score, second by second; `mix_gateau.py` mixes it to -14 LUFS. The recordings are real and CC0 (`gateau/son/SOURCES.md`, `gateau/son/fetch.sh`).
 - `sheet30.js` draws a contact sheet: `FILM="gateau&ch=1" K=4 node sheet30.js dir 640 sh:tour,vol`.
 

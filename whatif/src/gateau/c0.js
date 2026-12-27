@@ -1,7 +1,7 @@
 // a look at the people and the places
-import {w,W,U,P,PR,SH,shot,LUM,way,add,sub,mul,euler,hand,PI,br,A,S_,prop} from '../jumeau/kit.js';
+import {w,W,U,P,PR,SH,shot,LUM,way,add,sub,mul,euler,hand,PI,A,S_,prop} from '../jumeau/kit.js'; import {br} from './kit.js';
 const c=(p,t,m=40)=>()=>[p,t,m,0];
-SH('zi',1,null,'froid',{cam:c([.5,1.2,3.3],[0,1.0,0],40),go(t){P('zi',{...br(t),yaw:.1},'calm')}});
+SH('zi',1,null,'froid',{cam:c([.5,1.2,3.6],[0,.95,0],38),go(t){P('zi',{...br(t),p:[-.6,0,0],yaw:.1},'calm');P('g1',{...br(t+3),p:[.6,0,-.3],yaw:-.2},'dur')}});
 SH('titan',2,null,'froid',{cam:c([1.4,1.2,6.6],[0,1.75,0],34),go(t){P('titan',{...br(t),yaw:.25,lL:[.12,0,0,.12],lR:[-.1,0,0,.12],lean:.12})}});
 SH('titanD',3,null,'froid',{cam:c([-1.2,3.4,2.2],[0,3.1,0],36),go(t){P('titan',{...br(t),yaw:-.35})}});
 SH('gardes',4,null,'froid',{cam:c([0,1.25,3.9],[0,.98,0],40),go(t){P('g1',{...br(t),p:[-.9,0,0],yaw:.2},'dur');P('g2',{...br(t),yaw:0},'choc');P('g3',{...br(t),p:[.9,0,0],yaw:-.2},'effort')}});
