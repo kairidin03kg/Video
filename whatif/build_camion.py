@@ -12,6 +12,10 @@ def src(c,i):
     for a,b,k,j in BACK.get(c,[]):
         if a<=i<=b:return f'{R}/{k}/{j+i-a:04d}.jpg'
     return f'{R}/{c}/{i:04d}.jpg'
+def cube(k):# the whole finishing colour of one kind as a table: same picture, much faster
+    f=f'{W}/{k}.cube';n=33;g=np.linspace(0,255,n).round().astype(np.uint8);b,gr,r=np.meshgrid(g,g,g,indexing='ij');im=np.stack([r,gr,b],-1).reshape(n,n*n,3)
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{n*n}x{n}','-i','pipe:','-vf',f"format=gbrp,curves=master='{CV[k]}',{END.replace('format=yuv420p','format=gbrp')}",'-pix_fmt','rgb24','-f','rawvideo','-'],input=im.tobytes(),capture_output=True,check=True).stdout,np.uint8).reshape(-1,3)/255
+    open(f,'w').write(f'LUT_3D_SIZE {n}\n'+''.join('%.5f %.5f %.5f\n'%tuple(v) for v in x));return f
 def light(files,cv):
     r=subprocess.run(['ffmpeg','-v','error','-f','image2pipe','-c:v','mjpeg','-i','pipe:','-vf',f"scale=192:108,format=gbrp,curves=master='{cv}',{END}",'-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo','-'],input=b''.join(open(f,'rb').read() for f in files),capture_output=True)
     x=np.frombuffer(r.stdout,np.uint8).reshape(-1,3)/255.;l=np.where(x>.04045,((x+.055)/1.055)**2.4,x/12.92)@[.2126,.7152,.0722];return float((116*np.where(l>.008856,np.cbrt(l),7.787*l+16/116)-16).mean())
@@ -26,5 +30,5 @@ for c in map(int,sys.argv[3:]):
         q=F[a:b][1::max(1,(b-a)//4)] or F[a:b];l=light(q,CV['n']);k='n' if l>=37.5 else 'm' if l>=33 else 'd'
         G[k].append((a,b-1));log.append(f'{a}:{l:.0f}{k}')
     print(c,' '.join(log),flush=True);T=f'{W}/s{c}';shutil.rmtree(T,ignore_errors=True);os.makedirs(T);[os.symlink(os.path.abspath(f),f'{T}/{i:05d}.jpg') for i,f in enumerate(F)]
-    vf='format=gbrp,'+','.join(f"curves=master='{CV[k]}':enable='"+'+'.join(f'between(n\\,{a}\\,{b})' for a,b in v)+"'" for k,v in G.items() if v)+','+END
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',T+'/%05d.jpg','-vf',vf,'-c:v','libx264','-preset','medium','-tune','animation','-crf','18','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','15360',f'{W}/{c}.mp4'],check=True);shutil.rmtree(T)
+    vf='format=gbrp,'+','.join(f"lut3d=file='{cube(k)}':enable='"+'+'.join(f'between(n\\,{a}\\,{b})' for a,b in v)+"'" for k,v in G.items() if v)+',format=yuv420p'
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',T+'/%05d.jpg','-vf',vf,'-c:v','libx264','-preset','medium','-tune','animation','-crf',os.environ.get('CRF','22'),'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','15360',f'{W}/{c}.mp4'],check=True);shutil.rmtree(T)
