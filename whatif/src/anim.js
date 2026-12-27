@@ -1,7 +1,7 @@
 // Poses for anyone built on Skeleton. Lengths are in units of the owner's own leg or arm, so one run fits man and giant.
-import {THREE,U,hex,Batch,pair,toon,sdfGeo} from './engine.js'; import {HD,GD,CS} from './cast.js'; import {PD} from './jumeau/dims.js';
+import {THREE,U,hex,Batch,pair,toon,sdfGeo} from './engine.js'; import {HD,GD,CS} from './cast.js'; import {PD,ED} from './jumeau/dims.js';
 import {add,sub,mul,norm,cross,dot,len,mix,mixv,clamp,ss,rng,axis,euler,mv,mm,I3,mesh,cap,ell} from './geo.js'; import {mat4,pose} from './world.js';
-const K={h:{D:HD,A:HD.ua+HD.fa,L:HD.th+HD.sh,ah:.06,fx:.092,s:1},p:{D:PD,A:PD.ua+PD.fa,L:PD.th+PD.sh,ah:.08,fx:.10,s:1},g:{D:GD,A:GD.ua+GD.fa,L:GD.th+GD.sh,ah:.134,fx:.43,s:GD.s}};
+const K={h:{D:HD,A:HD.ua+HD.fa,L:HD.th+HD.sh,ah:.06,fx:.092,s:1},p:{D:PD,A:PD.ua+PD.fa,L:PD.th+PD.sh,ah:.08,fx:.10,s:1},e:{D:ED,A:ED.ua+ED.fa,L:ED.th+ED.sh,ah:.070,fx:.068,s:1},g:{D:GD,A:GD.ua+GD.fa,L:GD.th+GD.sh,ah:.134,fx:.43,s:GD.s}};
 const REST={w:[.15,-.95,.09],f:[.12,-1,.14],a:[-.15,.12,1],curl:[.42,.46,.52,.58,.35]};
 export const FIST=[1.35,1.4,1.4,1.4,1.0];
 // o: p ground point, R0 whole-body turn, yaw, hk hip height, lean, twist, head [yaw,pitch,roll], lL/lR leg [z,y,pitch,x], aL/aR arm

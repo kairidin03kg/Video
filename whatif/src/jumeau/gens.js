@@ -5,7 +5,7 @@ import {Skeleton} from '../body.js'; import {PD} from './dims.js'; import {piece
 const H=hex,PI=Math.PI;
 export const FH=.125;// half the width of the drawn face, in metres
 const two=f=>[-1,1].flatMap(f);
-const HC=sk=>add(sk.o.head,[0,.090,.012]);// between the eyes, inside the head
+export const HC=sk=>add(sk.o.head,[0,.090,.012]);// between the eyes, inside the head
 // ---------------------------------------------------------------- the head
 const smax=(a,b,k)=>{const q=Math.max(k-Math.abs(a-b),0)/k;return Math.max(a,b)+q*q*k*.25};
 export function tete(A,sk,v){const c=HC(sk),t=(x,y,z)=>add(c,[x,y,z]),w=v.w||1,j=v.jaw||1,cl=v.chin||1,nl=v.nose||1,fem=v.fem?1:0,SK=H(v.skin),L=v.long||1;
@@ -57,8 +57,8 @@ function kepi(A,sk,v){const c=HC(sk),w=v.w||1,N=H('#262a44'),y0=c[1]+.058,el=(x,
 // ---------------------------------------------------------------- whole people
 const PF={...PD,shX:.158,hipX:.086};
 export function gens(v){const D={...(v.fem?PF:PD),...(v.D||{})},sk=new Skeleton(D),A=new Actor(sk);tete(A,sk,v);CHEV[v.hair](A,sk,v);if(v.bc)barbeP(A,sk,v);if(v.kepi)kepi(A,sk,v);const SK=H(v.skin);hands(A,sk,SK);
-  const bust=v.fem?two(s=>[ell('chest',[s*.066,D.shY-.150,.066],[.060,.058,.050])]):[ell('chest',[0,D.shY-.11,.045],[.135,.07,.06])];
-  v.habit(A,sk,D,bust,SK);if(v.bas)legs(A,sk,{cell:.009,...v.bas});A.kind='p';return A}
+  const bust=v.kind==='e'?[ell('chest',[0,D.shY-.09,.02],[.085,.06,.05])]:v.fem?two(s=>[ell('chest',[s*.066,D.shY-.150,.066],[.060,.058,.050])]):[ell('chest',[0,D.shY-.11,.045],[.135,.07,.06])];
+  v.habit(A,sk,D,bust,SK);if(v.bas)legs(A,sk,{cell:.009,...v.bas});v.plus?.(A,sk,v);A.kind=v.kind||'p';return A}
 export const HABITS={
   // sailor's jersey, sleeves pushed up
   mariniere:(A,sk,D,b,SK)=>{const N=H('#2c3c60');top(A,sk,{col:'#e9e2d4',more:b,belly:.020,neck:.010,nr:.080,vee:.20,sl:D.ua+.10,loose:.006,color:(x,y,z,t,C)=>{if(t>D.ua+.082)return mul(C,.9);const q=t>=0?t:y+.035*Math.max(0,z)*0;return((q/.034)%1+1)%1<.40&&(t>=0?t>.03:y<D.shY-.045)?N:C}});avant(A,sk,SK,.55)},
@@ -93,15 +93,15 @@ export function visage(n,v,e,x={}){if(!ctx)return;if(typeof e==='string')e=MINE[
   // painted flesh: warm cheeks, nose and ears of the light; hollows of the sockets, the temples, under the lip
   for(const s of[-1,1]){rad(c,s*.33,-.16,.22,.17,RG,F?.20:.15);rad(c,s*.125,.040,.085,.14,LN,F?.16:.24);rad(c,s*.46*w,.06,.10,.22,LN,.12);rad(c,s*.40,-.36,.17,.20,LN,(v.age||0)*.10+.05);rad(c,s*(M0+.035),-.52*L,.05,.055,LN,.17)}rad(c,0,-.29,.13,.075,RG,.17);rad(c,0,-.655*L,.13,.040,LN,.20);rad(c,0,.30,.34,.13,'255,240,214',.13);rad(c,-.010,-.12,.022,.17,'255,244,226',.26);rad(c,-.010,-.285*(v.nose||1),.026,.022,'255,248,236',.36);rad(c,0,-.76*L,.09,.05,'255,236,214',.12);
   if(v.taches){const q=rng(77);c.fillStyle=`rgba(${RG},.42)`;for(let i=0;i<54;i++){const x=(q()-.5)*.86,y=-.06-.17*q()+.05*Math.abs(x);c.beginPath();c.arc(x,y,.0035+.0045*q(),0,7);c.fill()}}
-  for(const s of[-1,1]){const lid=clamp(Math.max(e.lid||0,e.blink||0,s>0?(e.clin||0):0),-.2,1),X=q=>s*(EX+q),hw=.116,ih=.058*(v.eyeH||1),I=[X(-hw),EY-.016],O=[X(hw),EY+.010+.012*F],tp=EY+ih*(1.75-2.05*lid)+(e.hap?.018:0),bt=EY-ih*(1.05-(e.hap||0)*.75);
+  for(const s of[-1,1]){const lid=clamp(Math.max(e.lid||0,e.blink||0,s>0?(e.clin||0):0),-.2,1),X=q=>s*(EX+q),hw=.116*(v.eyeW||1),ih=.058*(v.eyeH||1),I=[X(-hw),EY-.016],O=[X(hw),EY+.010+.012*F],tp=EY+ih*(1.75-2.05*lid)+(e.hap?.018:0),bt=EY-ih*(1.05-(e.hap||0)*.75);
     // soft shade of the socket
     c.fillStyle=`rgba(${v.line||'112,52,48'},.13)`;c.beginPath();c.moveTo(X(-hw-.03),EY+.02);c.quadraticCurveTo(X(-.02),EY+.15,X(hw+.04),EY+.05);c.quadraticCurveTo(X(.02),EY+.04,X(-hw-.03),EY+.02);c.fill();
     if(lid>.9||e.hap>.85){c.strokeStyle=INK;c.lineWidth=.026;const b=e.hap>.85?.070:-.040;qd([I[0],I[1]+.004],[X(0),EY+b],[O[0],O[1]-.004]);if(F){c.lineWidth=.016;qd([O[0],O[1]],[X(hw+.02),O[1]+.004],[X(hw+.045),O[1]+.030])}}
     else{const sh=()=>{c.beginPath();c.moveTo(...I);c.quadraticCurveTo(X(-.030),tp+.012,X(.030),tp-.004);c.quadraticCurveTo(X(hw*.80),mix(tp,O[1],.35),...O);c.quadraticCurveTo(X(.02),bt,...I);c.closePath()};
-      c.save();sh();c.clip();c.fillStyle='#eee6e2';c.fillRect(-1,-1,2,2);rad(c,X(-hw),EY-.01,.055,.05,'205,110,104',.55);rad(c,X(hw),EY+.01,.05,.06,'150,110,120',.35);const ix=X(0)+lx*.060,iy=EY+.003+ly*.045,R=.0585;
+      c.save();sh();c.clip();c.fillStyle='#eee6e2';c.fillRect(-1,-1,2,2);rad(c,X(-hw),EY-.01,.055,.05,'205,110,104',.55);rad(c,X(hw),EY+.01,.05,.06,'150,110,120',.35);const ix=X(0)+lx*.060,iy=EY+.003+ly*.045,R=.0585*(v.irisR||1);
       {const q=c.createRadialGradient(ix,iy-R*.25,R*.1,ix,iy,R);q.addColorStop(0,v.iris2||'#b9c9b0');q.addColorStop(.55,v.iris||'#5b7f8f');q.addColorStop(1,'#1f2a34');c.fillStyle=q;c.beginPath();c.arc(ix,iy,R,0,7);c.fill()}
       c.lineWidth=.0022;for(let i=0;i<44;i++){const a=i/44*6.283+.05*Math.sin(i*7),r0=R*(.42+.10*Math.sin(i*5.3)),r1=R*(.84+.08*Math.sin(i*3.1));c.strokeStyle=i%2?'rgba(255,250,225,.30)':'rgba(20,24,34,.32)';c.beginPath();c.moveTo(ix+Math.cos(a)*r0,iy+Math.sin(a)*r0);c.lineTo(ix+Math.cos(a)*r1,iy+Math.sin(a)*r1);c.stroke()}
-      c.strokeStyle='rgba(22,20,34,.85)';c.lineWidth=.0072;c.beginPath();c.arc(ix,iy,R-.003,0,7);c.stroke();c.fillStyle='#120c16';c.beginPath();c.arc(ix,iy,(e.pup||1)*.0235,0,7);c.fill();c.fillStyle='rgba(16,10,26,.38)';c.beginPath();c.ellipse(ix,iy+R*.78,R*1.15,R*.62,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.96)';c.beginPath();c.arc(ix-.021,iy+.020-.024*Math.max(0,lid),.0118,0,7);c.fill();c.fillStyle='rgba(255,255,255,.40)';c.beginPath();c.arc(ix+.022,iy-.024,.0062,0,7);c.fill();c.fillStyle='rgba(60,30,60,.26)';c.beginPath();c.moveTo(I[0],I[1]);c.quadraticCurveTo(X(0),tp+.02,O[0],O[1]);c.quadraticCurveTo(X(0),tp-.030,I[0],I[1]);c.fill();c.restore();
+      c.strokeStyle='rgba(22,20,34,.85)';c.lineWidth=.0072;c.beginPath();c.arc(ix,iy,R-.003,0,7);c.stroke();c.fillStyle='#120c16';c.beginPath();c.arc(ix,iy,(e.pup||1)*.0235*(v.irisR||1),0,7);c.fill();c.fillStyle='rgba(16,10,26,.38)';c.beginPath();c.ellipse(ix,iy+R*.78,R*1.15,R*.62,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.96)';c.beginPath();c.arc(ix-.021,iy+.020-.024*Math.max(0,lid),.0118,0,7);c.fill();c.fillStyle='rgba(255,255,255,.40)';c.beginPath();c.arc(ix+.022,iy-.024,.0062,0,7);c.fill();c.fillStyle='rgba(60,30,60,.26)';c.beginPath();c.moveTo(I[0],I[1]);c.quadraticCurveTo(X(0),tp+.02,O[0],O[1]);c.quadraticCurveTo(X(0),tp-.030,I[0],I[1]);c.fill();c.restore();
       // upper lid, thicker outside; lower lid, thin
       c.fillStyle=INK;c.beginPath();c.moveTo(...I);c.quadraticCurveTo(X(-.030),tp+.012,X(.030),tp-.004);c.quadraticCurveTo(X(hw*.80),mix(tp,O[1],.35),O[0]+s*.012,O[1]-.002);c.quadraticCurveTo(X(hw*.80),mix(tp,O[1],.30)+.026+.006*F,X(.028),tp+.022+.004*F);c.quadraticCurveTo(X(-.034),tp+.030,...I);c.fill();
       if(F){c.strokeStyle=INK;c.lineWidth=.014;qd([O[0]-s*.004,O[1]],[X(hw+.018),O[1]+.004],[X(hw+.042),O[1]+.030]);c.lineWidth=.010;qd([X(hw*.72),mix(tp,O[1],.3)+.016],[X(hw*.9),tp+.03],[X(hw+.018),tp+.040])}

@@ -54,3 +54,14 @@ Foot, hip, shoulder and fist each have their own track and start one after the o
     ./build_fight.sh workdir out.mp4
 
 The three spoken lines (`assets/voice_fight`) are Piper `fr_FR-upmc-medium`, speaker 1 (CC BY-SA 4.0: name it in the video description). `?film=fight&ch=5` opens one part only.
+
+## The one-minute film without a word
+
+`src/gateau/` (1800 frames, 60 s, 30 frames a second): *Le gâteau*. Ziko carries a small cake through a guarded fortress; its one candle must not go out before midnight. No voice, no text.
+
+- `gens.js` the giant, three guards, the little girl. `lieux.js` the hall, the corridor, the round hall of guns, the small room, the cake and its flame. `kit.js` poses by key, contacts, the plate, bursts and sparks.
+- `a.js` 0-11.6 s, `b.js` 11.6-30.6 s, `c.js` 30.6-60 s: 35 shots.
+- `gateau/son/film.py` is the score, second by second; `mix_gateau.py` mixes it to -14 LUFS. The recordings are real and CC0 (`gateau/son/SOURCES.md`, `gateau/son/fetch.sh`).
+- `sheet30.js` draws a contact sheet: `FILM="gateau&ch=1" K=4 node sheet30.js dir 640 sh:tour,vol`.
+
+    ./build_gateau.sh workdir out.mp4

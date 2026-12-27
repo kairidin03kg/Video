@@ -1,0 +1,49 @@
+// What the shots of "Le gâteau" share: exact contacts, the cake that always stays level, guns, sparks, bullets.
+import * as C from '../jumeau/kit.js'; import * as Core from '../maman.js'; import {MECHE} from './lieux.js';
+export * from '../jumeau/kit.js';
+const{put,PR,prop,face,add,sub,mul,norm,cross,mix,mixv,clamp,ss,euler,mv,mm,axis,hand,A,B,w,W,LUM,lampe,S_,U,THREE,PI,K,E,fx,G,crack,now,shot}=C,CAST=Core.CAST;
+export{MECHE};export const FP=30,SI=(name,to,set,mood,o)=>shot(name,to,{set,mood,dof:.45,...o}),fr=x=>Math.round(x*FP)/FP;
+export const dirY=y=>[Math.sin(y),0,Math.cos(y)],lef=y=>[Math.cos(y),0,-Math.sin(y)];
+// whole body turned about the hips: rx forward, rz to the side, y = height above the floor, everything in metres
+export const RT=(n,o)=>{if(!(o.rx||o.rz||o.y||o.ry))return o;const a=CAST[n],S=a.S,k=A.KIND[act_(n)],hj=(k.ah+k.L*(o.hk??.985)+.04*k.s)*S,R0=mm(euler(o.yaw||0),euler(o.ry||0,o.rx||0,o.rz||0)),q={...o,R0,yaw:0,p:add(add(o.p||[0,0,0],[0,o.y||0,0]),sub([0,hj,0],mv(R0,[0,hj,0])))};delete q.rx;delete q.rz;delete q.y;delete q.ry;return q};
+const act_=n=>n==='zi'?'h':n==='fille'?'e':'p';
+// a pose, then hands that must be in an exact place: pins = [side, result of hand(), how far 0..1]
+export const PP=(n,o,fc,pins=[],x)=>{const a=put(n,RT(n,o)),S=a.S;if(pins.length){const r=A.body(a,a.kind||'h',a.pose);for(const[s,h,k=1]of pins){if(k<=0)continue;const P=r.pre['arm'+s],q=h.world;r.pre['arm'+s]={...P,wrist:mixv(P.wrist,mul(q.wrist,1/S),k),f:norm(mixv(P.f,q.f,k)),a:norm(mixv(P.a,q.a,k)),pole:mixv(P.pole,q.pole,k),curl:P.curl.map((c,i)=>mix(c,h.curl[i],k))}}a.sk.solve(r.pre);a.update()}if(fc)face(a,fc,x);return a};
+const EZ={s:u=>u*u*(3-2*u),in:u=>u*u*u,out:u=>1-Math.pow(1-u,3),lin:u=>u,back:u=>1+2.9*Math.pow(u-1,3)+1.9*Math.pow(u-1,2)};
+export const KEY=(L,t)=>{if(t<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(t<L[i][0])return A.blend(L[i-1][1],L[i][1],EZ[L[i][2]||'s']((t-L[i-1][0])/(L[i][0]-L[i-1][0])));return L[L.length-1][1]};
+const CH={root:['p','yaw','rx','rz','ry','y','hx','hz'],leg:['hk','lL','lR','hroll','tuck'],chest:['lean','twist','roll'],arm:['aL','aR'],head:['head']};
+export const ATT={chest:.02,arm:.04},HIT={chest:.03,arm:.06,leg:.07,root:.04};
+export const ACT=(L,t,lag={})=>{const o={};for(const c in CH){const P=KEY(L,t-(lag[c]||0));for(const k of CH[c])if(P[k]!==undefined)o[k]=P[k]}return o};
+// number through time: [[t,v,ease],...]
+export const N=(L,t)=>{if(t<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(t<L[i][0]){const k=EZ[L[i][2]||'s']((t-L[i-1][0])/(L[i][0]-L[i-1][0])),a=L[i-1][1],b=L[i][1];return Array.isArray(a)?mixv(a,b,k):mix(a,b,k)}return L[L.length-1][1]};
+// ---------------------------------------------------------------- the cake. p = the underside of the plate
+export const GT=(p,o={})=>{const s=o.s||1,R=euler(o.yaw||0,o.px||0,o.rz||0);PR('gateau',S_.gateau,p,R,s);const T=U.uT.value,m=add(p,mv(R,[0,MECHE*s,0])),on=o.on??1,k=(o.k??1.25)*s*on;
+  if(on>.02){const f=prop('flamme',S_.flamme,0),q=f.mat.uniforms;q.T.value=T;q.mode.value=0;q.lean.value=(o.lean||0)+.06*Math.sin(T*9)+.04*Math.sin(T*23);w.bill.push([f,add(m,[0,.036*k,0]),[.030*k,.043*k*(1+.05*Math.sin(T*17))],0]);LUM('fl',add(m,[0,.03*k,0]),(o.halo??.26)*k/1.25,'#ffb860',o.ha??.55);lampe(7,add(m,[0,.05,.02]),(o.lamp??.55)*on)}
+  if(o.fume>0){const f=prop('fumee',S_.flamme,0),q=f.mat.uniforms;q.T.value=T;q.mode.value=1;q.lean.value=o.flean||0;q.k.value=Math.min(1,o.fume);q.k0.value=o.fume0||0;w.bill.push([f,add(m,[0,.17*s,0]),[.080*s,.17*s],0])}return m};
+// where the plate is when he carries it: in front of his left side
+export const CK=(p,yaw=0,o={})=>add(add(p,[0,o.h??1.10,0]),add(mul(dirY(yaw),o.f??.37),mul(lef(yaw),o.l??.36)));
+export const HL=(c,yaw=0)=>{const d=dirY(yaw),l=lef(yaw);return hand('L',add(c,[0,-.014,0]),add(mul(d,.85),mul(l,-.45)),[0,1,0],[.10,.06,.06,.12,.15],add(mul(l,.8),[0,-.9,0]))};
+// Ziko with the cake; o = pose, c = plate (null: it is in the air)
+export const Z=(o,fc,c,pins=[],x,g)=>{const yaw=o.yaw||0;const a=PP('zi',o,fc,c?[['L',HL(c,yaw)],...pins]:pins,x);if(c&&g!==0)GT(c,{yaw:yaw+.4,...(g||{})});return a};
+export const MR=(d,o)=>A.walk(d/1.214,o),RR_=(d,o)=>A.run(d/2.33,o);
+// faces of the ball
+export const BO={lid:.46,in:-.012,up:-.045,m:.070,bend:-.012},BOF=(lx,ly,o={})=>({...BO,lx,ly,...o}),COLD={lid:.40,in:-.075,up:-.05,m:.075,bend:-.014},SM={lid:.40,in:.0,up:-.01,m:.085,bend:.030};
+// the giant's fist (or any fist) with its knuckles at tip, moving along d
+export const POING=(s,tip,d,L,up=[0,1,0])=>{const f=norm(d);let a=norm(sub(up,mul(f,f[0]*up[0]+f[1]*up[1]+f[2]*up[2])));return{world:{wrist:sub(tip,mul(f,L)),f,a,pole:[s==='L'?.6:-.6,.3,0]},curl:G}};
+export const LT=.335;// from the wrist to the knuckles of the giant
+// ---------------------------------------------------------------- guns
+const loc3=(g,R,p)=>add(g,mv(R,p));
+export const ARME=(n,i,p,yaw,o={},fc,x)=>{const d=dirY(yaw),l=lef(yaw),S=CAST[n].S,rec=o.rec||0,R=euler(yaw+(o.dy||0),-(o.up||0)-.05*rec,0),g=add(add(p,[0,(o.h??1.40)*S,0]),add(mul(d,(o.f??.46)-.06*rec),mul(l,o.l??-.10)));PR('fu'+i,S_.fusil,g,R,1.12);
+  return[PP(n,{p,yaw,hk:.92,lean:.14,twist:-.25,lL:[.26,0,0,.05],lR:[-.24,0,.1,.05],head:[.12,.06,-.10],...(o.pose||{})},fc,[['R',hand('R',loc3(g,R,[-.01,-.10,-.11]),add(mul(d,1),[0,.25,0]),l,[1.0,1.2,1.3,1.3,.7],add(mul(l,-.7),[0,-1,0]))],['L',hand('L',loc3(g,R,[.0,-.045,.36]),add(mul(d,.7),add(mul(l,-.6),[0,.1,0])),[0,1,0],[.7,.8,.8,.9,.6],add(mul(l,.7),[0,-1,0]))]],x),loc3(g,R,[0,.013,.95]),d]};
+export const FEU=(n,p,s,r=0,k=1)=>{const g=prop('feu'+n,S_.eclat,0);w.bill.push([g,p,s*k,r]);LUM('fe'+n,p,s*2.6*k,'#ffc070',.8)};
+// shots of a gun: seconds between shots -> time since the last one
+export const RAF=(t,t0,t1,per,ph=0)=>{const q=t-t0-ph;if(q<0||t>t1)return 9;return q%per};
+// ---------------------------------------------------------------- many small things
+const M4=new THREE.Matrix4(),QQ=new THREE.Quaternion(),ZZ=new THREE.Vector3(0,0,1),V1=new THREE.Vector3(),V2=new THREE.Vector3(),EU=new THREE.Euler(),D1=new THREE.Vector3();
+export const INS=(n,mk,L,mov=2)=>{if(Core.FLAGS.skip)return;const g=prop(n,mk,mov),I=g.a;let i=0;for(const q of L){if(i>=I.count)break;if(q.d)QQ.setFromUnitVectors(ZZ,D1.set(...norm(q.d)));else QQ.setFromEuler(EU.set(...(q.r||[0,0,0])));const s=q.s;V2.set(...(Array.isArray(s)?s:[s,s,s]));M4.compose(V1.set(...q.p),QQ,V2);I.setMatrixAt(i++,M4)}M4.makeScale(0,0,0);for(;i<I.count;i++)I.setMatrixAt(i,M4);I.instanceMatrix.needsUpdate=true};
+export const rn=(i,k=1)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+// sparks: bursts [[time,point,direction,n,speed]]
+export const ETIN=(t,L)=>{const o=[];L.forEach(([a,p,d,n=14,v=6,z=1],j)=>{const e=t-a;if(e<0||e>.42)return;for(let i=0;i<n;i++){const q=j*37+i,dd=norm(add(d,[(rn(q,1)-.5)*1.7,(rn(q,2)-.4)*1.7,(rn(q,3)-.5)*1.7])),V=v*(.35+rn(q,4)),x=add(add(p,mul(dd,V*e)),[0,-4*z*e*e,0]),k=1-e/.42;o.push({p:x,d:dd,s:[z*k,z*k,z*(.05+.05*V*k)]})}});INS('traces',S_.traces,o)};
+export const PF=(t,p,o={})=>({k:'puff',t,p,n:26,r:1.0,r0:.15,s:.16,h:.35,life:1.1,...o}),PL=(t,p,o={})=>({k:'plate',t,p,n:22,v:2.6,up:3.0,s:.13,life:2.4,...o});
+export const CLK=(p,R,h,m,s,k=1)=>{const g=PR('horloge',S_.horloge,p,R,k);const z=a=>axis([0,0,1],-a);W.mat4(g.h,[0,0,0],z((h%12+m/60)/12*2*PI));W.mat4(g.m,[0,0,0],z((m+s/60)/60*2*PI));W.mat4(g.s,[0,0,0],z(s/60*2*PI));return g};
+export const XY=(p,yaw,x,y,z)=>add(p,add(mul(lef(yaw),x),add([0,y,0],mul(dirY(yaw),z))));
