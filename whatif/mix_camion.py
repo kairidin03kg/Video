@@ -249,7 +249,7 @@ for C_ in CH:
     _n=N//_H*_H;k=int(.09*SR);w=np.hanning(2*k);w/=w.sum();pv=np.sqrt(fftconvolve((vo**2).mean(1),np.ones(int(.12*SR))/int(.12*SR),'same').clip(1e-12));on=fftconvolve((pv>.05).astype(float),w,'same').clip(0,1)[:,None];_v=maximum_filter1d(_e(vo,60,_n),260);_o=on[:_n:_H,0][:len(_v)]
     def under(x,duck,gap):# where the voice lives, everything stays its own distance under the word being said; in the pauses it comes through whole
         x=x*10**(-on*duck/20);b=maximum_filter1d(_e(x,40,_n),60);g=np.clip(_v*10**(-gap/20)/b,.05,1);g=1-(1-g)*np.clip(_o*3,0,1);g=np.interp(np.arange(N),np.arange(len(g))*_H+_H/2,uniform_filter1d(g,70))[:,None];m=sosfiltfilt(_f,x,axis=0);return x-m+m*g
-    fx=under(comp(fx,1.0,2.4),2,12);am=under(am,4,17);m=np.sqrt(fftconvolve((fx**2).mean(1),np.hanning(int(.25*SR))/np.hanning(int(.25*SR)).sum(),'same').clip(1e-12));mz=under(mz*(1/(1+.45*(m/.9)))[:,None]*.72,4,17.5)
+    fx=under(comp(fx,1.0,2.4),2.5,14);am=under(am,4,18);m=np.sqrt(fftconvolve((fx**2).mean(1),np.hanning(int(.25*SR))/np.hanning(int(.25*SR)).sum(),'same').clip(1e-12));mz=under(mz*(1/(1+.45*(m/.9)))[:,None]*.72,4,19)
     o=vo+fx+am+mz;i=int(pos*SR);res[i:i+N]+=o[:len(res)-i];[st_[k].__setitem__(slice(i,i+N),st_[k][i:i+N]+v[:len(res)-i]) for k,v in(('vo',vo),('fx',fx),('am',am),('mz',mz)) if k in st_];pos+=LEN
     b=fx+am+mz;fb=butter(4,(300,4000),'band',fs=SR,output='sos');B_=sosfilt(fb,b,axis=0);A_=sosfilt(fb,vo,axis=0);E=lambda x:(x**2).mean()+1e-12
     for i,l in enumerate(json.load(open(f'camion/voice/{C_}/lines.json'))):
