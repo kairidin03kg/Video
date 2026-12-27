@@ -55,7 +55,7 @@ export const clin=(l,...a)=>Core.blink(l,...a);
 // he pushes: the clip gives the body, the hands stay on the surface through o.plan (a point on it, in front of him). o.h = height of the hands
 const act_=n=>C.act[n];export const act=C.act;
 export const MAINS=(n,clip,t,o={})=>{const a=act_(n),r=C.A.body(a,a.kind||'h',{...CLIP(clip,t,{...o}),p:[0,0,0],yaw:0,R0:undefined}).pre;return['L','R'].map(s=>mul(r['arm'+s].wrist,CAST[n].S))};
-export const POUSSE=(n,clip,t,o,fc,x)=>{const{plan,tm=4,h,ec,prise=1,dos,...q}=o,yaw=q.yaw||0,[l,r]=MAINS(n,clip,tm,{...q,p:undefined}),d=(l[2]+r[2])/2+.06,Y=h??(l[1]+r[1])/2,W2=ec??Math.max(.14,(l[0]-r[0])/2),p=add([plan[0],q.p?q.p[1]:0,plan[2]],mul(dirY(yaw),-d-(o.recul||0)));
+export const POUSSE=(n,clip,t,o,fc,x)=>{const{plan,tm=4,h,ec,prise=1,dos,...q}=o,yaw=q.yaw||0,_=act_(n)||PP(n,CLIP(clip,t,q),fc),[l,r]=MAINS(n,clip,tm,{...q,p:undefined}),d=(l[2]+r[2])/2+.06,Y=h??(l[1]+r[1])/2,W2=ec??Math.max(.14,(l[0]-r[0])/2),p=add([plan[0],q.p?q.p[1]:0,plan[2]],mul(dirY(yaw),-d-(o.recul||0)));
   const pi=prise>0?APPUI([plan[0],Y,plan[2]],yaw,W2,prise):[],f=dirY(yaw),A=PP(n,CLIP(clip,t,{...q,p}),fc,pi,x);if(FLAGS.skip)return A;
   // the ball must stay in front of the sheet metal: he steps back as much as it needs, softly
   const hd=headOf(A),e=(hd[0]-plan[0])*f[0]+(hd[2]-plan[2])*f[2]+(o.jeu??.27),b=e>.06?e:e<-.06?0:(e+.06)*(e+.06)/.24;return b>1e-3?PP(n,CLIP(clip,t,{...q,p:add(p,mul(f,-b))}),fc,pi,x):A};

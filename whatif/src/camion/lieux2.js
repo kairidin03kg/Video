@@ -49,7 +49,7 @@ export const quai=()=>{const R=new Batch(),B=new Batch(),V=new Batch(),r=rng(19)
   I(R,new THREE.PlaneGeometry(300,60),[.4,.7,.7],T(0,-1.35,-33.4,0,-H2),0,29);
   // the wall of the quay, broken by the slope
   for(const[a,b]of[[-60,3.4],[5.8,60]]){I(B,Bx(b-a,.62,.42),'#b9a992',T((a+b)/2,.31,QZ+.1),.018,31,{wall:(x,y,z)=>[x,y,.4]});I(B,Bx(b-a,.10,.54),'#cbbfae',T((a+b)/2,.66,QZ+.1),.012);I(B,Bx(b-a,2.0,.3),'#a3947f',T((a+b)/2,-1.0,QZ-.1),.02,31,{wall:(x,y,z)=>[x,y,.5]})}
-  I(B,quad([[3.4,0,QZ+.1],[5.8,0,QZ+.1],[5.8,-1.7,QZ-4.6],[3.4,-1.7,QZ-4.6]]),'#b3a791',T(0,0,0),0,17);for(const x of[3.4,5.8])I(B,Bx(.24,1.5,4.9),'#a3947f',T(x,-1.35,QZ-2.2,0,.35),.014);
+  I(B,quad([[3.4,0,QZ+.1],[5.8,0,QZ+.1],[5.8,-1.7,QZ-4.6],[3.4,-1.7,QZ-4.6]]),'#b3a791',T(0,0,0),0,17);for(const x of[3.4,5.8])I(B,Bx(.24,1.5,4.9),'#9c8d78',T(x,-1.47,QZ-2.2,0,-.346),.014,31,{wall:(x,y,z)=>[z,y,.4]});
   // the house with the blue door, its neighbours
   const im=(x0,x1,n,c,o={})=>{const w=x1-x0,h=n*2.9+.5,x=(x0+x1)/2;I(B,Bx(w,h,7),c,T(x,h/2,5.4+3.5),.04);I(B,Bx(w,.4,7.05),mul(H(c),.8),T(x,.2,8.9),.01);const nb=Math.max(2,Math.round(w/2.1));for(let j=0;j<n;j++)for(let i=0;i<nb;i++){const X=x0+(i+.5)*w/nb;if(j===0&&o.porte===i)continue;I(B,Bx(1.10,1.55,.10),'#ece6da',T(X,j*2.9+1.75,5.38),.012);for(const e of[-.25,.25])I(B,Bx(.46,1.38,.08),'#66788c',T(X+e,j*2.9+1.75,5.34),.008);for(const e of[-1,1])I(B,Bx(.44,1.55,.06),o.v||'#7f9aa3',T(X+e*.80,j*2.9+1.75,5.35),.010);I(B,Bx(1.3,.09,.22),'#cbb79a',T(X,j*2.9+.93,5.32),.010)}
     I(B,new THREE.CylinderGeometry(.01,4.4,2.2,4,1),'#a8644f',S(T(x,h+1.1,8.9,PI/4),w/6.1,1,1.2),.04)};
@@ -66,7 +66,7 @@ export const quai=()=>{const R=new Batch(),B=new Batch(),V=new Batch(),r=rng(19)
 export const CM=-2.2;// the wall with the lines looks to +z
 export const caveF=()=>{const R=new Batch(),B=new Batch(),r=rng(44),wl=(b,p,c,k)=>I(R,Bx(...b),c,T(...p),.02,31,{wall:k?(x,y,z)=>[z,y,.36]:(x,y,z)=>[x,y,.36]});
   I(R,new THREE.PlaneGeometry(9,8),'#857a70',T(0,0,0,0,-H2),0,30);wl([7,3,.5],[0,1.5,CM-.25],'#a49684');wl([.5,3,6],[-3.0,1.5,.6],'#94877a',1);wl([.5,3,6],[3.2,1.5,.6],'#94877a',1);wl([7,3,.5],[0,1.5,3.4],'#8d8073');
-  for(let i=0;i<9;i++){const a=PI*(i+.5)/9,q=T(0,1.75,.6,0,0,0);q.multiply(new THREE.Matrix4().makeRotationZ(a-H2)).multiply(new THREE.Matrix4().makeTranslation(0,1.05*(1+.95*Math.pow(Math.abs(Math.cos(a)),1.6)),0));I(R,Bx(1.35,.18,6),'#8d8073',q,.012,31,{wall:(x,y,z)=>[z,x,.40]})}
+  for(let i=0;i<13;i++){const a=PI*(i+.5)/13,t=Math.atan2(.95*Math.cos(a),-2.95*Math.sin(a));I(R,Bx(.80,.18,6),'#978a7c',T(2.98*Math.cos(a),1.95+.95*Math.sin(a),.6,0,0,t),.012,31,{wall:(x,y,z)=>[z,x,.40]})}
   // the slit on the right, light on its sill
   I(B,Bx(.12,.34,.95),'#fff0c8',T(2.93,1.92,-.4),.012,5);for(const e of[-.16,.16])I(B,Cy(.012,.012,.36,6),'#3a3f4c',T(2.86,1.92,-.4+e),.004);
   // barrels, a crate, sacks, bottles, a broom, a pram under a sheet
@@ -83,3 +83,4 @@ const PAG={al:'center',z:.105,y0:.30,li:1.75};export const carnet1=carnet(['La p
 export const chezM=()=>maison({porte:0,table:0});
 export const tableM=P(B=>{I(B,Bx(2.1,.050,1.0),'#9a6f50',T(0,.725,0),.010);for(const a of[-.94,.94])for(const b of[-.40,.40])I(B,Bx(.075,.70,.075),'#855e44',T(a,.35,b),.009);I(B,Bx(1.5,.008,.72),'#dfe4dc',T(0,.754,0),.005);for(const s of[-1,1])I(B,Bx(1.5,.004,.03),'#6f93a8',T(0,.7595,s*.31),0)});
 export const chapeauF=P(B=>{I(B,new THREE.ConeGeometry(.075,.19,20),'#6d92a8',T(0,.095,0),.005);for(let i=0;i<3;i++)I(B,Tor(.060-.017*i,.0065,20,6),'#f0e6d2',T(0,.036+i*.045,0,0,H2),0);I(B,Sp(10),'#d8ac45',S(T(0,.195,0),.017,.017,.017),.003)});
+export const eclatI=()=>{const B=new Batch();I(B,Bx(1,.12,.7),'#cfe2ea',T(0,0,0),0,5);return inst(B.geo(),60,toon,false)};
