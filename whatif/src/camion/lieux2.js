@@ -88,3 +88,7 @@ export const eclatI=()=>{const B=new Batch();I(B,Bx(1,.12,.7),'#cfe2ea',T(0,0,0)
 export const fleche=()=>{const B=new Batch();I(B,Bx(.16,.004,.30),'#efe9dc',T(0,0,0),0,5);return inst(B.geo(),40,toon,false)};
 // the brake pedal: wide steel, rubber ribs, an arm that goes up under the dashboard
 export const pedale=()=>{const B=new Batch();I(B,Bx(.36,.030,.17),'#b9c0ca',T(0,0,0),.008,5);for(let i=0;i<5;i++)I(B,Bx(.32,.012,.014),'#4a4f5c',T(0,.018,-.062+i*.031),0,5);I(B,Bx(.05,.05,.50),'#8f97a4',T(0,.10,.29,0,-.42),.008);I(B,Cy(.032,.032,.12,12),'#c4574c',T(0,-.05,.0),.006);return pair(B.geo())};
+// the ring a drop leaves on the wet road
+export const rond=()=>{const B=new Batch();I(B,Tor(.05,.0035,18,4),'#dfe8ee',T(0,0,0,0,H2),0,5);return inst(B.geo(),260,toon,false)};
+// the voucher, as it comes out of a fist that has been closed for a hundred years
+export const froisse=()=>{const B=new Batch(),r=rng(17),g=new THREE.IcosahedronGeometry(.030,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.78+.34*Math.abs(Math.sin(x*190+y*140)*Math.cos(z*170+x*90));p.setXYZ(i,x*k*1.2,y*k*.72,z*k)}g.computeVertexNormals();I(B,g,'#f6f0de',T(0,0,0),.003);I(B,Bx(.022,.004,.004),'#4f7f9a',T(.004,.0235,.002,.4,0,.1),0);I(B,Bx(.014,.004,.004),'#c4473c',T(-.010,.0225,.010,-.5,0,0),0);return pair(B.geo())};
