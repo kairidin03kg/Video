@@ -18,3 +18,9 @@
 
 ## The half-minute trial
 `src/meteore/c1.js` plays `a.js` (0-12.3 s) and `t.js` (12.3-30 s): the giant falls on the island itself and the wheel is found at once. `b.js` (the first years) waits for the one-minute film.
+
+## The full film with a voice (texte_10min.txt)
+9,900 signs, about 12 minutes with its silences, eight parts. The same story, made longer: he is seventeen and afraid of everything, his grandmother (an astronomer nobody believed) leaves him on the island with 3,650 coffees and an iron umbrella. He thinks one of the rocks killed her.
+**Planted, then paid back**: the cup that is never hit, 7:12 every morning, the week of fever without a rock and the cold hand, the birthday rock with one flame, the number of coffees, the "Danger" sign in her handwriting, the red thread (it is sucked towards the crack and shows him where to stand). **The clue**: a real meteorite lands almost cold, his are burning. **The end**: a second date on the board, and a tiny stone beside Zoé's cup in Paris.
+
+Facts, checked: [Ann Hodges, 1954](https://en.wikipedia.org/wiki/Ann_Elizabeth_Fowler_Hodges) · [Chelyabinsk, 2013: the light first, the glass later](https://www.planetary.org/articles/what-was-the-chelyabinsk-meteor-event) · [fresh meteorites are cold or lukewarm](https://www.gi.alaska.edu/alaska-science-forum/cold-meteorites) · [Bennu, a ball pit](https://www.nasa.gov/missions/surprise-again-asteroid-bennu-reveals-its-surface-is-like-a-plastic-ball-pit) · [Apophis, 13 April 2029](https://science.nasa.gov/solar-system/asteroids/apophis-facts) · [Eiffel Tower, 1,665 steps](https://sete.toureiffel.paris/sites/default/files/2024-07/TOUR%20EIFFEL%20-%20DOSSIER%20DE%20PRESSE%20JUILLET%202024.pdf)
