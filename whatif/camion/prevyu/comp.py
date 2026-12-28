@@ -10,7 +10,7 @@ def place(F,im,s,ox,oy,glow=(1,.80,.35),g=.85,gs=9,sh=0):
     c=np.zeros((H,W,4),np.float32);y0,x0=max(oy,0),max(ox,0);y1,x1=min(oy+a.shape[0],H),min(ox+a.shape[1],W);c[y0:y1,x0:x1]=a[y0-oy:y1-oy,x0-ox:x1-ox]
     m=c[...,3:]
     if sh: 
-        q=cv2.GaussianBlur(np.roll(m[...,0],(26,30),(0,1)),(0,0),26)[...,None];F=F*(1-q*sh)
+        r=np.roll(m[...,0],(26,30),(0,1));r[:26]=0;r[:,:30]=0;q=cv2.GaussianBlur(r,(0,0),26)[...,None];F=F*(1-q*sh)
     if g:
         q=np.clip(cv2.GaussianBlur(cv2.dilate(m[...,0],np.ones((9,9))),(0,0),gs)*1.5,0,1)[...,None]*g;F=F*(1-q)+(1-(1-F)*(1-np.array(glow,np.float32)))*q
     return F*(1-m)+c[...,:3]*m
