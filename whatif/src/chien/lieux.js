@@ -42,14 +42,16 @@ const eiffel=(top,bas=0)=>()=>{const B=new Batch(),c='#8a725f',c2='#9d8470',Y=[0
   const G=G_(B);G.traverse(o=>{o.userData.noshadow=1});return G};
 export const tourE=eiffel(276),tourC=eiffel(232),tourH=eiffel(276,232);
 // its top, as a very long stick: the foot at y=0, the end of the mast at y=TOP
-export const TOP=20.6;export const tourP=()=>{const B=new Batch(),c='#7f6858',c2='#957b67',W=y=>mix(1.55,.88,clamp(y/12.6)),Y=[0,1.8,3.6,5.4,7.2,9.0,10.8,12.6];
+export const TOP=20.6;const tour_=(w=1.35,k=1.05)=>()=>{const B=new Batch(),c='#7f6858',c2='#957b67',W=y=>mix(1.55,.88,clamp(y/12.6)),Y=[0,1.8,3.6,5.4,7.2,9.0,10.8,12.6];
   for(let i=1;i<Y.length;i++){const a=Y[i-1],b=Y[i],u=W(a),v=W(b),Q=[[1,1],[1,-1],[-1,-1],[-1,1]];Q.forEach(([x,z],k)=>{const[n,m]=Q[(k+1)%4];poutre(B,[x*u,a,z*u],[x*v,b,z*v],.24,c,.022);poutre(B,[x*u,a,z*u],[n*v,b,m*v],.11,c2,.016);poutre(B,[n*u,a,m*u],[x*v,b,z*v],.11,c2,.016);poutre(B,[x*v,b,z*v],[n*v,b,m*v],.14,c2,.016)})}
   I(B,Bx(3.7,.34,3.7),c,T(0,12.75,0),.025);for(let k=0;k<4;k++)for(let i=0;i<7;i++){const a=k*H2,q=-1.7+i*.567,x=Math.cos(a)*1.75-Math.sin(a)*q,z=Math.sin(a)*1.75+Math.cos(a)*q;I(B,Bx(.07,.75,.07),c2,T(x,13.3,z),.010)}for(const y of[13.30,13.68])for(const s of[-1,1]){I(B,Bx(3.55,.07,.07),c2,T(0,y,s*1.75),.010);I(B,Bx(.07,.07,3.55),c2,T(s*1.75,y,0),.010)}
-  I(B,Bx(2.1,1.35,2.1),c,T(0,13.6,0),.024);for(let k=0;k<4;k++){const a=k*H2;for(const q of[-.55,.55])I(B,Bx(.62,.62,.05),'#5f7282',T(Math.cos(a)*1.06-Math.sin(a)*q,13.75,Math.sin(a)*1.06+Math.cos(a)*q,-a+H2),.010)}
-  I(B,Bx(2.7,.20,2.7),c2,T(0,14.35,0),.022);I(B,Cy(.62,.95,1.1,14),c,T(0,15.0,0),.022);I(B,Sp(16),c2,S(T(0,15.5,0),.68,.62,.68),.022);I(B,Cy(.10,.17,4.6,9),c,T(0,18.2,0),.016);for(const[y,l]of[[16.7,.9],[17.5,.7],[18.4,.5]]){I(B,Bx(l*2,.07,.07),c2,T(0,y,0,.4),.010);I(B,Bx(.07,.07,l*2),c2,T(0,y,0,.4),.010)}I(B,Cy(.02,.06,.7,7),c,T(0,20.3,0),.010);
+  I(B,Bx(2*k,1.35,2*k),c,T(0,13.6,0),.024);for(let k=0;k<4;k++){const a=k*H2;for(const q of[-.55,.55])I(B,Bx(.62,.62,.05),'#5f7282',T(Math.cos(a)*(k+.01)-Math.sin(a)*q*k/1.05,13.75,Math.sin(a)*(k+.01)+Math.cos(a)*q*k/1.05,-a+H2),.010)}
+  I(B,Bx(2*w,.20,2*w),c2,T(0,14.35,0),.022);I(B,Cy(.62,.95,1.1,14),c,T(0,15.0,0),.022);I(B,Sp(16),c2,S(T(0,15.5,0),.68,.62,.68),.022);I(B,Cy(.10,.17,4.6,9),c,T(0,18.2,0),.016);for(const[y,l]of[[16.7,.9],[17.5,.7],[18.4,.5]]){I(B,Bx(l*2,.07,.07),c2,T(0,y,0,.4),.010);I(B,Bx(.07,.07,l*2),c2,T(0,y,0,.4),.010)}I(B,Cy(.02,.06,.7,7),c,T(0,20.3,0),.010);
   // the torn foot
   for(const[x,z,a,b]of[[1,1,.5,-.9],[1,-1,.9,-.6],[-1,-1,-.2,-1.2],[-1,1,-.7,-.7]]){const p=[x*1.55,0,z*1.55],q=add(p,[a*.6,b,z*.35]);poutre(B,p,q,.22,c,.020);poutre(B,q,add(q,[a*.7,b*.35,-z*.5]),.18,c,.018)}
   const G=G_(B);return G};
+// tourZ: the same with a smaller hut at the top, so that somebody has room to stand
+export const tourP=tour_(),tourZ=tour_(.90,.74);
 // ---------------------------------------------------------------- a narrow street for people on foot; behind z=-14 it opens on a square, and the Tower stands over the roofs
 export const LR=5.6,ZR=-14;
 export const ruelle=()=>{const R=new Batch(),B=new Batch(),V=new Batch(),r=rng(12);sol(R,-80,80,-120,ZR,0,'#b9b1a4',37);sol(R,-LR,LR,ZR,60,0,'#aaa39a',37);
