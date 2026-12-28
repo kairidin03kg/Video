@@ -1,0 +1,12 @@
+// node r.js still t1,t2 | video out workers
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const M={'.js':'text/javascript','.html':'text/html','.woff2':'font/woff2','.json':'application/json'};
+const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+const arg=k=>{const a=process.argv.find(x=>x.startsWith('--'+k+'='));return a&&a.split('=')[1]};
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const port=srv.address().port;const h=arg('h')||540,s=arg('ss')||1;const open=async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-watchdog']});const p=await b.newPage();p.setDefaultTimeout(300000);p.on('console',m=>/error|warn/i.test(m.type())&&!/GPU stall|GL Driver/.test(m.text())&&console.log(m.text().slice(0,1500)));p.on('pageerror',e=>console.log('ERR',e.message,e.stack.slice(0,400)));await p.goto(`http://127.0.0.1:${port}/index.html?h=${h}&ss=${s}`);await p.waitForFunction('window.ready',null,{timeout:240000});return[b,p]};
+ const mode=process.argv[2],dir=arg('dir')||'out';fs.mkdirSync(dir,{recursive:true});const n=+(arg('w')||4);let list;const[b0,p0]=await open();const info=await p0.evaluate('info');
+ if(mode==='info'){console.log(JSON.stringify(info));await b0.close();return srv.close()}
+ if(mode==='still')list=process.argv[3].split(',').map((t,i)=>({t:+t,f:`${dir}/${String(i).padStart(4,'0')}.jpg`}));
+ else{const fps=30,a=Math.round(+(arg('from')||0)*fps),b=Math.round(+(arg('to')||info.total)*fps),st=+(arg('step')||1);list=[];for(let i=a;i<b;i+=st)list.push({t:(i+.001)/fps,f:`${dir}/${String(mode==='video'?i:(i-a)/st).padStart(5,'0')}.jpg`});if(arg('resume'))list=list.filter(x=>!fs.existsSync(x.f))}
+ const T=Date.now();let k=0;const N=Math.min(n,list.length);const work=async(b,p)=>{while(k<list.length){const j=list[k++];const d=await p.evaluate(t=>renderAt(t),j.t);fs.writeFileSync(j.f,Buffer.from(d.split(',')[1],'base64'));if(k%100===0)console.log(k,'/',list.length,((Date.now()-T)/1000).toFixed(0)+'s')}await b.close()};
+ await Promise.all([work(b0,p0),...Array.from({length:N-1},async()=>{const[b,p]=await open();return work(b,p)})]);console.log('done',list.length,'in',((Date.now()-T)/1000).toFixed(1),'s boot',info.boot|0);srv.close()})();

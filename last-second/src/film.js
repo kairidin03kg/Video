@@ -1,0 +1,10 @@
+import * as T from 'three'; import {V,G,Pipe,col} from './shade.js'; import {Hero,Girl,Robot,lerp,clamp,ss} from './chars.js'; import {City,setMood} from './env.js'; import {makeShots} from './shots.js';
+const q=new URLSearchParams(location.search),SS=+(q.get('ss')||1),H=+(q.get('h')||1080),W=H*16/9;
+const t0=performance.now();await document.fonts.load('40px R','Абв 12');
+const pipe=new Pipe(W,H,SS),scene=new T.Scene(),city=new City(),hero=new Hero(),girl=new Girl(),robot=new Robot();
+scene.add(city.g,hero.g,girl.g,girl.bal,girl.str,robot.g,...robot.deb);const cam=new T.PerspectiveCamera(40,16/9,.05,420);
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.imageSmoothingQuality='high';
+city.cam=cam;const A={T,V,G,pipe,scene,city,hero,girl,robot,cam,x,W,H,lerp,clamp,ss,setMood,col};
+const TL=await(await fetch('timeline.json')).json();A.TL=TL;const film=makeShots(A);window.info={shots:film.list,total:film.total,boot:performance.now()-t0};
+window.renderAt=async(t,mime='image/jpeg')=>{const o=film.at(t);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(!o.black){cam.updateProjectionMatrix();cam.updateMatrixWorld(true);city.sky.position.copy(cam.position);pipe.render(scene,cam,o.center||V(0,0,0),[city.sky,city.pt]);x.drawImage(pipe.r.domElement,0,0,W,H)}else{x.fillStyle='#07060c';x.fillRect(0,0,W,H)}x.save();x.scale(W/1920,H/1080);o.overlay&&o.overlay(x);x.restore();return cv.toDataURL(mime,.95)};
+window.ready=true;
