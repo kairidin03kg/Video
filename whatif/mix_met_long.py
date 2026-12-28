@@ -23,6 +23,7 @@ if _a[0]!='fin':
         if not far:e(t,'crash',db-3,0,.58,d=1.6,fo=.8,w=.2);e(t,'chB',db-1,0,.42,w=.2);[e(t+.12+.06*(p>0),'gravats',db-8,p,.80,d=2.6,a=.3+.5*(p>0),fo=1.4,w=.2) for p in(-.75,.75)]
     def son(n,t,db,end):
         E=end or t+2;c=C_
+        if n=='impact_loin' and c==1 and t<10.6:db-=2.5# "il en tombe tous les matins" must be heard
         if n=='mer':
             k=[(t,E,-2)] if c!=2 or t>50 or t<20 else [(t,E,-2)]
             for a,b,q in k:fond('vagues',a,b,db+q,.3 if a>.05 else .05,.35,s=a+c)
