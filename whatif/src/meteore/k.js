@@ -7,6 +7,9 @@ export const HI=M.HI,sol=(x,z,d=0)=>[x,HI(x,z)+d,z];
 // a warm light with a reach of R metres; takes the first free place
 export const LAMPE=(p,R)=>{if(FLAGS.skip||R<.05)return;const L=K.U.uLamp.value;for(let i=0;i<8;i++)if(L[i].y<-50){L[i].set(p[0],p[1],p[2],R);return}};
 // between two lights
+// shots of the half-minute film that are kept to be played again at another time (v.js: RE)
+export const BANK={on:0,t:0,S:{},C:[]};
+export const Q=(n,to,m,o)=>{if(!BANK.on)return K.Q(n,to,m,o);BANK.S[n]={n,t0:BANK.t,t1:to,m,o};BANK.t=to},cue=(t,n,db,o)=>BANK.on?BANK.C.push([t,n,db,o]):K.cue(t,n,db,o);
 const H3=h=>Array.isArray(h)?h:hex(h),CD=['#101842','#2f427f','#6783b8','#1c2857','#384c8c'];
 export const CIEL=(a,b,k)=>{a=Core.MOOD[a];b=Core.MOOD[b];const m=Core.moodMix(a===undefined?0:Object.keys(Core.MOOD).find(q=>Core.MOOD[q]===a),Object.keys(Core.MOOD).find(q=>Core.MOOD[q]===b),k),v=(q,d)=>mixv(q(a)??d,q(b)??d,k);const L=K.U.uLamp.value.map(q=>q.clone());Core.mood({...m,sky:7,dp:v(q=>q.dp),rim:v(q=>q.rim),rimD:v(q=>q.rimD),key:v(q=>q.key),dust:v(q=>q.dust),lune:[...(a.lune[3]>0?a:b).lune.slice(0,3),mix(a.lune[3],b.lune[3],k)],cielK:v(q=>q.cielK),ciel:CD.map((c,i)=>mixv(H3((a.ciel||CD)[i]),H3((b.ciel||CD)[i]),k)),merA:mixv(H3(a.merA||'#2f5fa8'),H3(b.merA||'#2f5fa8'),k),merB:mixv(H3(a.merB||'#16306e'),H3(b.merB||'#16306e'),k)});L.forEach((q,i)=>K.U.uLamp.value[i].copy(q))};
 // ash and sparks in the air round c
