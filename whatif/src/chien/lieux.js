@@ -74,7 +74,7 @@ export const PLACE={env:[1.04,1.01,.985],fog:'#c8d6e0',tint:[.60,.60,.75],sun:[.
 // a street lamp, held like a stick: its middle at 0
 export const reverbere=P(B=>{I(B,Cy(.055,.075,4.6,12),'#4b5563',T(0,0,0),.014);I(B,Cy(.16,.20,.30,12),'#4b5563',T(0,-2.25,0),.014);I(B,Cy(.09,.09,.10,12),'#5b6573',T(0,-1.2,0),.010);I(B,Cy(.05,.12,.14,10),'#4b5563',T(0,2.32,0),.012);I(B,Cy(.20,.13,.40,10),'#efe2b8',T(0,2.58,0),.012,5);I(B,Cy(.03,.25,.16,10),'#4b5563',T(0,2.85,0),.012);I(B,Sp(10),'#4b5563',S(T(0,2.98,0),.06,.07,.06),.010)});
 // the tongue that licks: from the mouth along z, flat, one metre
-export const langueL=()=>{const pr=[];for(let i=0;i<9;i++){const u=i/8;pr.push(ell('b',[0,.05*Math.sin(u*PI),u*1.0],[mix(.20,.155,u),.045,.12]))}return pair(sdfGeo(mesh(pr,{k:.05,cell:.022,pad:.22,color:(x,y,z)=>Math.abs(x)<.012&&y>0?H('#a9565f'):H('#c4707a')}),{lw:.007,pat:5}))};
+export const langueL=()=>{const pr=[];for(let i=0;i<13;i++){const u=i/12;pr.push(ell('b',[0,-.10*Math.sin(u*PI)+.09*u*u*u,u*1.0],[mix(.15,.17,Math.sin(u*PI*.8)),.045,.10]))}return pair(sdfGeo(mesh(pr,{k:.05,cell:.022,pad:.22,color:(x,y,z)=>Math.abs(x)<.012&&y>0?H('#a9565f'):H('#c4707a')}),{lw:.007,pat:5}))};
 export const traitE=()=>{const B=new Batch();I(B,Bx(1,.35,.35),'#fff6d8',T(0,0,0),0,5);return inst(B.geo(),2,toon,false)};
 export const poudre=()=>{const B=new Batch();I(B,Sp(9),'#d9d6d2',T(0,0,0),0,30);return inst(B.geo(),40,toon,false)};
 export const gobeletN=P(B=>{I(B,Cy(.040,.031,.115,24),'#e8d9ea',T(0,0,0),.005);I(B,Cy(.0405,.035,.050,24),'#a88ab0',T(0,.004,0),.003);I(B,Cy(.043,.043,.012,24),'#f7f3ea',T(0,.060,0),.004);I(B,Sp(12),'#f7f3ea',S(T(0,.064,0),.036,.030,.036),.004)});
