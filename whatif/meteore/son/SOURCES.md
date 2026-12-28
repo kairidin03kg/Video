@@ -32,3 +32,29 @@ The other recordings are those of the earlier films: `jumeau/son/SOURCES.md`, `g
 | cla | 368522 | dev | Claves_Oneshot_Smartphone_Recording_03 | cabled_mess |
 | bran | 354095 | dev | Seven branches are breaking (short), close up, H6.wav | Bini_trns |
 | impb | 369075 | dev | VSH-02-fist-slam-concrete wall-long.wav | newagesoup |
+| vac1 | 233127 | dev | Cow - Moo 4 - 96kHz.wav | JarredGibb |
+| vac2 | 233133 | dev | Cow - Moo 6 - 96kHz.wav | JarredGibb |
+| pho1 | 398412 | dev | Nikon D5200 Camera Shutter (with focusing) | mitkonikov |
+| pho2 | 409094 | dev | Olympus Trip 35.wav | hmilleo |
+| cor1 | 420716 | dev | ship horn very close | tierrafilm@gmail.com |
+| tel1 | 397161 | dev | PhoneRing2.wav | SieuAmThanh |
+| tel2 | 432689 | dev | Old fashioned phone ringing | Vortichez |
+| tel3 | 386782 | dev | Intergalactic alarm for smartphone.mp3 | veens705 |
+| caf1 | 432775 | dev | Pouring coffee | Maajora |
+| cui1 | 60470 | dev | teasounds_click.04.wav | thumpmonk |
+| cha1 | 188204 | dev | Wooden chair, slide scrape on wood floor.wav | SpliceSound |
+| sni1 | 218307 | dev | Girl, female, sniffing.wav | SpliceSound |
+| sni2 | 272031 | dev | Male Sniff | aldenroth2 |
+| met1 | 363735 | dev | Metro_station_161021_0301.wav | AlexanderChe |
+| met2 | 178459 | dev | 130217- AMB_INT - Victoria Station Underground .wav | vinjatovix |
+| btn1 | 414763 | dev | Click | michorvath |
+| bip1 | 422814 | dev | microwave beep.wav | pinto0lucas |
+| val1 | 424371 | dev | Small Briefcase of Camera Gear (or briefcase).mp3 | Soundmaker6621 |
+| cri1 | 124022 | dev | Screaming_Crowd.wav | magician5 |
+| cri2 | 316640 | dev | angry mob loop.aiff | benjaminharveydesign |
+| cri3 | 222537 | dev | WOMAN SCREAM | queen_westeros |
+| sac1 | 377634 | dev | A paper bag filled with tea 1 | fthgurdy |
+| noi1 | 378288 | dev | destruction of nutshell.wav | 13GPanska_Langerova_Lucie |
+| noi2 | 121193 | eval | crack nut.wav | gusgus26 |
+| noi3 | 371544 | eval | ckracking a hazelnut stereo.wav | rolle Andersson |
+| bal1 | 398886 | dev | jelly beans 01.wav | Anthousai |
