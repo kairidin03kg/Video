@@ -7,7 +7,7 @@ export const lin=u=>u,sm=u=>{u=clamp(u);return u*u*(3-2*u)},out=u=>1-Math.pow(1-
 // ---------------------------------------------------------------- shots. m = light, everything else goes to shot()
 export const Q=(name,to,m,o)=>{m=m||'rue';if(/^(rue|pluie|mer|passe)$/.test(m)&&!o.sol){try{const[a,b]=o.cam(.5,(to-now())/2,now()+(to-now())/2);m+='ABCD'[(a[0]<b[0]?2:0)+(a[2]<b[2]?1:0)]}catch(e){}}else if(o.sol)m+=o.sol;return shot(name,to,{mood:m,dof:.35,shQ:9,...o,go:(t,...r)=>{PQ=[name,t*30];return o.go(t,...r)}})};
 // little steps for the feet of somebody who turns on the spot (camion/pas.py)
-let PQ=null;const UR=new URLSearchParams(location.search),PC_=UR.has('sanspas')?{}:PAS[UR.get('ch')]||{};
+let PQ=null;const UR=new URLSearchParams(location.search),PC_=UR.has('sanspas')||UR.get('film')!=='camion'?{}:PAS[UR.get('ch')]||{};
 Core.FLAGS.pied=n=>{const q=PQ&&PC_[PQ[0]+':'+n];if(!q)return;const[a,d]=q,x=clamp(PQ[1]-a,0,d.length/6-1),i=Math.floor(x+1e-3),u=clamp(x-i),g=k=>(d[i*6+k]+(d[Math.min(i+1,d.length/6-1)*6+k]-d[i*6+k])*u)/1000;return{L:[g(0),g(1),g(2)],R:[g(3),g(4),g(5)]}};
 export const cam=(...n)=>way(...n);
 // ---------------------------------------------------------------- the truck
