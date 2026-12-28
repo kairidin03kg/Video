@@ -1,8 +1,8 @@
 // The full film: when each sentence is said, how an old shot is played again, and the places that several chapters share.
-import '../camion/a0.js'; import * as K from './k.js'; import * as L2 from './lieux2.js'; import * as Core from '../maman.js';
+import * as K from './k.js'; import * as L2 from './lieux2.js'; import * as L3 from './lieux3.js'; import * as Core from '../maman.js';
 export * from './k.js';
 const{PR,INS,S_,add,sub,mul,norm,cross,mix,mixv,clamp,ss,sm,out,euler,mv,mm,axis,w,rn,PI,hand,PP,CLIP,LUM,LAMPE,MET,FEU,BOUM,VOL,BANK,ZF,ZF2,lef,dirY,MAINT,CUP,TASSE,NOEUD,M,sol,HI,TT,PARA,HP,CENDRES}=K;
-Object.assign(S_,M,L2);const X_=M.MOODM;
+Object.assign(S_,M,L2,L3);const X_=M.MOODM;
 const jour={...X_.aubeI,env:[1.10,1.06,.98],tint:[.62,.58,.82],dp:[.40,.38,.62],fog:'#c4d6ea',fogK:.0022,ciel:['#3f74c8','#6fa4e0','#cfe4f2','#7fb0e4','#dcebf4'],merA:'#4f9fd0',merB:'#2f6ab0',cielK:[.55,0,0]},piece={...X_.nuitC,env:[1.04,.98,.90],tint:[.62,.52,.74],dp:[.36,.28,.50],sun:[-.42,.70,.58],fogK:.0005,fog:'#d8c4a8',rim:[1.2,1.05,.80,.7],rimD:[.6,.5,0]};
 Object.assign(Core.MOOD,{jour,jourB:{...jour,sun:[-.50,.66,.52],rimD:[.6,.5,0]},piece,pieceB:{...piece,sun:[.45,.70,.55],rimD:[-.6,.5,0]},bureauM:{...piece,env:[.84,.88,1.02],tint:[.46,.46,.74],dp:[.24,.24,.48]},
   espace:{...X_.ile,env:[1.0,1.0,1.06],tint:[.30,.30,.56],dp:[.10,.10,.26],fogK:.00001,fog:'#0c1030',ciel:['#070a20','#141a44','#1e2a60','#0a0e2c','#182050'],cielK:[.75,1,0],lune:[0,.3,-1,0],sun:[-.70,.40,.50],rimD:[.6,.5,0]},
@@ -50,3 +50,8 @@ export const PSTONE=(p,R=euler(.4,.6),s=.085,n='pg',laine=0)=>{PR(n,S_.rocheF,p,
 // the wool shawl and the wheel for the morning on the hill
 export const RP=TT(1.7,.2),MP=TT(-.9,2.3),TBP=TT(-2.9,.3);
 export const HAUT=(t,o={})=>{K.ILE({feu:0});const F=K.ROUE(t,RP,{jets:0,ang:o.ang??1.3,...(o.r||{})});if(o.tab!==0)PR('tableauM',S_.tableauM,o.tab||TBP,euler(o.tabY??.42),1,1);if(o.lun!==0){PR('lunetteA',S_.lunetteA,TT(-3.9,2.9),euler(.9),1,1);PR('lunetteB',S_.lunetteB,TT(-3.0,4.6),euler(.35),1,1)}if(o.four!==0)PR('four',S_.four,TT(4.4,-1.6),euler(-.7),1,1);if(o.tas!==0)INS('cailloux',S_.cailloux,M.TASR.map(q=>({...q,p:add(q.p,TT(5.4,1.6))})),1);if(o.mais)PR('maisonM',S_.maisonM,TT(-5.4,-3.4),euler(.75),1,1);return F};
+// ---------------------------------------------------------------- the cabin; by candle light; somebody in the bed; somebody who knits standing
+export const CAB=(o={})=>{K.set('dedans');PR('oreiller',S_.oreiller,[-.80,.575,-.90],euler(0),1,1);if(o.co!==0)PR('couette',S_.couette,[.30,.655,-.90],euler(0),[1.02,1.25,1.02],1)};
+export const NUITL=(t,k=1)=>{CAB();LAMPE([-1.62,1.02,-1.0],k*(2.7+.08*Math.sin(t*19)));LAMPE([-1.2,1.35,-.2],1.9*k);LUM('bou',[-1.62,.80,-1.15],.30,'#ffc070',.8);FEU([0,1,2].map(i=>({p:[-1.62+.004*Math.sin(t*20+i),.745+i*.018,-1.15],s:.016-.004*i,h:1.05-.2*i,g:.7,b:0,r:i,pres:0})))};
+export const LIT=(n,fc,h,pins=[],x)=>PP(n,{p:[-.02,0,-.90],yaw:PI/2,rx:-PI/2,y:-.235,hk:.985,lL:[.10,0,0,.02],lR:[-.10,0,0,.02],head:h||[-.95,.05,0],tt:1},fc,[['R',hand('R',[.02,.70,-.62],[1,0,0],[0,-1,0],[.3,.3,.3,.3,.3],[.2,-.8,.6]),1],['L',hand('L',[-.10,.72,-1.0],[1,0,.3],[0,-1,0],[.3,.3,.3,.3,.3],[.2,-.8,-.6]),1],...pins],x);
+export const TRIC=(t,p,yaw)=>{const f=dirY(yaw),l=lef(yaw),k=Math.sin(t*9),c=add(p,add(mul(f,.31),[0,1.02,0]));for(const s of[-1,1]){const g=add(c,add(mul(l,s*.085),[0,.012*k*s,0])),d=norm(add(add(mul(l,-s*.62),mul(f,.35)),[0,.50+.10*k*s,0])),x=norm(K.cross(d,f)),z=K.cross(x,d);PR('aig'+s,S_.aiguille,add(g,mul(d,.07)),[x,d,z],1,2)}PR('tricot',S_.tricot,add(c,[0,.03,0]),euler(yaw,-.15),1.05,2);return{c,pins:['L','R'].map(s=>{const m=s==='L'?1:-1;return[s,hand(s,add(add(c,mul(l,m*.085)),add(mul(l,m*.03),add(mul(f,-.05),[0,.012*k*m,0]))),norm(add(mul(f,.9),mul(l,-m*.45))),norm(add(mul(l,-m*.6),[0,-.6,0])),[.75,.95,1.1,1.15,.55],add(mul(l,m*.9),[0,-.7,0])),1]})}};
