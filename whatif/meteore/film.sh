@@ -12,7 +12,7 @@ for i in f:
     if R and i==R[-1][1]+1:R[-1][1]=i
     else:R.append([i,i])
 I=[];F=['[0:v]null[v0]']
-for k,(a,b) in enumerate(R):I+=['-framerate','30','-start_number',str(a),'-t',f'{(b-a+1)/30:.5f}','-i',f'{W}/r{c}/%04d.jpg'];F.append(f"[{k+1}:v]scale=in_range=pc:out_range=tv,format=yuv420p,setpts=PTS-STARTPTS+{a}/30/TB[x{k}];[v{k}][x{k}]overlay=eof_action=pass:enable='between(n,{a},{b})'[v{k+1}]")
+for k,(a,b) in enumerate(R):I+=['-framerate','30','-start_number',str(a),'-t',f'{(b-a+1)/30:.5f}','-i',f'{W}/r{c}/%04d.jpg'];F.append(f"[{k+1}:v]scale=in_range=pc:out_range=tv,format=yuv420p,setpts=PTS-STARTPTS+{a}/30/TB[x{k}];[v{k}][x{k}]overlay=eof_action=pass:enable='between(t,{(a-.5)/30:.4f},{(b+.5)/30:.4f})'[v{k+1}]")
 print('\n'.join(I+['-filter_complex',';'.join(F),'-map',f'[v{len(R)}]']))
 P
  mapfile -t A < "$W/f$c.args"
