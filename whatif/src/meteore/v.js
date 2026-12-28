@@ -26,7 +26,8 @@ export const son=(t,n,db=0,o)=>K.cue(t,n,db,o);
 export const POSE=(s,p,yaw,o={})=>{const m=s==='L'?1:-1,l=lef(yaw),f=dirY(yaw);return[s,hand(s,p,o.f||add(mul(f,.9),mul(l,-m*.3)),o.a||[0,-1,0],o.c||[.35,.35,.4,.45,.3],add(mul(l,m*.8),[0,-.8,0])),o.k??1]};
 // both hands on a thing at c, half width r, palms to it
 export const TIENT=(c,yaw,r=.1,o={})=>{const l=lef(yaw),f=dirY(yaw);return['L','R'].map(s=>{const m=s==='L'?1:-1;return[s,hand(s,add(c,add(mul(l,m*(r+.02)),add([0,-.03,0],mul(f,-.02)))),norm(add(mul(f,.9),add(mul(l,-m*.25),[0,.35,0]))),norm(add(mul(l,-m),[0,.25,0])),o.c||[.6,.6,.65,.7,.45],add(mul(l,m*.8),[0,-.8,0])),o.k??1]})};
-export const ASSIS=(n,t,p,yaw,o={},fc,pins,x)=>PP(n,CLIP('banc',2.1-.55*Math.cos(t*.42+(o.t0||0)*1.7),{p,yaw,ici:0,hx:0,hz:0,tete:.2,hk:.04,...o}),fc,pins,x);
+// sitting: p is the place on the ground right under the hips
+export const ASSIS=(n,t,p,yaw,o={},fc,pins,x)=>PP(n,CLIP('banc',2.1-.55*Math.cos(t*.42+(o.t0||0)*1.7),{p:add(p,add(mul(dirY(yaw),.382),mul(lef(yaw),.039))),yaw,ici:0,tete:.2,hk:.04,...o}),fc,pins,x);
 export const DEB=(n,t,p,yaw,o={},fc,pins,x)=>PP(n,CLIP(o.clip||'regarde',(o.t0??3)+t*(o.v??1),{p,yaw,ici:1,a:1.5,b:14,boucle:1.2,tete:.2,head:[0,-.12,0],...o}),fc,pins,x);
 export const MARCHE=(n,d,p,yaw,o={},fc,pins,x)=>PP(n,K.RN(n,o.g||'pas',d,{p,yaw,...o}),fc,pins,x);
 // something held by both sides of the head: a scared one
