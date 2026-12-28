@@ -40,7 +40,7 @@ export const REGARDE=(n,t,p,yaw,c,o={},fc)=>PP(n,K.CLIP(o.clip||'regarde',t,{p,y
 // the times when a foot comes down: d0 metres at t0, v metres a second
 export const APPUIS=(t0,t1,d0,v,len=3.3,k=.45)=>{const p=VITC(len)/2,o=[];for(let i=Math.ceil(d0/p);;i++){const t=t0+(i*p-d0)/v;if(t>t1)break;o.push([t,k])}return o};
 // ---------------------------------------------------------------- him with his cup. c = where the cup is; sip = how far it is at the mouth
-export const CUP=(p,yaw,o={})=>{const f=K.dirY(yaw),l=K.lef(yaw),b=add(add(p,[0,o.h??1.14,0]),add(mul(f,o.f??.34),mul(l,o.l??.20))),m=add(add(p,[0,o.mh??1.525,0]),add(mul(f,o.mf??.275),mul(l,.015)));return mixv(b,m,o.sip||0)};
+export const CUP=(p,yaw,o={})=>{const f=K.dirY(yaw),l=K.lef(yaw),b=add(add(p,[0,o.h??1.14,0]),add(mul(f,o.f??.34),mul(l,o.l??.20))),m=add(add(p,[0,o.mh??1.525,0]),add(mul(f,o.mf??.275),mul(l,o.ml??.015)));return mixv(b,m,o.sip||0)};
 export const ZT=(t,p,yaw,o={},fc,pins=[],x)=>{const{sip=0,cup={},clip='regarde',t0=2,...q}=o,c=CUP(p,yaw,{sip,...cup}),a=PP('zi',K.CLIP(clip,t0+t,{p,yaw,ici:1,tete:.35,...q}),fc||K.ZF,[MAINT(c,yaw),...pins],x);TASSE(c,mm(euler(yaw),euler(0,-.55*sip+(cup.px||0),cup.rz||0)));return a};
 // one arm that points at something with the finger, or says no
 export const DOIGT=[.04,1.35,1.45,1.45,.95];
@@ -55,4 +55,5 @@ export const CAMR=(z,o={})=>{const x=o.x??3.0,yw=PI+(o.yaw||0),R=mm(euler(yw),eu
 // the postman on his scooter, where they put him
 export const FACTEUR=(t,o={})=>{const p=o.p,yaw=o.yaw||0,R=euler(yaw),q=v=>add(p,mv(R,v)),l=K.lef(yaw),f=K.dirY(yaw),h=(s,x)=>hand(s,q([x,1.12,.36]),add(f,mul(l,s==='L'?-.3:.3)),[0,-1,.1],[1.1,1.1,1.1,1.1,.7],add(mul(l,s==='L'?.8:-.8),[0,-.5,0]));PR('scooter',S_.scooter,p,R,1,1);PP('fac',{p:q([0,.36,-.20]),yaw,hk:.62,lean:.12,twist:0,lL:[.40,0,0,.05],lR:[.40,0,0,.05],head:[o.tourne??-.5,-.05,.0]},{lid:-.12,in:.10,up:.07,m:.12,open:.03+(o.saut?.06:0),...(o.fc||{})},[['L',h('L',.27),1],['R',h('R',-.27),1]])};
 
-Core.MOOD.loin={...Core.MOOD.rueB,fogK:.0017,fog:'#c8d6e0',dust:Core.MOOD.rue.dust};
+Core.MOOD.loin={...Core.MOOD.rueB,fogK:.0012,fog:'#c8d6e0',dust:Core.MOOD.rue.dust};
+Core.MOOD.abri={...Core.MOOD.rueD,tint:[.72,.71,.80],env:[1.20,1.15,1.11],dust:Core.MOOD.rue.dust};// under the belly: light comes back from the road

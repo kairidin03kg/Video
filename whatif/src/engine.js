@@ -84,7 +84,7 @@ void main0(){if(uFlat.a>.5){gl_FragColor=vec4(uFlat.rgb,1.);return;}
    float gl=st(.80,vn(p*vec2(1.2,5.)+uT*vec2(.6,1.3)))*smoothstep(12.,60.,D);c=mix(c,vec3(1.,1.,.96),gl*.55);c*=mix(vec3(1.),uEnv,.85)*mix(.86,1.,sf);
    float fg=1.-exp(-max(D-20.,0.)*uFogK);c=mix(c,uFog,clamp(fg,0.,.9));gl_FragColor=vec4(c,1.);return;}
   float w1=fbm(q.xy*7.+q.z*5.),wf=0.;vec3 sh3;bool hum=vC.r-vC.b>.10;
-  if(P==24||P==25||P==28){sh3=hum?vec3(.70,.50,.52):vec3(.70,.67,.86);}else sh3=uTint;
+  if(P==24||P==25||P==28){sh3=hum?(uMouil<.5?vec3(.80,.66,.67):vec3(.70,.50,.52)):vec3(.70,.67,.86);}else sh3=uTint;
   if(P==26){float g=fbm(vec2(q.x*16.+q.z*9.,q.y*5.));wf=(g-.5)*.34;b*=1.-.05*st(.58,w1);}
   if(P==27){float an=atan(q.x,q.z+.02),g=vn(vec2(an*26.+q.y*9.,q.y*3.))*.6+vn(vec2(an*60.,q.y*7.))*.4;wf=(g-.5)*.55;b*=1.-.26*st(.60,g);}
   if(P==30){float n2=fbm(vec2(q.x*2.3+q.z*1.9,q.y*2.3+q.z*.7)*1.6),n3=fbm(vec2(q.x*7.+q.z*6.,q.y*1.6)*1.3);b*=.92+.16*n2;b*=1.+.09*st(.58,n3)-.08*st(.62,1.-n3);wf=(n2-.5)*.30;}
@@ -176,7 +176,7 @@ M=M*instanceMatrix;
 gl_Position=projectionMatrix*viewMatrix*M*vec4(position,1.);}`;
 const depth=new THREE.ShaderMaterial({vertexShader:DV,fragmentShader:'precision highp float;void main(){gl_FragColor=vec4(gl_FragCoord.z,0.,0.,1.);}',side:THREE.DoubleSide});
 export const sky=new THREE.ShaderMaterial({uniforms:U,side:THREE.BackSide,depthWrite:false,vertexShader:`varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=p.xyww;}`,
- fragmentShader:`precision highp float;varying vec3 vD;uniform vec4 uFlat;uniform vec3 uEnv;uniform float uSky,uPost,uEclair;${NOISE}
+ fragmentShader:`precision highp float;varying vec3 vD;uniform vec4 uFlat;uniform vec3 uEnv;uniform float uSky,uPost,uEclair,uMouil;${NOISE}
  void main0(){vec3 d=normalize(vD);float y=d.y;vec3 c=mix(vec3(.90,.76,.76),vec3(.62,.69,.84),smoothstep(0.,.16,y));c=mix(c,vec3(.30,.40,.62),smoothstep(.12,.75,y));
  if(uSky>2.5){float a=atan(d.z,-d.x);bool nu=uSky>3.5;
   c=nu?mix(vec3(.20,.27,.46),vec3(.08,.11,.26),smoothstep(0.,.6,y)):mix(vec3(.80,.93,.96),vec3(.42,.74,.93),smoothstep(-.02,.20,y));if(!nu)c=mix(c,vec3(.16,.47,.80),smoothstep(.12,.85,y));
@@ -186,7 +186,7 @@ export const sky=new THREE.ShaderMaterial({uniforms:U,side:THREE.BackSide,depthW
   vec3 c1=nu?vec3(.17,.22,.40):vec3(.70,.76,.92),c2=nu?vec3(.24,.30,.50):vec3(.88,.90,.98),c3=nu?vec3(.33,.40,.62):vec3(1.,.99,.97);vec3 cc=mix(c3,c2,md);cc=mix(cc,c1,sd*st(.42,fbm(p*2.6+9.)));cc=mix(cc,c,(1.-smoothstep(0.,.10,y))*.45);
   c=mix(c,cc,m);c+=uEclair*(nu?vec3(.34,.40,.52)*(.35+.65*m):vec3(0.));gl_FragColor=vec4(c*mix(vec3(1.),uEnv,.35),1.);return;}
  if(uSky>1.5){float a=atan(d.z,-d.x);vec2 p=vec2(a*2.2,y*7.);float w=fbm(p*1.2)*1.3,n=fbm(p+vec2(0.,w));c=mix(vec3(.66,.72,.82),vec3(.30,.36,.48),smoothstep(0.,.55,y));c=mix(c,c*vec3(.74,.76,.82),st(.50,n));c=mix(c,c*vec3(.80,.82,.88),st(.62,fbm(p+vec2(.1,.35)+vec2(0.,w))));gl_FragColor=vec4(c*uEnv*1.05,1.);return;}
- if(uSky>.5){float a=atan(d.z,-d.x);c=mix(vec3(.99,.88,.74),vec3(.72,.86,.95),smoothstep(-.02,.22,y));c=mix(c,vec3(.36,.62,.88),smoothstep(.15,.8,y));vec2 p=vec2(a*2.4,y*9.);float w=fbm(p*1.3)*1.2,n=fbm(p+vec2(0.,w)),k=smoothstep(.03,.14,y)*(1.-smoothstep(.45,.8,y))*.17;
+ if(uSky>.5){float a=atan(d.z,-d.x);c=mix(vec3(.99,.88,.74),vec3(.72,.86,.95),smoothstep(-.02,.22,y));c=mix(c,vec3(.36,.62,.88),smoothstep(.15,.8,y));vec2 p=vec2(a*2.4,y*9.);if(uMouil<.5)p.x+=(fbm(vec2(p.x*1.3+p.y*.55,p.y*1.4)+11.)-.5)*1.7;float w=fbm(p*1.3)*1.2,n=fbm(p+vec2(0.,w)),k=smoothstep(.03,.14,y)*(1.-smoothstep(.45,.8,y))*.17;
   float c1=st(.60-k,n),c2=st(.63-k,fbm(p+vec2(.08,.30)+vec2(0.,w)));c=mix(c,vec3(.80,.85,.94),c1);c=mix(c,vec3(1.,.985,.95),c1*c2);gl_FragColor=vec4(c*mix(vec3(1.),uEnv,.6),1.);return;}
  float a=atan(d.z,-d.x);vec3 m=normalize(vec3(-.86,.30,-.42));float md=distance(d,m);c=mix(c,vec3(.80,.80,.90),(1.-st(.165,md))*.35);c=mix(c,vec3(.98,.95,.90),1.-st(.098,md));c=mix(c,vec3(.90,.88,.88),(1.-st(.098,md))*st(.56,fbm(d.yz*22.)));
  vec2 p=vec2(a*3.2,y*13.);float n=fbm(p+vec2(0.,fbm(p*1.3)*1.4)),k=smoothstep(.02,.12,y)*(1.-smoothstep(.42,.72,y))*.15;

@@ -54,7 +54,7 @@ const LANCE=(l,t0)=>{const a=CLIP('regarde',3+l,{ici:1,tete:.3}),G=[.55,.55,.6,.
 cue(9.9,'halete',-9,{end:11.4});cue(TL,'lance',-9);cue(TL+.32,'depart_rex',-2);
 Q('a8',11.62,'rue',{dof:.24,shake:[[TL+.34,.7]],cam:cam([0,[-1.05,1.42,19.55],[.35,1.68,15.6],31,0],[1.77,[-.95,1.40,19.35],[.35,1.70,15.6],32,0]),go:(t,l)=>{RUEC();const tx=t<TL-.2?.85*Math.sin((t-9.98)*5.6)*sm((t-9.9)/.2):0,g=clamp((t-TL-.20)/.42);
   REX(JOUE(t,l,{turn:mix(-tx*.42,0,g),head:.02+.05*Math.sin(t*9)-.25*inn(g),tilt:.22*tx,look:[-tx*.8,.2],pitch:.30-.55*g,y:mix(-1.05,.0,g)-.15*Math.sin(g*PI),neck:mix(.95,.2,g),p:[1.15,RZ-.15+3.2*g*g],jaw:.35,lg:1}));
-  const lz=LANCE(t,TL),c=CUP(ZB,0,{l:.26}),T=t<TL-.45,hb=add(ZB,[-.10-.34*tx,1.52+.05*Math.cos(t*11),.42]);const P=T?{...CLIP('regarde',3+t,{p:ZB,yaw:0,ici:1,tete:.3})}:{...lz,p:ZB,yaw:0};const k=T?1:1-sm((t-TL+.45)/.12);
+  const lz=LANCE(t,TL),c=CUP(ZB,0,{l:.26}),T=t<TL-.45,hb=add(ZB,[-.42-.24*tx,1.52+.05*Math.cos(t*11),.42]);const P=T?{...CLIP('regarde',3+t,{p:ZB,yaw:0,ici:1,tete:.3})}:{...lz,p:ZB,yaw:0};const k=T?1:1-sm((t-TL+.45)/.12);
   const a=PP('zi',{...P,p:ZB,yaw:0},ZF2({lx:t>TL?0:-.05*tx}),[...(k>0?[['R',hand('R',add(hb,[0,-.09,-.03]),[0,.75,.6],[0,.7,-.5],[.55,.55,.6,.65,.35],[-.8,-.8,0]),k]]:[]),MAINT(c,0)]);TASSE(c);const h0=k>.98?hb:add(palm(a,'R',.09,.085),[0,.02,0]);
   if(t<TL)BALLE(h0,euler(t*2,.6));else{const e=t-TL;BALLE([mix(-.45,-.75,e/.3),1.95+1.2*e-4*e*e,16.8+13*e],euler(t*9,.6))}if(t>TL+.2)fx(t,[PF(TL+.3,[1.7,.05,RZ+.4],{n:26,r:1.7,s:.30}),PL(TL+.3,[1.7,.05,RZ+.4],{n:24,v:3,up:3.6,s:.10})])}});
 // a ball, then a foot
