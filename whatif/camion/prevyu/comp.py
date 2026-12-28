@@ -2,7 +2,7 @@ import numpy as np,cv2,sys
 from PIL import Image,ImageFilter
 W,H=2160,1216
 bg=np.asarray(Image.open('w/bg.png').convert('RGB'),np.float32)/255
-bg=bg.copy();bg[:14]=bg[14:15];bg[:,:12]=bg[:,12:13]
+bg=bg.copy();bg[:40,300:1130]=bg[40:41,300:1130];bg[:14]=bg[14:15];bg[:,:12]=bg[:,12:13]
 x=np.arange(W)[None,:,None];t=np.clip((1010-x)/150,0,1);t=t*t*(3-2*t)
 bg=bg*(1-t)+cv2.GaussianBlur(bg,(0,0),6)*t
 def place(F,im,s,ox,oy,glow=(1,.80,.35),g=.85,gs=9,sh=0):
