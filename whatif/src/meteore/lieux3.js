@@ -34,3 +34,8 @@ export const bande=P(B=>{const q=loc(B);for(let i=0;i<4;i++)q(Cy(.040,.040,.026,
 export const cafeV=()=>{const B=new Batch();I(B,Sp(8),'#5a3420',T(0,0,0),.10);return inst(B.geo(),40)};
 export const piquet=(k)=>()=>{const B=new Batch(),q=loc(B);q(Bx(.05,.62,.05),'#8a6a4e',0,.22,-.03,0,0,0,.008);q(Bx(.40,.24,.035),'#c2a47c',0,.52,0,0,0,.03,.009);const G=G_(B),m=tableau(.38,.22,(g,W,h)=>mains(g,'AN '+k,W/2,h*.55,h*.82,'#4a3428'),260);m.position.set(0,.52,.022);G.add(m);return G};
 export const an2=piquet(2),an4=piquet(4),an6=piquet(6),an8=piquet(8);
+// ---------------------------------------------------------------- part 4: 3 650 cups in rows; the finger mark in the stone; a paper of the police on the bed
+export const tassesG=()=>{const B=new Batch(),q=loc(B);q(Cy(.052,.040,.085,10),'#f4efe6',0,.043,0,0,0,0,.0028);q(Cy(.044,.044,.004,10),'#6b4030',0,.086,0,0,0,0,0);q(Bx(.012,.045,.030),'#e4ddd0',.060,.046,0,0,0,0,.004);return inst(B.geo(),3650)};
+export const empreinte=P(B=>{for(let k=0;k<6;k++){const r=.12+k*.115,n=26;for(let i=0;i<n;i++){const a=i/n*6.283;if(k>1&&Math.abs(((a+.5*k)%6.283)-3.1)<.22)continue;I(B,Bx(.030,.022,r*6.4/n),'#ffb86a',T(Math.cos(a)*r*.78,.0,Math.sin(a)*r*1.1,Math.atan2(-Math.sin(a)*.78,Math.cos(a)*1.1)),0,5,5)}}});
+export const pvP=()=>{const G=G_((()=>{const B=new Batch();I(B,Bx(.20,.28,.004),'#f8f4ea',T(0,0,0),.003);return B})()),m=tableau(.19,.27,(g,W,h)=>{mains(g,'P.V.',W/2,h*.24,h*.24,'#2f4f9a');for(let i=0;i<4;i++){g.fillStyle='#9aa4b8';g.fillRect(W*.14,h*(.46+i*.11),W*(i%2?.5:.72),h*.022)}},420);m.position.z=.004;G.add(m);return G};
+export const plateauS=P(B=>{const q=loc(B);q(Cy(.21,.20,.016,28),'#c9d2de',0,0,0,0,0,0,.006);q(Cy(.18,.18,.004,28),'#a9b4c4',0,.009,0,0,0,0,0)});
