@@ -1,0 +1,2 @@
+// node stills.js width ss out.jpg t1 t2 ... : several moments, one browser
+const{open,grab}=require('./page');const{execSync}=require('child_process');(async()=>{const[,,w,ss,out,...T]=process.argv;const x=await open('film',+w,+ss);const F=[];for(const t of T){const t0=Date.now();await x.p.evaluate(`api.frame(${Math.round(t*24)})`);const f=`${out.replace(/\.jpg$/,'')}_${t}.jpg`;await grab(x.p,f,.92);F.push(f);console.log(t,Date.now()-t0)}await x.close()})();

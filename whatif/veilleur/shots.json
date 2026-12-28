@@ -1,0 +1,172 @@
+{
+ "fps": 24,
+ "w": 1920,
+ "h": 1080,
+ "shots": [
+  {
+   "id": "arbres",
+   "t0": 0,
+   "t1": 3.5,
+   "size": "très large",
+   "cam": "basse, avance doucement",
+   "what": "Mila marche avec la lanterne ; derrière elle, deux arbres morts se lèvent : ce sont des bois",
+   "near": "piquets et neige",
+   "light": "nuit bleue, lanterne chaude",
+   "sound": "vent grave, pas, craquements de bois"
+  },
+  {
+   "id": "regard",
+   "t0": 3.5,
+   "t1": 5.3,
+   "size": "gros plan",
+   "cam": "lent rapprochement",
+   "what": "ses yeux glissent, puis la tête, puis le corps",
+   "near": "lanterne",
+   "light": "chaude sur le visage",
+   "sound": "souffle, silence"
+  },
+  {
+   "id": "flocon",
+   "t0": 5.3,
+   "t1": 8.1,
+   "size": "gros plan",
+   "cam": "fixe, légère avancée",
+   "what": "un tas de neige tombe sur la tête de Ziko ; il soupire, se retourne et comprend",
+   "near": "neige qui tombe",
+   "light": "nuit bleue",
+   "sound": "neige lourde, ressort de la feuille"
+  },
+  {
+   "id": "geant",
+   "t0": 8.1,
+   "t1": 10.2,
+   "size": "contre-plongée",
+   "cam": "derrière Mila, monte",
+   "what": "la bête domine ; Mila sursaute, recule, lève les bras",
+   "near": "Mila de dos",
+   "light": "lune derrière les bois",
+   "sound": "grondement"
+  },
+  {
+   "id": "course",
+   "t0": 10.2,
+   "t1": 12.6,
+   "size": "moyen",
+   "cam": "recule devant elle, au ras du sol",
+   "what": "elle court vers nous, un sabot s'écrase derrière",
+   "near": "branche",
+   "light": "lanterne qui danse",
+   "sound": "pas rapides, choc"
+  },
+  {
+   "id": "chute",
+   "t0": 12.6,
+   "t1": 14.9,
+   "size": "ras du sol",
+   "cam": "fixe, suit la lanterne",
+   "what": "elle tombe, la lanterne roule jusqu'à nous, la flamme meurt",
+   "near": "lanterne",
+   "light": "le chaud disparaît",
+   "sound": "métal, flamme, silence"
+  },
+  {
+   "id": "sabot",
+   "t0": 14.9,
+   "t1": 20.3,
+   "size": "moyen, de profil",
+   "cam": "suit Ziko puis se pose",
+   "what": "Ziko revient et arrête le sabot à deux mains, sourit, le repousse",
+   "near": "herbes et neige",
+   "light": "froide, sans flamme",
+   "sound": "choc, bois qui craque"
+  },
+  {
+   "id": "noir",
+   "t0": 20.3,
+   "t1": 23.9,
+   "size": "moyen",
+   "cam": "recule un peu",
+   "what": "elle serre la lanterne éteinte ; la tête géante descend derrière elle",
+   "near": "neige",
+   "light": "bleu seul",
+   "sound": "une seconde de silence, souffle"
+  },
+  {
+   "id": "oeil",
+   "t0": 23.9,
+   "t1": 25.9,
+   "size": "très gros plan",
+   "cam": "avance",
+   "what": "l'œil de la bête, avec le reflet de Mila ; il s'adoucit",
+   "near": "cils et poils",
+   "light": "froid puis doré",
+   "sound": "battement de cœur"
+  },
+  {
+   "id": "pousse",
+   "t0": 25.9,
+   "t1": 31.5,
+   "size": "moyen, de profil",
+   "cam": "lent travelling",
+   "what": "il renifle la feuille de Ziko, la croque, tire… elle casse",
+   "near": "barbe et museau",
+   "light": "froide",
+   "sound": "reniflements, croc, ressort"
+  },
+  {
+   "id": "souffle",
+   "t0": 31.5,
+   "t1": 35.7,
+   "size": "deux, de profil",
+   "cam": "lent rapprochement",
+   "what": "la bête souffle, la flamme revient, Mila ouvre de grands yeux",
+   "near": "poils",
+   "light": "le chaud revient",
+   "sound": "souffle, flamme, mélodie"
+  },
+  {
+   "id": "lanternes",
+   "t0": 35.7,
+   "t1": 41.1,
+   "size": "immense",
+   "cam": "recule et monte",
+   "what": "les lanternes des bois s'allument une à une",
+   "near": "flocons dorés",
+   "light": "or partout",
+   "sound": "mélodie pleine, clochettes"
+  },
+  {
+   "id": "balade",
+   "t0": 41.1,
+   "t1": 47.7,
+   "size": "gros plan puis très large",
+   "cam": "recule et descend",
+   "what": "ils rentrent assis sur la tête du géant",
+   "near": "bois et lanternes",
+   "light": "lanternes, aurore",
+   "sound": "pas lourds, musique pleine"
+  },
+  {
+   "id": "maison",
+   "t0": 47.7,
+   "t1": 52.6,
+   "size": "moyen",
+   "cam": "glisse doucement",
+   "what": "à l'aube, au-dessus du village, elle serre le museau ; la bête ferme les yeux",
+   "near": "herbes gelées",
+   "light": "aube rose, lanterne",
+   "sound": "mélodie seule"
+  },
+  {
+   "id": "fin",
+   "t0": 52.6,
+   "t1": 60.0,
+   "size": "gros plan",
+   "cam": "recule un peu",
+   "what": "la feuille repousse ; le museau revient… noir, croc",
+   "near": "museau",
+   "light": "aube",
+   "sound": "petite mélodie, croc sur le noir"
+  }
+ ]
+}

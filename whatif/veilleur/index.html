@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#222"><canvas id=o></canvas><script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type=module>
+const q=new URLSearchParams(location.search);const w=+q.get('w')||1920,h=Math.round(w*9/16);try{const m=await import('./'+(q.get('m')||'film')+'.js');window.api=await m.default(document.getElementById('o'),w,h,+q.get('ss')||2);window.ready=1}catch(e){console.log('LOAD FAILED '+(e.stack||e));window.ready=-1}
+</script>
