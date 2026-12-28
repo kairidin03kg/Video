@@ -79,7 +79,7 @@ if _a[0]!='fin':
             u=.02;i=0
             while t+u<E:e(t+u,'clik',db-(2 if i%2 else 0)+rg.uniform(-1,1),-.05+.1*(i%2),(1.15,1.42)[i%2]*rg.uniform(.97,1.03),w=.05);i+=1;u+=.24 if i%2 else .21
         elif n=='pas_pave':pasN(t,db+3,'sol',1.0,.10)
-        elif n=='pas_course':pasN(t,db+1,'sol',1.08,.12)
+        elif n=='pas_course':pasN(t,db-1,'sol',1.08,.12)
         elif n=='pas_terre':pasN(t,db+1,'sab',.95)
         elif n=='pas_fer':e(t,'fer',db-1,nx('f',[-.1,.1]),rg.uniform(.84,.98),w=.14);e(t,'enc',db-13,0,.62*rg.uniform(.95,1.05),d=.3,fo=.2,w=.2)
         elif n=='nuit':
@@ -88,13 +88,13 @@ if _a[0]!='fin':
         elif n=='espace':x=np.stack([bp(noise(E-t),None,120,2)]*2,1) if noise(.01).ndim==1 else bp(noise(E-t),None,120,2);put(am,x/lev(x),t,db-4,1.0,1.0,0,E)# almost nothing: the void
         elif n=='pose_geant':sub(t,db+2,72,28,.9);e(t,'stoA',db,0,.5,w=.2)
         elif n=='passe_grave':tenuf('gron',t,t+2.4,db+1,[.1,.6,1,.5,.05],.55,None,0)
-        elif n=='craie_rouge':e(t,'craie',db+1,.1,.80,d=.75,a=.1,fo=.06,w=.1)
+        elif n=='craie_rouge':e(t,'craie',db+6,.1,.80,d=.75,a=.1,fo=.06,w=.1)
         elif n=='craie':
             u=0
             while t+u<E-.1:d_=rg.uniform(.16,.34);e(t+u,'craie',db+1,.1,rg.uniform(.9,1.05),d=d_,a=.05+.4*rg.random(),fo=.05,w=.08);u+=d_+rg.uniform(.05,.12)
         elif n=='craie_trait':e(t-.01,'craie',db+2,.1,.92,d=.22,a=.12,fo=.05,w=.12);e(t-.01,'clik',db-9,.1,.55,w=.1)
         elif n=='papier':e(t,'depA',db+1,.05,1.0,d=.7,fo=.25)
-        elif n=='rires':e(t,'papa',db,-.25,1.0,d=E-t,fo=.5,w=.15);e(t+.12,'freres',db-2,.3,.95,d=E-t-.12,fo=.5,w=.15);e(t+.5,'rirV',db-4,.05,1.0,d=E-t-.5,fo=.5,w=.15)
+        elif n=='rires':db+=5;e(t,'papa',db,-.25,1.0,d=E-t,fo=.5,w=.15);e(t+.12,'freres',db-2,.3,.95,d=E-t-.12,fo=.5,w=.15);e(t+.5,'rirV',db-4,.05,1.0,d=E-t-.5,fo=.5,w=.15)
         elif n=='rire_enfant':e(t,'rieA',db,.1,1.0,d=1.5,fo=.3,w=.08)
         elif n=='moteur_barque':passe('mobP',t,E-t,db-1,lambda u:(.45+.55*np.sin(np.pi*min(1,u*1.05)),-.3+.6*u),[.62,.66,.64],hi=2600);fond('ress',t,E,db-10,.3,.4,s=2,b=fx)
         elif n=='valise':e(t,'valA',db,-.1,1.0,d=.2);e(t+.14,'valB',db-2,.1,1.0,d=.45);e(t+.18,'zip',db-9,0,1.1,d=.4)
@@ -109,7 +109,7 @@ if _a[0]!='fin':
         elif n=='photo':e(t,'phoA',db+1,nx('ph',[-.4,.3,.1,-.2,.4]),rg.uniform(.95,1.1),w=.08);e(t+.02,'phoB',db-4,pan_(.4),1.0,w=.08)
         elif n=='bateau_casse':e(t,'planches',db,0,.7,w=.15);e(t+.04,'bran',db-1,.2,.7,w=.15);e(t,'crash',db-5,0,.8,d=.9,fo=.5,w=.15);e(t+.2,'bois',db-3,-.4,.8,w=.2);e(t+.38,'bois',db-5,.4,.95,w=.2);sub(t,db-2,90,32,.5)
         elif n=='corne':e(t,'corA',db,.15,.92,d=2.2,fo=.7,w=.35)
-        elif n=='mouette_cri':e(t,'goeland',db+1,.2,1.05,d=1.2,fo=.4,w=.12)
+        elif n=='mouette_cri':e(t,'goeland',db+6,.2,1.05,d=1.2,fo=.4,w=.12)
         elif n=='fourchette':e(t,'pose',db,.05,1.0);e(t,'tasA',db-4,.05,1.1,d=.25)
         elif n=='reveil_tic':
             u=0;i=0
@@ -117,7 +117,7 @@ if _a[0]!='fin':
         elif n=='pierre_oeuf':e(t,'galet',db-2,pan_(.3),rg.uniform(.9,1.2),w=.1);e(t,'noiB',db-4,pan_(.3),1.3,d=.2,fo=.08)
         elif n=='effort':e(t,nx('ef',['hu2','oh1','hu1','eh2']),db+1,0,1.02,d=.45,fo=.12,w=.05)
         elif n=='poele_coup':son30('pong',t,db,None)
-        elif n=='tousse':e(t,'tousse',db,.05,1.0,d=1.5,fo=.2,w=.06)
+        elif n=='tousse':e(t,'tousse',db+4,.05,1.0,d=1.5,fo=.2,w=.06)
         elif n=='main_front':e(t,'draA',db,0,.75,d=.5,fi=.08,fo=.25,hi=1800)
         elif n=='main_tremble':
             u=0
@@ -133,7 +133,7 @@ if _a[0]!='fin':
         elif n=='balles':tenuf('balA',t,E,db,[1,.9,.8,.5],.85);sub(t,db-5,80,40,.4);tenuf('galA',t,E,db-5,[1,.8,.6,.3],.8)
         elif n=='para_marteau':son30('klang',t,db,None)
         elif n=='para_ouvre':e(t-.03,'para1',db-1,0,1.0,d=.55,fo=.25,w=.08);e(t+.02,'cuA',db-6,0,1.2,d=.3,fo=.15);e(t+.10,'enc',db-7,0,1.05,d=.4,fo=.25,w=.1)
-        elif n=='vache':e(t,'vacA',db,.15,1.0,d=1.4,fo=.25,w=.12)
+        elif n=='vache':e(t,'vacA',db+4,.15,1.0,d=1.4,fo=.25,w=.12)
         elif n=='BOOM':gros(t,db,1 if db<-6 else 0)
         elif n=='sol_enfonce':e(t,'chB',db-1,0,.5,w=.1);e(t,'gravats',db-5,0,.75,d=1.4,a=.8,fo=.7,w=.12);sub(t,db-1,70,28,.8)
         elif n=='fer_grince':e(t,'grB',db-1,0,.62,d=E-t,fi=.05,fo=.4,w=.15);e(t+.2,'grA',db-6,0,.7,d=max(.4,E-t-.3),fo=.3,w=.15)
@@ -173,7 +173,7 @@ if _a[0]!='fin':
             u=0
             while t+u<E:coeur(t+u,db-2);u+=.92 if c==5 and t<90 else 1.05
         elif n=='fil_monte':tenuf('draA',t,E,db-4,[.1,.5,.8,1],1.5,3500)
-        elif n=='aspire':tenuf('air',t,E,db-1,[.05,.3,.6,.85,1],1.0,650);tenuf('gron',t,E,db-3,[.05,.3,.6,.9,1],.6);tenuf('galA',t+.8,E,db-9,[.1,.5,.8,1],1.1)
+        elif n=='aspire':tenuf('air',t,E,db+5,[.10,.4,.7,.9,1],1.0,650);tenuf('gron',t,E,db+3,[.05,.3,.6,.9,1],.6);tenuf('galA',t+.8,E,db-3,[.1,.5,.8,1],1.1)
         elif n=='gong_fer':e(t,'gon1',db,0,.82,d=2.6,fo=1.4,w=.25);e(t,'enc',db-2,.05,.42,w=.3);[e(t+.09*i,'enc',db-10-1.5*i,.05,.55+.02*i,d=.2,w=.2) for i in range(1,7)]
         elif n=='petit_sable':tenuf('galA',t,E,db-1,[.6,1,.6,.3],1.7)
         elif n=='fissure':e(t,'fenD',db+1,pan_(.3),.52 if c!=6 else .40,d=.9,fo=.5,w=.2);e(t+.01,'bran',db-3,.1,.55,w=.2);sub(t,db-6,90,44,.25)
@@ -182,8 +182,8 @@ if _a[0]!='fin':
         elif n=='pierres_loin':
             for i in range(16):u=.1+(E-t-.6)*rg.random();e(t+u,'explose',db-9-3*u/(E-t),pan_(.8),rg.uniform(.6,.9),d=.9,hi=420,fo=.6,w=.3)
             e(t+.2,'long',db-5,0,.55,d=E-t-.3,fo=1.6,hi=900,w=.3)
-        elif n=='pluie_pierres':tenuf('greA',t,E,db-7,[.4,1,.9,.8,.5,.25],.9,4500);tenuf('galA',t,E,db-10,[.5,1,.8,.6,.3,.1],1.0)
-        elif n=='tic_zinc':e(t,'enc',db+2,pan_(.6),rg.uniform(1.9,2.8),d=.12,fo=.07,w=.10);e(t,'clik',db-4,pan_(.6),rg.uniform(1.0,1.4),d=.06)
+        elif n=='pluie_pierres':tenuf('greA',t,E,db-9,[.5,1,.8,.45,.35,.2],.9,4500);tenuf('galA',t,E,db-12,[.5,1,.8,.4,.3,.1],1.0)
+        elif n=='tic_zinc':e(t,'enc',db-3,pan_(.6),rg.uniform(1.9,2.8),d=.12,fo=.07,w=.10);e(t,'clik',db-8,pan_(.6),rg.uniform(1.0,1.4),d=.06)
         elif n=='pierre_prise':e(t,'galet',db-4,0,1.0,w=.06);e(t+.02,'galB',db-6,0,1.1,d=.3,fo=.2)
         elif n=='four':tenuf('feuT',t,E,db-3,[.6,1,1,.8],.8,2200);fond('poele',t,E,db-4,.1,.2,b=fx) if 'poele' in CL else lieu('poele',t,E,db-4,.1,.2)
         elif n=='lance_feu':e(t,'feuP',db,0,1.25,d=.55,fo=.35,w=.15);e(t-.01,'poB',db-3,.1,1.1,d=.2,fo=.1,w=.15);e(t-.02,'boiD',db-6,.1,.8,d=.3)
@@ -203,6 +203,7 @@ if _a[0]!='fin':
         for s in d['sfx']:
             try:son(s['n'],s['t'],s['db'],s.get('end'))
             except Exception as x_:print('ERR',s,repr(x_));bad+=1
+        for a_,b_,q_ in{7:[(15.4,46.2,-22),(57.6,116.4,-22)],3:[(14,29.4,-34)],2:[(34.8,37.4,-22),(41.5,53.4,-22)]}.get(C_,[]):fond('vagues',a_,min(b_,L),q_,.5,.5,s=a_%9)# the island is never quite silent
         # what lasts stops at the cut of the part; the tail of a blow goes on
         k=int(L*SR);w=int(.05*SR);am[k:k+w]*=np.linspace(1,0,w)[:,None];am[k+w:]=0;np.savez(f'{W_}/s{a}.npz',fx=fx.astype('f4'),am=am.astype('f4'),L=L);print('part',a,len(d['sfx']),'sounds, errors',bad,'fx',round(20*np.log10(abs(fx).max()+1e-9),1),flush=True)
 else:exec(open('meteore/fin.py').read())

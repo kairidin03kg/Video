@@ -199,11 +199,13 @@ export const sky=new THREE.ShaderMaterial({uniforms:U,side:THREE.BackSide,depthW
  fragmentShader:`precision highp float;varying vec3 vD;uniform vec4 uFlat;uniform vec3 uEnv;uniform float uSky,uPost,uEclair,uMouil,uT;uniform vec3 uCiel[5];uniform vec4 uLune2;uniform vec3 uCielK;uniform float uDos;${NOISE}
  float ln(float d,float w){float p=fwidth(d)*.8+1e-5;return 1.-smoothstep(w-p,w+p,abs(d));}
  // a drawn sky: flat bands of colour, flat clouds with a pen line, a big moon with two rings, small square stars
- vec3 bdciel(vec3 d){float y=d.y;vec2 p=vec2((uDos>.5?atan(-d.x,d.z):atan(d.x,-d.z))*2.4,y*4.2);float n=fbm(p*vec2(1.,1.7)+vec2(uT*.02,0.));vec3 c=mix(uCiel[2],uCiel[1],st(.10+.05*n,y+.02));c=mix(c,uCiel[0],st(.42,y+n*.22));
+ // the noise of the sky all the way round: near the place where the turn closes, both ends are mixed, so that no straight edge cuts a cloud
+ float tour(vec2 p,vec2 k,vec2 o){float a=fbm(p*k+o),w=smoothstep(5.0,7.5398,abs(p.x))*.5;if(w<=0.)return a;float b=fbm((p-vec2(sign(p.x)*15.0796,0.))*k+o),m=mix(a,b,w);return .5+(m-.5)/sqrt(w*w+(1.-w)*(1.-w));}
+ vec3 bdciel(vec3 d){float y=d.y;vec2 p=vec2((uDos>.5?atan(-d.x,d.z):atan(d.x,-d.z))*2.4,y*4.2);float n=tour(p,vec2(1.,1.7),vec2(uT*.02,0.));vec3 c=mix(uCiel[2],uCiel[1],st(.10+.05*n,y+.02));c=mix(c,uCiel[0],st(.42,y+n*.22));
   if(uCielK.z>0.){float b=y+.05*n;vec3 e=mix(vec3(1.,.83,.52),vec3(1.,.62,.46),st(.05,b));e=mix(e,vec3(.86,.45,.58),st(.13,b));e=mix(e,vec3(.50,.38,.72),st(.25,b));e=mix(e,vec3(.25,.29,.66),st(.42,b));c=mix(c,e,uCielK.z);}
   if(uCielK.y>0.){vec2 g=p*13.,i=floor(g),f=fract(g)-.5;float r=h1(i);float s=step(.90,r)*st(-.13*fract(r*37.),-(abs(f.x)+abs(f.y)));c=mix(c,vec3(.92,.96,1.),s*uCielK.y*st(.10,y));}
   if(uLune2.w>0.){float ms=uLune2.w;float a=acos(clamp(dot(d,normalize(uLune2.xyz)),-1.,1.));c=mix(c,c+vec3(.10,.13,.20),st(-ms*2.6,-a));c=mix(c,c+vec3(.10,.13,.18),st(-ms*1.7,-a));if(a<ms*1.1){float k=fbm(d.xy*24./ms*.12);c=mix(c,mix(vec3(.95,.97,1.),vec3(.74,.81,.98),st(.50,k)),st(-ms,-a));c=mix(c,vec3(.05,.05,.12),ln(a-ms,.0018)*.6);}}
-  if(uCielK.x>0.){float q=fbm(p*vec2(.9,1.9)+vec2(uT*.035,4.)+.5*n)+uCielK.x*.35-.12-.12*uCielK.x*st(.55,y);float a1=st(.55,q),a2=st(.66,q);vec3 k=mix(uCiel[4],uCiel[3],a2);k=mix(k,uCiel[3]*.75,st(.76,q));c=mix(c,k,a1);c=mix(c,vec3(.035,.030,.085),ln(q-.55,.0024)*.75);c=mix(c,vec3(.035,.030,.085),ln(q-.66,.0015)*.45);}
+  if(uCielK.x>0.){float q=tour(p,vec2(.9,1.9),vec2(uT*.035,4.)+.5*n)+uCielK.x*.35-.12-.12*uCielK.x*st(.55,y);float a1=st(.55,q),a2=st(.66,q);vec3 k=mix(uCiel[4],uCiel[3],a2);k=mix(k,uCiel[3]*.75,st(.76,q));c=mix(c,k,a1);c=mix(c,vec3(.035,.030,.085),ln(q-.55,.0024)*.75);c=mix(c,vec3(.035,.030,.085),ln(q-.66,.0015)*.45);}
   return c;}
  void main0(){vec3 d=normalize(vD);float y=d.y;if(uSky>6.5){gl_FragColor=vec4(bdciel(d),1.);return;}vec3 c=mix(vec3(.90,.76,.76),vec3(.62,.69,.84),smoothstep(0.,.16,y));c=mix(c,vec3(.30,.40,.62),smoothstep(.12,.75,y));
  if(uSky>2.5){float a=atan(d.z,-d.x);bool nu=uSky>3.5;
