@@ -194,7 +194,7 @@ def gate(a,b,fi,fo,lv=0):
     x=np.interp(t,[a-fi,a,b,b+fo],[1,lv,lv,1],left=1,right=1); g[:]=np.minimum(g,x)
 gate(SH['oeil']+.02,SH['oeil']+1.06,.10,.03); gate(59.93,60.1,.25,.01); mix*=g[:,None]
 mix=hp(mix.T,26).T; mix=lp(mix.T,9500,2).T
-pk=np.max(np.abs(mix)); mix=np.tanh(mix/pk*2.1)/np.tanh(2.1)*.87
+pk=np.max(np.abs(mix)); mix=np.tanh(mix/pk*2.1)/np.tanh(2.1)*.81
 import wave
 q=(np.clip(mix,-1,1)*32767).astype('<i2'); f=wave.open(sys.argv[1] if len(sys.argv)>1 else 'son.wav','wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes(q.tobytes()); f.close()
 rms=lambda a,b:20*np.log10(np.sqrt(np.mean(mix[int(a*SR):int(b*SR)]**2))+1e-9)
