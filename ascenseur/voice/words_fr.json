@@ -1,0 +1,1518 @@
+{
+ "duration": 86.51,
+ "timer_start": 17.56,
+ "timer_zero": 72.56,
+ "scenes": {
+  "1": 0,
+  "2": 17.56,
+  "3": 37.56,
+  "4": 52.56,
+  "5": 73.56
+ },
+ "words": [
+  {
+   "start": 0.5,
+   "end": 0.74,
+   "word": "Entre",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 0.74,
+   "end": 0.94,
+   "word": "le",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 0.94,
+   "end": 1.5,
+   "word": "septième",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 1.5,
+   "end": 1.74,
+   "word": "et",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 1.74,
+   "end": 1.9,
+   "word": "le",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 1.9,
+   "end": 2.38,
+   "word": "huitième",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 2.38,
+   "end": 3.36,
+   "word": "étage,",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 3.36,
+   "end": 3.46,
+   "word": "un",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 3.46,
+   "end": 3.84,
+   "word": "bouton",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 3.84,
+   "end": 4.04,
+   "word": "sans",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 4.04,
+   "end": 4.42,
+   "word": "numéro",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 4.42,
+   "end": 5.2,
+   "word": "s'allume.",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 5.2,
+   "end": 5.36,
+   "word": "Tu",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 5.36,
+   "end": 5.74,
+   "word": "appuies",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 5.74,
+   "end": 6.64,
+   "word": "dessus.",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 6.64,
+   "end": 6.76,
+   "word": "Les",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 6.76,
+   "end": 7.22,
+   "word": "portes",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 7.22,
+   "end": 8.42,
+   "word": "s'ouvrent.",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 8.42,
+   "end": 8.52,
+   "word": "Ça",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 8.52,
+   "end": 8.78,
+   "word": "sent",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 8.78,
+   "end": 9.04,
+   "word": "bon",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 9.04,
+   "end": 9.24,
+   "word": "les",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 9.24,
+   "end": 9.52,
+   "word": "pommes",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 9.52,
+   "end": 9.68,
+   "word": "de",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 9.68,
+   "end": 9.96,
+   "word": "terre",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 9.96,
+   "end": 10.63,
+   "word": "sautées.",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 10.98,
+   "end": 11.08,
+   "word": "Tu",
+   "who": "G",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 11.08,
+   "end": 11.34,
+   "word": "sors",
+   "who": "G",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 11.34,
+   "end": 11.6,
+   "word": "encore",
+   "who": "G",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 11.6,
+   "end": 11.8,
+   "word": "sans",
+   "who": "G",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 11.8,
+   "end": 12.4,
+   "word": "casquette?",
+   "who": "G",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 13.21,
+   "end": 13.53,
+   "word": "C'est",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 13.53,
+   "end": 13.65,
+   "word": "ton",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 13.65,
+   "end": 14.77,
+   "word": "grand-père.",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 14.77,
+   "end": 15.07,
+   "word": "On",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 15.07,
+   "end": 15.31,
+   "word": "l'a",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 15.31,
+   "end": 15.91,
+   "word": "enterré",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 15.91,
+   "end": 16.07,
+   "word": "en",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 16.07,
+   "end": 16.35,
+   "word": "mars.",
+   "who": "N",
+   "scene": 1,
+   "estimated": false
+  },
+  {
+   "start": 17.56,
+   "end": 18.6,
+   "word": "Cinquante-cinq.",
+   "who": "N",
+   "scene": 2,
+   "estimated": true
+  },
+  {
+   "start": 18.6,
+   "end": 19.04,
+   "word": "Au-dessus",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 19.04,
+   "end": 19.2,
+   "word": "de",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 19.2,
+   "end": 19.32,
+   "word": "la",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 19.32,
+   "end": 19.9,
+   "word": "porte,",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 19.9,
+   "end": 20.0,
+   "word": "le",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 20.0,
+   "end": 20.2,
+   "word": "compte",
+   "who": "N",
+   "scene": 2,
+   "estimated": true
+  },
+  {
+   "start": 20.2,
+   "end": 20.38,
+   "word": "à",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 20.38,
+   "end": 20.78,
+   "word": "rebours",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 20.78,
+   "end": 21.76,
+   "word": "commence.",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 21.76,
+   "end": 22.06,
+   "word": "Tu",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 22.06,
+   "end": 22.68,
+   "word": "l'attrapes",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 22.68,
+   "end": 22.84,
+   "word": "par",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 22.84,
+   "end": 23.06,
+   "word": "la",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 23.06,
+   "end": 23.56,
+   "word": "manche.",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 24.56,
+   "end": 25.24,
+   "word": "Papi,",
+   "who": "H",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 25.24,
+   "end": 25.38,
+   "word": "on",
+   "who": "H",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 25.38,
+   "end": 25.78,
+   "word": "rentre",
+   "who": "H",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 25.78,
+   "end": 25.86,
+   "word": "à",
+   "who": "H",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 25.86,
+   "end": 25.94,
+   "word": "la",
+   "who": "H",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 25.94,
+   "end": 26.2,
+   "word": "maison!",
+   "who": "H",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 27.41,
+   "end": 28.27,
+   "word": "Attends,",
+   "who": "G",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 28.27,
+   "end": 28.89,
+   "word": "j'éteins",
+   "who": "G",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 28.89,
+   "end": 28.99,
+   "word": "le",
+   "who": "G",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 28.99,
+   "end": 29.23,
+   "word": "gaz.",
+   "who": "G",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 30.63,
+   "end": 30.77,
+   "word": "Il",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 30.77,
+   "end": 31.15,
+   "word": "traîne",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 31.15,
+   "end": 31.29,
+   "word": "les",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 31.29,
+   "end": 31.65,
+   "word": "pieds",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 31.65,
+   "end": 31.93,
+   "word": "jusqu'à",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 31.93,
+   "end": 31.99,
+   "word": "la",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 31.99,
+   "end": 32.75,
+   "word": "cuisine,",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 32.75,
+   "end": 32.99,
+   "word": "avec",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 32.99,
+   "end": 33.23,
+   "word": "une",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 33.23,
+   "end": 33.51,
+   "word": "seule",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 33.51,
+   "end": 34.37,
+   "word": "pantoufle.",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 34.37,
+   "end": 34.77,
+   "word": "L'autre",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 34.77,
+   "end": 35.01,
+   "word": "est",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 35.01,
+   "end": 35.37,
+   "word": "toujours",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 35.37,
+   "end": 35.61,
+   "word": "dans",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 35.61,
+   "end": 35.75,
+   "word": "ton",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 35.75,
+   "end": 36.21,
+   "word": "entrée.",
+   "who": "N",
+   "scene": 2,
+   "estimated": false
+  },
+  {
+   "start": 37.56,
+   "end": 38.5,
+   "word": "Trente-cinq.",
+   "who": "N",
+   "scene": 3,
+   "estimated": true
+  },
+  {
+   "start": 38.5,
+   "end": 38.7,
+   "word": "Les",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 38.7,
+   "end": 39.22,
+   "word": "lumières",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 39.22,
+   "end": 40.08,
+   "word": "s'éteignent,",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 40.08,
+   "end": 40.5,
+   "word": "pièce",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 40.5,
+   "end": 40.8,
+   "word": "après",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 40.8,
+   "end": 41.78,
+   "word": "pièce.",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 41.78,
+   "end": 41.88,
+   "word": "Tu",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 41.88,
+   "end": 42.06,
+   "word": "le",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 42.06,
+   "end": 42.34,
+   "word": "tires",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 42.34,
+   "end": 42.56,
+   "word": "vers",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 42.56,
+   "end": 43.34,
+   "word": "l'ascenseur.",
+   "who": "N",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 43.83,
+   "end": 44.07,
+   "word": "Je",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 44.07,
+   "end": 44.23,
+   "word": "ne",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 44.23,
+   "end": 44.43,
+   "word": "suis",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 44.43,
+   "end": 44.65,
+   "word": "pas",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 44.65,
+   "end": 45.05,
+   "word": "venu",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 45.05,
+   "end": 45.19,
+   "word": "à",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 45.19,
+   "end": 45.67,
+   "word": "l'hôpital.",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 46.31,
+   "end": 46.49,
+   "word": "Je",
+   "who": "G",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 46.49,
+   "end": 47.15,
+   "word": "sais.",
+   "who": "G",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 47.15,
+   "end": 47.61,
+   "word": "Les",
+   "who": "G",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 47.61,
+   "end": 48.05,
+   "word": "bouchons.",
+   "who": "G",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 48.74,
+   "end": 49.42,
+   "word": "Papi,",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 49.42,
+   "end": 49.56,
+   "word": "il",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 49.56,
+   "end": 49.7,
+   "word": "n'y",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 49.7,
+   "end": 49.88,
+   "word": "avait",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 49.88,
+   "end": 50.12,
+   "word": "pas",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 50.12,
+   "end": 50.28,
+   "word": "de",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 50.28,
+   "end": 50.66,
+   "word": "bouchons.",
+   "who": "H",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 51.33,
+   "end": 51.49,
+   "word": "Je",
+   "who": "G",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 51.49,
+   "end": 51.73,
+   "word": "sais.",
+   "who": "G",
+   "scene": 3,
+   "estimated": false
+  },
+  {
+   "start": 52.56,
+   "end": 53.2,
+   "word": "Vingt.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 53.2,
+   "end": 53.4,
+   "word": "Dans",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 53.4,
+   "end": 53.56,
+   "word": "la",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 53.56,
+   "end": 54.32,
+   "word": "cabine,",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 54.32,
+   "end": 54.6,
+   "word": "tu",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 54.6,
+   "end": 54.98,
+   "word": "appuies",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 54.98,
+   "end": 55.2,
+   "word": "sur",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 55.2,
+   "end": 55.9,
+   "word": "un.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 55.9,
+   "end": 56.18,
+   "word": "Rien.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 56.18,
+   "end": 57.44,
+   "word": "Encore.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 57.44,
+   "end": 57.8,
+   "word": "Rien.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 57.8,
+   "end": 58.1,
+   "word": "Ton",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 58.1,
+   "end": 58.7,
+   "word": "grand-père",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 58.7,
+   "end": 59.02,
+   "word": "regarde",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 59.02,
+   "end": 59.34,
+   "word": "le",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 59.34,
+   "end": 60.34,
+   "word": "couloir.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 60.34,
+   "end": 61.0,
+   "word": "Là,",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 61.0,
+   "end": 61.2,
+   "word": "sur",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 61.2,
+   "end": 61.36,
+   "word": "le",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 61.36,
+   "end": 61.96,
+   "word": "mur,",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 61.96,
+   "end": 62.08,
+   "word": "un",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 62.08,
+   "end": 62.4,
+   "word": "bouton",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 62.4,
+   "end": 63.32,
+   "word": "brille.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 63.32,
+   "end": 64.14,
+   "word": "L'ascenseur",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 64.14,
+   "end": 64.28,
+   "word": "ne",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 64.28,
+   "end": 64.54,
+   "word": "part",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 64.54,
+   "end": 64.72,
+   "word": "que",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 64.72,
+   "end": 64.84,
+   "word": "de",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 64.84,
+   "end": 65.14,
+   "word": "là-bas.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 65.54,
+   "end": 66.28,
+   "word": "Papi!",
+   "who": "H",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 66.28,
+   "end": 66.48,
+   "word": "Non!",
+   "who": "H",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 66.86,
+   "end": 67.02,
+   "word": "Il",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 67.02,
+   "end": 67.18,
+   "word": "te",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 67.18,
+   "end": 67.4,
+   "word": "met",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 67.4,
+   "end": 67.58,
+   "word": "sa",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 67.58,
+   "end": 68.12,
+   "word": "casquette",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 68.12,
+   "end": 68.34,
+   "word": "sur",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 68.34,
+   "end": 68.52,
+   "word": "la",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 68.52,
+   "end": 68.86,
+   "word": "tête,",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 68.86,
+   "end": 69.34,
+   "word": "et",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 69.34,
+   "end": 69.44,
+   "word": "il",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 69.44,
+   "end": 69.74,
+   "word": "sort.",
+   "who": "N",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 70.28,
+   "end": 70.44,
+   "word": "Ne",
+   "who": "G",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 70.44,
+   "end": 70.66,
+   "word": "sors",
+   "who": "G",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 70.66,
+   "end": 70.94,
+   "word": "pas",
+   "who": "G",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 70.94,
+   "end": 71.1,
+   "word": "sans",
+   "who": "G",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 71.1,
+   "end": 71.7,
+   "word": "casquette.",
+   "who": "G",
+   "scene": 4,
+   "estimated": false
+  },
+  {
+   "start": 73.56,
+   "end": 73.56,
+   "word": "Ton",
+   "who": "N",
+   "scene": 5,
+   "estimated": true
+  },
+  {
+   "start": 73.56,
+   "end": 74.7,
+   "word": "étage.",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 74.7,
+   "end": 74.98,
+   "word": "Le",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 74.98,
+   "end": 75.44,
+   "word": "bouton",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 75.44,
+   "end": 75.64,
+   "word": "sans",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 75.64,
+   "end": 76.08,
+   "word": "numéro",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 76.08,
+   "end": 76.3,
+   "word": "a",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 76.3,
+   "end": 77.42,
+   "word": "disparu.",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 77.42,
+   "end": 77.56,
+   "word": "La",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 77.56,
+   "end": 78.08,
+   "word": "casquette",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 78.08,
+   "end": 78.32,
+   "word": "est",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 78.32,
+   "end": 78.6,
+   "word": "encore",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 78.6,
+   "end": 79.68,
+   "word": "chaude.",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 79.68,
+   "end": 79.9,
+   "word": "Tu",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 79.9,
+   "end": 80.32,
+   "word": "ouvres",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 80.32,
+   "end": 80.44,
+   "word": "la",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 80.44,
+   "end": 80.76,
+   "word": "porte",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 80.76,
+   "end": 81.0,
+   "word": "de",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 81.0,
+   "end": 81.14,
+   "word": "ton",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 81.14,
+   "end": 82.3,
+   "word": "appartement.",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 82.3,
+   "end": 82.48,
+   "word": "Dans",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 82.48,
+   "end": 83.36,
+   "word": "l'entrée,",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 83.36,
+   "end": 83.46,
+   "word": "la",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 83.46,
+   "end": 83.86,
+   "word": "deuxième",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 83.86,
+   "end": 84.52,
+   "word": "pantoufle",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 84.52,
+   "end": 84.76,
+   "word": "n'est",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 84.76,
+   "end": 84.92,
+   "word": "plus",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  },
+  {
+   "start": 84.92,
+   "end": 85.1,
+   "word": "là.",
+   "who": "N",
+   "scene": 5,
+   "estimated": false
+  }
+ ]
+}
