@@ -1,0 +1,33 @@
+{
+  "name": "what-if-cartoon",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "hero": "remotion still src/index.ts Hero out/hero.png",
+    "set": "remotion still src/index.ts Set out/set.png --scale=0.5",
+    "shotlist": "tsx scripts/shotlist.ts",
+    "check": "tsx scripts/check.ts",
+    "stills": "node scripts/stills.mjs",
+    "preview": "remotion render src/index.ts Film out/preview.mp4 --scale=0.5 --concurrency=2",
+    "render": "remotion render src/index.ts Film out/film.mp4 --concurrency=2 --crf=14",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "postprocessing": "6.36.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.169.0",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  }
+}
