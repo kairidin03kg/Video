@@ -1,7 +1,9 @@
 // npm run check : looks at the framing of every shot of src/film/film.ts without rendering it. It projects heads, feet and shadows through the camera of the shot.
 // It warns about: a head cut by the edge, a figure in the air or under the ground, figures piled up, a face that is hidden or too small, a witness nobody can read,
 // a figure beside the picture, a shot without a visible shadow. Fix every warning before anybody sees the stills. It cannot see hands or props: look at the stills too.
-import { FILM } from "../src/film/film";
+import { FILM as P1 } from "../src/film/film";
+import { P2 } from "../src/film/p2";
+const FILM = process.env.PART ? require("../src/film/p" + process.env.PART)["P" + process.env.PART] as typeof P2 : P1;
 import { HERO } from "../src/film/cast";
 import { READABLE } from "../src/acting";
 import { soil } from "../src/anim";

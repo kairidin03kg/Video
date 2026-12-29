@@ -1,0 +1,11 @@
+import type { Film } from "../direct"; import { kit } from "./kit"; import T from "./timeline3.json"; import { inside } from "../world/room"; import { a3, c3, y3, AT, BT } from "../world/halls"; import { HERO, VIKTOR, BRUNO, INES, TOI14, PROF, COMM, ATH1, PAPA2 } from "./cast";
+const { cam, man, cuts, add } = kit(T);
+export const at = (x: number, z: number, o: Parameters<typeof inside>[0] = {}) => { const i = inside(o); return { ...i, shadow: { ...i.shadow, c: [i.shadow.c[0] + x, i.shadow.c[1] + z] as [number, number] } }; };
+const S = (c: any, g: any, A: any[]) => add("x", cuts.length * 10, { size: "wide" } as any, () => c, (f, _t, k) => ({ ...g, actors: A.map(([p, q, o]) => man(f, k, p, q, o)) }));
+S(cam(c3(0, 1.8, 5.6), c3(0, 0.9, 0), 46), at(40, 0), [[TOI14, c3(-0.4, 0, 0.0), {}], [INES, c3(0.8, 0, -0.1), {}]]);
+S(cam(y3(-3, 2.4, 25), y3(0, 2.6, 0), 46), { ...at(260, 6, { r: 30 }), warm: false, hemi: 1 }, [[TOI14, y3(-6, 0, 12), {}], [PROF, y3(-2, 0, 13), {}]]);
+S(cam(y3(BT[0], 1.4, 10.4), y3(BT[0], 1.0, 5), 34), { ...at(260, 6, { r: 14 }), warm: false, hemi: 1 }, [[TOI14, y3(BT[0] - 0.8, 0, BT[2]), {}], [BRUNO, y3(BT[0] + 0.9, 0, BT[2]), {}]]);
+S(cam(a3(-2, 3.2, 11.6), a3(-2, 2.6, -4), 56), at(120, 0, { r: 22, az: 20, el: 60 }), [[HERO, a3(AT[0] - 0.8, 0.3, AT[2]), {}], [VIKTOR, a3(AT[0] + 0.9, 0.3, AT[2]), {}]]);
+S(cam(a3(-2, 1.7, 5.2), a3(-2, 1.5, 0), 40), at(120, 0, { r: 10, az: 20, el: 60 }), [[HERO, a3(AT[0] - 0.8, 0.3, AT[2]), {}], [VIKTOR, a3(AT[0] + 0.9, 0.3, AT[2]), {}]]);
+S(cam(a3(4, 1.5, 11.6), a3(8, 1.3, 5), 44), at(120, 5, { r: 18, az: 20, el: 60 }), [[HERO, a3(9, 0, 6), {}], [ATH1, a3(6, 0, 5), {}], [COMM, a3(4.6, 0, 7), {}], [PAPA2, a3(3.4, 0, 5), {}]]);
+export const P9: Film = { dur: 60, cuts };

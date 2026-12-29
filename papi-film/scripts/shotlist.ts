@@ -1,5 +1,7 @@
 // npm run shotlist : prints the shot table of src/film/film.ts and checks it against the style: rhythm, camera, card angles and witnesses. No render needed.
-import { FILM } from "../src/film/film";
+import { FILM as P1 } from "../src/film/film";
+import { P2 } from "../src/film/p2";
+const FILM = process.env.PART ? require("../src/film/p" + process.env.PART)["P" + process.env.PART] as typeof P2 : P1;
 import { HERO } from "../src/film/cast";
 const n = FILM.cuts.length, L = FILM.cuts.map((c, i) => ((FILM.cuts[i + 1]?.from ?? FILM.dur) - c.from) / 30), S = [...L].sort((a, b) => a - b), med = n % 2 ? S[(n - 1) / 2] : (S[n / 2 - 1] + S[n / 2]) / 2, pc = (k: number) => Math.round((100 * k) / n);
 // the hero in the middle of the shot (or the biggest figure when he is not there), how much its face is turned to the camera, and how many other figures there are

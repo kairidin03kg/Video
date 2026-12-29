@@ -1,0 +1,63 @@
+fin music dark
+fin boom .7
+alone whoosh .7
+alone.5 creak .5
+luck music warm
+blood music dark
+blood.5 roll .9
+top music epic
+top slam
+top cheer .5
+crush.3 creak
+half down
+strong creak .7
+strong.3 creak .7
+stare boom .7
+grow buzz 1.2
+foot.1 slam .4
+foot.1+.33 slam .4
+down roll .8
+cm10 hit .7
+cm5 hit .8
+cm1 hit .9
+voice music off
+voice heart .7
+calm music warm
+calm bell .6
+close music off
+close whoosh .7
+lis heart .6
+bask out .5
+beh heart .8
+inh in 1.3
+blk click .7
+psh creak .7
+exh out 1.3
+rel down .7
+inh2 in 1.3
+blk2 click .7
+psh2 creak .7
+exh2 out 1.2
+nowl music epic
+nowl hit
+up up 1.4
+eye.2 pop
+look music dark
+look tick .7
+ear music off
+ear.3 boing 1.5
+crak scratch .5
+lau pop .5
+lau+.4 pop .4
+bam slam 1.4
+tabl gasp 1.2
+stad music epic
+stad cheer 1.6
+stad fan
+cup.6 ding
+clk music soft
+clk tick .8
+h17 bell
+sorr music fun
+sorr pop .4
+par.4 bell .6

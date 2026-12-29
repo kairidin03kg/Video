@@ -1,0 +1,7 @@
+#!/bin/bash
+# scripts/sheet.sh PART : checks + one still of every shot -> out/sN_k.jpg
+cd /home/user/papi-film; export PART=$1
+npx tsx scripts/check.ts 2>&1 | grep -A3 FIX
+fr=$(npx tsx scripts/shotlist.ts 2>/dev/null | awk '/^ *[0-9]+ +frame/ {printf "%d ", $3+$4*30*0.62}')
+node scripts/draft.mjs out/s$1 640 360 $fr 2>&1 | grep -v -i "memory\|docker\|using the"
+rm -f out/s$1_*.jpg; ffmpeg -v error -y -pattern_type glob -i "out/s$1/*.jpg" -vf "scale=480:-1,tile=5x8" out/s$1_%d.jpg; ls out/s$1_*; date

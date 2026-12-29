@@ -1,7 +1,7 @@
 // Whole puppet: joints from the pose (3D angles projected to the drawing plane), layered from back to front, painted in vectors.
 import { Pen, alpha, blob, circle, clamp, limb, mix, mixN, off, oval, poly, rad, smooth, sstep, tube, across, paintTube } from "./pen";
 import { drawProp } from "./prop3d";
-import { drawFace, hairBack, hairFront, headBall } from "./head";
+import { drawFace, ears, hairBack, hairFront, headBall } from "./head";
 import { drawHand } from "./hands";
 import type { Arm, Leg, P2, Pose, Spec } from "./types";
 
@@ -55,7 +55,7 @@ export function drawPuppet(x: CanvasRenderingContext2D, S: Spec, p: Pose, o: Dra
   for (const a of arms) if (a.hook && !isBehind(a)) { hook(P, S, a); drawArm(P, S, a, T, true); }
   if (S.backpack && back) pack(P, S, J, HX, HY, true);
   if (neckOf(S) > 0.015) T.neck(); if (!back) T.collar();
-  const headDraw = () => P.at(J.headC, rad(-(p.headTilt ?? 0)), () => { const hy = J.yaw + (p.headYaw ?? 0); hairBack(P, S, hy, p.sway ?? 0); headBall(P, S, rad(p.headTilt ?? 0) - J.lean); drawFace(P, S, p.face ?? {}, hy); hairFront(P, S, hy, p.sway ?? 0); });
+  const headDraw = () => P.at(J.headC, rad(-(p.headTilt ?? 0)), () => { const hy = J.yaw + (p.headYaw ?? 0); hairBack(P, S, hy, p.sway ?? 0); if (p.face?.ear !== undefined) ears(P, S, hy, p.face.ear); headBall(P, S, rad(p.headTilt ?? 0) - J.lean); drawFace(P, S, p.face ?? {}, hy); hairFront(P, S, hy, p.sway ?? 0); });
   headDraw(); if (back) T.collar();
   for (const a of arms) if (overHead(a)) drawArm(P, S, a, null);
   if (S.sign) sign(P, S, J, HX, HY);

@@ -1,0 +1,92 @@
+t59 music soft
+t59 tick
+door creak
+elb.2 slam .5
+tv buzz .6
+blow.1 out
+crk.2 crack
+his.1 crack
+push music race
+push.2 creak
+m1 tick
+m10 tick
+night music dark
+none heart .5
+feel music off
+trem heart .6
+lookh music soft
+und whoosh .5
+la up .6
+rel down .7
+net music off
+net hit .5
+never music soft
+psh music off
+psh boom .6
+sting music warm
+pus2 creak .7
+real creak .8
+quiet music off
+quiet bell .3
+lhand music soft
+f412 pop .5
+g36 pop .5
+firs hit .6
+smil music warm
+chal tick .6
+eras erase 1.2
+one1 chalk 1.3
+one1.1 ding .8
+key.5 chain 1.1
+fall.2 click
+fall.2+.35 slam 1.1
+grin music dark
+grin creak 1.4
+exp music fun
+oni boing
+book music warm
+book spark .6
+open paper
+j1 paper .7
+turn paper 1.3
+turn+.4 paper
+j7 paper .7
+j29 paper .7
+that music soft
+end music warm
+end paper .6
+jour spark .5
+wait_e bell .4
+say music off
+fst music soft
+bon music warm
+snif scratch .5
+sam2 pop .4
+turnb music off
+turnb creak .8
+turnb hit .6
+mam music dark
+mam boom
+glov.1 boing
+glov.1+.5 pop
+elbo.4 slam
+whow pop .4
+vs whoosh .6
+lol pop .4
+notp music fun
+notp boing .7
+wall.2 knock .7
+alr music off
+show music dark
+trai scrub .6
+ms boom
+ps.1 slam 1.2
+ps.1+.4 sad .8
+mbl.1 out
+mcr.4 crack 1.4
+tau music soft
+you music race
+you whoosh
+bet hit
+bet.1 pop
+bet.1+.27 pop

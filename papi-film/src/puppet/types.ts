@@ -9,7 +9,7 @@ export type Arm = { a?: number; f?: number; a2?: number; f2?: number; to?: P2; b
 /** f = thigh forwards, k = knee bend, a = outwards, foot = toe pitch (+ = toe down), toe = toe-out angle; lift = extra height in D */
 export type Leg = { f?: number; k?: number; a?: number; foot?: number; toe?: number };
 export type Brow = { h?: number; r?: number };             // h = raise in D, r = degrees (+ = inner end up)
-export type Face = { browL?: Brow; browR?: Brow; lid?: number; lidL?: number; lidR?: number; lidRot?: number; eye?: number; mouth?: Mouth; mouthK?: number; gaze?: P2 };
+export type Face = { browL?: Brow; browR?: Brow; lid?: number; lidL?: number; lidR?: number; lidRot?: number; eye?: number; mouth?: Mouth; mouthK?: number; gaze?: P2; ear?: number };
 export type Pose = {
   yaw?: number;                                             // degrees: 0 front, 40 three-quarter, 90 profile looking right, 180 back
   headYaw?: number; headTilt?: number; head?: P2; lean?: number; squash?: number; hip?: P2;

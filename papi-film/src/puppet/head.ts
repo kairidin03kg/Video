@@ -157,3 +157,6 @@ function capHat(P: Pen, S: Spec, yaw: number) {
     P.fill(b, P.lin([bx - hw, y0 + 0.05], [bx + hw, y0 - 0.12], [[0, h.hi], [0.5, h.color], [1, mix(h.color, P.ink, 0.45)]])); P.clip(b, () => P.brush([[bx - hw * 0.8 + ext, y0 - 0.055], [bx + ext * 0.8, y0 - 0.05 - 0.05 * c], [bx + hw * 0.8 + ext, y0 - 0.055]], 0.01, "#FFF4EC", 0.1, 0.1)); P.line(b);
   }
 }
+
+/** the two ears, behind the ball of the head. e = how many degrees the one on the right of the picture is pulled up */
+export function ears(P: Pen, S: Spec, yaw: number, e: number) { for (const q of [-1, 1] as const) { const x = slide(yaw, 88 * q).x, k = q > 0 ? e : 0; P.at([q * (Math.min(0.44, Math.max(0.4, Math.abs(x))) - (Math.sign(yaw) === q ? 0.42 * Math.abs(Math.sin(rad(yaw))) : 0)), -0.07 + k * 0.0022], rad(k * q * 0.9), () => { const b = blob(([[-0.05, -0.12], [0.06, -0.13], [0.13, -0.05], [0.155, 0.06], [0.11, 0.145], [0.02, 0.14], [-0.05, 0.08]] as P2[]).map(([a, c]) => [a * q, c] as P2)); P.fill(b, P.lin([0, 0.14], [0, -0.13], [[0, S.skin.base], [1, "#DCC8EA"]])); P.line(b); P.brush([[q * 0.03, 0.09], [q * 0.09, 0.075], [q * 0.095, 0.0], [q * 0.05, -0.03], [q * 0.06, -0.075]], 0.02, mix(P.ink, "#D4BFE1", 0.35), 0.3, 0.3); if (S.old) for (const t of [0, 0.03]) P.brush([[q * (0.02 + t), -0.02], [q * (0.05 + t), 0.03]], 0.008, "#FFFFFF", 0.3, 0.6); }); } }

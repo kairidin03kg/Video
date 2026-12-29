@@ -1,0 +1,108 @@
+day music epic
+day hit
+day.4 fan
+morn music warm
+morn.4 splash .4
+s36 bell .7
+bib.4 pop
+cof.3 pop .5
+cof music off
+cof.6 splash
+cof.6+.05 plate
+gd music dark
+kn pop .4
+vag.0+.15 boing .5
+wip scrub
+thr scrub .8
+six music warm
+six.2 tick .5
+race music epic
+race hit
+rac2 fan .7
+twen whoosh .8
+thig boom .7
+thig.3 boing .5
+old music soft
+old.4 pop .7
+catch music race
+catch.1 run
+catch.1 whoosh 1.3
+none boing .6
+line.6 whoosh 1.4
+first music fun
+first fan
+first cheer .8
+tree music soft
+tree.3 pop .4
+inca boing .5
+sec music epic
+sec hit
+refl fan .7
+mach.3 up
+mach.3 steps .8
+rec bell
+man music dark
+sho.4 ding
+ten music race
+ten click
+ten+.13 click
+ten+.27 click
+ten+.4 click
+ten+.53 click
+ten+.7 fan
+ten+.8 cheer .7
+chk music soft
+noy pop .5
+com music fun
+com.2 scratch .7
+who whoosh .7
+mic music soft
+mic.2 whoosh .6
+dish.4 plate
+last music epic
+last hit
+arm.1 boom
+vik music dark
+vik.4 slam .6
+wall boom
+tit hit .6
+zer hit .7
+elbo.5 slam
+sorry.2 creak
+blow music off
+blow.2 out
+crk.2 crack
+like bell .6
+whit music dark
+whit boom .7
+whit.5 down
+whot whoosh .4
+gra pop .3
+nam heart .7
+luc music off
+luc boom .9
+drop.4+.14 whoosh .6
+drop.4+.5 bonk 1.3
+drop.4+.75 bonk .7
+sil heart
+scr music warm
+scr.2 whoosh
+homme pop
+mous pop
+cups ding
+linv hit
+linv spark
+f412 boom .6
+z2 hit .7
+dis music dark
+dis boom .7
+ten2 heart .8
+rem music warm
+rem whoosh .8
+cakes bell .7
+vals knock .5
+plays bell .5
+nodis music off
+nodis heart .6
+cho music warm
+cho spark

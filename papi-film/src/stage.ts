@@ -1,6 +1,8 @@
 // THE STAGE: one world, one sun, puppets as vector drawings on cards that are re-rasterised for the exact size they have on screen.
 import * as THREE from "three";
-import { EffectComposer, EffectPass, RenderPass } from "postprocessing";
+import { halls } from "./world/halls";
+import { level, tile } from "./cull";
+import { EdgeDetectionMode, EffectComposer, EffectPass, RenderPass, SMAAEffect, SMAAPreset } from "postprocessing";
 import { drawCat, type CatPose } from "./puppet/cat";
 import { CHARACTER } from "./character"; import { INK, type P2, type Pose, type Spec } from "./puppet";
 import { AOEffect, GradeEffect } from "./post/look";
@@ -8,8 +10,8 @@ import { CamBlurEffect } from "./post/camblur";
 import { GrainEffect, LensBlur } from "./post/lensblur";
 import { Builder } from "./world/build";
 import { NAMES } from "./world/names";
-import { clockTex, flagTex, paintAll, textTex, type Tex } from "./world/tex";
-import { papi } from "./world/papi"; import { setProps } from "./things";
+import { viewTex, clockTex, flagTex, paintAll, textTex, type Tex } from "./world/tex";
+import { papi } from "./world/papi"; import { oak, room } from "./world/room"; import { setProps } from "./things";
 import { street, town } from "./world/street";
 import { alive, backdrop, ground, plants, roads, type Alive } from "./world/nature";
 import { helicopter } from "./world/props";
@@ -40,17 +42,17 @@ const dirOf = (s: { az: number; el: number }) => { const a = (s.az * Math.PI) / 
 
 export class Stage {
   r: THREE.WebGLRenderer; scene = new THREE.Scene(); cam: THREE.PerspectiveCamera; comp: EffectComposer; ao = new AOEffect(); grade = new GradeEffect(); grain = new GrainEffect({ amount: 0.006, cellPx: 1.4 }); lens = new LensBlur({ maxCoC: 26 }); lensP: EffectPass[]; blurP: EffectPass; camBlur = new CamBlurEffect();
-  sun = new THREE.DirectionalLight("#FFF1D0", 1); hemi = new THREE.HemisphereLight("#CFE4FF", "#A9C77A", 1); front = new THREE.DirectionalLight("#FFE6BE", 0); /* low, shadowless light on the facades when the sun goes behind them */ live: Alive; tex: Tex; heli: ReturnType<typeof helicopter>; cards = new THREE.Group(); tint = new THREE.Color("#FFFFFF"); contact?: THREE.Texture; trash: { dispose: () => void }[] = []; cat: V3; sunv = new THREE.Vector3(...[-0.5, 0.6, 0.5]);
+  sun = new THREE.DirectionalLight("#FFF1D0", 1); hemi = new THREE.HemisphereLight("#CFE4FF", "#A9C77A", 1); front = new THREE.DirectionalLight("#FFE6BE", 0); /* low, shadowless light on the facades when the sun goes behind them */ live: Alive; tex: Tex; heli: ReturnType<typeof helicopter>; cards = new THREE.Group(); tint = new THREE.Color("#FFFFFF"); contact?: THREE.Texture; trash: { dispose: () => void }[] = []; aa: SMAAEffect; cat: V3; sunv = new THREE.Vector3(...[-0.5, 0.6, 0.5]);
   constructor(canvas: HTMLCanvasElement, W: number, H: number) {
     const t0 = performance.now(); this.r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance", stencil: false, depth: false }); this.r.setPixelRatio(1); this.r.setSize(W, H, false); this.r.toneMapping = THREE.NoToneMapping; this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.cam = new THREE.PerspectiveCamera(40, W / H, 0.2, 4000); this.scene.fog = new THREE.Fog("#BBDCF4", 70, 2500);
-    this.tex = { ...paintAll(), clock: clockTex(), mat: textTex("BONJOUR", 512, 240, "#C96A3A", "#FFE9BD", 86, "#FFE9BD"), busTxt: textTex("SCOLAIRE", 1024, 88, "#FFC219", "#2A2350", 74), busStop: textTex("BUS", 256, 256, "#1F7A7A", "#FFF3D0", 78, "#FFF3D0"), cafe: textTex(NAMES.cafe, 1024, 84, "#8A3B2A", "#FFE9BD", 66), tag0: textTex("NICE", 256, 176, "#FFF3D8", "#C2402E", 84, "#C2402E"), glowgap: textTex("", 8, 64, "#FFE27A", "#FFE27A", 8) };
+    this.tex = { ...paintAll(), clock: clockTex(), mat: textTex("BONJOUR", 512, 240, "#C96A3A", "#FFE9BD", 86, "#FFE9BD"), busTxt: textTex("SCOLAIRE", 1024, 88, "#FFC219", "#2A2350", 74), busStop: textTex("BUS", 256, 256, "#1F7A7A", "#FFF3D0", 78, "#FFF3D0"), cafe: textTex(NAMES.cafe, 1024, 84, "#8A3B2A", "#FFE9BD", 66), tag0: textTex("NICE", 256, 176, "#FFF3D8", "#C2402E", 84, "#C2402E"), view: viewTex(), sign: textTex("COLLÈGE", 1024, 145, "#1F7A7A", "#FFF3D0", 110, "#FFF3D0"), glowgap: textTex("", 8, 64, "#FFE27A", "#FFE27A", 8) };
     setProps(this.tex);
-    const B = new Builder(this.tex), a = papi(B), s = street(B), t = town(B); roads(B); B.finish(this.scene); this.cat = s.cat;
-    ground(this.scene, this.tex); plants(this.scene, this.tex, t.trees, [...a.flowers, ...s.flowers], [...a.hedges, ...s.hedges]); backdrop(this.scene, this.sunv); this.live = alive(this.scene, this.tex, flagTex(), [0, 400], this.sunv);
+    const B = new Builder(this.tex), a = papi(B), s = street(B), t = town(B); roads(B); oak(B); B.finish(this.scene); room(this.scene, this.tex); halls(this.scene, this.tex); this.cat = s.cat;
+    ground(this.scene, this.tex); plants(this.scene, this.tex, t.trees, [...a.flowers, ...s.flowers], [...a.hedges, ...s.hedges]); backdrop(this.scene, this.sunv); tile(this.scene); this.live = alive(this.scene, this.tex, flagTex(), [0, 400], this.sunv);
     this.heli = helicopter(this.tex); this.heli.g.visible = false; this.scene.add(this.heli.g);
     this.sun.castShadow = true; this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.03; this.sun.shadow.radius = 2.2; this.front.position.set(-60, 14, 100); this.scene.add(this.sun, this.sun.target, this.hemi, this.front, this.cards);
-    this.comp = new EffectComposer(this.r, { multisampling: 4, frameBufferType: THREE.HalfFloatType }); this.comp.addPass(new RenderPass(this.scene, this.cam)); this.comp.addPass(new EffectPass(this.cam, this.ao)); this.lensP = [new EffectPass(this.cam, this.lens.pre), new EffectPass(this.cam, this.lens.main)]; for (const p of this.lensP) this.comp.addPass(p); this.blurP = new EffectPass(this.cam, this.camBlur); this.comp.addPass(this.blurP); const last = new EffectPass(this.cam, this.grade, this.grain); last.dithering = true; this.comp.addPass(last); this.comp.setSize(W, H, false);
+    this.comp = new EffectComposer(this.r, { multisampling: 0, frameBufferType: THREE.HalfFloatType }); this.comp.addPass(new RenderPass(this.scene, this.cam)); this.comp.addPass(new EffectPass(this.cam, this.ao)); this.lensP = [new EffectPass(this.cam, this.lens.pre), new EffectPass(this.cam, this.lens.main)]; for (const p of this.lensP) this.comp.addPass(p); this.blurP = new EffectPass(this.cam, this.camBlur); this.comp.addPass(this.blurP); const last = new EffectPass(this.cam, this.grade, this.grain); const aa = new SMAAEffect({ preset: SMAAPreset.HIGH, edgeDetectionMode: EdgeDetectionMode.COLOR }); this.aa = aa; last.dithering = true; this.comp.addPass(last); this.comp.addPass(new EffectPass(this.cam, aa)); this.comp.setSize(W, H, false);
     this.lens.edge = 0; this.lens.band = 0.08; this.lens.bandNear = 0.3; console.log("time: world built " + Math.round(performance.now() - t0) + " ms");
   }
   private place(c: Shot["cam"]) { const { cam } = this; cam.fov = c.fov; cam.near = c.near ?? 0.25; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); if (c.roll) cam.rotateZ((c.roll * Math.PI) / 180); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); }
@@ -62,7 +64,7 @@ export class Stage {
     if (this.sun.shadow.mapSize.x !== size) { this.sun.shadow.mapSize.set(size, size); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null as any; }
     q.left = q.bottom = -sh.r; q.right = q.top = sh.r; q.near = 1; q.far = 700; q.updateProjectionMatrix(); this.sun.target.position.set(sh.c[0], 0, sh.c[1]); this.sun.target.updateMatrixWorld(); this.sun.position.copy(this.sun.target.position).addScaledVector(S, 320); this.sun.castShadow = !flat;
     if (flat) { this.sun.position.copy(cam.position).sub(new THREE.Vector3(...c.look)).normalize().multiplyScalar(100).add(this.sun.target.position); this.sun.color.set("#ffffff"); this.sun.intensity = Math.PI * 0.32; this.hemi.color.set("#ffffff"); this.hemi.groundColor.set("#ffffff"); this.hemi.intensity = Math.PI * 0.6; } else { this.sun.color.set("#FFEFC8"); this.sun.intensity = Math.PI * 0.98 * SHADE.sun; this.hemi.color.set("#C4DCFF"); this.hemi.groundColor.set(shot.warm ? "#FFC48A" : "#B4C784"); if (shot.warm) this.hemi.color.set("#FFEBD0"); this.hemi.intensity = Math.PI * 0.45 * (shot.hemi ?? 1) * SHADE.fill; } this.front.intensity = flat ? 0 : Math.PI * 0.42 * Math.min(1, Math.max(0, (Math.abs(L0.sun!.az) - 66) / 30));
-    this.live(f, cam); this.heli.g.visible = !!shot.heli; let order = 10;
+    level(this.scene, c.pos[1] > 90, []); this.live(f, cam); this.heli.g.visible = !!shot.heli; let order = 10;
     const list = [...(shot.actors ?? []), ...(shot.roofCat ? [{ cat: { shock: 1, look: [0, -0.3] }, at: this.cat, h: 0.75 } as Actor] : [])].sort((a, b) => new THREE.Vector3(...b.at).distanceTo(cam.position) - new THREE.Vector3(...a.at).distanceTo(cam.position));
     if (shot.heli) { const h = this.heli.g; h.position.set(...shot.heli.at); h.rotation.set(0, shot.heli.ry, shot.heli.rz ?? 0); h.updateMatrixWorld(true); this.heli.spin(f); if (shot.heli.pilot) { const s = this.heli.seat.clone().applyMatrix4(h.matrixWorld), P = shot.heli.pilot, u = 1.0; this.card({ spec: P.spec, pose: P.pose, at: [s.x, s.y - (P.spec.H - 1.2) * u, s.z], h: P.spec.H * u, noShadow: true }, S, flat, 1, [P.spec.H - 1.62, 0.85]); } }
     for (const a of list) this.card(a, S, flat, order++);
@@ -74,7 +76,7 @@ export class Stage {
     const { cam } = this, ry = a.paper ?? Math.atan2(cam.position.x - a.at[0], cam.position.z - a.at[2]), right = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry)); let L: P2 = flat ? [0, 1] : [S.dot(right), S.y]; const ll = Math.hypot(...L) || 1; L = [L[0] / ll, L[1] / ll];
     if (a.custom) { this.cards.add(a.custom({ cam, sun: S, L, flat })); return; }
     if (a.spec && !a.cat && !a.draw && CHARACTER.object) { this.cards.add(CHARACTER.object(a.spec, a.pose ?? {}, { at: a.at, h: a.h ?? a.spec.heightM, prevH: a.smear, cam, sun: S, flat, shadow: !flat && !a.noShadow, order, band })); return; }   // 3D implementation
-    const H = a.cat || a.draw ? 1 : a.spec!.H, s = (a.h ?? (a.cat || a.draw ? 0.5 : a.spec!.heightM)) / H, box = a.draw ? [...a.box!] : a.cat ? [-0.45, 0.75, -0.06, 1.1] : [-2.1, 2.1, -0.14, H + 0.85]; if (band) { box[2] = band[0]; box[0] = -band[1]; box[1] = band[1]; }
+    const H = a.cat || a.draw ? 1 : a.spec!.H, s = (a.h ?? (a.cat || a.draw ? 0.5 : a.spec!.heightM)) / H, box = a.draw ? [...a.box!] : a.cat ? [-0.45, 0.75, -0.06, 1.1] : [-2.1, 2.1, -0.14, H + 1.7]; if (band) { box[2] = band[0]; box[0] = -band[1]; box[1] = band[1]; }
     const draw = (x: CanvasRenderingContext2D, K: number) => (a.draw ? a.draw(x, K, L) : a.cat ? drawCat(x, K, L, INK, a.cat) : (a.painter ?? CHARACTER.paint)(x, a.spec!, a.pose ?? {}, { K, L }));
     const tl = a.spec && !flat && !band && a.paper === undefined ? lean(a.at, a.h ?? a.spec.heightM, [cam.position.x, cam.position.y, cam.position.z]) : 0, up = new THREE.Vector3(-Math.sin(ry) * Math.sin(tl), Math.cos(tl), -Math.cos(ry) * Math.sin(tl));
     // visible window of the card

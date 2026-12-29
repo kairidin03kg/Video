@@ -1,8 +1,5 @@
-// node scripts/bench.mjs — время одного кадра при разных настройках (один браузер, без записи)
-import { bundle } from "@remotion/bundler"; import { renderFrames, selectComposition } from "@remotion/renderer"; import path from "node:path"; import fs from "node:fs";
-const X="/opt/pw-browsers/chromium_headless_shell"; const o={browserExecutable:X,chromiumOptions:{gl:"swangle"}};
-const serveUrl=await bundle({entryPoint:path.resolve("src/index.ts"),publicDir:path.resolve("public")});
-const composition=await selectComposition({serveUrl,id:"Film",...o});
-const conc=+process.argv[2]; const T=[]; fs.mkdirSync("out/b",{recursive:true});
-await renderFrames({composition,serveUrl,inputProps:{},outputDir:path.resolve("out/b"),imageFormat:"jpeg",jpegQuality:95,frameRange:[200,223],concurrency:conc,onStart(){},onFrameUpdate(){T.push(Date.now())},timeoutInMilliseconds:180000,logLevel:"error",...o});
-const n=T.length,k=Math.floor(n/3); console.log("conc",conc,"steady s/frame",((T[n-1]-T[k])/1000/(n-1-k)).toFixed(2),"startup+first",0); process.exit(0);
+import { bundle } from "@remotion/bundler"; import { renderMedia, selectComposition, openBrowser } from "@remotion/renderer"; import path from "node:path"; import fs from "node:fs";
+const o = { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions: { gl: "swangle" } }; const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") }), b = await openBrowser("chrome", o), c0 = await selectComposition({ serveUrl, id: "P2", puppeteerInstance: b, ...o });
+for (const [w, h, e, r] of [[1920,1080,1,[300,323]],[1920,1080,2,[300,347]],[1280,720,2,[300,347]],[1920,1080,2,[1870,1917]],[1280,720,2,[1870,1917]]]) { const t = Date.now(), composition = { ...c0, width: w, height: h };
+ await renderMedia({ composition, serveUrl, codec: "h264", crf: 14, imageFormat: "jpeg", jpegQuality: 95, muted: true, everyNthFrame: e, frameRange: r, outputLocation: `out/b${w}_${e}_${r[0]}.mp4`, concurrency: 3, puppeteerInstance: b, timeoutInMilliseconds: 180000, logLevel: "error", ...o }); console.log(w, e, r[0], ((Date.now() - t) / 24).toFixed(0), "ms per drawn frame"); }
+process.exit(0);
