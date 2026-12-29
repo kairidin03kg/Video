@@ -2,6 +2,7 @@
 import bpy, math, numpy as np
 from mathutils import Vector as V
 OUT = .0085
+VOX = 1.0   # >1 = coarser meshes for the grey version
 
 # ---------- materials
 def _mat(name):
@@ -99,7 +100,7 @@ def mesh(name, parts, voxel=None, smooth=0):
     import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
     if voxel:
-        r = ob.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel
+        r = ob.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel*VOX
         if smooth: s = ob.modifiers.new('s', 'SMOOTH'); s.iterations = smooth; s.factor = .5
         me2 = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); ob.modifiers.clear(); ob.data = me2; me2.name = name
     ob.data.polygons.foreach_set('use_smooth', [True]*len(ob.data.polygons)); return ob
