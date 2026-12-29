@@ -1,0 +1,9 @@
+{
+  "wpm": 175,
+  "seconds": 6,
+  "lines": [
+    { "t": 0.05, "text": "What if you grew a meter per yawn?" },
+    { "t": 3.35, "text": "It is nine a.m." },
+    { "t": 4.85, "text": "Long day." }
+  ]
+}
