@@ -5,7 +5,7 @@ for p in "$@"; do
   if [ ! -f out/f/$p.mp4 ] || [ sfx$p.txt -nt out/f/$p.mp4 ] || [ -n "$FORCE" ]; then
     python3 mixn.py $p; n=$(python3 -c "import json;print(round(json.load(open('src/film/timeline$p.json'))['dur']*30))"); n=$(( (n+1)/2*2 ))
       ls out/c$p/?????.mp4 | sort | sed "s#^#file '$PWD/#;s#\$#'#" > out/l$p.txt
-      ffmpeg -v error -y -f concat -safe 0 -i out/l$p.txt -vf fps=30 -frames:v $n -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -g 60 out/f/$p.mp4
+      ffmpeg -v error -y -f concat -safe 0 -i out/l$p.txt -vf fps=30 -frames:v $n -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -g 60 out/f/$p.mp4
       ffmpeg -v error -y -i audio/mix$p.wav -af apad -t $(python3 -c "print($n/30)") -ar 48000 -ac 2 out/f/$p.wav; fi
   echo "file '$PWD/out/f/$p.mp4'" >> out/list.txt; done
 sed 's/\.mp4/.wav/' out/list.txt > out/lista.txt
