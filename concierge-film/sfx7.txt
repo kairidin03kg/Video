@@ -1,0 +1,75 @@
+l1 music warm
+l2.2 whoosh .8
+l2.3 bell .4
+l3.1 fan .6
+l4 music fun
+l4.2 pop
+l4.3 pop
+l4.4 pop
+l4.5 pop .8
+l4.7 cheer .5
+l5.1 whoosh
+l6 pop .6
+l7.1 whoosh .6
+l8 music soft
+l8.7 creak .5
+l9 whoosh .6
+l9.8 slam 1.1
+l9.8 sad .7
+l10 music warm
+l11.1 hit .6
+l12.6 pop .6
+l13.1 paper
+l14 music dark
+l14.3 boom 1.1
+l15 paper
+l16 paper
+l17 paper .8
+l18 paper
+l18 heart .7
+l19 music off
+l19.3 scratch .8
+l19.3 bell .5
+l20.1 scratch .8
+l20.1 bell .6
+l21 music epic
+l21 rise .8
+l21.1 run .6
+l22 slam 1
+l23.2 fan .6
+l24.3 heart .7
+l25 music off
+l25 rise .7
+l26.2 heart .8
+l27 slam 1.2
+l28 music epic
+l28.3 whoosh 1.2
+l28.5 boom .8
+l29.1 creak .9
+l29.2 fan .8
+l30 music warm
+l30.6 ding .8
+l31.1 bell .4
+l32.4 pop .5
+l33 boom 1
+l34 music epic
+l34.0 pop
+l35.1 pop
+l36.1 pop
+l37.2 slam .6
+l37.4 fan .8
+l38.8 rise .7
+l38.11 fan 1
+l39 music warm
+l40 heart .5
+l41 music off
+l41.3 bell .4
+l41.4 gasp .8
+l42 music warm
+l43 music off
+l43.4 heart .7
+l44 music warm
+l44.10 sad .5
+l45 heart .5
+l46 music warm
+l46.6 fan 1

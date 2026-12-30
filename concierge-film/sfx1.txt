@@ -1,0 +1,45 @@
+l1 music dark
+l1 boom
+l1.7 slam
+l2.6 whoosh
+l2.14 pop .7
+l4 whoosh
+l4.5 dark .8
+l5.2 creak .6
+l7.3 sad .6
+l8.3 heart .8
+l10 music off
+l10.1 rise .8
+l10.4 heart .7
+l10.8 whoosh
+l11 slam
+l12.2 hit
+l13 music epic
+l13.2 tick
+l13.7 fan
+l14 music fun
+l14.5 whoosh 1.2
+l14.6 rise .7
+l15.1 pop
+l16.1 pop
+l17.5 whoosh
+l17.9 boing .8
+l18.4 steps
+l19.5 scrub .9
+l20.4 steps .9
+l21.2 whoosh .7
+l21.7 bonk .8
+l22.2 whoosh
+l22.5 splash .5
+l23 music soft
+l23.2 scratch .8
+l24 pop
+l25.2 creak .5
+l26 music warm
+l27 pop .7
+l28 fan .7
+l29 music fun
+l30.4 creak
+l31.3 slam .7
+l32.4 nose
+l32.6 nose .9

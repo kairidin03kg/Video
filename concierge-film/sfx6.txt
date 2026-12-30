@@ -1,0 +1,79 @@
+l1 music epic
+l1 slam .8
+l2 bell .5
+l3 fanfare 1
+l3.3 pop .7
+l4 music fun
+l4.3 pop
+l4.4 pop
+l4.5 pop
+l5 music dark
+l5.5 hit .8
+l6.4 chain .7
+l7 music race
+l7 rotor 1.1
+l7.4 rotor .8
+l8.1 creak .7
+l9.2 whoosh 1.2
+l9.2 steps 1
+l10.3 fan .7
+l11 music off
+l11.3 sad 1
+l12.2 knock .6
+l13 music soft
+l14.2 hit .6
+l15 music off
+l15.4 boom 1.1
+l16 heart .7
+l17.6 tick
+l18 couic 1.6
+l19 couic 1.8
+l20 couic 1.6
+l21 creak .7
+l21.3 couic 1
+l22 music dark
+l22.7 creak 1.2
+l23.5 rise .8
+l23.9 boom 1.1
+l24 music epic
+l24.4 ding
+l24.7 fan
+l24.9 pop
+l24.9+0.15 pop
+l24.9+0.3 pop
+l24.13 slam .7
+l25 music off
+l25.1 steps .7
+l25.2 boom .8
+l26 music fun
+l27 pop
+l28.1 splash .6
+l29.1 bonk
+l30 music race
+l30 steps 1.1
+l30.6 up 1.1
+l30.8 whoosh 1.3
+l30.11 whoosh 1.2
+l30.14 creak .8
+l30.17 slam 1
+l31 music off
+l31.1 boom 1.2
+l32 fan 1
+l33 music fun
+l34 music dark
+l34.6 knock .6
+l35 heart .6
+l37 music fun
+l38.1 paper
+l39.1 scrub 1.2
+l39.3 splash .8
+l40 slam 1.2
+l41.2 whoosh
+l41.5 hit .8
+l42.5 pop
+l43.2 fan .6
+l44.2 hit .7
+l45.1 beep .8
+l45.2 slam .6
+l46 music warm
+l46.4 heart .6

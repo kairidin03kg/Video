@@ -1,0 +1,5 @@
+import { bundle } from "@remotion/bundler"; import { renderMedia, selectComposition, openBrowser } from "@remotion/renderer"; import path from "node:path"; import fs from "node:fs";
+const o = { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions: { gl: "swangle" } }; const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") }), b = await openBrowser("chrome", o), c0 = await selectComposition({ serveUrl, id: "P2", puppeteerInstance: b, ...o });
+for (const [w, h, e, r] of [[1920,1080,1,[300,323]],[1920,1080,2,[300,347]],[1280,720,2,[300,347]],[1920,1080,2,[1870,1917]],[1280,720,2,[1870,1917]]]) { const t = Date.now(), composition = { ...c0, width: w, height: h };
+ await renderMedia({ composition, serveUrl, codec: "h264", crf: 14, imageFormat: "jpeg", jpegQuality: 95, muted: true, everyNthFrame: e, frameRange: r, outputLocation: `out/b${w}_${e}_${r[0]}.mp4`, concurrency: 3, puppeteerInstance: b, timeoutInMilliseconds: 180000, logLevel: "error", ...o }); console.log(w, e, r[0], ((Date.now() - t) / 24).toFixed(0), "ms per drawn frame"); }
+process.exit(0);

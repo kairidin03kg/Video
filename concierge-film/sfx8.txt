@@ -1,0 +1,90 @@
+l1 music soft
+l1.5 pop
+l2.3 whoosh .5
+l3.2 paper
+l4.4 bell .4
+l5.1 hit .6
+l6.3 heart .7
+l7 music warm
+l7 whoosh
+l7.4 pop .5
+l8.4 sad .5
+l10.3 creak .5
+l12.3 fan .8
+l13.3 heart .5
+l14.4 pop .8
+l15.1 bell .5
+l17.4 whoosh .7
+l18 steps
+l19.1 pop .5
+l19.4 hit .6
+l21.2 sad .5
+l22 music off
+l22.2 whoosh .7
+l22.6 heart .8
+l22.11 rise .7
+l22.12 boom 1.1
+l23 music warm
+l23 bell .3
+l24.4 gasp .6
+l26 bell .35
+l28.7 pop .6
+l28.12 paper
+l29.6 whoosh .4
+l29.9 bell .5
+l31.5 fan .7
+l32.3 bell .4
+l33 music epic
+l33 whoosh
+l33.2 fan
+l33.4 cheer .6
+l34 music fun
+l34.4 bonk .6
+l35.6 creak .5
+l35.13 pop
+l35.13+0.3 pop
+l35.13+0.6 pop
+l36 slam .8
+l37 pop
+l37.2 pop
+l38.3 scrub .7
+l38.6 knock .8
+l39 knock .7
+l39.2 knock .7
+l40.2 scrub .9
+l41 music soft
+l41.10 whoosh .5
+l41.12 pop
+l42.1 fan .6
+l43 music fun
+l43 whoosh
+l43.1 bell .4
+l44.1 steps .7
+l45.1 whoosh .6
+l46 couic 1.6
+l46.1 couic 1.8
+l46.2 couic 1.6
+l48.2 fan .6
+l49.2 bonk .5
+l50.4 splash .5
+l51.2 paper
+l52 music off
+l52.1 tick
+l53 music warm
+l53.1 fan 1
+l54.2 slam .7
+l54.2 fan .7
+l55 music warm
+l55.2 whoosh .6
+l55.10 whoosh .6
+l55.14 heart .6
+l56.1 fan .7
+l57.3 pop
+l57.5 pop
+l58.1 cheer .5
+l59 music off
+l59.3 creak .6
+l59.6 bonk .8
+l60 music fun
+l60.1 whoosh .6
+l60.5 fan .9
