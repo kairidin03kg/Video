@@ -21,4 +21,22 @@ CHAPITRES
 #etsi #histoire #animation #petitesoeur
 
 MINIATURE (prompt)
-YouTube thumbnail, 16:9, 2D cartoon with thick dark outlines, bright flat colours, medium eye-level camera. In front, a round-headed white cartoon boy in a red hoodie yawns, eyes half closed, relaxed, hands in his pocket. Right behind him, a tiny girl (half his height, two brown pigtails, pink sweater, a pink unicorn plaster on her cheek, both eyes wide open and fully visible) holds back three huge angry bullies with ONE hand and puts one finger on her lips. The bullies are terrified and lean backwards. Sunny school yard, slightly blurred. A curved red arrow points at the girl. No text, no logo.
+Create a YouTube thumbnail, 16:9, 1920x1080. Use the attached picture ONLY to know the three characters (faces, hair, clothes). Redraw them in a premium 2D comic cartoon style: thick black outlines, glossy highlights, rich shading, very saturated candy colors.
+
+IDEA, readable in 1 second: a boy walks and yawns, he sees nothing. Right behind his back, his tiny little sister holds a GIANT bully in the air with ONE hand and says "shh" to the viewer.
+
+CAMERA: straight, eye level, medium shot, horizon level. Not from above. A small empty space above the heads.
+
+BOY, left third, big, close: round white head, small spiky brown hair, red hoodie, dark blue pants, plain blue shoes. He walks to the left, away from the others. Huge funny yawn, eyes half closed, one hand near his mouth, the other in his pocket. Totally relaxed.
+
+BULLY, center, upside down in the air, the BIGGEST thing in the image: huge round white head, short black hair, navy blue sweater with two orange stripes. Both eyes wide open, mouth screaming, sweat drops, arms and legs kicking. Funny, no blood, no injury. A big black metal weight plate hangs on his chest with very bold yellow text: "100 KG".
+
+LITTLE SISTER, right, tiny body but her head is as large as the boy's head: two brown pigtails with pink ties, bright pink sweater, a pink unicorn plaster on her cheek. She stands straight, zero effort. One arm is up and holds the bully by the back of his sweater with one hand. The index finger of her other hand is on her lips: "shh". Her face is turned to the viewer, BOTH eyes wide open and fully visible, small sly smile. The ground cracks under her small pink shoes.
+
+ARROW: one thick CURVED bright yellow arrow with black outline. It starts at the lower center and curves up to point at the little sister.
+
+BACKGROUND, simple: one clean bright TURQUOISE school wall behind the bully and the girl, almost empty, orange roof tiles on top. On the far left, behind the boy, a sunny French street going into the distance, green trees, blue sky, white clouds, soft and slightly blurred. Light cream ground.
+
+LIGHT: very bright midday sun, no dark areas, soft white rim light around the three characters.
+
+The only text is "100 KG". Keep the bottom right corner free of important details. Exactly three characters, each with two arms and two legs. AVOID: dark image, crowd, extra text, logos, watermark, extra fingers, blood.
