@@ -1,0 +1,74 @@
+l1 music fun
+l1.2 buzz .5
+l1.2 fan .6
+l1.4 creak .7
+l2.2 whoosh .6
+l3.3 pop .4
+l4.2 pop .4
+l4.8 boing .5
+l4.15 pop .5
+l5 music soft
+l5.2 pop .3
+l6.1 paper .5
+l7.1 whoosh .4
+l7.3 pop
+l8.1 fan .7
+l9.3 pop .7
+l9.7 out .5
+l10.1 pop .3
+l12.1 ding .5
+l13.3 pop .3
+l14.4 hit .4
+l15 music warm
+l15.1 bell .7
+l16 pop .3
+l17.3 bonk .4
+l18.2 pop .4
+l19.3 whoosh .3
+l19.5 bell .8
+l20 whoosh .4
+l21.1 steps .4
+l22.1 whoosh .7
+l22.2 creak .6
+l23.1 ding .6
+l24.2 steps .5
+l25.1 pop .5
+l26 pop .3
+l27.1 hit .4
+l28.1 gasp .5
+l29 music soft
+l29 whoosh .4
+l30.4 ding .5
+l31.4 heart .6
+l33.2 pop .3
+l34.2 whoosh .3
+l35.1 whoosh .3
+l36 music epic
+l36.2 crack
+l36.4 crack .7
+l37.1 paper .7
+l37.6 pop .5
+l37.6+0.17 pop .5
+l37.6+0.34 pop .5
+l37.6+0.5 pop .5
+l37.13 ding .7
+l38.4 pop .4
+l39.4 heart
+l39.10 hit
+l40 music off
+l40.1 tick
+l41 creak .7
+l41.5 crack
+l41.5+0.1 slam
+l42.1 whoosh .6
+l43 music fun
+l43 pop .4
+l44 bell .5
+l45.1 pop .4
+l46.1 whoosh .4
+l46.6 chalk .5
+l46.8 pop .5
+l47 music warm
+l47.2 bell .5
+l48.3 pop
+l48.5 fan

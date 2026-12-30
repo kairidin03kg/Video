@@ -1,0 +1,48 @@
+l1 music fun
+l1.1 pop
+l2 buzz
+l2.4 buzz .7
+l2.4 gasp .7
+l3 pop .5
+l3.4 whoosh
+l4.2 hit
+l4.2+0.1 whistle .6
+l5 pop .4
+l6.5 ding .7
+l7 pop .4
+l8 up .4
+l9.1 pop
+l9.5 steps .8
+l9.5+0.3 hit .5
+l10.1 gasp
+l11.2 pop .5
+l12 down .5
+l13.1 ding
+l14.4 pop
+l14.8 tick
+l15 pop .4
+l16 bonk .5
+l17 sad .5
+l18.5 slam .7
+l19 pop .5
+l19.8 click
+l20 pop .5
+l20+0.15 pop .5
+l20+0.3 pop .5
+l20.6 bell .7
+l21 pop .4
+l23.4 ding .5
+l24 bonk .5
+l25 steps .5
+l25.4 up .5
+l26 dark .5
+l27 crack .5
+l27 knock .6
+l28 whoosh .4
+l28.12 heart .8
+l29.1 bell .7
+l29.5 out .5
+l30 pop .3
+l31.5 fan .7
+l31.11 ding .5
+l31.14 bonk .4

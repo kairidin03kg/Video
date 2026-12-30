@@ -1,0 +1,71 @@
+l1 music epic
+l1 creak .6
+l1.7 slam .7
+l2 whoosh .5
+l2.4 creak .6
+l3.1 boing .8
+l4 slam .5
+l4.8 bonk
+l5 hit .6
+l5.7 steps .7
+l5.8 gasp .6
+l6 whoosh .5
+l6.6 pop .4
+l7 pop .4
+l8 pop .4
+l9 music off
+l9.2 crack .5
+l10 heart
+l11.2 dark .8
+l12.3 whoosh .5
+l13.1 tick
+l14 click
+l14+0.02 slam .7
+l15 music dark
+l15.1 dark
+l16 pop .4
+l17.1 dark .6
+l18.6 tick
+l19 chain .5
+l19.1 chain .6
+l20 heart
+l20.8 heart
+l21.2 bell .5
+l22.2 sad .6
+l23.3 hit
+l23.7 dark .8
+l24.4 creak .5
+l25.1 chain .5
+l26.2 pop .3
+l27.3 hit .7
+l27.3+0.3 steps .4
+l28 scratch .3
+l29.2 whoosh .6
+l30.1 slam
+l31 boom .5
+l32.1 whoosh .5
+l33.3 slam
+l34.1 boom .5
+l35.1 whoosh .5
+l36 pop .3
+l37.1 pop .4
+l38.3 pop .3
+l39 music warm
+l39.5 whoosh .4
+l40.3 heart
+l41.1 bell .8
+l42.4 bell .5
+l43.4 out .5
+l44 pop .4
+l45 up .4
+l46 music dark
+l46.2 tick
+l47.1 heart .8
+l48.2 creak
+l49 pop .5
+l50 music off
+l50.3 ding .6
+l50.6 ding .7
+l51.3 slam
+l51.3+0.05 boom
+l51.3+0.5 roll .5
