@@ -50,6 +50,8 @@ export const metres = (h: number) => (h < 10 ? h.toFixed(1) : Math.round(h).toSt
 
 export type Cam = { pos: V3; look: V3; fov: number; near?: number; roll?: number };
 /** slow push towards the subject: pct of the distance per second */
-export const push = (c: Cam, pct: number, f: number, fps = 30): Cam => ({ ...c, pos: l3(c.pos, c.look, (pct / 100) * (f / fps)) });
+export const push = (c: Cam, pct: number, f: number, fps = 30): Cam => ({ ...c, pos: l3(c.pos, c.look, soft((pct * f) / fps) / 100) });
+/** a long push slows down and never eats more than a third of the distance: nearer than that the leaning card sinks out of the picture */
+const soft = (x: number) => (x < 22 ? x : 22 + 11 * (1 - Math.exp(-(x - 22) / 11)));
 /** hand-held breath of a still camera (a few mm): never a dead frame */
 export const still = (c: Cam, f: number, k = 1): Cam => ({ ...c, pos: [c.pos[0] + Math.sin(f * 0.031) * 0.006 * k, c.pos[1] + Math.sin(f * 0.043 + 1) * 0.004 * k, c.pos[2]] });
