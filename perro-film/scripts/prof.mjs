@@ -1,0 +1,6 @@
+// how long one picture takes, by step: node scripts/prof.mjs PART frame w h
+import { bundle } from "@remotion/bundler"; import { renderStill, selectComposition, openBrowser, renderMedia } from "@remotion/renderer"; import path from "node:path";
+const o = { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions: { gl: "swangle" } }, [P, F, w, h] = process.argv.slice(2);
+const serveUrl = await bundle({ entryPoint: path.resolve((process.env.SRC ?? "src") + "/index.ts"), publicDir: path.resolve("public") }), b = await openBrowser("chrome", o), c = await selectComposition({ serveUrl, id: "P" + P, puppeteerInstance: b, ...o });
+let t = Date.now(), n = 0, first = 0; await renderMedia({ composition: { ...c, width: +w, height: +h }, serveUrl, codec: "h264", crf: 14, x264Preset: "veryfast", imageFormat: "jpeg", jpegQuality: 95, muted: true, everyNthFrame: 2, frameRange: [+F, +F + 23], outputLocation: "/tmp/prof.mp4", puppeteerInstance: b, concurrency: 1, onBrowserLog: (l) => { if (/PROF/.test(l.text)) console.log(l.text); }, onProgress: (p) => { if (p.renderedFrames === 1 && !first) first = Date.now(); if (p.renderedFrames > n) n = p.renderedFrames; }, ...o });
+console.log(w, "first", first - t, "ms/picture", ((Date.now() - first) / (n - 1)).toFixed(0)); process.exit(0);
